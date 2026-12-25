@@ -42,6 +42,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC"
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:2px}
 nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
+#libChips{scrollbar-width:none}#libChips::-webkit-scrollbar{display:none}
+.day-bar{display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;appearance:none;background:var(--panel);color:var(--brand)}
+.day-bar::-webkit-progress-bar{background:var(--panel)}.day-bar::-webkit-progress-value{background:var(--brand)}.day-bar::-moz-progress-bar{background:var(--brand)}
 /* 翻卡 */
 .scene{perspective:1400px}
 .flip{display:grid;transform-style:preserve-3d;transition:transform .45s}
@@ -56,14 +59,15 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 <header class="bg-band text-white">
   <div class="wrap pt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
     <h1 class="text-xl font-bold">單字頁</h1>
-    <nav aria-label="主要功能" class="grid grid-cols-4 gap-1 w-full sm:w-auto sm:flex text-[15px] text-center">
-      <a href="#lookup" class="px-1 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">查單字</a>
-      <a href="#wordbook" class="px-1 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">單字本 <span id="bookCount"></span></a>
-      <a href="#quiz" class="px-1 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">克漏字</a>
-      <a href="#compare" class="px-1 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">易混淆字</a>
+    <nav aria-label="主要功能" class="flex justify-between sm:justify-start sm:gap-1 w-full sm:w-auto text-sm sm:text-[15px] text-center whitespace-nowrap">
+      <a href="#today" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">今日</a>
+      <a href="#lookup" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">查單字</a>
+      <a href="#wordbook" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">單字本 <span id="bookCount"></span></a>
+      <a href="#quiz" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">克漏字</a>
+      <a href="#compare" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">易混淆字</a>
     </nav>
   </div>
-  <div class="wrap pt-6 pb-7" id="searchBand">
+  <div class="wrap pt-6 pb-7" id="searchBand" hidden>
     <form id="searchForm" class="flex gap-2 max-w-3xl" role="search">
       <input id="q" list="wordList" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸入英文單字" placeholder="查 18 萬個單字與片語"
         class="flex-1 min-h-14 px-5 rounded-lg bg-white text-[#1b1c24] font-en text-xl placeholder:text-[#666978]">
@@ -75,7 +79,8 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 </header>
 
 <main class="wrap py-8 pb-20">
-  <section id="v-lookup" aria-live="polite"></section>
+  <section id="v-today"></section>
+  <section id="v-lookup" hidden aria-live="polite"></section>
   <section id="v-wordbook" hidden></section>
   <section id="v-quiz" hidden></section>
   <section id="v-compare" hidden></section>
@@ -539,7 +544,7 @@ function renderLookup() {
 /* ============ 6. 單字本與翻卡 ============ */
 function toggle(w) {
   if (S.book[w]) delete S.book[w];
-  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: entryOf(w)})};
+  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: DAILY.get(w) || entryOf(w)})};
   S.order = null; save("book", S.book); count();
 }
 const count = () => { const n = Object.keys(S.book).length; $("#bookCount").textContent = n || ""; };
@@ -643,9 +648,108 @@ function renderCompare() {
   <div class="mt-5">${voiceBar()}</div>`}`;
 }
 
+/* ============ 8b. 今日：每日一輪 ============
+ 單字放在 rounds/001.json 起，一輪一檔，只載入當天那輪；格式見 README。
+ 進度存在 vocab.daily：
+   done  [{r:第幾輪, on:完成日, right, total}]
+   words {單字:{r, on, ok}}          第一次作答的結果，之後做間隔複習會用到
+   cur   {r, phase:"cards|quiz", card, queue:[還沒答對的單字], right} 或 null */
+const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const loadDaily = () => ({done: [], words: {}, cur: null, ...load("daily", {})});
+let D = loadDaily();
+const saveDaily = () => save("daily", D);
+const ROUNDS = {}, DAILY = new Map(); // DAILY：這次載入過的每日單字，收藏時整筆存進單字本
+const T = {on: false, q: null};       // on：正在背；q：目前這題
+const lastDone = () => D.done.at(-1);
+const doneToday = () => lastDone()?.on === today();
+const roundNo = () => D.cur?.r ?? (lastDone() ? lastDone().r + (doneToday() ? 0 : 1) : 1);
+const answerOf = e => e.quiz.s.match(/\[(.+?)\]/)[1]; // 空格可以是變化形，不一定等於 e.w
+async function loadRound(n) {
+  try {
+    const r = await fetch(`rounds/${String(n).padStart(3, "0")}.json`);
+    if (r.status === 404) return ROUNDS[n] = {missing: true};
+    if (!r.ok) throw Error("round " + r.status);
+    const words = (await r.json()).words.map(e => ({src: "ai", core: "", syn: [], ant: [], fam: [], root: [], tip: "", ...e}));
+    words.forEach(e => DAILY.set(e.w, e));
+    ROUNDS[n] = {words, map: new Map(words.map(e => [e.w, e]))};
+  } catch { ROUNDS[n] = {error: true}; }
+}
+function renderToday() {
+  const n = roundNo(), R = ROUNDS[n], box = $("#v-today");
+  if (!R) {
+    box.innerHTML = `<p class="py-10 text-soft">正在載入今天的單字。</p>`;
+    loadRound(n).then(() => view() === "today" && renderToday()); return;
+  }
+  if (R.error) { box.innerHTML = `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">今天的單字沒有載入成功</h2><p class="mt-3 mb-6">請確認網路後再試一次，你的進度不會受影響。</p><button class="btn-main" data-act="dayReload">再試一次</button></div>`; return; }
+  if (R.missing) { box.innerHTML = `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">第 ${n} 輪的單字還沒準備好</h2><p class="mt-3 mb-6">${lastDone() ? `你已經完成前 ${lastDone().r} 輪。` : ""}新的單字加入後，會直接出現在這裡。</p><a class="btn" href="#wordbook">去單字本複習</a></div>`; return; }
+  const c = D.cur;
+  if (c?.phase === "quiz") { // 單字檔改過時，略過已經不存在的字
+    c.queue = c.queue.filter(w => R.map.has(w));
+    if (!c.queue.length) Object.assign(c, {phase: "cards", card: 0, right: 0});
+  }
+  box.innerHTML = T.q?.pick != null || (T.on && c?.phase === "quiz") ? dayQuiz(R) : T.on && c ? dayCard(R) : dayHome(R, n);
+}
+const bar = (t, now, all) => `<div class="flex items-center justify-between gap-3 mb-2"><p>${t} <b class="tabular-nums">${now} / ${all}</b></p><button class="underline text-brand cursor-pointer min-h-11" data-act="dayPause">先休息</button></div>
+  <progress class="day-bar" value="${now}" max="${all}" aria-label="${t}進度"></progress>`;
+const daySave = w => S.book[w] ? `<button type="button" class="btn" data-act="remove" data-v="${esc(w)}" aria-pressed="true">${I.save(true)}已收藏</button>` : `<button type="button" class="btn" data-act="toggle" data-v="${esc(w)}" aria-pressed="false">${I.save(false)}加入單字本</button>`;
+function dayHome(R, n) {
+  const c = D.cur, fin = !c && doneToday(), all = R.words.length, l = lastDone(), wrong = w => D.words[w]?.r === n && !D.words[w].ok;
+  const miss = R.words.filter(e => wrong(e.w)).length;
+  const head = fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
+  const note = fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}明天開放第 ${n + 1} 輪。`
+    : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
+  return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
+  ${fin ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="dayStart" id="dayGo">${c ? "繼續" : "開始"}</button>`}
+  <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(e.w, "朗讀 " + e.w)}</li>`).join("")}</ul>`;
+}
+function dayCard(R) {
+  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i];
+  return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
+    <div class="flex flex-wrap items-start justify-between gap-4 mt-6"><div>
+      <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(e.w, "朗讀單字")}</div>
+      <p class="flex flex-wrap items-center gap-2 mt-1">${e.pos.map(pos).join("")}${ipa(e)}</p></div>${daySave(e.w)}</div>
+    <p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>${e.core ? `<p class="mt-1 text-soft">${esc(e.core)}</p>` : ""}
+    <h3 class="h3 mt-7">常見搭配詞</h3>${colList(e)}
+    <h3 class="h3 mt-7">例句</h3>${exList(e, 2)}
+    <div class="grid grid-cols-2 gap-2 mt-6"><button class="btn" data-act="dayStep" data-v="-1" ${i ? "" : "disabled"}>上一張</button>
+    <button class="btn-main" data-act="dayStep" data-v="1" id="dayGo">${i === all - 1 ? "開始考克漏字" : "下一張"}</button></div></div>`;
+}
+function dayQuiz(R) {
+  if (!T.q) { const e = R.map.get(D.cur.queue[0]); T.q = {e, a: answerOf(e), pick: null, again: !!D.words[e.w] && D.words[e.w].r === D.cur.r, opts: shuffle([answerOf(e), ...e.quiz.opts.map(o => o[0])])}; }
+  const {e, a, pick: p, opts, again} = T.q, done = p !== null, ok = p === a, all = R.words.length, left = D.cur ? D.cur.queue.length : 0;
+  const sent = esc(e.quiz.s).replace(/\b(a|an) \[/i, m => (m[0] === "A" ? "A(n)" : "a(n)") + " [").replace(/\[.+?\]/, done ? `<mark class="font-bold">${esc(a)}</mark>` : `<span class="inline-block w-32 border-b-4 border-brand" role="img" aria-label="blank"></span>`);
+  const why = [[a, e.pos[0], e.zh, e.quiz.why || ""], ...e.quiz.opts];
+  return `<div class="max-w-3xl mx-auto">${bar("已答對", all - left, all)}
+    ${again && !done ? '<p class="mt-5 text-soft">這題剛才答錯，再試一次。</p>' : ""}
+    <p class="font-en text-2xl sm:text-3xl leading-relaxed sm:leading-relaxed mt-6" lang="en">${sent}</p>
+    <div class="grid sm:grid-cols-2 gap-3 mt-8">${opts.map((o, i) => { const c = !done ? "border-line hover:border-brand cursor-pointer" : o === a ? "border-ok bg-okbg text-ok" : o === p ? "border-bad bg-badbg text-bad" : "border-line text-soft";
+      return `<button class="min-h-15 px-5 rounded-xl border-2 text-left font-en text-xl ${c}" data-act="dayPick" data-v="${esc(o)}" ${done ? "disabled" : ""}><span class="text-soft text-base mr-3">${i + 1}</span>${esc(o)}${done && o === a ? '<span class="float-right font-sans text-base">正確答案</span>' : done && o === p ? '<span class="float-right font-sans text-base">你的答案</span>' : ""}</button>`; }).join("")}</div>
+    ${done ? `<div class="mt-7" role="status"><p class="text-2xl font-bold ${ok ? "text-ok" : "text-bad"}">${ok ? "答對了" : "答錯了，這個字等一下會再考一次"}</p>
+      <div class="flex items-start gap-2 mt-2"><p class="flex-1 text-lg">${esc(e.quiz.zh)}</p>${sayBtn(e.quiz.s, "朗讀完整句子")}</div>
+      <p class="mt-3 mb-1 font-bold">選項解析</p>
+      <ul class="space-y-2">${why.map(o => `<li><b class="font-en">${esc(o[0])}</b> ${pos(o[1])} ${esc(o[2])}${o[3] ? `<br><span class="text-soft">${esc(o[3])}</span>` : ""}</li>`).join("")}</ul>
+      <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="dayNext" id="dayGo">${left ? "下一題" : "看今天的結果"}</button>${daySave(e.w)}</div></div>` : ""}</div>`;
+}
+/* 作答當下就存檔，所以看解析時關掉網頁也不會重考或漏算 */
+function dayPick(o) {
+  const c = D.cur, q = T.q; if (!T.on || !c || !q || q.pick !== null) return;
+  const w = q.e.w, ok = o === q.a; q.pick = o; c.queue.shift();
+  if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; }
+  if (!ok) c.queue.push(w);
+  if (!c.queue.length) { D.done.push({r: c.r, on: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; }
+  saveDaily(); renderToday(); dayFocus();
+}
+const dayFocus = () => { const b = $("#dayGo"); b?.focus({preventScroll: true}); b?.scrollIntoView({block: "nearest"}); };
+function dayStep(v) {
+  const c = D.cur, all = ROUNDS[c.r].words;
+  if (+v > 0 && c.card === all.length - 1) Object.assign(c, {phase: "quiz", queue: shuffle(all.map(e => e.w)), right: 0});
+  else c.card = Math.max(0, c.card + +v);
+  T.q = null; saveDaily(); renderToday(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true});
+}
+
 /* ============ 9. 切換頁面與事件 ============ */
-const VIEWS = {lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare};
-const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "lookup";
+const VIEWS = {today: renderToday, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare};
+const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "today";
 const render = () => VIEWS[view()]();
 function route() {
   const v = view();
@@ -689,6 +793,11 @@ const ACT = {
   src: v => { S.quizSrc = v; newQuiz(); render(); },
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
+  dayStart: () => { if (!D.cur) { if (doneToday()) return renderToday(); D.cur = {r: roundNo(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
+  dayStep, dayPick,
+  dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
+  dayPause: () => { T.on = false; T.q = null; render(); window.scrollTo(0, 0); },
+  dayReload: () => { delete ROUNDS[roundNo()]; render(); },
   pair: v => { S.pair = [PAIRS[v].a, PAIRS[v].b]; render(); },
   swap: () => { S.pair.reverse(); render(); }
 };
@@ -714,6 +823,11 @@ document.addEventListener("keydown", ev => {
   if (ev.target.closest("input,select") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const v = view();
   if (v === "quiz" && S.quiz && /^[1-4]$/.test(ev.key)) { const o = S.quiz.opts[ev.key - 1]; if (o) pick(o); }
+  if (v === "today" && T.on) {
+    if (T.q && /^[1-4]$/.test(ev.key)) dayPick(T.q.opts[ev.key - 1]);
+    else if (D.cur?.phase === "cards" && ev.key === "ArrowRight" && D.cur.card < ROUNDS[D.cur.r].words.length - 1) dayStep(1);
+    else if (D.cur?.phase === "cards" && ev.key === "ArrowLeft") dayStep(-1);
+  }
   if (v === "wordbook" && $("#card")) {
     if (ev.key === "ArrowRight") ACT.step(1); else if (ev.key === "ArrowLeft") ACT.step(-1);
     else if (ev.key === " " && !ev.target.closest("button,a")) { ev.preventDefault(); ACT.flip(); }
@@ -722,6 +836,14 @@ document.addEventListener("keydown", ev => {
 $("#searchForm").addEventListener("submit", ev => { ev.preventDefault(); lookup($("#q").value); });
 $("#libChips").innerHTML = WORDS.map(e => `<button type="button" class="shrink-0 min-h-11 text-white/90 hover:text-white hover:underline underline-offset-4 cursor-pointer" data-word="${e.w}">${e.w}</button>`).join("");
 window.addEventListener("hashchange", route);
+/* 另一個分頁改了資料就重新讀取，避免用舊資料蓋掉剛收藏的字或進度 */
+window.addEventListener("storage", ev => {
+  if (ev.key === "vocab.book") { S.book = load("book", {}); count(); }
+  else if (ev.key === "vocab.daily") { D = loadDaily(); T.on = false; T.q = null; }
+  else return;
+  if (view() === "today" || view() === "wordbook") render();
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && view() === "today" && !T.on) render(); }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
 count(); fillList(); route();
 }

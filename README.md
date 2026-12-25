@@ -4,6 +4,7 @@
 
 ## 功能
 
+- **今日**：每天一輪 20 個字，先看單字卡再考克漏字，答錯的字當輪重考到答對
 - **查單字**：約 18 萬筆單字與片語，含音標、中文、例句、搭配詞、詞性家族與字根（冷門字的資料較少）
 - **單字本**：收藏、翻卡、標記已熟記或待複習
 - **克漏字測驗**：四選一，作答後顯示中文解析
@@ -29,10 +30,31 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 |---|---|
 | `index.html` | 整個網站：版面、精選單字、程式 |
 | `dict/a.json`～`z.json` | 字典，依開頭字母分檔，用到才載入 |
+| `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
 | `tools/` | 重新產生字典的程式 |
 | `licenses/` | 資料來源的授權條款 |
 
 學習紀錄存在瀏覽器的 localStorage，不會上傳。
+
+## 新增一輪單字
+
+在 `rounds/` 加入下一個編號的檔案，一檔 20 個字，每個字的格式如下：
+
+```json
+{"round": 1, "words": [
+  {"w": "allocate", "list": "NGSL", "rank": 1001, "pos": ["v."], "us": "/…/", "uk": "/…/", "zh": "分配",
+   "col": [["allocate funds", "撥款"]],
+   "ex": [["They [allocate] funds every year.", "他們每年撥款。"]],
+   "quiz": {"s": "The city [allocated] more money to schools.", "zh": "市府撥更多錢給學校。", "why": "正確答案的說明",
+            "opts": [["干擾選項", "詞性", "中文", "為什麼不對"]]}}
+]}
+```
+
+`[方括號]` 標出目標單字；`quiz.s` 的方括號就是答案，可以是變化形，`opts` 要有三個。寫完後檢查格式：
+
+```bash
+python3 tools/check_round.py
+```
 
 ## 重新產生字典
 
