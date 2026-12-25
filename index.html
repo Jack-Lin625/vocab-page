@@ -328,6 +328,15 @@ function speak(text) {
   synth.cancel(); synth.speak(u);
 }
 
+/* 同字不同音：語音引擎只看拼字，單獨唸時可能唸成別的詞性，所以改給它唸法固定的拼法。
+   鍵是單字和詞條的第一個詞性；值是字串，或 [美式, 英式]。替代拼法用 Windows 語音輸出的音素確認過 */
+const SAY = {
+  conduct: {"v.": "conducked"},              // /kənˈdʌkt/，不是名詞 /ˈkɑːndʌkt/
+  content: {"n.": "konntent"},               // /ˈkɑːntent/，不是形容詞 /kənˈtent/
+  complex: {"adj.": ["commplecks", "complex"]} // 美式 /kəmˈpleks/；英式和名詞同音
+};
+const spoken = e => { const t = Object.hasOwn(SAY, e.w) && SAY[e.w][e.pos?.[0]]; return !t ? e.w : typeof t === "string" ? t : t[S.voice.accent === "uk" ? 1 : 0]; };
+
 /* ============ 4. 共用畫面元件 ============ */
 const svg = (d, fill = "none") => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I = { say: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>'), save: f => svg('<path d="M6 3h12v18l-6-4.5L6 21z"/>', f ? "currentColor" : "none") };
@@ -515,7 +524,7 @@ function renderLookup() {
   ${e.base ? `<p class="mb-6 px-4 py-3 rounded-lg bg-panel"><b class="font-en">${esc(e.w)}</b> 是 <button class="font-en font-bold underline text-brand cursor-pointer min-h-11" data-word="${esc(e.base)}">${esc(e.base)}</button> 的變化形，搭配詞和例句請看原形。</p>` : ""}
   <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-line">
     <div class="flex-1 basis-80">
-      <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(e.w, "朗讀單字")}</div>
+      <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(spoken(e), "朗讀單字")}</div>
       <p class="flex flex-wrap items-center gap-2 mt-1">${e.pos.map(pos).join("")}${ipa(e)}</p>
       ${e.zhs?.length ? `<div class="mt-3 space-y-1">${e.zhs.map((z, i) => `<p class="${i ? "text-lg" : "text-2xl font-bold"}">${e.zhs.length > 1 && z[0] ? pos(z[0]) + " " : ""}${esc(z[1])}</p>`).join("")}</div>` : `<p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>`}
       ${e.dom?.length ? `<p class="mt-2 text-soft">專業用語：${e.dom.map(d => `${esc(d[0])}　${esc(d[1])}`).join("；")}</p>` : ""}
@@ -569,7 +578,7 @@ function renderBook() {
     <div class="face rounded-2xl bg-band text-white flex flex-col items-center justify-center p-6 text-center" ${S.flipped ? "inert" : ""}>
       <p class="font-en font-bold text-5xl sm:text-6xl break-words max-w-full">${esc(e.w)}</p>
       <p class="font-en text-lg mt-3 text-white/85">${esc(S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk)}</p>
-      <button type="button" class="mt-5 size-14 rounded-full bg-white/15 hover:bg-white/25 inline-flex items-center justify-center cursor-pointer" data-say="${esc(e.w)}" aria-label="朗讀單字">${I.say}</button>
+      <button type="button" class="mt-5 size-14 rounded-full bg-white/15 hover:bg-white/25 inline-flex items-center justify-center cursor-pointer" data-say="${esc(spoken(e))}" aria-label="朗讀單字">${I.say}</button>
     </div>
     <div class="face back rounded-2xl border-2 border-line bg-bg p-6 sm:p-8" ${S.flipped ? "" : "inert"}>
       <p>${e.pos.map(pos).join(" ")} <span class="font-en text-soft">${esc(e.w)}</span></p><p class="text-2xl font-bold mt-1 mb-4">${esc(e.zh)}</p>
@@ -583,7 +592,7 @@ function renderBook() {
   <p class="text-center mt-3 text-soft"><span class="tabular-nums">${S.card + 1} / ${d.length}</span>，點卡片翻面 <button class="underline text-brand cursor-pointer min-h-11 ml-2" data-act="flip">翻面</button> <button class="underline text-brand cursor-pointer min-h-11 ml-2" data-act="shuffle">洗牌</button></p>`}
   <h3 class="h3 mt-10">單字列表</h3>
   <ul class="divide-y divide-line border-y border-line">${d.map((x, i) => { const y = entryOf(x), s = S.book[x].status; return `<li class="flex items-center gap-2 py-1.5"><button class="flex-1 text-left cursor-pointer min-h-11 hover:text-brand" data-act="goto" data-v="${i}"><b class="font-en text-lg mr-3">${esc(x)}</b><span class="text-soft">${esc(y.zh)}</span></button>
-    <span class="text-sm px-2 py-0.5 rounded shrink-0 ${s === "known" ? "bg-okbg text-ok" : s === "review" ? "bg-badbg text-bad" : "bg-panel text-soft"}">${ST[s]}</span><span class="hidden sm:block">${sayBtn(x, "朗讀 " + esc(x))}</span><button class="min-h-11 px-2 text-soft hover:text-bad cursor-pointer shrink-0" data-act="remove" data-v="${esc(x)}" aria-label="移除 ${esc(x)}">移除</button></li>`; }).join("")}</ul>`;
+    <span class="text-sm px-2 py-0.5 rounded shrink-0 ${s === "known" ? "bg-okbg text-ok" : s === "review" ? "bg-badbg text-bad" : "bg-panel text-soft"}">${ST[s]}</span><span class="hidden sm:block">${sayBtn(spoken(y), "朗讀 " + esc(x))}</span><button class="min-h-11 px-2 text-soft hover:text-bad cursor-pointer shrink-0" data-act="remove" data-v="${esc(x)}" aria-label="移除 ${esc(x)}">移除</button></li>`; }).join("")}</ul>`;
 }
 
 /* ============ 7. 克漏字測驗 ============ */
@@ -639,7 +648,7 @@ function renderCompare() {
   ${same ? `<p>請選擇兩個不同的單字。</p>` : `
   ${p ? `<div class="mb-6"><h2 class="text-2xl sm:text-3xl font-bold leading-snug">${esc(p.sum)}</h2><p class="mt-2">${esc(p.rule)}</p><p class="mt-1 text-soft">${esc(p.same)}</p></div>` : ""}
   <table class="w-full table-fixed border border-line border-collapse">
-    <thead><tr>${[a, b].map((e, i) => `<th scope="col" class="text-left align-top px-3 py-4 bg-band text-white ${i ? "border-l border-white/30" : ""}"><button class="font-en font-bold text-lg min-[420px]:text-2xl sm:text-4xl cursor-pointer hover:underline break-words max-w-full text-left" data-word="${esc(e.w)}">${esc(e.w)}</button><div class="flex flex-wrap items-center font-normal"><button class="size-11 -ml-2.5 inline-flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer" data-say="${esc(e.w)}" aria-label="朗讀 ${esc(e.w)}">${I.say}</button><span class="font-en text-[15px]">${esc(S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk)}</span></div></th>`).join("")}</tr></thead>
+    <thead><tr>${[a, b].map((e, i) => `<th scope="col" class="text-left align-top px-3 py-4 bg-band text-white ${i ? "border-l border-white/30" : ""}"><button class="font-en font-bold text-lg min-[420px]:text-2xl sm:text-4xl cursor-pointer hover:underline break-words max-w-full text-left" data-word="${esc(e.w)}">${esc(e.w)}</button><div class="flex flex-wrap items-center font-normal"><button class="size-11 -ml-2.5 inline-flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer" data-say="${esc(spoken(e))}" aria-label="朗讀 ${esc(e.w)}">${I.say}</button><span class="font-en text-[15px]">${esc(S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk)}</span></div></th>`).join("")}</tr></thead>
     <tbody>${row("詞性與意思", e => `${e.pos.map(pos).join(" ")}<br><b class="sm:text-lg">${esc(e.zh)}</b>`)}
     ${row("核心語意差別", e => e.core ? esc(e.core) : e.defs?.length ? `<ul class="space-y-2 font-en">${e.defs.slice(0, 3).map(d => `<li>${pos(d[1])} ${esc(d[0])}</li>`).join("")}</ul>` : "沒有資料")}
     ${row("常見搭配詞", e => e.col.length ? `<ul class="space-y-2">${e.col.map(c => `<li><span class="font-en font-semibold">${esc(c[0])}</span><br><span class="text-soft text-[15px]">${esc(c[1])}</span></li>`).join("")}</ul>` : "沒有資料")}
@@ -701,13 +710,13 @@ function dayHome(R, n) {
     : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
   return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
   ${fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo">${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
-  <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(e.w, "朗讀 " + e.w)}</li>`).join("")}</ul>`;
+  <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 }
 function dayCard(R) {
   const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i];
   return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
     <div class="flex flex-wrap items-start justify-between gap-4 mt-6"><div>
-      <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(e.w, "朗讀單字")}</div>
+      <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(spoken(e), "朗讀單字")}</div>
       <p class="flex flex-wrap items-center gap-2 mt-1">${e.pos.map(pos).join("")}${ipa(e)}</p></div>${daySave(e.w)}</div>
     <p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>${e.core ? `<p class="mt-1 text-soft">${esc(e.core)}</p>` : ""}
     <h3 class="h3 mt-7">常見搭配詞</h3>${colList(e)}
