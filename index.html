@@ -84,7 +84,9 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
   <section id="v-wordbook" hidden></section>
   <section id="v-quiz" hidden></section>
   <section id="v-compare" hidden></section>
+  <section id="v-backup" hidden></section>
 </main>
+<footer class="wrap pb-8"><a href="#backup" class="inline-flex items-center min-h-11 underline text-brand">備份與還原</a></footer>
 <div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-6 max-w-[90vw] px-5 py-3 rounded-lg bg-ink text-bg" hidden></div>
 
 <!-- ============ 1. 內建單字庫 ============
@@ -757,8 +759,107 @@ function dayStep(v) {
   T.q = null; saveDaily(); renderToday(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true});
 }
 
+/* ============ 8c. 備份與還原 ============
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, voice, score}}，內容和 localStorage 的 vocab.* 相同。
+ 查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
+ 匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
+const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+const isStr = x => typeof x === "string", isInt = x => Number.isInteger(x) && x >= 0, may = (x, f) => x === undefined || x === null || f(x);
+const isDay = x => isStr(x) && /^\d{4}-\d\d-\d\d$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
+const arrOf = f => x => Array.isArray(x) && x.every(f), rowsOf = arrOf(r => Array.isArray(r) && r.every(c => may(c, c => isStr(c) || typeof c === "number")));
+const isWord = w => w.length > 0 && w.length <= 80 && w !== "__proto__";
+const eachOf = (o, f) => isObj(o) && Object.entries(o).every(([w, x]) => isWord(w) && isObj(x) && f(x, w));
+const isEntry = (e, w) => isObj(e) && e.w === w && ["pos", "syn", "ant"].every(k => arrOf(isStr)(e[k])) && ["col", "ex", "fam", "root"].every(k => rowsOf(e[k])) && e.ex.every(x => isStr(x[0]))
+  && ["zhs", "dom", "defs"].every(k => may(e[k], rowsOf)) && ["us", "uk", "zh", "core", "tip", "src", "base"].every(k => may(e[k], isStr)) && may(e.tags, arrOf(isStr)) && may(e.rank, x => typeof x === "number");
+const CHECK = {
+  book: [ "收藏", x => eachOf(x, (b, w) => Object.hasOwn(ST, b.status) && Number.isFinite(b.at) && may(b.entry, e => isEntry(e, w)))],
+  daily: ["學習進度", x => isObj(x) && arrOf(d => isObj(d) && isInt(d.r) && d.r > 0 && isDay(d.on) && isInt(d.right) && isInt(d.total) && d.right <= d.total)(x.done) && new Set(x.done.map(d => d.r)).size === x.done.length
+    && eachOf(x.words, d => isInt(d.r) && d.r > 0 && isDay(d.on) && typeof d.ok === "boolean")
+    && (x.cur === null || isObj(x.cur) && isInt(x.cur.r) && x.cur.r > 0 && may(x.cur.on, isDay) && ["cards", "quiz"].includes(x.cur.phase) && isInt(x.cur.card) && isInt(x.cur.right) && arrOf(isStr)(x.cur.queue))],
+  voice: ["設定", x => isObj(x) && ["us", "uk"].includes(x.accent) && ["normal", "slow"].includes(x.rate)],
+  score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total]
+};
+const stored = () => ({book: load("book", {}), daily: loadDaily(), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0})});
+const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
+/* 檢查備份檔；有問題就丟出給使用者看的說明 */
+function parseBackup(text) {
+  let j; try { j = JSON.parse(String(text).replace(/^\uFEFF/, "")); } catch { throw Error("這個檔案不完整，或不是 JSON 檔。"); }
+  if (!isObj(j) || j.app !== "vocab-page" || !isObj(j.data)) throw Error("這不是單字頁的備份檔。");
+  if (j.version !== 1) throw Error("這個備份檔的版本和目前的網頁不合，請先更新網頁。");
+  if (!isStr(j.at) || isNaN(Date.parse(j.at))) throw Error("備份檔缺少匯出時間。");
+  for (const k in CHECK) if (!CHECK[k][1](j.data[k])) throw Error(`備份檔的「${CHECK[k][0]}」內容有誤。`);
+  return j;
+}
+/* 合併規則：兩邊都有的收藏和輪次保留這台裝置的；少的才補上。只回傳新物件，不改動傳入的資料 */
+function mergeBackup(now, inc) {
+  const m = structuredClone(now); inc = structuredClone(inc);
+  const words = Object.keys(inc.book).filter(w => !Object.hasOwn(m.book, w)); words.forEach(w => m.book[w] = inc.book[w]);
+  const have = new Set(m.daily.done.map(d => d.r)), rounds = inc.daily.done.filter(d => !have.has(d.r)), take = new Set(rounds.map(d => d.r));
+  m.daily.done = [...m.daily.done, ...rounds].sort((a, b) => a.r - b.r);
+  const done = new Set(m.daily.done.map(d => d.r));
+  if (m.daily.cur && done.has(m.daily.cur.r)) m.daily.cur = null; // 這輪在備份裡已經背完
+  let cur = false;
+  if (!m.daily.cur && inc.daily.cur?.r === (m.daily.done.at(-1)?.r ?? 0) + 1) { m.daily.cur = inc.daily.cur; take.add(inc.daily.cur.r); cur = true; }
+  for (const [w, d] of Object.entries(inc.daily.words)) if (take.has(d.r)) m.daily.words[w] = d;
+  const voice = m.voice.accent !== inc.voice.accent || m.voice.rate !== inc.voice.rate, score = inc.score.total > m.score.total;
+  m.voice = {...m.voice, ...inc.voice}; if (score) m.score = inc.score; // 相加會重複計算，所以取作答較多的一份
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, voice, score}};
+}
+/* 全部寫入成功才算數；中途失敗就把每個項目放回原樣 */
+function writeAll(data) {
+  const old = Object.keys(data).map(k => ["vocab." + k, localStorage.getItem("vocab." + k)]);
+  try { for (const k in data) localStorage.setItem("vocab." + k, JSON.stringify(data[k])); return true; }
+  catch { old.forEach(([k]) => localStorage.removeItem(k)); old.forEach(([k, v]) => v !== null && localStorage.setItem(k, v)); return false; }
+}
+function reloadState() {
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily();
+  S.order = S.quiz = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
+}
+async function readBackup(file) {
+  Object.assign(B, {file: null, msg: "", bad: false});
+  try {
+    if (file.size > 20e6) throw Error("這個檔案太大，不像是單字頁的備份檔。");
+    B.file = parseBackup(await file.text()); B.name = file.name;
+  } catch (e) { B.bad = true; B.msg = `沒有匯入：${e.message}你的資料沒有變動。`; }
+  if (view() === "backup") render();
+}
+function exportBackup() {
+  const j = backupData(), a = document.createElement("a"), text = JSON.stringify(j, null, 1);
+  let warn = ""; try { parseBackup(text); } catch (e) { warn = `備份已下載，但之後可能無法匯入：${e.message}`; }
+  a.href = URL.createObjectURL(new Blob([text], {type: "application/json"})); a.download = `單字頁備份-${today()}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  Object.assign(B, {file: null, bad: !!warn, msg: warn || `已匯出 ${Object.keys(j.data.book).length} 個收藏和 ${j.data.daily.done.length} 輪進度，檔案在瀏覽器的下載資料夾。`}); render();
+}
+function applyBackup() {
+  if (!B.file) return;
+  const {data, info} = mergeBackup(stored(), B.file.data), ok = writeAll(data); // 用確認當下的資料合併，預覽後才新增的收藏也會保留
+  Object.assign(B, {file: null, bad: !ok, msg: ok ? `匯入完成，新增 ${info.words.length} 個收藏和 ${info.rounds.length} 輪進度。` : "瀏覽器的儲存空間不足，沒有匯入。你的資料已恢復原狀。"});
+  reloadState(); render();
+}
+const VOICE = v => `${v.accent === "uk" ? "英式" : "美式"}、${v.rate === "slow" ? "慢速" : "正常語速"}`;
+function renderBackup() {
+  const f = B.file, p = f && mergeBackup(stored(), f.data), i = p?.info, d = f?.data;
+  const rows = f && [
+    ["匯出時間", new Date(f.at).toLocaleString("zh-TW")],
+    ["收藏", `檔案裡有 ${Object.keys(d.book).length} 個，會新增 ${i.words.length} 個；${i.kept} 個這裡已經有，保留這裡的標記`],
+    ["每日進度", `檔案裡完成 ${d.daily.done.length} 輪，會新增 ${i.rounds.length} 輪${i.cur ? `，並接上背到一半的第 ${p.data.daily.cur.r} 輪` : ""}`],
+    ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
+    ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
+  $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度和設定。</p>
+    ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
+    ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
+      <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p class="mt-3">按下確認才會寫入，現有的收藏不會被刪除。</p>
+      <div class="flex flex-wrap gap-2 mt-4"><button class="btn-main" data-act="backupApply">確認匯入</button><button class="btn" data-act="backupCancel">取消</button></div></section>`
+    : `<h3 class="h3 mt-8">匯出</h3><button class="btn-main" data-act="backupExport">下載備份檔</button>
+      <h3 class="h3 mt-8">匯入</h3><p class="mb-3">選擇檔案後會先顯示內容，確認後才會寫入。</p>
+      <input type="file" id="backupFile" accept=".json,application/json" aria-label="選擇備份檔" class="block w-full min-h-11 p-2 rounded-lg border border-line">`}</div>`;
+}
+
 /* ============ 9. 切換頁面與事件 ============ */
-const VIEWS = {today: renderToday, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare};
+const VIEWS = {today: renderToday, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
 const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "today";
 const render = () => VIEWS[view()]();
 function route() {
@@ -809,6 +910,7 @@ const ACT = {
   dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
   dayPause: () => { T.on = false; T.q = null; render(); window.scrollTo(0, 0); },
   dayReload: () => { delete ROUNDS[roundNo()]; render(); },
+  backupExport: exportBackup, backupApply: applyBackup, backupCancel: () => { B.file = null; B.msg = "已取消，你的資料沒有變動。"; B.bad = false; render(); },
   pair: v => { S.pair = [PAIRS[v].a, PAIRS[v].b]; render(); },
   swap: () => { S.pair.reverse(); render(); }
 };
@@ -823,7 +925,7 @@ document.addEventListener("click", ev => {
   const wd = ev.target.closest("[data-word]"); if (wd) return lookup(wd.dataset.word);
   const a = ev.target.closest("[data-act]"); if (a) ACT[a.dataset.act]?.(a.dataset.v);
 });
-document.addEventListener("change", ev => { if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
+document.addEventListener("change", ev => { if (ev.target.id === "backupFile") { if (ev.target.files[0]) readBackup(ev.target.files[0]); return; } if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
 async function setPair(i, raw) {
   const w = norm(raw); if (!w) return render();
   const r = /^[a-z][a-z' -]{0,40}$/.test(w) ? await getEntry(w) : {};
