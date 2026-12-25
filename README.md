@@ -31,6 +31,7 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 | `index.html` | 整個網站：版面、精選單字、程式 |
 | `dict/a.json`～`z.json` | 字典，依開頭字母分檔，用到才載入 |
 | `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
+| `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
 | `tools/` | 重新產生字典的程式 |
 | `licenses/` | 資料來源的授權條款 |
 
@@ -51,6 +52,8 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 ```
 
 `[方括號]` 標出目標單字；`quiz.s` 的方括號就是答案，可以是變化形，`opts` 要有三個，詞性都要和 `pos` 的第一個相同。同一個字因詞性或意思不同而發音不同時，單字卡必須分別標出發音。`us`、`uk` 放 `pos` 第一個詞性的發音，其他發音寫在 `core`，例如 wind：「名詞「風」唸 /wɪnd/；動詞「纏繞；上發條」唸 /waɪnd/」。
+
+克漏字的錯誤選項要和句子主題相關，或和空格前後的字搭配相近，難度約多益 600–750，不能一看就無關。但放進句子後，仍必須只有一個答案說得通。這一點檢查程式看不出來，要逐題人工確認。
 
 寫完後檢查格式：
 
@@ -73,6 +76,9 @@ python3 tools/build_dict.py
 | [ECDICT](https://github.com/skywind3000/ECDICT) | 中文解釋、詞頻、考試標籤、字根 | MIT |
 | [WordNet 3.0](https://wordnet.princeton.edu/) | 英文解釋、相似詞、相反詞、詞性家族 | WordNet License |
 | [ipa-dict](https://github.com/open-dict-data/ipa-dict) | 音標 | MIT |
+| [New General Service List (NGSL)](https://www.newgeneralservicelist.com) | 每日一輪的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org/) | 中英例句 | CC BY 2.0 FR |
 
 中文內容由簡體自動轉為繁體，例句經過篩選並標出目標單字。
+
+NGSL 的完整出處：New General Service List by Browne, C., Culligan, B., and Phillips, J.，<https://www.newgeneralservicelist.com>，以 CC BY-SA 4.0 授權。本專案有改動：`ngsl_1001_2809.csv` 只保留第 1001–2809 名的排名和單字。
