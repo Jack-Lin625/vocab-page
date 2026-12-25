@@ -1,13 +1,17 @@
-// 測試 index.html 的程式：node tools/test_app.mjs。不需要安裝套件；用假的瀏覽器物件、模擬日期和記憶體裡的 localStorage。
+// 測試 index.html 的程式：node tools/test_app.mjs。列出 60 天模擬的每日數字：node tools/test_app.mjs sim。不需要安裝套件；用假的瀏覽器物件、模擬日期和記憶體裡的 localStorage。
 import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
-const code = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, addDays, dueAll, dueToday, reviewed, roundNo, get D() { return D; }, get V() { return V; }";
-export const roundWords = n => JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words;
+const files = {}; // 同一個單字檔只讀一次
+export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
+
+const compile = (h, names) => { const [a, b] = scripts(h); return [new vm.Script(a), new vm.Script(b.replace(/\}\s*$/, `;globalThis.app = {${names}};\n}`))]; }, scriptsNow = compile(html, NAMES);
 
 /* 開一個「分頁」。store 是 localStorage 的內容，clock.now 是現在時間 */
 function open(store = {}, day = "2026-01-10", opt = {}) {
@@ -23,17 +27,16 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
     document: {hidden: false, querySelector: q => els[q] ??= el(), querySelectorAll: () => [], getElementById: () => null, createElement: el, body: el(), addEventListener: (t, f) => { (on[t] ??= []).push(f); }},
     SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
     speechSynthesis: {getVoices: () => [], cancel() {}, speak: u => said.push(u.text)},
-    fetch: async p => { if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
+    fetch: async p => { const made = opt.round?.(p); if (made) return {ok: true, status: 200, json: async () => made}; if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
     addEventListener: (t, f) => { (on[t] ??= []).push(f); }, scrollTo() {}
   };
   ctx.window = ctx; vm.createContext(ctx);
-  vm.runInContext(code[0], ctx);
-  vm.runInContext(code[1].replace(/\}\s*$/, `;globalThis.app = {${NAMES}};\n}`), ctx);
+  for (const s of opt.scripts ?? scriptsNow) s.runInContext(ctx);
   const app = ctx.app;
   return {app, store, clock, els, said, on, today: () => els["#v-today"].innerHTML,
     setDay: d => { clock.now = +new Date(d + "T10:00:00"); }, get: k => JSON.parse(store["vocab." + k] ?? "null")};
 }
-const settle = () => new Promise(r => setTimeout(r, 15)); // 等載入單字檔
+const settle = () => new Promise(r => setImmediate(r)); // 等載入單字檔（假的 fetch 不用真的等網路）
 
 const tests = {
   "發音：每輪單字用第一個詞性的音": async () => {
@@ -136,6 +139,40 @@ const tests = {
     await review(p); assert.doesNotMatch(p.today(), /id="dayGo" disabled/); p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 2);
     p.app.ACT.dayPause(); p.setDay("2026-01-14"); await home(p); assert.doesNotMatch(p.today(), /id="dayGo" disabled/); p.app.ACT.dayStart(); assert.equal(p.app.T.on, true);
   },
+  "複習：到期的字超過每天上限時，今天不開新的一輪": async () => {
+    const p = open(old([1, 2], r => "2026-01-0" + r), "2026-01-10"); await settle();
+    const shut = () => { assert.match(p.today(), /今天不開新的一輪/); assert.doesNotMatch(p.today(), /id="dayGo"/); p.app.ACT.dayStart(); assert.equal(p.app.D.cur, null); };
+    assert.match(p.today(), /今天複習完還會剩 10 字/); shut();
+    assert.equal(await review(p), 30); assert.match(p.today(), /今天的複習做完了，但還有 10 字到期沒複習/); shut();
+    p.setDay("2026-01-11"); await home(p); assert.match(p.today(), /複習完上面的單字，就可以開始這一輪/); assert.match(p.today(), /id="dayGo" disabled/);
+    assert.equal(await review(p), 10); assert.match(p.today(), /id="dayGo" >開始/); p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 3);
+    // 背到一半時就算積壓超過上限，也可以接著背
+    p.app.ACT.dayStep(1); p.app.ACT.dayPause(); p.setDay("2026-01-20"); await home(p); assert.equal(p.app.dueAll().length, 40); assert.doesNotMatch(p.today(), /今天不開新的一輪/);
+    await review(p); assert.equal(p.app.dueAll().length, 10); assert.match(p.today(), /id="dayGo" >繼續/); p.app.ACT.dayStart(); assert.equal(p.app.T.on, true); finish(p); assert.equal(p.app.D.done.at(-1).r, 3);
+  },
+  "模擬 60 天：全部答對，積壓不會一直增加": async () => { checkSim(await simulate(60, 0, 1), "全部答對"); },
+  "模擬 60 天：答錯 20%，積壓不會一直增加": async () => { for (const seed of [1, 2, 3]) checkSim(await simulate(60, .2, seed), "種子 " + seed); },
+  "模擬 365 天：答錯 20%，積壓不會一直增加": async () => { checkSim(await simulate(365, .2, 1), "365 天"); },
+  "升級：第 1 輪上線版（cd70f45）存下的收藏、進度、設定都保留": async () => {
+    for (const stage of ["背完", "單字卡", "克漏字"]) {
+      const st = await liveData(stage), before = {...st}; assert.ok(!("vocab.review" in st)); assert.equal(Object.keys(st).length, 6, "六種舊資料都要有");
+      const p = open(st, "2026-01-12"); await settle();
+      for (const k in before) assert.equal(st[k], before[k], stage + "：開啟後 " + k + " 不變");
+      assert.deepEqual(Object.keys(p.app.S.book).sort(), ["allocate", "comply", "difficulty"]); assert.equal(p.app.S.book.comply.status, "known"); assert.equal(p.app.S.book.allocate.status, "review"); assert.equal(p.app.S.book.difficulty.entry.w, "difficulty");
+      assert.deepEqual({...p.app.S.voice}, {accent: "uk", rate: "slow"}); assert.deepEqual({...p.app.S.score}, {right: 1, total: 2}); assert.equal(p.app.S.word, "comply"); assert.ok(p.app.S.cache.comply);
+      if (stage === "背完") {
+        const done = JSON.parse(before["vocab.daily"]).done; assert.deepEqual(p.get("daily").done, done); assert.equal(done[0].right, 17); assert.ok(!("end" in done[0]));
+        assert.equal(p.app.dueToday().length, 20, "用原本完成日補排"); assert.ok(Object.values(p.app.V).every(x => x.due === "2026-01-11"));
+        assert.equal(await review(p), 20); assert.equal(st["vocab.daily"], before["vocab.daily"]); p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 2);
+      } else {
+        assert.ok(!("vocab.review" in st), "還沒背完不排複習"); p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 1);
+        if (stage === "單字卡") { assert.equal(p.app.D.cur.card, 5); assert.match(p.today(), /6 \/ 20/); } else assert.match(p.today(), /已答對 <b[^>]*>7 \/ 20/);
+        finish(p); assert.equal(p.app.D.done.length, 1); assert.equal(Object.keys(p.app.V).length, 20);
+      }
+      for (const k of ["book", "voice", "score", "last", "cache"]) assert.equal(st["vocab." + k], before["vocab." + k], stage + "：使用後 " + k + " 不變");
+      const q = open({}); await q.app.readBackup(file(JSON.stringify(p.app.backupData()))); assert.equal(q.app.B.bad, false, q.app.B.msg); q.app.ACT.backupApply(); for (const k of ["book", "daily", "voice", "score"]) assert.deepEqual(q.get(k), p.get(k), "備份 " + k);
+    }
+  },
   "複習：舊資料升級用原本的完成日期，原資料不變": async () => {
     const st = old([1, 2], r => "2026-01-0" + r); const d = JSON.parse(st["vocab.daily"]);
     for (const w in d.words) if (d.words[w].r === 2) { d.words[w].on = "2026-01-03"; break; } // 跨午夜，隔天才完成
@@ -174,6 +211,50 @@ async function learned(r, day) {
   for (let i = 0; i < 20; i++) { p.app.ACT.dayPick(p.app.T.q.a); p.app.ACT.dayNext(); }
   assert.equal(p.app.D.done.at(-1).end, day); return p;
 }
+/* 把背到一半的一輪背完，right(單字) 決定第一次作答答對或答錯 */
+function finish(p, right = () => true) {
+  const {ACT, T} = p.app; if (!T.on) ACT.dayStart();
+  while (p.app.D.cur.phase === "cards") ACT.dayStep(1);
+  while (p.app.D.cur) { const q = T.q; ACT.dayPick(q.again || right(q.e.w) ? q.a : q.opts.find(o => o !== q.a)); ACT.dayNext(); }
+}
+/* 用上線版的程式實際操作，產生它會存下的資料 */
+async function liveData(stage) {
+  const src = execFileSync("git", ["show", "cd70f45:index.html"], {cwd: root, encoding: "utf8", maxBuffer: 1e8}).replace(/\r\n/g, "\n");
+  const p = open({}, "2026-01-10", {scripts: compile(src, "S, ACT, T, save, get D() { return D; }")}), {S, ACT} = p.app; await settle();
+  ACT.toggle("allocate"); ACT.toggle("comply"); S.book.comply.status = "known"; S.book.allocate.status = "review"; p.app.save("book", S.book);
+  ACT.accent("uk"); ACT.rate("slow"); p.app.save("score", Object.assign(S.score, {right: 1, total: 2})); p.app.save("last", "comply"); p.app.save("cache", {comply: {w: "comply", zh: "遵守"}});
+  ACT.dayStart(); ACT.toggle("difficulty");
+  if (stage === "單字卡") for (let i = 0; i < 5; i++) ACT.dayStep(1);
+  if (stage === "克漏字") { for (let i = 0; i < 20; i++) ACT.dayStep(1); for (let i = 0; i < 7; i++) { ACT.dayPick(p.app.T.q.a); ACT.dayNext(); } }
+  if (stage === "背完") { let i = 0; finish(p, () => ++i > 3); }
+  return p.store;
+}
+/* 模擬每天準時做：先複習，能開新的一輪就背完它。第 11 輪起的單字檔還沒寫，用第 1～10 輪的內容改名代替；real：只用真的單字檔 */
+async function simulate(days, wrong, seed, real = false) {
+  let x = seed; const right = () => { x = (x * 48271) % 2147483647; return x / 2147483647 >= wrong; }; // 固定種子，每次結果相同
+  const round = f => { const r = +f.match(/rounds\/(\d+)/)?.[1]; return !real && r > 10 ? {round: r, words: roundWords((r - 1) % 10 + 1).map(e => ({...e, w: e.w + r}))} : null; };
+  const store = {}, rows = [], {addDays} = open().app; let day = "2026-01-01";
+  for (let i = 1; i <= days; i++, day = addDays(day, 1)) {
+    const p = open(store, day, {round}); await settle(); // 每天重新開網頁
+    const due = p.app.dueAll().length; let miss = 0;
+    const n = due ? await review(p, () => { const ok = right(); if (!ok) miss++; return ok; }) : 0, left = p.app.dueAll().length;
+    const shown = /id="dayGo" >開始/.test(p.today()); if (!shown && !left) assert.match(p.today(), /還沒準備好/);
+    if (shown) p.app.ACT.dayStart(); // 和使用者一樣，畫面上有能按的「開始」才按
+    const r = p.app.D.cur?.r ?? null; if (r) finish(p, right);
+    rows.push({i, day, due, n, miss, left, r});
+    if (left) { assert.equal(r, null, `第 ${i} 天還有積壓，不能開新的一輪`); assert.equal(n, 30, `第 ${i} 天要複習滿 30 字才會有積壓`); }
+    else if (!real) assert.ok(r, `第 ${i} 天沒有積壓，要能開新的一輪`);
+  }
+  return rows;
+}
+/* 門檻：另外用 200 組隨機種子各跑 365 天，最多積壓 70 字、最久 14 天清空；有累積的話（舊規則 60 天就積壓 880 字）一定會超過 */
+function checkSim(rows, name) {
+  const half = rows.length / 2, max = a => Math.max(...a.map(x => x.left)); let run = 0, longest = 0;
+  for (const x of rows) longest = Math.max(longest, run = x.left ? run + 1 : 0);
+  assert.ok(rows.every(x => x.n <= 30), name); assert.ok(max(rows) <= 80, `${name}：積壓最多 ${max(rows)}`); assert.ok(longest <= 20, `${name}：連續積壓 ${longest} 天`);
+  assert.ok(rows.slice(half).some(x => !x.left), name + "：後半段要能清空");
+  return {max1: max(rows.slice(0, half)), max2: max(rows.slice(half)), longest, rounds: rows.filter(x => x.r).length, reviews: rows.reduce((s, x) => s + x.n, 0), full: rows.filter(x => x.n === 30).length};
+}
 /* 按「開始複習」答完今天的字，right(單字, 第幾題) 決定答對或答錯；回傳題數 */
 async function review(p, right = () => true) {
   p.app.ACT.reviewStart(); let i = 0;
@@ -192,9 +273,19 @@ function sample() {
   return {"vocab.book": JSON.stringify({allocate: {status: "known", at: 1}, difficulty: {status: "new", at: 2, entry: e}}), "vocab.voice": '{"accent":"uk","rate":"slow"}', "vocab.score": '{"right":3,"total":5}',
     "vocab.daily": JSON.stringify({done: [1, 2].map(r => ({r, on: "2026-01-0" + r, right: 20, total: 20})), words, cur: null})};
 }
+if (process.argv[2] === "sim") {
+  for (const [name, days, wrong, real] of [["全部答對", 60, 0], ["答錯 20%", 60, .2], ["全部答對，只用現有 10 輪", 60, 0, true], ["答錯 20%，只用現有 10 輪", 60, .2, true]]) {
+    if (process.argv[3] && !name.startsWith(process.argv[3])) continue;
+    const rows = await simulate(days, wrong, 1, real);
+    console.log(`\n## ${name}\n\n| 天 | 到期 | 複習 | 答錯 | 積壓 | 新輪次 |\n|--:|--:|--:|--:|--:|:--|`);
+    for (const x of rows) console.log(`| ${x.i} | ${x.due} | ${x.n} | ${x.miss} | ${x.left} | ${x.r ? `第 ${x.r} 輪` : "—"} |`);
+    let sum; try { sum = checkSim(rows, name); } catch (e) { sum = "未通過：" + e.message; } console.log("\n" + JSON.stringify(sum));
+  }
+  process.exit(0);
+}
 const only = process.argv[2]; let bad = 0;
 for (const [name, f] of Object.entries(tests)) {
-  if (only && !name.includes(only)) continue;
+  if (only && (only[0] === "!" ? name.includes(only.slice(1)) : !name.includes(only))) continue; // 「!模擬」表示除了模擬以外
   try { await f(); console.log("通過  " + name); } catch (e) { bad++; console.log("失敗  " + name + "\n" + e.stack); }
 }
 process.exit(bad ? 1 : 0);

@@ -695,10 +695,12 @@ function fillReview(daily, review) {
 }
 const syncReview = () => { if (fillReview(D, V)) save("review", V); };
 const RV = {on: false, skip: new Set()}; // on：正在複習；skip：單字檔裡已經沒有的字
-const reviewed = () => Object.values(V).filter(x => x.last === today()).length;
+const reviewed = () => { const t = today(); return Object.values(V).filter(x => x.last === t).length; };
 /* 所有到期的字，逾期最久的在前面；同一天到期的依輪次 */
 const dueAll = () => { const t = today(); return Object.keys(V).filter(w => V[w].due && V[w].due <= t && Object.hasOwn(D.words, w) && !RV.skip.has(w)).sort((a, b) => V[a].due < V[b].due ? -1 : V[a].due > V[b].due ? 1 : D.words[a].r - D.words[b].r); };
 const dueToday = () => dueAll().slice(0, Math.max(0, DAY_MAX - reviewed()));
+/* 到期的字全部複習完才開新的一輪；超過每天上限而順延的也算，這樣積壓的字不會越來越多 */
+const canStart = () => !doneToday() && !dueAll().length;
 function reviewPick(o) {
   const q = T.q; if (!q || q.pick !== null) return;
   const w = q.e.w, t = today(), s = V[w].s, ok = o === q.a; q.pick = o;
@@ -728,7 +730,7 @@ function reviewPanel() {
   if (!Object.keys(V).length) return "";
   const n = dueToday().length, rest = dueAll().length - n, did = reviewed();
   return `<section class="mb-9 p-5 rounded-xl border-2 ${n ? "border-brand" : "border-line"}"><h2 class="text-2xl font-bold">今日待複習 <span class="tabular-nums">${n}</span> 字</h2>
-    <p class="mt-1 text-soft">${[did ? `今天已複習 ${did} 字。` : "", n ? "先複習，再背新的一輪。" : did ? "今天的複習完成了。" : "今天沒有到期的單字。", rest ? `每天最多複習 ${DAY_MAX} 字，另外 ${rest} 字順延到之後。` : ""].join("")}</p>
+    <p class="mt-1 text-soft">${[did ? `今天已複習 ${did} 字。` : "", n ? rest ? "先複習這些單字。" : "先複習，再背新的一輪。" : did ? "今天的複習完成了。" : "今天沒有到期的單字。", rest ? `每天最多複習 ${DAY_MAX} 字，另外 ${rest} 字順延到之後。` : ""].join("")}</p>
     ${n ? `<button class="btn-main mt-4" data-act="reviewStart" id="reviewGo">${did ? "繼續複習" : "開始複習"}</button>` : ""}</section>`;
 }
 async function loadRound(n) {
@@ -764,12 +766,13 @@ const daySave = w => S.book[w] ? `<button type="button" class="btn" data-act="re
 function dayHome(R, n) {
   const c = D.cur, l = lastDone(), fin = !c && l?.r === n, more = fin && !doneToday(), all = R.words.length, wrong = w => D.words[w]?.r === n && !D.words[w].ok;
   const miss = R.words.filter(e => wrong(e.w)).length;
-  const head = more ? `第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
-  const wait = !c && !fin && dueToday().length > 0; // 先複習再背新的一輪；背到一半的可以接著背
-  const note = wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${more ? `這輪算在開始的那天，今天還可以背第 ${n + 1} 輪。` : `明天開放第 ${n + 1} 輪。`}`
+  const due = dueAll().length, now = dueToday().length, rest = due - now;
+  const wait = !c && !fin && due > 0, shut = wait && rest > 0; // wait：先複習再背新的一輪，背到一半的可以接著背；shut：今天複習不完，不開新的一輪
+  const head = shut ? "今天先不背新的單字" : more ? `第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
+  const note = shut ? `${now ? `每天最多複習 ${DAY_MAX} 字，今天複習完還會剩 ${rest} 字` : `今天的複習做完了，但還有 ${rest} 字到期沒複習`}，所以今天不開新的一輪。明天先複習，到期的字全部複習完就會開放第 ${n} 輪。` : wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${more ? `這輪算在開始的那天，${due ? `到期的字全部複習完，就可以背第 ${n + 1} 輪。` : `今天還可以背第 ${n + 1} 輪。`}` : `明天起，到期的字全部複習完就開放第 ${n + 1} 輪。`}`
     : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
   return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
-  ${fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
+  ${shut || fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
   <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 }
 function dayCard(R) {
@@ -979,7 +982,7 @@ const ACT = {
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
   dayMore: () => { T.show = null; render(); window.scrollTo(0, 0); },
-  dayStart: () => { T.show = null; if (!D.cur) { if (doneToday() || dueToday().length) return renderToday(); D.cur = {r: roundNo(), on: today(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
+  dayStart: () => { T.show = null; if (!D.cur) { if (!canStart()) return renderToday(); D.cur = {r: roundNo(), on: today(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
   dayStep, dayPick,
   dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
   reviewStart: () => { RV.on = true; T.on = false; T.q = T.show = null; render(); window.scrollTo(0, 0); },
