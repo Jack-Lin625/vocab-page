@@ -6,6 +6,8 @@ CJK = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
 root = Path(__file__).resolve().parent.parent / 'rounds'
 files = [Path(f) for f in sys.argv[1:]] or sorted(root.glob('*.json'))
 bad, seen = [], {}
+csv = root.parent / 'ngsl_1001_2809.csv'
+ngsl = dict(l.split(',') for l in csv.read_text(encoding='utf-8-sig').split()) if csv.exists() else {}
 for f in files:
     data = json.loads(f.read_text(encoding='utf-8'))
     words = data['words']
@@ -18,6 +20,7 @@ for f in files:
         seen[w] = f.name
         lost = [k for k in ('w', 'list', 'rank', 'pos', 'us', 'uk', 'zh', 'col', 'ex', 'quiz') if not e.get(k)]
         if lost: err('缺少 ' + '、'.join(lost)); continue
+        if ngsl and e['list'] == 'NGSL' and ngsl.get(str(e['rank'])) != w: err('排名和字表不一致')
         if len(e['col']) < 2: err('搭配詞少於 2 個')
         if len(e['ex']) < 2: err('例句少於 2 句')
         for x in e['ex'] + e['col']:
@@ -32,6 +35,8 @@ for f in files:
         if any(CJK.search(t) for t in [q['s'], *opts]): err('題目或選項出現中文')
         if q['s'] in [x[0] for x in e['ex']]: err('題目和卡片例句相同')
         if any(len(o) != 4 or not o[1] or not CJK.search(o[2]) or not CJK.search(o[3]) for o in q['opts']): err('選項解析不完整')
+        if any(o[1] != e['pos'][0] for o in q['opts']): err('選項詞性和答案不同')
+        if not CJK.search(q.get('why', '')): err('缺少正確答案的說明')
         if not CJK.search(q.get('zh', '')): err('題目缺少中文翻譯')
 print('\n'.join(bad) or f'{len(files)} 個檔案都通過')
 sys.exit(bool(bad))

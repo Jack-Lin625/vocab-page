@@ -50,7 +50,9 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 ]}
 ```
 
-`[方括號]` 標出目標單字；`quiz.s` 的方括號就是答案，可以是變化形，`opts` 要有三個。寫完後檢查格式：
+`[方括號]` 標出目標單字；`quiz.s` 的方括號就是答案，可以是變化形，`opts` 要有三個，詞性都要和 `pos` 的第一個相同。同一個字因詞性或意思不同而發音不同時，單字卡必須分別標出發音。`us`、`uk` 放 `pos` 第一個詞性的發音，其他發音寫在 `core`，例如 wind：「名詞「風」唸 /wɪnd/；動詞「纏繞；上發條」唸 /waɪnd/」。
+
+寫完後檢查格式：
 
 ```bash
 python3 tools/check_round.py
