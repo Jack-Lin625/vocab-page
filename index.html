@@ -651,15 +651,15 @@ function renderCompare() {
 /* ============ 8b. 今日：每日一輪 ============
  單字放在 rounds/001.json 起，一輪一檔，只載入當天那輪；格式見 README。
  進度存在 vocab.daily：
-   done  [{r:第幾輪, on:完成日, right, total}]
+   done  [{r:第幾輪, on:開始日, right, total}]   一輪算在開始那天，跨午夜完成也一樣
    words {單字:{r, on, ok}}          第一次作答的結果，之後做間隔複習會用到
-   cur   {r, phase:"cards|quiz", card, queue:[還沒答對的單字], right} 或 null */
+   cur   {r, on:開始日, phase:"cards|quiz", card, queue:[還沒答對的單字], right} 或 null */
 const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const loadDaily = () => ({done: [], words: {}, cur: null, ...load("daily", {})});
 let D = loadDaily();
 const saveDaily = () => save("daily", D);
 const ROUNDS = {}, DAILY = new Map(); // DAILY：這次載入過的每日單字，收藏時整筆存進單字本
-const T = {on: false, q: null};       // on：正在背；q：目前這題
+const T = {on: false, q: null, show: null}; // on：正在背；q：目前這題；show：剛完成、正在看結果的那一輪
 const lastDone = () => D.done.at(-1);
 const doneToday = () => lastDone()?.on === today();
 const roundNo = () => D.cur?.r ?? (lastDone() ? lastDone().r + (doneToday() ? 0 : 1) : 1);
@@ -675,7 +675,8 @@ async function loadRound(n) {
   } catch { ROUNDS[n] = {error: true}; }
 }
 function renderToday() {
-  const n = roundNo(), R = ROUNDS[n], box = $("#v-today");
+  // 跨午夜完成時 roundNo() 已經是下一輪，但解析和結果要留在剛完成的那一輪
+  const n = T.q?.pick != null ? T.q.r : T.show?.day === today() ? T.show.r : roundNo(), R = ROUNDS[n], box = $("#v-today");
   if (!R) {
     box.innerHTML = `<p class="py-10 text-soft">正在載入今天的單字。</p>`;
     loadRound(n).then(() => view() === "today" && renderToday()); return;
@@ -693,13 +694,13 @@ const bar = (t, now, all) => `<div class="flex items-center justify-between gap-
   <progress class="day-bar" value="${now}" max="${all}" aria-label="${t}進度"></progress>`;
 const daySave = w => S.book[w] ? `<button type="button" class="btn" data-act="remove" data-v="${esc(w)}" aria-pressed="true">${I.save(true)}已收藏</button>` : `<button type="button" class="btn" data-act="toggle" data-v="${esc(w)}" aria-pressed="false">${I.save(false)}加入單字本</button>`;
 function dayHome(R, n) {
-  const c = D.cur, fin = !c && doneToday(), all = R.words.length, l = lastDone(), wrong = w => D.words[w]?.r === n && !D.words[w].ok;
+  const c = D.cur, l = lastDone(), fin = !c && l?.r === n, more = fin && !doneToday(), all = R.words.length, wrong = w => D.words[w]?.r === n && !D.words[w].ok;
   const miss = R.words.filter(e => wrong(e.w)).length;
-  const head = fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
-  const note = fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}明天開放第 ${n + 1} 輪。`
+  const head = more ? `第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
+  const note = fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${more ? `這輪算在開始的那天，今天還可以背第 ${n + 1} 輪。` : `明天開放第 ${n + 1} 輪。`}`
     : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
   return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
-  ${fin ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="dayStart" id="dayGo">${c ? "繼續" : "開始"}</button>`}
+  ${fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo">${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
   <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(e.w, "朗讀 " + e.w)}</li>`).join("")}</ul>`;
 }
 function dayCard(R) {
@@ -715,7 +716,7 @@ function dayCard(R) {
     <button class="btn-main" data-act="dayStep" data-v="1" id="dayGo">${i === all - 1 ? "開始考克漏字" : "下一張"}</button></div></div>`;
 }
 function dayQuiz(R) {
-  if (!T.q) { const e = R.map.get(D.cur.queue[0]); T.q = {e, a: answerOf(e), pick: null, again: !!D.words[e.w] && D.words[e.w].r === D.cur.r, opts: shuffle([answerOf(e), ...e.quiz.opts.map(o => o[0])])}; }
+  if (!T.q) { const e = R.map.get(D.cur.queue[0]); T.q = {e, r: D.cur.r, a: answerOf(e), pick: null, again: !!D.words[e.w] && D.words[e.w].r === D.cur.r, opts: shuffle([answerOf(e), ...e.quiz.opts.map(o => o[0])])}; }
   const {e, a, pick: p, opts, again} = T.q, done = p !== null, ok = p === a, all = R.words.length, left = D.cur ? D.cur.queue.length : 0;
   const sent = esc(e.quiz.s).replace(/\b(a|an) \[/i, m => (m[0] === "A" ? "A(n)" : "a(n)") + " [").replace(/\[.+?\]/, done ? `<mark class="font-bold">${esc(a)}</mark>` : `<span class="inline-block w-32 border-b-4 border-brand" role="img" aria-label="blank"></span>`);
   const why = [[a, e.pos[0], e.zh, e.quiz.why || ""], ...e.quiz.opts];
@@ -728,7 +729,7 @@ function dayQuiz(R) {
       <div class="flex items-start gap-2 mt-2"><p class="flex-1 text-lg">${esc(e.quiz.zh)}</p>${sayBtn(e.quiz.s, "朗讀完整句子")}</div>
       <p class="mt-3 mb-1 font-bold">選項解析</p>
       <ul class="space-y-2">${why.map(o => `<li><b class="font-en">${esc(o[0])}</b> ${pos(o[1])} ${esc(o[2])}${o[3] ? `<br><span class="text-soft">${esc(o[3])}</span>` : ""}</li>`).join("")}</ul>
-      <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="dayNext" id="dayGo">${left ? "下一題" : "看今天的結果"}</button>${daySave(e.w)}</div></div>` : ""}</div>`;
+      <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="dayNext" id="dayGo">${left ? "下一題" : "看這輪的結果"}</button>${daySave(e.w)}</div></div>` : ""}</div>`;
 }
 /* 作答當下就存檔，所以看解析時關掉網頁也不會重考或漏算 */
 function dayPick(o) {
@@ -736,7 +737,7 @@ function dayPick(o) {
   const w = q.e.w, ok = o === q.a; q.pick = o; c.queue.shift();
   if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; }
   if (!ok) c.queue.push(w);
-  if (!c.queue.length) { D.done.push({r: c.r, on: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; }
+  if (!c.queue.length) { T.show = {r: c.r, day: today()}; D.done.push({r: c.r, on: c.on ?? today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; }
   saveDaily(); renderToday(); dayFocus();
 }
 const dayFocus = () => { const b = $("#dayGo"); b?.focus({preventScroll: true}); b?.scrollIntoView({block: "nearest"}); };
@@ -793,7 +794,8 @@ const ACT = {
   src: v => { S.quizSrc = v; newQuiz(); render(); },
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
-  dayStart: () => { if (!D.cur) { if (doneToday()) return renderToday(); D.cur = {r: roundNo(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
+  dayMore: () => { T.show = null; render(); window.scrollTo(0, 0); },
+  dayStart: () => { T.show = null; if (!D.cur) { if (doneToday()) return renderToday(); D.cur = {r: roundNo(), on: today(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
   dayStep, dayPick,
   dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
   dayPause: () => { T.on = false; T.q = null; render(); window.scrollTo(0, 0); },
@@ -839,7 +841,7 @@ window.addEventListener("hashchange", route);
 /* 另一個分頁改了資料就重新讀取，避免用舊資料蓋掉剛收藏的字或進度 */
 window.addEventListener("storage", ev => {
   if (ev.key === "vocab.book") { S.book = load("book", {}); count(); }
-  else if (ev.key === "vocab.daily") { D = loadDaily(); T.on = false; T.q = null; }
+  else if (ev.key === "vocab.daily") { D = loadDaily(); T.on = false; T.q = T.show = null; }
   else return;
   if (view() === "today" || view() === "wordbook") render();
 });
