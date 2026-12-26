@@ -46,7 +46,7 @@ const tests = {
     assert.equal(say("conduct", "us"), "conducked"); assert.equal(say("conduct", "uk"), "conducked");
     assert.equal(say("content", "us"), "konntent");
     assert.equal(say("complex", "us"), "commplecks"); assert.equal(say("complex", "uk"), "complex");
-    assert.equal(say("wind", "us"), "wind");
+    assert.equal(say("wind", "us"), "wind"); assert.equal(say("refuse", "us"), "re-fuse"); assert.equal(say("combine", "uk"), "kombine");
     assert.equal(app.spoken({w: "conduct", pos: ["n.", "v."]}), "conduct"); // 字典詞條的第一個詞性是名詞
     assert.equal(app.spoken({w: "constructor", pos: ["n."]}), "constructor");
   },
@@ -229,10 +229,11 @@ async function liveData(stage) {
   if (stage === "背完") { let i = 0; finish(p, () => ++i > 3); }
   return p.store;
 }
-/* 模擬每天準時做：先複習，能開新的一輪就背完它。第 11 輪起的單字檔還沒寫，用第 1～10 輪的內容改名代替；real：只用真的單字檔 */
+const HAVE = fs.readdirSync(new URL("rounds", root)).length; // 現有幾輪單字檔
+/* 模擬每天準時做：先複習，能開新的一輪就背完它。還沒寫的輪次，用現有單字檔的內容改名代替；real：只用真的單字檔 */
 async function simulate(days, wrong, seed, real = false) {
   let x = seed; const right = () => { x = (x * 48271) % 2147483647; return x / 2147483647 >= wrong; }; // 固定種子，每次結果相同
-  const round = f => { const r = +f.match(/rounds\/(\d+)/)?.[1]; return !real && r > 10 ? {round: r, words: roundWords((r - 1) % 10 + 1).map(e => ({...e, w: e.w + r}))} : null; };
+  const round = f => { const r = +f.match(/rounds\/(\d+)/)?.[1]; return !real && r > HAVE ? {round: r, words: roundWords((r - 1) % HAVE + 1).map(e => ({...e, w: e.w + r}))} : null; };
   const store = {}, rows = [], {addDays} = open().app; let day = "2026-01-01";
   for (let i = 1; i <= days; i++, day = addDays(day, 1)) {
     const p = open(store, day, {round}); await settle(); // 每天重新開網頁
@@ -274,7 +275,7 @@ function sample() {
     "vocab.daily": JSON.stringify({done: [1, 2].map(r => ({r, on: "2026-01-0" + r, right: 20, total: 20})), words, cur: null})};
 }
 if (process.argv[2] === "sim") {
-  for (const [name, days, wrong, real] of [["全部答對", 60, 0], ["答錯 20%", 60, .2], ["全部答對，只用現有 10 輪", 60, 0, true], ["答錯 20%，只用現有 10 輪", 60, .2, true]]) {
+  for (const [name, days, wrong, real] of [["全部答對", 60, 0], ["答錯 20%", 60, .2], ["全部答對，只用現有單字檔", 60, 0, true], ["答錯 20%，只用現有單字檔", 60, .2, true]]) {
     if (process.argv[3] && !name.startsWith(process.argv[3])) continue;
     const rows = await simulate(days, wrong, 1, real);
     console.log(`\n## ${name}\n\n| 天 | 到期 | 複習 | 答錯 | 積壓 | 新輪次 |\n|--:|--:|--:|--:|--:|:--|`);
