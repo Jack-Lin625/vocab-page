@@ -335,7 +335,9 @@ function speak(text) {
 const SAY = {
   conduct: {"v.": "conducked"},              // /kənˈdʌkt/，不是名詞 /ˈkɑːndʌkt/
   content: {"n.": "konntent"},               // /ˈkɑːntent/，不是形容詞 /kənˈtent/
-  complex: {"adj.": ["commplecks", "complex"]} // 美式 /kəmˈpleks/；英式和名詞同音
+  complex: {"adj.": ["commplecks", "complex"]}, // 美式 /kəmˈpleks/；英式和名詞同音
+  refuse: {"v.": "re-fuse"},                 // /rɪˈfjuːz/，不是名詞「垃圾」/ˈrefjuːs/
+  combine: {"v.": "kombine"}                 // /kəmˈbaɪn/，不是名詞 /ˈkɑːmbaɪn/
 };
 const spoken = e => { const t = Object.hasOwn(SAY, e.w) && SAY[e.w][e.pos?.[0]]; return !t ? e.w : typeof t === "string" ? t : t[S.voice.accent === "uk" ? 1 : 0]; };
 
