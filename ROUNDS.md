@@ -47,6 +47,7 @@
 | 39 | 無 |  |
 | 40 | prior（選項 further 換成 annual）、communicate（選項 argue 換成 collide） |  |
 | 41 | 無 |  |
+| 42 | 無 |  |
 
 ## 第 5～15 輪的修正
 
