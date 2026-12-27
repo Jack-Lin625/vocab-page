@@ -111,6 +111,7 @@
 | 81 | scan（bought 也有點通，改寫兩次）、jury（英文用詞，改寫兩次）、bless、racial、maker（英文用詞，改寫）、coin（a/an 不合，改寫）、trick（和例句太像，改寫）、regardless（選項詞性，改寫） |  |
 | 82 | interior（entrance 也通，改寫）、motivation（英文用詞、excuse 也有點通，改寫兩次）、potato、championship（英文用詞，改寫）、pro、pray（和例句太像，改寫） |  |
 | 85 | confusion（anger 也有點通，改寫）、happiness（英文用詞，改寫） |  |
+| 86 | transportation（communication 也有點通，改寫）、chase（drove 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
