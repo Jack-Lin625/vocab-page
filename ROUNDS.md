@@ -32,6 +32,7 @@
 | 4 | expensive（popular 也有點通，改寫）、absolutely（sadly 也說得通，改寫）、flow（和原題太像，改寫） |  |
 | 5 | additional（missing 也說得通，改寫）、alternative（no other alternative 語意重複，改寫） |  |
 | 6 | overall（英文不夠自然，選項詞性也不對，改寫）、speed、slow（和原題太像，改寫） |  |
+| 7 | apart（home 也說得通，改寫）、crime（fire、mistake 也有點通，改寫兩次）、federal（英文用詞，改寫）、launch、peace（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
