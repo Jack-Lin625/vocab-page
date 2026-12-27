@@ -93,6 +93,7 @@
 | 69 | ethnic、adapt、lecture、venture（和例句太像，改寫）、visual（選項詞性，改寫） |  |
 | 64 | mature（英文用詞，改寫）、briefly（later、completely 也有點通，改寫兩次）、cite（denying 也有點通，改寫）、newly（secretly 也有點通，改寫）、quantity、bend、disturb、poverty、parallel（和例句太像，改寫） |  |
 | 67 | exact（obvious 也有點通、英文用詞，改寫兩次）、mount（fed 也有點通，改寫）、wrap（hide 也有點通，改寫）、recovery、characterize、specify、operator（和例句太像，改寫） |  |
+| 68 | significance（weight 也有點通，改寫）、consultant（guard 也有點通，改寫）、charity（profit 也有點通，改寫）、offense、admire（和例句太像，改寫）、moderate（a/an 不合，換選項）、illegal（換選項） |  |
 
 ### 沒把握的題目（quiz2）
 
