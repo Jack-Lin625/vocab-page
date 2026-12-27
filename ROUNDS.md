@@ -102,6 +102,7 @@
 | 74 | aggressive（和例句太像、用詞不正確，改寫兩次）、golf（英文用詞，改寫）、praise、silent、celebration、classical（和例句太像，改寫） |  |
 | 75 | friendship（rivalry 也通，改寫）、profession（medicine 也有點通，改寫）、deficit、literally、entertain、historic、remote（和例句太像，改寫） |  |
 | 76 | tackle（skip 也通，改寫）、exceed（met 也有點通，改寫）、personnel（supplies 也有點通，改寫）、throat（和例句太像，改寫） |  |
+| 77 | psychological（英文用詞，改寫）、participation（success 也有點通，改寫）、chamber、stake（和例句太像或改善情境，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
