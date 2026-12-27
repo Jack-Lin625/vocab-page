@@ -30,6 +30,7 @@
 | 22 | editor（printer、reader 有弱疑慮） | mouth 只列名詞 |
 | 23 | remind（wakes 也說得通，改寫題目） |  |
 | 24 | participate（join in 有弱疑慮，join 改 visit） | tear 名詞、動詞不同音，按鈕唸名詞 |
+| 25 | industrial（historic 不合 an，改 isolated） | suspect 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
 
 ## 第 5～15 輪的修正
 
