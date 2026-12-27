@@ -29,6 +29,7 @@
 | 1 | majority（選項 rest 也說得通，改寫） |  |
 | 2 | aware（afraid 也有點通，改寫）、warm（和例句太像，改寫） |  |
 | 3 | radio（fireplace 也有點通，改寫）、extra（old 也說得通，改寫）、glass、heavy（和例句太像，改寫） |  |
+| 4 | expensive（popular 也有點通，改寫）、absolutely（sadly 也說得通，改寫）、flow（和原題太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
