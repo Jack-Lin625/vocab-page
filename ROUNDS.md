@@ -52,6 +52,7 @@
 | 24 | switch、representative（英文不夠自然，改寫）、fairly（strangely 也有點通，改寫） |  |
 | 25 | complain（pretended 也有點通，改寫）、error（advertising 也有點通，改寫）、arrest（用成名詞，改寫） |  |
 | 26 | commitment（divorce 也有點通，改寫）、victim（weapon 也有點通，改寫）、relevant（secret 也有點通，改寫）、explore（hides 也有點通，改寫）、necessarily（secretly 也說得通，改寫）、hole（nest 也有點通，改寫）、frame（換選項） |  |
+| 27 | threaten（surround 也有點通，改寫）、amaze（reminds 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
