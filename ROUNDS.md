@@ -26,6 +26,7 @@
 | 18 | code（key 改 voice）、conclude（doubted 改 promised） |  |
 | 19 | soldier（volunteer 也說得通） |  |
 | 20 | egg（almond 改 orange） | recall 的按鈕原本唸 /riː-/，加替代拼法 ricaul |
+| 21 | 無 | decrease 名詞重音在前，按鈕唸名詞 |
 
 ## 第 5～15 輪的修正
 
