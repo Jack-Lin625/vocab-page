@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 54 輪
+狀態：進行中。下一輪：第 55 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -19,6 +19,7 @@
 | 51 | ultimately（選項 immediately 換成 annually） |  |
 | 52 | emphasis（weight 也說得通）、upset（和第 36 輪 sad 太像，改寫）、preparation、agenda（選項太容易排除，換掉）、proof（選項 luck 換成 applause） |  |
 | 53 | publication（translation 也說得通，改寫）、framework（選項 summary 換成 warning） |  |
+| 54 | mood（position、light 也說得通，改寫兩次）、cable（case 也說得通，改寫） | input 用名詞音，按鈕同音 |
 
 ### 沒把握的題目（第 51～91 輪）
 
