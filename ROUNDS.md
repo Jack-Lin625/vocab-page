@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 70 輪
+狀態：進行中。下一輪：第 71 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -35,6 +35,7 @@
 | 67 | characterize（選項 followed 換成 hidden）、angle（和第 23 輪 square 太像，改寫） |  |
 | 68 | offense（選項 business 換掉）、admire（改寫，排除同情）、constitute（換選項）、adequate（選項 excessive 換掉） | moderate 按鈕唸形容詞音，形容詞排第一；offense 按鈕唸 /əˈfens/ |
 | 69 | forecast（選項 station 換掉，並改寫避開第 12 輪）、lecture（選項 exam 換掉） | compound、segment 名詞和動詞重音不同，按鈕唸名詞 |
+| 70 | capability（選項 paper 換掉） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
