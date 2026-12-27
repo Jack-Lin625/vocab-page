@@ -116,6 +116,7 @@
 | 88 | ownership（和例句太像、英文用詞，改寫兩次） |  |
 | 89 | server（和例句太像、runner 也有點通，改寫兩次）、tongue（英文用詞，改寫） |  |
 | 90 | fragment（copies、sheet 也有點通，改寫兩次）、density（和例句太像、danger 也有點通，改寫三次）、grin（crying 也有點通，改寫）、holder（ring 也有點通，改寫兩次）、tender（和例句太像、a/an 不合，改寫）、faithfully、attachment（和例句太像，改寫） |  |
+| 91 | ashamed（proud 也有點通，改寫）、insure（英文用詞，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
