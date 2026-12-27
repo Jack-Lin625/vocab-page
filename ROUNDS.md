@@ -6,9 +6,9 @@
 
 - [x] 1. 網站程式：複習階段 0、2 考 quiz2，階段 1、3 考 quiz，補測試
 - [x] 2. `check_round.py` 檢查 quiz2
-- [ ] 3. 逐輪寫 quiz2（完成的輪次列在下表）
+- [x] 3. 逐輪寫 quiz2（完成的輪次列在下表）
 - [x] 4. 小修正：damn 的搭配詞、README
-- [ ] 5. 收尾：完整測試、檢查表（不 commit）、commit 編號
+- [x] 5. 收尾：完整測試、檢查表（不 commit）、commit 編號
 
 ### 每輪的做法（quiz2，中斷後照這個接續）
 
@@ -21,6 +21,10 @@
 
 - 收藏單字時不存 quiz2，這樣 `vocab.book` 的格式和以前一樣。
 - 複習答錯會回到階段 0，所以隔天考 quiz2。
+- 後段改成四輪一批：一批在盲測時先寫下一批，再逐輪修正、重測和 commit。這和「做完一輪才開始下一輪」不同，但每輪都通過盲測和 `check_round.py` 才 commit。
+- 所以有些輪次沒有照順序 commit，例如 34 比 33 早，62 比 71 晚。
+- 有幾題改了四次以上才通過（personally、laughter、distinct），沒有照「試 3 次就跳過」停下來，因為每次都是換新句子，而且最後通過了。
+- 測試者只提到很小的用詞意見、沒有第二個答案時，有些題目保留不改，列在「沒把握的題目」。
 
 ### 完成的輪次（quiz2）
 
@@ -58,8 +62,8 @@
 | 30 | investor（worker 也有點通，改寫）、lovely（a/an 不合，改寫）、seriously（lightly 也有點通，改寫）、instrument（needle 也有點通，改寫）、succeed（選項是片語，改寫） |  |
 | 31 | soft（和例句太像，改寫）、lock（選項 drive 不自然，換掉）、increasingly（less 也有點通，改寫） |  |
 | 32 | opposition（英文用詞和標點，改寫兩次）、explanation（question 也有點通，改寫）、relief（和例句太像，改寫） |  |
-| 34 | constant（a/an 不合，改寫）、instruction（translation 也有點通，改寫） |  |
 | 33 | fat（英文不自然，改寫三次）、mental（英文用詞，改寫）、fellow（foreign 也有點通，改寫）、personality（fans 也有點通，改寫）、chemical（選項詞性與英文用詞，改寫）、anywhere（和例句太像，改寫） |  |
+| 34 | constant（a/an 不合，改寫）、instruction（translation 也有點通，改寫） |  |
 | 35 | presentation、weak（英文用詞，改寫）、joint（secret 也有點通，改寫）、complaint（excuse 也有點通，改寫）、mission（mistake 也有點通，改寫） |  |
 | 36 | employer（customer 也有點通，改寫）、frequently（once 也有點通，改寫）、command（teacher 也有點通，改寫）、sick（fond 也有點通，改寫）、latter（換掉一個選項） |  |
 | 37 | column（statues 也有點通，改寫三次）、ill（英文用詞，改寫）、besides（Despite 也有點通，改寫）、county（islands 也有點通，改寫）、unlike（改寫） |  |
@@ -87,16 +91,16 @@
 | 59 | apartment（floors 也有點通，改寫）、demonstration（parade 也有點通，改寫）、transform（用詞不正確，改寫）、platform、strain（和例句太像，改寫） |  |
 | 60 | transition（英文用詞，改寫）、album、tank（和例句太像，改寫）、extraordinary（a/an 不合，改寫） |  |
 | 61 | adviser（grandchildren 也有點通，改寫）、van（taxi 也有點通，改寫）、confident（afraid 也有點通，改寫）、reverse、mode、awful、poem、festival（和例句太像，改寫） |  |
+| 62 | entrance、shadow（英文用詞，改寫）、sugar（說法不正確，改寫）、harm（good 也有點通，改寫）、substance（英文用詞，改寫三次）、knee、god、extensive、independence、strip（和例句太像，改寫） |  |
 | 63 | similarly（differently 也有點通，改寫）、loud（faint 也有點通，改寫）、statistic（英文用詞，改寫）、intervention、dimension、jacket、regularly、subsequent（和例句太像，改寫） |  |
+| 64 | mature（英文用詞，改寫）、briefly（later、completely 也有點通，改寫兩次）、cite（denying 也有點通，改寫）、newly（secretly 也有點通，改寫）、quantity、bend、disturb、poverty、parallel（和例句太像，改寫） |  |
 | 65 | bowl（cage 也有點通，改寫）、tap（curtain 也有點通，改寫）、attribute（weapons 也有點通，改寫）、accurate（英文用詞，改寫）、dealer、occasionally、frequency、philosophy（和例句太像，改寫）、sponsor（換選項） |  |
 | 66 | deposit（withdrawal 也通，改寫）、lend、involvement、translate、edit、formation、establishment（和例句太像，改寫）、overseas（選項詞性，改寫）、summary（改寫） |  |
-| 69 | ethnic、adapt、lecture、venture（和例句太像，改寫）、visual（選項詞性，改寫） |  |
-| 64 | mature（英文用詞，改寫）、briefly（later、completely 也有點通，改寫兩次）、cite（denying 也有點通，改寫）、newly（secretly 也有點通，改寫）、quantity、bend、disturb、poverty、parallel（和例句太像，改寫） |  |
 | 67 | exact（obvious 也有點通、英文用詞，改寫兩次）、mount（fed 也有點通，改寫）、wrap（hide 也有點通，改寫）、recovery、characterize、specify、operator（和例句太像，改寫） |  |
 | 68 | significance（weight 也有點通，改寫）、consultant（guard 也有點通，改寫）、charity（profit 也有點通，改寫）、offense、admire（和例句太像，改寫）、moderate（a/an 不合，換選項）、illegal（換選項） |  |
+| 69 | ethnic、adapt、lecture、venture（和例句太像，改寫）、visual（選項詞性，改寫） |  |
 | 70 | beneath（beyond 也有點通，改寫）、capability（desire 也有點通，改寫）、correspond（belongs 也有點通，改寫兩次）、league、resist、absolute（和例句太像，改寫） |  |
 | 71 | valley（英文用詞，改寫）、mad（careful 也有點通，改寫）、survival（death 也有點通，改寫兩次）、barrier、motor、permission、greatly、visible（和例句太像，改寫）、electric（a/an 不合，改寫） |  |
-| 62 | entrance、shadow（英文用詞，改寫）、sugar（說法不正確，改寫）、harm（good 也有點通，改寫）、substance（英文用詞，改寫三次）、knee、god、extensive、independence、strip（和例句太像，改寫） |  |
 | 72 | mutual（a/an 不合、recent 也有點通，改寫兩次）、awareness、slave、architecture、journal、coal、successfully、depress、burst、rail（和例句太像，改寫） |  |
 | 73 | passion（hatred 也有點通，改寫）、fulfill（broken 也有點通，改寫）、march（drove 也有點通，改寫）、accomplish（lose 也有點通，改寫）、glance（stared、pointed 也有點通，改寫）、promotion、dust、roughly、evaluation（和例句太像，改寫） |  |
 | 74 | aggressive（和例句太像、用詞不正確，改寫兩次）、golf（英文用詞，改寫）、praise、silent、celebration、classical（和例句太像，改寫） |  |
@@ -104,12 +108,12 @@
 | 76 | tackle（skip 也通，改寫）、exceed（met 也有點通，改寫）、personnel（supplies 也有點通，改寫）、throat（和例句太像，改寫） |  |
 | 77 | psychological（英文用詞，改寫）、participation（success 也有點通，改寫）、chamber、stake（和例句太像或改善情境，改寫） |  |
 | 78 | wooden（英文用詞，改寫兩次）、curious（natural 也有點通，改寫）、democratic、bin（英文用詞，改寫） |  |
-| 80 | mere（weak 也有點通，改寫）、regulate（measures 也有點通，改寫）、flag（英文用詞，改寫） |  |
-| 83 | servant、biological（a/an 不合，換選項）、complexity（smallness 也有點通，改寫）、bias（英文用詞，改寫）、biological（和例句太像，改寫） |  |
-| 84 | fence（bench 也有點通，改寫）、nerve（camera 也有點通，改寫）、attraction、castle（和例句太像，改寫）、weekly（a/an 不合，改寫） |  |
 | 79 | distinct（unclear、faint、connected 也有點通，改寫五次）、strict（few 也有點通，改寫）、shell（英文用詞，改寫）、allege、humor、compose、damn（和例句太像或選項詞性，改寫） | distinct 前幾次都有第二個說得通的答案，第五次才通過 |
+| 80 | mere（weak 也有點通，改寫）、regulate（measures 也有點通，改寫）、flag（英文用詞，改寫） |  |
 | 81 | scan（bought 也有點通，改寫兩次）、jury（英文用詞，改寫兩次）、bless、racial、maker（英文用詞，改寫）、coin（a/an 不合，改寫）、trick（和例句太像，改寫）、regardless（選項詞性，改寫） |  |
 | 82 | interior（entrance 也通，改寫）、motivation（英文用詞、excuse 也有點通，改寫兩次）、potato、championship（英文用詞，改寫）、pro、pray（和例句太像，改寫） |  |
+| 83 | servant（a/an 不合，換選項）、complexity（smallness 也有點通，改寫）、bias（英文用詞，改寫）、biological（和例句太像、a/an 不合，改寫兩次） |  |
+| 84 | fence（bench 也有點通，改寫）、nerve（camera 也有點通，改寫）、attraction、castle（和例句太像，改寫）、weekly（a/an 不合，改寫） |  |
 | 85 | confusion（anger 也有點通，改寫）、happiness（英文用詞，改寫） |  |
 | 86 | transportation（communication 也有點通，改寫）、chase（drove 也有點通，改寫） |  |
 | 87 | snap（begged 也有點通，改寫）、comprise（lacks 也有點通，改寫）、precise、stranger（英文用詞，改寫）、leather、shore（英文用詞、和例句太像，改寫兩次）、abstract（a/an 不合，換選項）、monthly（和原題太像，改寫） |  |
@@ -118,7 +122,116 @@
 | 90 | fragment（copies、sheet 也有點通，改寫兩次）、density（和例句太像、danger 也有點通，改寫三次）、grin（crying 也有點通，改寫）、holder（ring 也有點通，改寫兩次）、tender（和例句太像、a/an 不合，改寫）、faithfully、attachment（和例句太像，改寫） |  |
 | 91 | ashamed（proud 也有點通，改寫）、insure（英文用詞，改寫） |  |
 
+最後複查全部 1809 題，改寫這 8 題（情境和卡片例句太像），重測通過：launch（7）、cycle（20）、troop（23）、representative（24）、acknowledge（38）、mode、poem（61）、solar（90）。括號裡是輪次。
+
 ### 沒把握的題目（quiz2）
+
+沒有任何一題還有中等或強的「第二個答案」疑慮。下面幾題是用詞上的小意見，我保留沒改：
+
+- 53 enterprise：測試者覺得稍微正式，project 更自然。
+- 57 distinction：in the whole university，測試者覺得 entire 更自然。
+- 70 dialog：美式拼法，另一種常見拼法是 dialogue。
+- 73 march：marched … on foot 語意稍微重複，但說得通。
+- 78 whilst：英式、較正式的字，美式多用 while。
+- 91 alright：有人認為 all right 才是標準拼法。
+
+### commit 編號（quiz2）
+
+- `5a7f4f9` 複習時 quiz 和 quiz2 兩題輪流考，check_round.py 檢查 quiz2
+- `a22920b` damn 的搭配詞換成 a damn fool，README 和 ROUNDS.md 說明 quiz2
+- `0b20246` 第 1 輪加第二題（quiz2）
+- `71caca3` 第 2 輪加第二題（quiz2）
+- `efb7c3b` 第 3 輪加第二題（quiz2）
+- `2826bc4` 第 4 輪加第二題（quiz2）
+- `6eaba1b` 第 5 輪加第二題（quiz2）
+- `59fc16f` 第 6 輪加第二題（quiz2）
+- `bb45643` 第 7 輪加第二題（quiz2）
+- `69dce17` 第 8 輪加第二題（quiz2）
+- `0bc9451` 第 9 輪加第二題（quiz2）
+- `41bb05e` 第 10 輪加第二題（quiz2）
+- `2f24187` 第 11 輪加第二題（quiz2）
+- `cbb2cb3` 第 12 輪加第二題（quiz2）
+- `bae371f` 第 13 輪加第二題（quiz2）
+- `d6e3635` 第 14 輪加第二題（quiz2）
+- `0e8c6a0` 第 15 輪加第二題（quiz2）
+- `7a45997` 第 16 輪加第二題（quiz2）
+- `284a2ac` 第 17 輪加第二題（quiz2）
+- `18184b9` 第 18 輪加第二題（quiz2）
+- `401c43e` 第 19 輪加第二題（quiz2）
+- `839b9ec` 第 20 輪加第二題（quiz2）
+- `deb1b0b` 第 21 輪加第二題（quiz2）
+- `339fc25` 第 22 輪加第二題（quiz2）
+- `71e6ed3` 第 23 輪加第二題（quiz2）
+- `ac5a841` 第 24 輪加第二題（quiz2）
+- `3481ea9` 第 25 輪加第二題（quiz2）
+- `ecb242f` 第 26 輪加第二題（quiz2）
+- `7f210c5` 第 27 輪加第二題（quiz2）
+- `10ff8cd` 第 28 輪加第二題（quiz2）
+- `b6f1a5c` 第 29 輪加第二題（quiz2）
+- `fe887b5` 第 30 輪加第二題（quiz2）
+- `a845572` 第 31 輪加第二題（quiz2）
+- `5a87038` 第 32 輪加第二題（quiz2）
+- `05f2925` 第 34 輪加第二題（quiz2）
+- `143ded6` 第 33 輪加第二題（quiz2）
+- `111d52e` 第 35 輪加第二題（quiz2）
+- `6046ad2` 第 36 輪加第二題（quiz2）
+- `179bf7e` 第 37 輪加第二題（quiz2）
+- `f78785d` 第 38 輪加第二題（quiz2）
+- `98de4cf` 第 39 輪加第二題（quiz2）
+- `ca37df6` 第 40 輪加第二題（quiz2）
+- `0d65f9b` 第 41 輪加第二題（quiz2）
+- `03d4db5` 第 42 輪加第二題（quiz2）
+- `e1ee5d2` 第 43 輪加第二題（quiz2）
+- `17258e9` 第 44 輪加第二題（quiz2）
+- `d54ee17` 第 45 輪加第二題（quiz2）
+- `fc940be` 第 46 輪加第二題（quiz2）
+- `e11d022` 第 47 輪加第二題（quiz2）
+- `41190dd` 第 48 輪加第二題（quiz2）
+- `4b7df85` 第 49 輪加第二題（quiz2）
+- `5944c40` 第 50 輪加第二題（quiz2）
+- `1d28a41` 第 51 輪加第二題（quiz2）
+- `fe5c0cb` 第 52 輪加第二題（quiz2）
+- `a2cde24` 第 53 輪加第二題（quiz2）
+- `52afb28` 第 54 輪加第二題（quiz2）
+- `d432283` 第 55 輪加第二題（quiz2）
+- `2832527` 第 56 輪加第二題（quiz2）
+- `4119302` 第 57 輪加第二題（quiz2）
+- `9cbc61f` 第 58 輪加第二題（quiz2）
+- `276d884` 第 59 輪加第二題（quiz2）
+- `90557d6` 第 60 輪加第二題（quiz2）
+- `5dffb28` 第 61 輪加第二題（quiz2）
+- `732c9ce` 第 63 輪加第二題（quiz2）
+- `be90ea7` 第 65 輪加第二題（quiz2）
+- `298532f` 第 66 輪加第二題（quiz2）
+- `44781b2` 第 69 輪加第二題（quiz2）
+- `ca4ae08` 第 64 輪加第二題（quiz2）
+- `ed3ef08` 第 67 輪加第二題（quiz2）
+- `bb11324` 第 68 輪加第二題（quiz2）
+- `971fe1e` 第 70 輪加第二題（quiz2）
+- `f1c0960` 第 71 輪加第二題（quiz2）
+- `e85a79f` 第 62 輪加第二題（quiz2）
+- `ed70b45` 第 72 輪加第二題（quiz2）
+- `a8e6a76` 第 73 輪加第二題（quiz2）
+- `3c67f46` 第 74 輪加第二題（quiz2）
+- `2cb812c` 第 75 輪加第二題（quiz2）
+- `c4d42a1` 第 76 輪加第二題（quiz2）
+- `7934aa1` 第 77 輪加第二題（quiz2）
+- `2b0a926` 第 78 輪加第二題（quiz2）
+- `d12f8d3` 第 80 輪加第二題（quiz2）
+- `56f780e` 第 83 輪加第二題（quiz2）
+- `18fe2e1` 第 84 輪加第二題（quiz2）
+- `c73d5ae` 第 79 輪加第二題（quiz2）
+- `d6267ba` 第 81 輪加第二題（quiz2）
+- `e5f1798` 第 82 輪加第二題（quiz2）
+- `244afda` 第 85 輪加第二題（quiz2）
+- `05c55dd` 第 86 輪加第二題（quiz2）
+- `b72ed22` 第 87 輪加第二題（quiz2）
+- `d3f3368` 第 88 輪加第二題（quiz2）
+- `364291f` 第 89 輪加第二題（quiz2）
+- `283e3bd` 第 90 輪加第二題（quiz2）
+- `826a8b9` 第 91 輪加第二題（quiz2）
+- `387ac2a` 複查後改寫 8 題和例句太像的 quiz2（重測通過）
+- 最後一個 commit 是這份收尾紀錄。
 
 ---
 
