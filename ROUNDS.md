@@ -104,6 +104,7 @@
 | 76 | tackle（skip 也通，改寫）、exceed（met 也有點通，改寫）、personnel（supplies 也有點通，改寫）、throat（和例句太像，改寫） |  |
 | 77 | psychological（英文用詞，改寫）、participation（success 也有點通，改寫）、chamber、stake（和例句太像或改善情境，改寫） |  |
 | 78 | wooden（英文用詞，改寫兩次）、curious（natural 也有點通，改寫）、democratic、bin（英文用詞，改寫） |  |
+| 80 | mere（weak 也有點通，改寫）、regulate（measures 也有點通，改寫）、flag（英文用詞，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
