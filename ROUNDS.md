@@ -46,6 +46,7 @@
 | 18 | code（英文不夠自然，a/an 不合，改寫）、award（order 也有點通，改寫）、strange（famous 也說得通，改寫）、possibly（選項不自然，改寫）、religious（national 也有點通，改寫） |  |
 | 19 | volume（英文缺單位，改寫）、murder（suicide 也說得通，改寫） |  |
 | 20 | comfortable（英文不夠自然，改寫）、totally（nearly 也有點通，改寫兩次）、camera（guards 也有點通，改寫）、concert（英文時態，改寫兩次） |  |
+| 21 | 無 |  |
 
 ### 沒把握的題目（quiz2）
 
