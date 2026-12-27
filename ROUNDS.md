@@ -49,6 +49,7 @@
 | 41 | 無 |  |
 | 42 | 無 |  |
 | 43 | maximum（空格前的 a 和 average 不合，改寫題目）、elsewhere（選項 upstairs 換成 forward） |  |
+| 44 | observation（英文不自然，改寫句子） |  |
 
 ## 第 5～15 輪的修正
 
