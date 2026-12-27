@@ -33,6 +33,7 @@
 | 25 | industrial（historic 不合 an，改 isolated） | suspect 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
 | 26 | 無 |  |
 | 27 | 無 |  |
+| 28 | 無 | export、abuse 按鈕唸名詞；graduate 原本唸名詞的音，加替代拼法 gradueight |
 
 ## 第 5～15 輪的修正
 

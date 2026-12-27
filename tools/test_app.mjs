@@ -46,7 +46,7 @@ const tests = {
     assert.equal(say("conduct", "us"), "conducked"); assert.equal(say("conduct", "uk"), "conducked");
     assert.equal(say("content", "us"), "konntent");
     assert.equal(say("complex", "us"), "commplecks"); assert.equal(say("complex", "uk"), "complex");
-    assert.equal(say("wind", "us"), "wind"); assert.equal(say("refuse", "us"), "re-fuse"); assert.equal(say("combine", "uk"), "kombine"); assert.equal(say("recall", "us"), "ricaul");
+    assert.equal(say("wind", "us"), "wind"); assert.equal(say("refuse", "us"), "re-fuse"); assert.equal(say("combine", "uk"), "kombine"); assert.equal(say("graduate", "us"), "gradueight"); assert.equal(say("recall", "us"), "ricaul");
     assert.equal(app.spoken({w: "conduct", pos: ["n.", "v."]}), "conduct"); // 字典詞條的第一個詞性是名詞
     assert.equal(app.spoken({w: "constructor", pos: ["n."]}), "constructor");
   },
