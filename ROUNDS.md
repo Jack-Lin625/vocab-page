@@ -39,6 +39,7 @@
 | 11 | senior（retired 也有點通，改寫）、reform（解析用字，換選項）、concept（和例句太像，改寫） |  |
 | 12 | neighbor、brain（英文不夠自然，改寫）、rain（snow 也有點通，改寫）、busy（open 也有點通，改寫） |  |
 | 13 | meal（英文不夠自然，改寫）、commercial（選項 coffee 詞性不對，換掉） |  |
+| 14 | unfortunately（英文不夠自然，修改）、cultural（physical 也有點通，改寫）、novel（和原題太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
