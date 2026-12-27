@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 64 輪
+狀態：進行中。下一輪：第 65 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -29,6 +29,7 @@
 | 61 | awful（選項 mild 換成 popular）、pose（選項 asked 換成 voted） |  |
 | 62 | overcome（選項 hid 換成 increased）、portion（選項 taste 換成 glass） |  |
 | 63 | behave（ate 也說得通，改寫）、dirty（和第 19 輪 wash 太像，改寫） | vice 主要當「副的」教，形容詞排第一 |
+| 64 | disturb（選項 visit 換成 trust） | ally 按鈕唸名詞音；bloody 註明是粗話 |
 
 ### 沒把握的題目（第 51～91 輪）
 
