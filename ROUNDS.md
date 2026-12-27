@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 92 輪
+狀態：第 51～91 輪的 809 字都寫完並 commit，還有 3 題要重新盲測（proof、wound、lip，見「沒把握的題目」），測完才算全部完成。
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -58,11 +58,107 @@
 | 90 | 無 | fragment 名詞和動詞重音不同，按鈕唸名詞 |
 | 91 | alright（選項 hurt、injured 也說得通，有測試者選錯，改寫兩次） | 只有 9 字；found 以「創立」為主，core 說明也是 find 的過去式 |
 
+### 收尾時換過選項的題目
+
+用另一個模型檢查選項難度，把太容易排除的錯誤選項換掉。題目句子沒有改。換完重新盲測，有中等疑慮的再換一次。
+
+- 第 51 輪：negotiate、dominate、wing、assistance、ultimately
+- 第 52 輪：proof、smart、representation、dispute
+- 第 53 輪：trace、gate
+- 第 54 輪：mood、crack、era、sensitive
+- 第 55 輪：welfare、cloud、pupil
+- 第 56 輪：perceive、convert、truck、pace、devote
+- 第 57 輪：guilty
+- 第 58 輪：database、muscle、scare、ratio
+- 第 59 輪：essay、withdraw、transform、wound
+- 第 60 輪：transition
+- 第 61 輪：pose、alcohol、festival
+- 第 62 輪：web、entrance、god、portion、substance、independence、shadow
+- 第 63 輪：infection、jacket、resort
+- 第 64 輪：bloody、bend、cite
+- 第 65 輪：burden
+- 第 66 輪：apologize、grab、translate、formation、summary
+- 第 67 輪：seal、specify、spin、infant、dig、mount、wrap、specialize
+- 第 68 輪：surgery、shower、cigarette
+- 第 69 輪：forecast、segment、lecture、compound
+- 第 70 輪：rescue、cream、beneath、correspond
+- 第 71 輪：divorce、survival、counter、permission
+- 第 72 輪：burst
+- 第 73 輪：motivate、laboratory、champion、dedicate、roughly、province、march、evaluation、compromise、salt、glance
+- 第 74 輪：opera、contest、brush、format、govern、embrace、pump、publisher、celebration
+- 第 75 輪：weigh、flash、assign、twist
+- 第 76 輪：personnel、imagination、gear、click、ceremony、pile、mixture
+- 第 77 輪：participation、clause、chamber、sake
+- 第 78 輪：possession、democratic、bin、undergo
+- 第 79 輪：inquiry、craft、damn、compose、jail
+- 第 80 輪：shelter、cheese、trigger、flag、magic、rear、moon、presumably
+- 第 81 輪：composition、sanction
+- 第 82 輪：narrative、tissue、stair、hesitate、shine、motivation
+- 第 83 輪：servant、excess、liability、extract、implementation、bias、differently、catalog、stamp、guideline、envelope、knife、luxury
+- 第 84 輪：bite、printer、adventure、ocean、reflection、carpet
+- 第 85 輪：hurry、logic、grammar、hint、hook、slope
+- 第 86 輪：harbor、chase、storage、portrait、substitute、supplement
+- 第 87 輪：shade、situate、leap、snap、probability、shore、comprise、stir
+- 第 88 輪：slice、empire、qualification、suspend、functional、stain
+- 第 89 輪：server、website、compute、fade、cough、hypothesis
+- 第 90 輪：tournament、fragment、density、module、cheek、holder
+- 第 91 輪：hello
+
 ### 沒把握的題目（第 51～91 輪）
+
+- 第 52 輪 proof：最後把選項 punishment 換成 sympathy，測試者的額度用完，還沒重測。
+- 第 59 輪 wound：最後把選項 toe 換成 bruise，同樣還沒重測。
+- 第 65 輪 lip：選項 nails 在同一個句子裡曾被兩位測試者判為中等疑慮，還沒換掉，也還沒重測。
 
 ### SAY 新增的字
 
+- extract（動詞）→ ickstract。直接唸會變成名詞音。只用 Windows 語音（Zira、David）的音素確認過。
+
 ### Commit 編號（第 51～91 輪）
+
+- 8f8573e：check_round.py 和測試支援最後一輪只有 9 字，ROUNDS.md 加第 51～91 輪進度
+- 713777a：新增第 51 輪 20 字（NGSL 2001–2020）
+- cb2d1ec：新增第 52 輪 20 字（NGSL 2021–2040）
+- 1599bc2：新增第 53 輪 20 字（NGSL 2041–2060）
+- 1578a58：新增第 54 輪 20 字（NGSL 2061–2080）
+- 5f1687a：新增第 55 輪 20 字（NGSL 2081–2100）
+- 5bac2fc：新增第 56 輪 20 字（NGSL 2101–2120）
+- c5aac12：新增第 57 輪 20 字（NGSL 2121–2140）
+- d88acd0：新增第 58 輪 20 字（NGSL 2141–2160）
+- d00dc8f：新增第 59 輪 20 字（NGSL 2161–2180）
+- 3c3a462：新增第 60 輪 20 字（NGSL 2181–2200）
+- 732a1cb：新增第 61 輪 20 字（NGSL 2201–2220）
+- 2bab1f4：新增第 62 輪 20 字（NGSL 2221–2240）
+- 249c04a：新增第 63 輪 20 字（NGSL 2241–2260）
+- 37a7ae5：新增第 64 輪 20 字（NGSL 2261–2280）
+- 4621a21：新增第 65 輪 20 字（NGSL 2281–2300）
+- bd4f3e2：新增第 66 輪 20 字（NGSL 2301–2320）
+- bcc2280：新增第 67 輪 20 字（NGSL 2321–2340）
+- 46f7627：新增第 68 輪 20 字（NGSL 2341–2360）
+- 9630647：新增第 69 輪 20 字（NGSL 2361–2380）
+- 206db80：新增第 70 輪 20 字（NGSL 2381–2400）
+- 8f4e54e：新增第 71 輪 20 字（NGSL 2401–2420）
+- 48b9bc8：新增第 72 輪 20 字（NGSL 2421–2440）
+- fb2a6b4：新增第 73 輪 20 字（NGSL 2441–2460）
+- 9257990：新增第 74 輪 20 字（NGSL 2461–2480）
+- 6c23c0b：新增第 75 輪 20 字（NGSL 2481–2500）
+- 9c8090e：新增第 76 輪 20 字（NGSL 2501–2520）
+- bb29245：新增第 77 輪 20 字（NGSL 2521–2540）
+- 8cef09b：新增第 78 輪 20 字（NGSL 2541–2560）
+- a92b81e：新增第 79 輪 20 字（NGSL 2561–2580）
+- 05f025a：新增第 80 輪 20 字（NGSL 2581–2600）
+- da1e158：新增第 81 輪 20 字（NGSL 2601–2620）
+- 609dc84：新增第 82 輪 20 字（NGSL 2621–2640）
+- c39f4f8：新增第 83 輪 20 字（NGSL 2641–2660）
+- 0c1dffd：新增第 84 輪 20 字（NGSL 2661–2680）
+- bc1fa16：新增第 85 輪 20 字（NGSL 2681–2700）
+- 6105435：新增第 86 輪 20 字（NGSL 2701–2720）
+- 562cf9a：新增第 87 輪 20 字（NGSL 2721–2740）
+- 88a16dc：新增第 88 輪 20 字（NGSL 2741–2760）
+- 480deaf：新增第 89 輪 20 字（NGSL 2761–2780）
+- 4937dc4：新增第 90 輪 20 字（NGSL 2781–2800）
+- 7383d4c：新增第 91 輪 9 字（NGSL 2801–2809）
+- 85f0b66：第 51～91 輪：換掉太容易排除的錯誤選項
 
 ---
 
