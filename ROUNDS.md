@@ -95,6 +95,7 @@
 | 67 | exact（obvious 也有點通、英文用詞，改寫兩次）、mount（fed 也有點通，改寫）、wrap（hide 也有點通，改寫）、recovery、characterize、specify、operator（和例句太像，改寫） |  |
 | 68 | significance（weight 也有點通，改寫）、consultant（guard 也有點通，改寫）、charity（profit 也有點通，改寫）、offense、admire（和例句太像，改寫）、moderate（a/an 不合，換選項）、illegal（換選項） |  |
 | 70 | beneath（beyond 也有點通，改寫）、capability（desire 也有點通，改寫）、correspond（belongs 也有點通，改寫兩次）、league、resist、absolute（和例句太像，改寫） |  |
+| 71 | valley（英文用詞，改寫）、mad（careful 也有點通，改寫）、survival（death 也有點通，改寫兩次）、barrier、motor、permission、greatly、visible（和例句太像，改寫）、electric（a/an 不合，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
