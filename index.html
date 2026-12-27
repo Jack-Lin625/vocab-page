@@ -337,7 +337,12 @@ const SAY = {
   content: {"n.": "konntent"},               // /ˈkɑːntent/，不是形容詞 /kənˈtent/
   complex: {"adj.": ["commplecks", "complex"]}, // 美式 /kəmˈpleks/；英式和名詞同音
   refuse: {"v.": "re-fuse"},                 // /rɪˈfjuːz/，不是名詞「垃圾」/ˈrefjuːs/
-  combine: {"v.": "kombine"}                 // /kəmˈbaɪn/，不是名詞 /ˈkɑːmbaɪn/
+  combine: {"v.": "kombine"},                // /kəmˈbaɪn/，不是名詞 /ˈkɑːmbaɪn/
+  recall: {"v.": "ricaul"},                   // /rɪˈkɔːl/，不是名詞 /ˈriːkɔːl/
+  graduate: {"v.": "gradueight"},             // /ˈɡrædʒueɪt/，不是名詞 /ˈɡrædʒuət/
+  reject: {"v.": "rijject"},                  // /rɪˈdʒekt/，不是名詞 /ˈriːdʒekt/
+  implement: {"v.": "implimment"},            // 字尾 /ment/，不是名詞的 /mənt/
+  construct: {"v.": "constrruct"}            // /kənˈstrʌkt/，不是名詞 /ˈkɑːnstrʌkt/
 };
 const spoken = e => { const t = Object.hasOwn(SAY, e.w) && SAY[e.w][e.pos?.[0]]; return !t ? e.w : typeof t === "string" ? t : t[S.voice.accent === "uk" ? 1 : 0]; };
 

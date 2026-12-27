@@ -1,0 +1,139 @@
+# 第 16～50 輪進度
+
+分支 `rounds-16-50`。目標：修好第 5～15 輪的小問題，再把單字補到第 50 輪（NGSL 1301～2000）。沒有推送，沒有動 main。
+
+## 進度
+
+- [x] 1. 修第 5～15 輪
+- [x] 2. 加強 `tools/check_round.py`，重查第 1～15 輪
+- [x] 3. 第 16～50 輪（列在下表）
+- [x] 4. 收尾：完整測試、檢查表（不 commit）、commit 編號
+
+## 每輪的做法（中斷後照這個接續）
+
+1. 照 `ngsl_1001_2809.csv` 取下一組 20 字，寫 `rounds/0NN.json`。
+2. 兩個沒看過答案的子代理盲測：只給題目和四個選項（順序打亂），要主動找第二個說得通的答案。
+3. 有強或中等疑慮的題目要改，改完找新的子代理重測。
+4. 同字不同音：`pos` 第一個詞性要和發音按鈕唸的一樣，用 Windows 語音（Zira、David）輸出的音素確認；唸錯就在 `index.html` 的 `SAY` 加替代拼法。
+5. `python tools/check_round.py` 通過後 commit，並更新這個檔案。
+
+## 完成的輪次
+
+| 輪 | 盲測後改過的題目 | 備註 |
+|--:|---|---|
+| 16 | flower（sweet juice 不自然，換句子和選項） |  |
+| 17 | expand（relocate 也說得通）、lunch（dinner 改 supper） |  |
+| 18 | code（key 改 voice）、conclude（doubted 改 promised） |  |
+| 19 | soldier（volunteer 也說得通） |  |
+| 20 | egg（almond 改 orange） | recall 的按鈕原本唸 /riː-/，加替代拼法 ricaul |
+| 21 | 無 | decrease 名詞重音在前，按鈕唸名詞 |
+| 22 | editor（printer、reader 有弱疑慮） | mouth 只列名詞 |
+| 23 | remind（wakes 也說得通，改寫題目） |  |
+| 24 | participate（join in 有弱疑慮，join 改 visit） | tear 名詞、動詞不同音，按鈕唸名詞 |
+| 25 | industrial（historic 不合 an，改 isolated） | suspect 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
+| 26 | 無 |  |
+| 27 | 無 |  |
+| 28 | 無 | export、abuse 按鈕唸名詞；graduate 原本唸名詞的音，加替代拼法 gradueight |
+| 29 | 無 |  |
+| 30 | narrow（busy 有弱疑慮，改 quiet） | permit 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
+| 31 | import（made from imports 不自然，改寫題目） | import 按鈕唸名詞，所以名詞排第一；row 只教「排、划船」的音，說明另一個音 |
+| 32 | 無 | stretch 題的 rest 被認為弱（站起來不是休息），保留 |
+| 33 | mail（選項 hand 換成 mistake） | discount 按鈕唸名詞音，名詞排第一 |
+| 34 | guard（camera 也有點通，改寫題目） |  |
+| 35 | 無 |  |
+| 36 | 無 | reject 按鈕原本唸名詞，SAY 加 rijject；protest 按鈕唸名詞，名詞排第一 |
+| 37 | column（選項 diary 換成 headline） | implement 按鈕原本唸名詞，SAY 加 implimment |
+| 38 | hat（選項 scarf 換成 watch）、remark（選項 gesture 換成 decision） | construct 按鈕原本唸名詞，SAY 加 constrruct |
+| 39 | 無 |  |
+| 40 | prior（選項 further 換成 annual）、communicate（選項 argue 換成 collide） |  |
+| 41 | 無 |  |
+| 42 | 無 |  |
+| 43 | maximum（空格前的 a 和 average 不合，改寫題目）、elsewhere（選項 upstairs 換成 forward） |  |
+| 44 | observation（英文不自然，改寫句子） |  |
+| 45 | educational（annual 也通，改寫題目）、nearby（famous 也通，改寫題目） |  |
+| 46 | breathe（選項 swim 換成 climb）、partly（選項 hardly 換成 rarely，題目補上紅燈） | excuse 按鈕唸名詞 /s/，名詞排第一 |
+| 47 | 無 | update 按鈕唸名詞音，名詞排第一 |
+| 48 | 無 |  |
+| 49 | premise（選項 weekends 換成 envelopes） |  |
+| 50 | 無 |  |
+
+## 第 5～15 輪的修正
+
+- additional、perfect、audience、struggle、initial 五題照指定內容修改，翻譯和解析同步更新。
+- horse 改成 a racehorse；apparently 刪掉「顯然」。
+- 補中文：negative（名詞：否定詞；缺點）、cheap（副詞：便宜地）、double（名詞：兩倍）、equal（名詞：同等的人）。
+- 刪掉罕用詞性：quick 的副詞、scale 的動詞。
+- 新規則另外查出第 1～4 輪三題，選項開頭發音和前面的 a 不合：copy 的 agreement 改成 refund、text 的 interview 改成 conversation、wonderful 的 awkward 改成 stressful。
+
+## 完成後的修正
+
+- 第 43 輪 sharp、第 26 輪 internal：照指定內容換掉題目，翻譯和解析同步更新。
+- 第 25 輪 industrial：選項 isolated 換成 undeveloped。
+- 刪掉罕用詞義和詞性：wake 的名詞、rank 的形容詞、till 的動詞、premise 的動詞。
+- 盲測：子代理啟動時會自動帶到使用者的訊息，裡面有 sharp、internal、industrial 的答案，所以改用獨立的 `claude -p`（空資料夾、不給工具、只傳題目和選項）。兩個測試者都答對，第二答案最多是弱（sharp 的 clean、internal 的 public），英文都自然。
+- 第 5～15 輪指定修改的 5 題（additional、perfect、audience、struggle、initial）第一次盲測也有同樣的洩漏，已請兩個看不到這 5 題答案的測試者重測，都答對，沒有中等以上的疑慮。第 16～50 輪當時的盲測沒有洩漏。
+
+## 沒把握的題目
+
+
+- 第 6 輪 perfect：passing 有弱疑慮，照指定內容保留。
+- 第 29 輪 definition：spelling 也能查字典，靠前半句「不知道意思」排除。
+- 第 32 輪 stretch：rest 有弱疑慮，但站起來不是讓腿休息，保留。
+- 第 46 輪 breathe：sing 有很弱的疑慮（有些魚會發聲），和換氣的對比不通，保留。
+- 第 46 輪 partly：entirely 有很弱的疑慮，題目已補上對方闖紅燈。
+- 發音按鈕：只用 Windows 的 Zira、David 語音輸出的音素確認，沒有用耳朵聽，也沒有測其他瀏覽器或手機的語音。`SAY` 的替代拼法（ricaul、gradueight、rijject、implimment、constrruct）在別的語音可能唸得不同。
+
+## 收尾檢查
+
+- `check_round.py`：50 個檔案都通過；1000 字沒有重複，排名 1001～2000 連續。
+- `test_app.mjs`：全部測試通過，包含 60 天和 365 天模擬。
+- 第 22～50 輪有 13 個例句和自己的題目太像，已換掉（題目沒動，不用重測）。
+- 檢查表：第 16～25、26～35、36～45、46～50 輪各一份，放在專案根目錄，沒有 commit。
+
+## Commit 編號
+
+最後更新這個檔案的 commit 不在表內，用 `git log` 查。
+
+| commit | 內容 |
+|---|---|
+| d09d6fe | 修正第 1～15 輪：改寫 additional、initial 等題，補齊詞性的中文 |
+| 2c0dfd7 | 加強 check_round.py：檢查 a／an、詞性的中文和重複的題目，建立 ROUNDS.md |
+| 42d68e9 | 新增第 16 輪 20 字（NGSL 1301–1320） |
+| 6466f84 | 新增第 17 輪 20 字（NGSL 1321–1340） |
+| 27fb488 | 新增第 18 輪 20 字（NGSL 1341–1360） |
+| 5d237fd | 新增第 19 輪 20 字（NGSL 1361–1380） |
+| 607a795 | 新增第 20 輪 20 字（NGSL 1381–1400） |
+| 279d0b5 | 新增第 21 輪 20 字（NGSL 1401–1420） |
+| cf4cfc4 | 新增第 22 輪 20 字（NGSL 1421–1440） |
+| 9861387 | 新增第 23 輪 20 字（NGSL 1441–1460） |
+| 370ff07 | 新增第 24 輪 20 字（NGSL 1461–1480） |
+| a229173 | 新增第 25 輪 20 字（NGSL 1481–1500） |
+| 86ec112 | 新增第 26 輪 20 字（NGSL 1501–1520） |
+| 0f4ee3f | 新增第 27 輪 20 字（NGSL 1521–1540） |
+| 8ad736e | 新增第 28 輪 20 字（NGSL 1541–1560） |
+| 0d82073 | 新增第 29 輪 20 字（NGSL 1561–1580） |
+| 85eb98d | 新增第 30 輪 20 字（NGSL 1581–1600） |
+| d411361 | 新增第 31 輪 20 字（NGSL 1601–1620） |
+| 862442b | 新增第 32 輪 20 字（NGSL 1621–1640） |
+| 4ee094b | 新增第 33 輪 20 字（NGSL 1641–1660） |
+| 31c5c8b | 新增第 34 輪 20 字（NGSL 1661–1680） |
+| 2385fe5 | 新增第 35 輪 20 字（NGSL 1681–1700） |
+| 9d6af3a | 新增第 36 輪 20 字（NGSL 1701–1720） |
+| 196e37f | 新增第 37 輪 20 字（NGSL 1721–1740） |
+| 639d36d | 新增第 38 輪 20 字（NGSL 1741–1760） |
+| c1e1635 | 新增第 39 輪 20 字（NGSL 1761–1780） |
+| a942976 | 新增第 40 輪 20 字（NGSL 1781–1800） |
+| 542092d | 新增第 41 輪 20 字（NGSL 1801–1820） |
+| 05525e1 | 新增第 42 輪 20 字（NGSL 1821–1840） |
+| 5b86b68 | 新增第 43 輪 20 字（NGSL 1841–1860） |
+| f1f61d2 | 新增第 44 輪 20 字（NGSL 1861–1880） |
+| 07d7023 | 新增第 45 輪 20 字（NGSL 1881–1900） |
+| 9d16f62 | 新增第 46 輪 20 字（NGSL 1901–1920） |
+| e3b4a86 | 新增第 47 輪 20 字（NGSL 1921–1940） |
+| a8fad3d | 新增第 48 輪 20 字（NGSL 1941–1960） |
+| a5a0c52 | 新增第 49 輪 20 字（NGSL 1961–1980） |
+| 8cdb708 | 新增第 50 輪 20 字（NGSL 1981–2000） |
+| 14770fd | 換掉 13 個和題目太像的例句（第 22～50 輪） |
+| f2f6436 | ROUNDS.md：完成收尾，列出沒把握的題目和 commit 編號 |
+| ab8a501 | 修正 sharp、internal、industrial 三題，刪掉 4 個罕用詞義 |
+| 7802218 | ROUNDS.md：記錄 3 題修正、4 個詞義刪除和盲測限制 |
