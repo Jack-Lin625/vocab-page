@@ -37,6 +37,7 @@
 | 29 | 無 |  |
 | 30 | narrow（busy 有弱疑慮，改 quiet） | permit 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
 | 31 | import（made from imports 不自然，改寫題目） | import 按鈕唸名詞，所以名詞排第一；row 只教「排、划船」的音，說明另一個音 |
+| 32 | 無 | stretch 題的 rest 被認為弱（站起來不是休息），保留 |
 
 ## 第 5～15 輪的修正
 
