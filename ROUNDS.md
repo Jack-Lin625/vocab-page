@@ -65,6 +65,7 @@
 | 37 | column（statues 也有點通，改寫三次）、ill（英文用詞，改寫）、besides（Despite 也有點通，改寫）、county（islands 也有點通，改寫）、unlike（改寫） |  |
 | 38 | everywhere（upstairs 也有點通，改寫）、academic（選項詞性，改寫） |  |
 | 39 | dozen（和原題太像，改寫） |  |
+| 40 | merely（hardly、secretly 也有點通，改寫三次）、permanent、online（英文用詞，改寫）、pursue（和例句太像，改寫）、tall、prior（選項詞性，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
