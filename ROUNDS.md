@@ -39,6 +39,7 @@
 | 31 | import（made from imports 不自然，改寫題目） | import 按鈕唸名詞，所以名詞排第一；row 只教「排、划船」的音，說明另一個音 |
 | 32 | 無 | stretch 題的 rest 被認為弱（站起來不是休息），保留 |
 | 33 | mail（選項 hand 換成 mistake） | discount 按鈕唸名詞音，名詞排第一 |
+| 34 | guard（camera 也有點通，改寫題目） |  |
 
 ## 第 5～15 輪的修正
 
