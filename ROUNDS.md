@@ -48,6 +48,7 @@
 | 40 | prior（選項 further 換成 annual）、communicate（選項 argue 換成 collide） |  |
 | 41 | 無 |  |
 | 42 | 無 |  |
+| 43 | maximum（空格前的 a 和 average 不合，改寫題目）、elsewhere（選項 upstairs 換成 forward） |  |
 
 ## 第 5～15 輪的修正
 
