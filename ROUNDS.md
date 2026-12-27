@@ -34,6 +34,7 @@
 | 26 | 無 |  |
 | 27 | 無 |  |
 | 28 | 無 | export、abuse 按鈕唸名詞；graduate 原本唸名詞的音，加替代拼法 gradueight |
+| 29 | 無 |  |
 
 ## 第 5～15 輪的修正
 
@@ -44,4 +45,4 @@
 - 新規則另外查出第 1～4 輪三題，選項開頭發音和前面的 a 不合：copy 的 agreement 改成 refund、text 的 interview 改成 conversation、wonderful 的 awkward 改成 stressful。
 
 ## 沒把握的題目
-
+- 第 29 輪 definition：spelling 也能查字典，靠前半句「不知道意思」排除
