@@ -67,6 +67,7 @@
 | 39 | dozen（和原題太像，改寫） |  |
 | 40 | merely（hardly、secretly 也有點通，改寫三次）、permanent、online（英文用詞，改寫）、pursue（和例句太像，改寫）、tall、prior（選項詞性，改寫） |  |
 | 41 | incident（village 也有點通，改寫）、politician（farmer、judge 也有點通，改寫）、imply（promise 也有點通，改寫）、temporary（constant 也有點通，改寫）、accompany（和例句太像，改寫） |  |
+| 42 | appointment（英文用詞，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
