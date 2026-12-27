@@ -342,7 +342,8 @@ const SAY = {
   graduate: {"v.": "gradueight"},             // /ˈɡrædʒueɪt/，不是名詞 /ˈɡrædʒuət/
   reject: {"v.": "rijject"},                  // /rɪˈdʒekt/，不是名詞 /ˈriːdʒekt/
   implement: {"v.": "implimment"},            // 字尾 /ment/，不是名詞的 /mənt/
-  construct: {"v.": "constrruct"}            // /kənˈstrʌkt/，不是名詞 /ˈkɑːnstrʌkt/
+  construct: {"v.": "constrruct"},            // /kənˈstrʌkt/，不是名詞 /ˈkɑːnstrʌkt/
+  extract: {"v.": "ickstract"}               // 動詞唸 /ɪkˈstrækt/；直接唸會變成名詞音
 };
 const spoken = e => { const t = Object.hasOwn(SAY, e.w) && SAY[e.w][e.pos?.[0]]; return !t ? e.w : typeof t === "string" ? t : t[S.voice.accent === "uk" ? 1 : 0]; };
 
