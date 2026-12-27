@@ -58,6 +58,7 @@
 | 30 | investor（worker 也有點通，改寫）、lovely（a/an 不合，改寫）、seriously（lightly 也有點通，改寫）、instrument（needle 也有點通，改寫）、succeed（選項是片語，改寫） |  |
 | 31 | soft（和例句太像，改寫）、lock（選項 drive 不自然，換掉）、increasingly（less 也有點通，改寫） |  |
 | 32 | opposition（英文用詞和標點，改寫兩次）、explanation（question 也有點通，改寫）、relief（和例句太像，改寫） |  |
+| 34 | constant（a/an 不合，改寫）、instruction（translation 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
