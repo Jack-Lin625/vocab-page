@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 82 輪
+狀態：進行中。下一輪：第 83 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -47,6 +47,7 @@
 | 79 | damn（改寫，排除反話）、limitation（選項 strengths 換掉） | concrete 按鈕唸 /ˈkɑːnkriːt/；damn 標明是粗話 |
 | 80 | mere、pipe、menu、presumably（各換掉一個說得通的選項）、whisper（和第 34 輪 ear 太像，改寫） |  |
 | 81 | composition（和第 59 輪 essay 太像，改寫） |  |
+| 82 | stair（和第 22 輪 climb 太像，改寫）、shine（選項 setting 換掉）、motivation（選項 education 換掉）、championship（選項 debate 換掉） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
