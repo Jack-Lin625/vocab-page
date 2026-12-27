@@ -22,6 +22,7 @@
 | 輪 | 盲測後改過的題目 | 備註 |
 |--:|---|---|
 | 16 | flower（sweet juice 不自然，換句子和選項） |  |
+| 17 | expand（relocate 也說得通）、lunch（dinner 改 supper） |  |
 
 ## 第 5～15 輪的修正
 
