@@ -43,6 +43,7 @@
 | 15 | initial（usual 也有點通，改寫） |  |
 | 16 | delay（thought 也有點通，改寫）、package（英文不夠自然，改寫兩次）、somewhere（和例句太像，改寫） |  |
 | 17 | lunch（dinner 也有點通，改寫）、district（kilometer 也有點通，改寫）、cash（選項 paper 不自然，換掉） |  |
+| 18 | code（英文不夠自然，a/an 不合，改寫）、award（order 也有點通，改寫）、strange（famous 也說得通，改寫）、possibly（選項不自然，改寫）、religious（national 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
