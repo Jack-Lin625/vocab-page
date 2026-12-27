@@ -70,11 +70,11 @@
 - 第 43 輪 sharp、第 26 輪 internal：照指定內容換掉題目，翻譯和解析同步更新。
 - 第 25 輪 industrial：選項 isolated 換成 undeveloped。
 - 刪掉罕用詞義和詞性：wake 的名詞、rank 的形容詞、till 的動詞、premise 的動詞。
+- 盲測：子代理啟動時會自動帶到使用者的訊息，裡面有 sharp、internal、industrial 的答案，所以改用獨立的 `claude -p`（空資料夾、不給工具、只傳題目和選項）。兩個測試者都答對，第二答案最多是弱（sharp 的 clean、internal 的 public），英文都自然。
+- 第 5～15 輪指定修改的 5 題（additional、perfect、audience、struggle、initial）第一次盲測也有同樣的洩漏，已請兩個看不到這 5 題答案的測試者重測，都答對，沒有中等以上的疑慮。第 16～50 輪當時的盲測沒有洩漏。
 
 ## 沒把握的題目
 
-- 第 43 輪 sharp、第 26 輪 internal、第 25 輪 industrial 的新版**還沒有真正盲測**：子代理啟動時會自動帶到使用者的訊息，裡面有這 3 題的答案。直接測、轉派、請先前的測試者接著測，三種方法都一樣；獨立的 `claude -p` 因登入過期沒有跑成。六位看得到答案的審查者都沒有找到中等以上的第二答案（clean、public 最多是弱）。
-- 第 5～15 輪指定修改的 5 題（additional、perfect、audience、struggle、initial）第一次盲測也有同樣的洩漏，已請兩個看不到這 5 題答案的測試者重測，都答對，沒有中等以上的疑慮。第 16～50 輪當時的盲測沒有洩漏。
 
 - 第 6 輪 perfect：passing 有弱疑慮，照指定內容保留。
 - 第 29 輪 definition：spelling 也能查字典，靠前半句「不知道意思」排除。
@@ -136,3 +136,4 @@
 | 14770fd | 換掉 13 個和題目太像的例句（第 22～50 輪） |
 | f2f6436 | ROUNDS.md：完成收尾，列出沒把握的題目和 commit 編號 |
 | ab8a501 | 修正 sharp、internal、industrial 三題，刪掉 4 個罕用詞義 |
+| 7802218 | ROUNDS.md：記錄 3 題修正、4 個詞義刪除和盲測限制 |
