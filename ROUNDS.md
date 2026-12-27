@@ -75,6 +75,7 @@
 | 47 | massive（silent 也有點通，改寫）、calculate（hope 也有點通，改寫）、luck（解析不清楚，改寫） |  |
 | 48 | integrate（英文用詞，改寫兩次）、retain（release 也有點通，改寫）、secondly（lastly 也有點通，改寫）、snow（rain 也有點通，改寫）、severe（和例句太像，改寫） |  |
 | 49 | dramatic（和例句太像，改寫） |  |
+| 50 | intellectual（public 也有點通，改寫三次）、exhibit（lacks 也有點通，改寫）、educate（born 也有點通，改寫）、derive（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
