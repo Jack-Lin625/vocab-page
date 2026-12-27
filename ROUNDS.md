@@ -64,6 +64,7 @@
 | 36 | employer（customer 也有點通，改寫）、frequently（once 也有點通，改寫）、command（teacher 也有點通，改寫）、sick（fond 也有點通，改寫）、latter（換掉一個選項） |  |
 | 37 | column（statues 也有點通，改寫三次）、ill（英文用詞，改寫）、besides（Despite 也有點通，改寫）、county（islands 也有點通，改寫）、unlike（改寫） |  |
 | 38 | everywhere（upstairs 也有點通，改寫）、academic（選項詞性，改寫） |  |
+| 39 | dozen（和原題太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
