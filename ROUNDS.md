@@ -88,6 +88,7 @@
 | 60 | transition（英文用詞，改寫）、album、tank（和例句太像，改寫）、extraordinary（a/an 不合，改寫） |  |
 | 61 | adviser（grandchildren 也有點通，改寫）、van（taxi 也有點通，改寫）、confident（afraid 也有點通，改寫）、reverse、mode、awful、poem、festival（和例句太像，改寫） |  |
 | 63 | similarly（differently 也有點通，改寫）、loud（faint 也有點通，改寫）、statistic（英文用詞，改寫）、intervention、dimension、jacket、regularly、subsequent（和例句太像，改寫） |  |
+| 65 | bowl（cage 也有點通，改寫）、tap（curtain 也有點通，改寫）、attribute（weapons 也有點通，改寫）、accurate（英文用詞，改寫）、dealer、occasionally、frequency、philosophy（和例句太像，改寫）、sponsor（換選項） |  |
 
 ### 沒把握的題目（quiz2）
 
