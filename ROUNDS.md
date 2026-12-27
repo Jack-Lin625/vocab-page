@@ -42,6 +42,7 @@
 | 14 | unfortunately（英文不夠自然，修改）、cultural（physical 也有點通，改寫）、novel（和原題太像，改寫） |  |
 | 15 | initial（usual 也有點通，改寫） |  |
 | 16 | delay（thought 也有點通，改寫）、package（英文不夠自然，改寫兩次）、somewhere（和例句太像，改寫） |  |
+| 17 | lunch（dinner 也有點通，改寫）、district（kilometer 也有點通，改寫）、cash（選項 paper 不自然，換掉） |  |
 
 ### 沒把握的題目（quiz2）
 
