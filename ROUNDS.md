@@ -1,0 +1,34 @@
+# 第 16～50 輪進度
+
+分支 `rounds-16-50`。目標：修好第 5～15 輪的小問題，再把單字補到第 50 輪（NGSL 1301～2000）。沒有推送，沒有動 main。
+
+## 進度
+
+- [x] 1. 修第 5～15 輪
+- [x] 2. 加強 `tools/check_round.py`，重查第 1～15 輪
+- [ ] 3. 第 16～50 輪（完成的列在下表）
+- [ ] 4. 收尾：完整測試、檢查表（不 commit）、commit 編號
+
+## 每輪的做法（中斷後照這個接續）
+
+1. 照 `ngsl_1001_2809.csv` 取下一組 20 字，寫 `rounds/0NN.json`。
+2. 兩個沒看過答案的子代理盲測：只給題目和四個選項（順序打亂），要主動找第二個說得通的答案。
+3. 有強或中等疑慮的題目要改，改完找新的子代理重測。
+4. 同字不同音：`pos` 第一個詞性要和發音按鈕唸的一樣，用 Windows 語音（Zira、David）輸出的音素確認；唸錯就在 `index.html` 的 `SAY` 加替代拼法。
+5. `python tools/check_round.py` 通過後 commit，並更新這個檔案。
+
+## 完成的輪次
+
+| 輪 | 盲測後改過的題目 | 備註 |
+|--:|---|---|
+
+## 第 5～15 輪的修正
+
+- additional、perfect、audience、struggle、initial 五題照指定內容修改，翻譯和解析同步更新。
+- horse 改成 a racehorse；apparently 刪掉「顯然」。
+- 補中文：negative（名詞：否定詞；缺點）、cheap（副詞：便宜地）、double（名詞：兩倍）、equal（名詞：同等的人）。
+- 刪掉罕用詞性：quick 的副詞、scale 的動詞。
+- 新規則另外查出第 1～4 輪三題，選項開頭發音和前面的 a 不合：copy 的 agreement 改成 refund、text 的 interview 改成 conversation、wonderful 的 awkward 改成 stressful。
+
+## 沒把握的題目
+
