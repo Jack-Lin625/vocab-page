@@ -50,6 +50,7 @@
 | 22 | quote（paid 也有點通，改寫）、mainly（only 也有點通，改寫） |  |
 | 23 | manner（language 也有點通，改寫）、occasion（islands 也說得通，改寫）、ignore（hugged 也說得通，改寫）、load（wall 也有點通，改寫兩次）、belief（discovery 也有點通，改寫）、troop（選項太無關，改寫） |  |
 | 24 | switch、representative（英文不夠自然，改寫）、fairly（strangely 也有點通，改寫） |  |
+| 25 | complain（pretended 也有點通，改寫）、error（advertising 也有點通，改寫）、arrest（用成名詞，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
