@@ -29,6 +29,7 @@
 | 21 | 無 | decrease 名詞重音在前，按鈕唸名詞 |
 | 22 | editor（printer、reader 有弱疑慮） | mouth 只列名詞 |
 | 23 | remind（wakes 也說得通，改寫題目） |  |
+| 24 | participate（join in 有弱疑慮，join 改 visit） | tear 名詞、動詞不同音，按鈕唸名詞 |
 
 ## 第 5～15 輪的修正
 
