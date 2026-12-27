@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 88 輪
+狀態：進行中。下一輪：第 89 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -53,6 +53,7 @@
 | 85 | hint（選項 break 換掉）、hook（和第 5 輪 hang 太像，改寫） |  |
 | 86 | portrait（修正不自然的英文） | supplement、substitute 按鈕音正常（名詞音） |
 | 87 | snap（選項 bent 換掉） | abstract 名詞、形容詞和動詞重音不同，按鈕唸形容詞音 |
+| 88 | sigh、gentle（改寫不自然的英文）、experimental（修正說法）、empire（選項 Army 換掉）、functional（選項 silent 換掉） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
