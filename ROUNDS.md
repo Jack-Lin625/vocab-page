@@ -1,3 +1,170 @@
+# 第 51～91 輪進度
+
+分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
+
+狀態：第 51～91 輪：全部完成。
+
+### 每輪的做法（第 51～91 輪）
+
+1. 照 `ngsl_1001_2809.csv` 取下一組字，寫 `rounds/0NN.json`。
+2. 兩個獨立的 `claude -p` 測試者盲測（空資料夾、沒有工具，只傳題目和打亂的選項）。不用內建的子代理，因為它會自動帶到使用者的訊息，裡面有部分答案。
+3. 測試者要把四個選項都放進句子，找第二個說得通的答案，標出不自然的英文。強或中等疑慮要改，改完用新的測試者重測。
+4. 同字不同音用 Windows 語音輸出的音素確認，唸錯就在 `SAY` 加替代拼法。
+5. `check_round.py` 通過後 commit，並更新這一節，才開始下一輪。
+
+### 完成的輪次（第 51～91 輪）
+
+| 輪 | 盲測後改過的題目 | 備註 |
+|--:|---|---|
+| 51 | ultimately（選項 immediately 換成 annually） |  |
+| 52 | emphasis（weight 也說得通）、upset（和第 36 輪 sad 太像，改寫）、preparation、agenda（選項太容易排除，換掉）、proof（選項 luck 換成 applause） |  |
+| 53 | publication（translation 也說得通，改寫）、framework（選項 summary 換成 warning） |  |
+| 54 | mood（position、light 也說得通，改寫兩次）、cable（case 也說得通，改寫） | input 用名詞音，按鈕同音 |
+| 55 | string（handle、keys 也說得通，改寫兩次）、tight（和第 24 輪 shoe 太像，改寫）、false（選項 tragic 換成 accurate）、inspire（英文不自然，改寫） | recruit、assist 名詞和動詞同音 |
+| 56 | beside（against 也說得通）、devote（選項 lost 換掉） | convert 名詞重音在前，按鈕唸動詞，不用替代拼法 |
+| 57 | external（選項 medical 換成 educational） |  |
+| 58 | naturally、initially、territory、stream、apparent（各有選項也說得通，換選項或改寫） |  |
+| 59 | withdraw（選項 borrow 換成 print）、wound（stain、tattoo 也有點通，換掉） | wound 按鈕唸名詞 /wuːnd/，core 說明 wind 的過去式唸 /waʊnd/ |
+| 60 | gradually（選項 hardly 換成 accidentally）、brilliant（選項 retired 換成 lazy） |  |
+| 61 | awful（選項 mild 換成 popular）、pose（選項 asked 換成 voted） |  |
+| 62 | overcome（選項 hid 換成 increased）、portion（選項 taste 換成 glass） |  |
+| 63 | behave（ate 也說得通，改寫）、dirty（和第 19 輪 wash 太像，改寫） | vice 主要當「副的」教，形容詞排第一 |
+| 64 | disturb（選項 visit 換成 trust） | ally 按鈕唸名詞音；bloody 註明是粗話 |
+| 65 | dealer（mechanic 也說得通）、criticize（copies 也說得通）、lip（nails 也說得通，改寫） | desert、attribute 名詞和動詞不同音，按鈕唸名詞，所以名詞排第一 |
+| 66 | 無 | advocate 按鈕唸名詞音，名詞排第一 |
+| 67 | characterize（選項 followed 換成 hidden）、angle（和第 23 輪 square 太像，改寫） |  |
+| 68 | offense（選項 business 換掉）、admire（改寫，排除同情）、constitute（換選項）、adequate（選項 excessive 換掉） | moderate 按鈕唸形容詞音，形容詞排第一；offense 按鈕唸 /əˈfens/ |
+| 69 | forecast（選項 station 換掉，並改寫避開第 12 輪）、lecture（選項 exam 換掉） | compound、segment 名詞和動詞重音不同，按鈕唸名詞 |
+| 70 | capability（選項 paper 換掉） |  |
+| 71 | bury（改寫，排除丟進洞裡，也避開第 26 輪 hole）、survival（修正英文 within）、counter（選項 window 換掉） | frequent 名詞和動詞重音不同，按鈕唸形容詞音 |
+| 72 | （沒有） |  |
+| 73 | champion、fulfill、announcement、glance（各換掉一個說得通的選項） |  |
+| 74 | contest（選項 class 換掉）、aggressive（選項 shy 換掉）、silent（選項 missing 換掉） | contest 名詞和動詞重音不同，按鈕唸名詞 |
+| 75 | literally（改寫不自然的句子）、equation（選項 sentence 換掉） |  |
+| 76 | pig（修正重複的列舉）、mixture（和第 2 輪 mix 太像，改寫） | personnel 重音在最後 |
+| 77 | （沒有） |  |
+| 78 | possession（選項 memories 換掉）、boom（選項 strike 換掉）、democratic（和第 44 輪 democracy 太像，改寫）、whilst（選項 unless 換掉） | consequently 重音在第一音節 |
+| 79 | damn（改寫，排除反話）、limitation（選項 strengths 換掉） | concrete 按鈕唸 /ˈkɑːnkriːt/；damn 標明是粗話 |
+| 80 | mere、pipe、menu、presumably（各換掉一個說得通的選項）、whisper（和第 34 輪 ear 太像，改寫） |  |
+| 81 | composition（和第 59 輪 essay 太像，改寫） |  |
+| 82 | stair（和第 22 輪 climb 太像，改寫）、shine（選項 setting 換掉）、motivation（選項 education 換掉）、championship（選項 debate 換掉） |  |
+| 83 | excess、bias（改寫）、surprisingly、luxury（換掉說得通的選項）、knife（和第 35、43 輪太像，改寫） | extract 直接唸是名詞音，SAY 加動詞替代拼法 ickstract（Zira、David 音素確認） |
+| 84 | weekly（改寫，排除每月）、wherever（和第 38 輪 everywhere 太像，改寫）、adventure（修正不自然的英文）、reflection（選項 kitten 換掉） |  |
+| 85 | hint（選項 break 換掉）、hook（和第 5 輪 hang 太像，改寫） |  |
+| 86 | portrait（修正不自然的英文） | supplement、substitute 按鈕音正常（名詞音） |
+| 87 | snap（選項 bent 換掉） | abstract 名詞、形容詞和動詞重音不同，按鈕唸形容詞音 |
+| 88 | sigh、gentle（改寫不自然的英文）、experimental（修正說法）、empire（選項 Army 換掉）、functional（選項 silent 換掉） |  |
+| 89 | server（選項 elevator 換掉）、structural（選項 minor 換掉）、compute（和第 47 輪 calculate 太像，改寫）、darkness（選項 silence 換掉） |  |
+| 90 | 無 | fragment 名詞和動詞重音不同，按鈕唸名詞 |
+| 91 | alright（選項 hurt、injured 也說得通，有測試者選錯，改寫兩次） | 只有 9 字；found 以「創立」為主，core 說明也是 find 的過去式 |
+
+### 收尾時換過選項的題目
+
+用另一個模型檢查選項難度，把太容易排除的錯誤選項換掉。除了第 59 輪 wound，題目句子都沒有改。換完重新盲測，有中等疑慮的再換一次。
+
+- 第 51 輪：negotiate、dominate、wing、assistance、ultimately
+- 第 52 輪：proof、smart、representation、dispute
+- 第 53 輪：trace、gate
+- 第 54 輪：mood、crack、era、sensitive
+- 第 55 輪：welfare、cloud、pupil
+- 第 56 輪：perceive、convert、truck、pace、devote
+- 第 57 輪：guilty
+- 第 58 輪：database、muscle、scare、ratio
+- 第 59 輪：essay、withdraw、transform、wound
+- 第 60 輪：transition
+- 第 61 輪：pose、alcohol、festival
+- 第 62 輪：web、entrance、god、portion、substance、independence、shadow
+- 第 63 輪：infection、jacket、resort
+- 第 64 輪：bloody、bend、cite
+- 第 65 輪：burden
+- 第 66 輪：apologize、grab、translate、formation、summary
+- 第 67 輪：seal、specify、spin、infant、dig、mount、wrap、specialize
+- 第 68 輪：surgery、shower、cigarette
+- 第 69 輪：forecast、segment、lecture、compound
+- 第 70 輪：rescue、cream、beneath、correspond
+- 第 71 輪：divorce、survival、counter、permission
+- 第 72 輪：burst
+- 第 73 輪：motivate、laboratory、champion、dedicate、roughly、province、march、evaluation、compromise、salt、glance
+- 第 74 輪：opera、contest、brush、format、govern、embrace、pump、publisher、celebration
+- 第 75 輪：weigh、flash、assign、twist
+- 第 76 輪：personnel、imagination、gear、click、ceremony、pile、mixture
+- 第 77 輪：participation、clause、chamber、sake
+- 第 78 輪：possession、democratic、bin、undergo
+- 第 79 輪：inquiry、craft、damn、compose、jail
+- 第 80 輪：shelter、cheese、trigger、flag、magic、rear、moon、presumably
+- 第 81 輪：composition、sanction
+- 第 82 輪：narrative、tissue、stair、hesitate、shine、motivation
+- 第 83 輪：servant、excess、liability、extract、implementation、bias、differently、catalog、stamp、guideline、envelope、knife、luxury
+- 第 84 輪：bite、printer、adventure、ocean、reflection、carpet
+- 第 85 輪：hurry、logic、grammar、hint、hook、slope
+- 第 86 輪：harbor、chase、storage、portrait、substitute、supplement
+- 第 87 輪：shade、situate、leap、snap、probability、shore、comprise、stir
+- 第 88 輪：slice、empire、qualification、suspend、functional、stain
+- 第 89 輪：server、website、compute、fade、cough、hypothesis
+- 第 90 輪：tournament、fragment、density、module、cheek、holder
+- 第 91 輪：hello
+
+### 沒把握的題目（第 51～91 輪）
+
+沒有。所有題目最後的版本都由兩位測試者答對，沒有中等以上的疑慮。
+
+收尾時最後改的兩題：第 52 輪 proof 的選項 punishment 換成 sympathy；第 59 輪 wound 換了三次選項都還有中等疑慮，所以改寫整題。
+
+### SAY 新增的字
+
+- extract（動詞）→ ickstract。直接唸會變成名詞音。只用 Windows 語音（Zira、David）的音素確認過。
+
+### Commit 編號（第 51～91 輪）
+
+- 8f8573e：check_round.py 和測試支援最後一輪只有 9 字，ROUNDS.md 加第 51～91 輪進度
+- 713777a：新增第 51 輪 20 字（NGSL 2001–2020）
+- cb2d1ec：新增第 52 輪 20 字（NGSL 2021–2040）
+- 1599bc2：新增第 53 輪 20 字（NGSL 2041–2060）
+- 1578a58：新增第 54 輪 20 字（NGSL 2061–2080）
+- 5f1687a：新增第 55 輪 20 字（NGSL 2081–2100）
+- 5bac2fc：新增第 56 輪 20 字（NGSL 2101–2120）
+- c5aac12：新增第 57 輪 20 字（NGSL 2121–2140）
+- d88acd0：新增第 58 輪 20 字（NGSL 2141–2160）
+- d00dc8f：新增第 59 輪 20 字（NGSL 2161–2180）
+- 3c3a462：新增第 60 輪 20 字（NGSL 2181–2200）
+- 732a1cb：新增第 61 輪 20 字（NGSL 2201–2220）
+- 2bab1f4：新增第 62 輪 20 字（NGSL 2221–2240）
+- 249c04a：新增第 63 輪 20 字（NGSL 2241–2260）
+- 37a7ae5：新增第 64 輪 20 字（NGSL 2261–2280）
+- 4621a21：新增第 65 輪 20 字（NGSL 2281–2300）
+- bd4f3e2：新增第 66 輪 20 字（NGSL 2301–2320）
+- bcc2280：新增第 67 輪 20 字（NGSL 2321–2340）
+- 46f7627：新增第 68 輪 20 字（NGSL 2341–2360）
+- 9630647：新增第 69 輪 20 字（NGSL 2361–2380）
+- 206db80：新增第 70 輪 20 字（NGSL 2381–2400）
+- 8f4e54e：新增第 71 輪 20 字（NGSL 2401–2420）
+- 48b9bc8：新增第 72 輪 20 字（NGSL 2421–2440）
+- fb2a6b4：新增第 73 輪 20 字（NGSL 2441–2460）
+- 9257990：新增第 74 輪 20 字（NGSL 2461–2480）
+- 6c23c0b：新增第 75 輪 20 字（NGSL 2481–2500）
+- 9c8090e：新增第 76 輪 20 字（NGSL 2501–2520）
+- bb29245：新增第 77 輪 20 字（NGSL 2521–2540）
+- 8cef09b：新增第 78 輪 20 字（NGSL 2541–2560）
+- a92b81e：新增第 79 輪 20 字（NGSL 2561–2580）
+- 05f025a：新增第 80 輪 20 字（NGSL 2581–2600）
+- da1e158：新增第 81 輪 20 字（NGSL 2601–2620）
+- 609dc84：新增第 82 輪 20 字（NGSL 2621–2640）
+- c39f4f8：新增第 83 輪 20 字（NGSL 2641–2660）
+- 0c1dffd：新增第 84 輪 20 字（NGSL 2661–2680）
+- bc1fa16：新增第 85 輪 20 字（NGSL 2681–2700）
+- 6105435：新增第 86 輪 20 字（NGSL 2701–2720）
+- 562cf9a：新增第 87 輪 20 字（NGSL 2721–2740）
+- 88a16dc：新增第 88 輪 20 字（NGSL 2741–2760）
+- 480deaf：新增第 89 輪 20 字（NGSL 2761–2780）
+- 4937dc4：新增第 90 輪 20 字（NGSL 2781–2800）
+- 7383d4c：新增第 91 輪 9 字（NGSL 2801–2809）
+- 85f0b66：第 51～91 輪：換掉太容易排除的錯誤選項
+- f5b67f6：ROUNDS.md：第 51～91 輪收尾紀錄
+- ebdd18f：ROUNDS.md：更正待重測的題目（lip 已用新句子測過）
+- 7f2ce61：第 59 輪 wound：改寫題目並重新盲測
+
+---
+
 # 第 16～50 輪進度
 
 分支 `rounds-16-50`。目標：修好第 5～15 輪的小問題，再把單字補到第 50 輪（NGSL 1301～2000）。沒有推送，沒有動 main。

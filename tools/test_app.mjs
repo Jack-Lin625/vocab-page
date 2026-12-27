@@ -46,7 +46,7 @@ const tests = {
     assert.equal(say("conduct", "us"), "conducked"); assert.equal(say("conduct", "uk"), "conducked");
     assert.equal(say("content", "us"), "konntent");
     assert.equal(say("complex", "us"), "commplecks"); assert.equal(say("complex", "uk"), "complex");
-    assert.equal(say("wind", "us"), "wind"); assert.equal(say("refuse", "us"), "re-fuse"); assert.equal(say("combine", "uk"), "kombine"); assert.equal(say("construct", "us"), "constrruct"); assert.equal(say("implement", "us"), "implimment"); assert.equal(say("reject", "us"), "rijject"); assert.equal(say("graduate", "us"), "gradueight"); assert.equal(say("recall", "us"), "ricaul");
+    assert.equal(say("wind", "us"), "wind"); assert.equal(say("refuse", "us"), "re-fuse"); assert.equal(say("combine", "uk"), "kombine"); assert.equal(say("extract", "us"), "ickstract"); assert.equal(say("construct", "us"), "constrruct"); assert.equal(say("implement", "us"), "implimment"); assert.equal(say("reject", "us"), "rijject"); assert.equal(say("graduate", "us"), "gradueight"); assert.equal(say("recall", "us"), "ricaul");
     assert.equal(app.spoken({w: "conduct", pos: ["n.", "v."]}), "conduct"); // 字典詞條的第一個詞性是名詞
     assert.equal(app.spoken({w: "constructor", pos: ["n."]}), "constructor");
   },
@@ -149,6 +149,22 @@ const tests = {
     // 背到一半時就算積壓超過上限，也可以接著背
     p.app.ACT.dayStep(1); p.app.ACT.dayPause(); p.setDay("2026-01-20"); await home(p); assert.equal(p.app.dueAll().length, 40); assert.doesNotMatch(p.today(), /今天不開新的一輪/);
     await review(p); assert.equal(p.app.dueAll().length, 10); assert.match(p.today(), /id="dayGo" >繼續/); p.app.ACT.dayStart(); assert.equal(p.app.T.on, true); finish(p); assert.equal(p.app.D.done.at(-1).r, 3);
+  },
+  "最後一輪：只有 9 個字也能看卡、考克漏字、完成並排進複習": async () => {
+    const words = roundWords(1).slice(0, 9), before = [...Array(90)].map((_, i) => i + 1), done = before.map(r => ({r, on: "2026-01-01", end: "2026-01-01", right: 20, total: 20}));
+    const st = {"vocab.daily": JSON.stringify({done, words: {}, cur: null}), "vocab.review": "{}"};
+    const round = f => f.includes("091") ? {round: 91, words: structuredClone(words)} : null;
+    const p = open(st, "2026-01-10", {round}); await settle();
+    p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 91); assert.match(p.today(), /1 \/ 9/);
+    for (let i = 0; i < 8; i++) { assert.equal(p.app.D.cur.phase, "cards"); p.app.ACT.dayStep(1); }
+    assert.equal(p.app.D.cur.phase, "cards"); assert.match(p.today(), /9 \/ 9/); p.app.ACT.dayStep(1);
+    assert.notEqual(p.app.D.cur.phase, "cards"); assert.match(p.today(), /已答對 <b[^>]*>0 \/ 9/);
+    let n = 0; const asked = new Set(); // 第一題故意答錯，當輪要再考一次
+    while (p.app.D.cur) { const q = p.app.T.q; asked.add(q.e.w); p.app.ACT.dayPick(n ? q.a : q.opts.find(o => o !== q.a)); p.app.ACT.dayNext(); assert.ok(++n <= 10); }
+    assert.equal(n, 10); assert.deepEqual([...asked].sort(), words.map(e => e.w).sort());
+    const d = p.app.D.done.at(-1); assert.deepEqual([d.r, d.right, d.total, d.end], [91, 8, 9, "2026-01-10"]);
+    assert.equal(Object.keys(p.get("review")).length, 9); assert.equal(p.app.dueToday().length, 0);
+    p.setDay("2026-01-11"); await home(p); assert.equal(p.app.dueToday().length, 9); assert.equal(await review(p), 9); assert.match(p.today(), /還沒準備好/);
   },
   "模擬 60 天：全部答對，積壓不會一直增加": async () => { checkSim(await simulate(60, 0, 1), "全部答對"); },
   "模擬 60 天：答錯 20%，積壓不會一直增加": async () => { for (const seed of [1, 2, 3]) checkSim(await simulate(60, .2, seed), "種子 " + seed); },
