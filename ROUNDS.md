@@ -28,6 +28,7 @@
 | 20 | egg（almond 改 orange） | recall 的按鈕原本唸 /riː-/，加替代拼法 ricaul |
 | 21 | 無 | decrease 名詞重音在前，按鈕唸名詞 |
 | 22 | editor（printer、reader 有弱疑慮） | mouth 只列名詞 |
+| 23 | remind（wakes 也說得通，改寫題目） |  |
 
 ## 第 5～15 輪的修正
 
