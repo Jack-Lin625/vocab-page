@@ -108,6 +108,7 @@
 | 83 | servant、biological（a/an 不合，換選項）、complexity（smallness 也有點通，改寫）、bias（英文用詞，改寫）、biological（和例句太像，改寫） |  |
 | 84 | fence（bench 也有點通，改寫）、nerve（camera 也有點通，改寫）、attraction、castle（和例句太像，改寫）、weekly（a/an 不合，改寫） |  |
 | 79 | distinct（unclear、faint、connected 也有點通，改寫五次）、strict（few 也有點通，改寫）、shell（英文用詞，改寫）、allege、humor、compose、damn（和例句太像或選項詞性，改寫） | distinct 前幾次都有第二個說得通的答案，第五次才通過 |
+| 81 | scan（bought 也有點通，改寫兩次）、jury（英文用詞，改寫兩次）、bless、racial、maker（英文用詞，改寫）、coin（a/an 不合，改寫）、trick（和例句太像，改寫）、regardless（選項詞性，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
