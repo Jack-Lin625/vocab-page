@@ -47,6 +47,7 @@
 | 19 | volume（英文缺單位，改寫）、murder（suicide 也說得通，改寫） |  |
 | 20 | comfortable（英文不夠自然，改寫）、totally（nearly 也有點通，改寫兩次）、camera（guards 也有點通，改寫）、concert（英文時態，改寫兩次） |  |
 | 21 | 無 |  |
+| 22 | quote（paid 也有點通，改寫）、mainly（only 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
