@@ -24,6 +24,7 @@
 | 16 | flower（sweet juice 不自然，換句子和選項） |  |
 | 17 | expand（relocate 也說得通）、lunch（dinner 改 supper） |  |
 | 18 | code（key 改 voice）、conclude（doubted 改 promised） |  |
+| 19 | soldier（volunteer 也說得通） |  |
 
 ## 第 5～15 輪的修正
 
