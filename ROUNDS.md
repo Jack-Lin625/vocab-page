@@ -92,6 +92,7 @@
 | 66 | deposit（withdrawal 也通，改寫）、lend、involvement、translate、edit、formation、establishment（和例句太像，改寫）、overseas（選項詞性，改寫）、summary（改寫） |  |
 | 69 | ethnic、adapt、lecture、venture（和例句太像，改寫）、visual（選項詞性，改寫） |  |
 | 64 | mature（英文用詞，改寫）、briefly（later、completely 也有點通，改寫兩次）、cite（denying 也有點通，改寫）、newly（secretly 也有點通，改寫）、quantity、bend、disturb、poverty、parallel（和例句太像，改寫） |  |
+| 67 | exact（obvious 也有點通、英文用詞，改寫兩次）、mount（fed 也有點通，改寫）、wrap（hide 也有點通，改寫）、recovery、characterize、specify、operator（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
