@@ -80,6 +80,7 @@
 | 52 | undertake（imagined 也有點通，改寫兩次）、layer、entertainment、honest（和例句太像，改寫）、upset（a/an 不合，換選項） |  |
 | 53 | slight（constant 也有點通，改寫）、inch（一位測試者答錯，改寫）、equivalent（英文用詞，改寫）、contemporary（rival 也有點通，改寫兩次）、unknown、port（改寫） |  |
 | 54 | coverage（payment 也有點通，改寫）、profile、virtually（和例句或原題太像，改寫） |  |
+| 55 | persuade（helped 也有點通，改寫）、eliminate、false（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
