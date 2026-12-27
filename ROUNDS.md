@@ -86,6 +86,7 @@
 | 58 | height（end 也有點通，改寫）、rarely（英文用詞、regularly 也有點通，改寫兩次）、everyday（business 也有點通，改寫）、database、western、expansion、boundary（改寫） |  |
 | 59 | apartment（floors 也有點通，改寫）、demonstration（parade 也有點通，改寫）、transform（用詞不正確，改寫）、platform、strain（和例句太像，改寫） |  |
 | 60 | transition（英文用詞，改寫）、album、tank（和例句太像，改寫）、extraordinary（a/an 不合，改寫） |  |
+| 61 | adviser（grandchildren 也有點通，改寫）、van（taxi 也有點通，改寫）、confident（afraid 也有點通，改寫）、reverse、mode、awful、poem、festival（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
