@@ -115,6 +115,7 @@
 | 87 | snap（begged 也有點通，改寫）、comprise（lacks 也有點通，改寫）、precise、stranger（英文用詞，改寫）、leather、shore（英文用詞、和例句太像，改寫兩次）、abstract（a/an 不合，換選項）、monthly（和原題太像，改寫） |  |
 | 88 | ownership（和例句太像、英文用詞，改寫兩次） |  |
 | 89 | server（和例句太像、runner 也有點通，改寫兩次）、tongue（英文用詞，改寫） |  |
+| 90 | fragment（copies、sheet 也有點通，改寫兩次）、density（和例句太像、danger 也有點通，改寫三次）、grin（crying 也有點通，改寫）、holder（ring 也有點通，改寫兩次）、tender（和例句太像、a/an 不合，改寫）、faithfully、attachment（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
