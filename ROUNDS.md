@@ -56,6 +56,7 @@
 | 28 | strongly（faintly 也有點通，改寫）、master（trainer 也有點通，改寫） |  |
 | 29 | rent（一位測試者答錯，改寫）、guarantee（prevent 也有點通，改寫）、judgment（英文用詞，改寫） |  |
 | 30 | investor（worker 也有點通，改寫）、lovely（a/an 不合，改寫）、seriously（lightly 也有點通，改寫）、instrument（needle 也有點通，改寫）、succeed（選項是片語，改寫） |  |
+| 31 | soft（和例句太像，改寫）、lock（選項 drive 不自然，換掉）、increasingly（less 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
