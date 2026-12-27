@@ -78,6 +78,7 @@
 | 50 | intellectual（public 也有點通，改寫三次）、exhibit（lacks 也有點通，改寫）、educate（born 也有點通，改寫）、derive（和例句太像，改寫） |  |
 | 51 | negotiate、pension（英文用詞，改寫）、laughter（tears、rain、silence 也有點通，改寫五次）、ultimately（換掉一個選項）、retirement、respectively、deeply（和例句太像或換選項，改寫） |  |
 | 52 | undertake（imagined 也有點通，改寫兩次）、layer、entertainment、honest（和例句太像，改寫）、upset（a/an 不合，換選項） |  |
+| 53 | slight（constant 也有點通，改寫）、inch（一位測試者答錯，改寫）、equivalent（英文用詞，改寫）、contemporary（rival 也有點通，改寫兩次）、unknown、port（改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
