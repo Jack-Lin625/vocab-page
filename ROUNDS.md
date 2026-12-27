@@ -37,6 +37,7 @@
 | 9 | contrast（relation 也有點通，改寫）、camp（和例句太像，改寫；選項 crisis 換掉） |  |
 | 10 | reality（joke 也有點通，改寫）、entire（wrong、following 也說得通，改寫兩次）、crowd（dark、wave 也有點通，改寫兩次）、cook（cool 也有點通，改寫） |  |
 | 11 | senior（retired 也有點通，改寫）、reform（解析用字，換選項）、concept（和例句太像，改寫） |  |
+| 12 | neighbor、brain（英文不夠自然，改寫）、rain（snow 也有點通，改寫）、busy（open 也有點通，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
