@@ -96,6 +96,7 @@
 | 68 | significance（weight 也有點通，改寫）、consultant（guard 也有點通，改寫）、charity（profit 也有點通，改寫）、offense、admire（和例句太像，改寫）、moderate（a/an 不合，換選項）、illegal（換選項） |  |
 | 70 | beneath（beyond 也有點通，改寫）、capability（desire 也有點通，改寫）、correspond（belongs 也有點通，改寫兩次）、league、resist、absolute（和例句太像，改寫） |  |
 | 71 | valley（英文用詞，改寫）、mad（careful 也有點通，改寫）、survival（death 也有點通，改寫兩次）、barrier、motor、permission、greatly、visible（和例句太像，改寫）、electric（a/an 不合，改寫） |  |
+| 62 | entrance、shadow（英文用詞，改寫）、sugar（說法不正確，改寫）、harm（good 也有點通，改寫）、substance（英文用詞，改寫三次）、knee、god、extensive、independence、strip（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
