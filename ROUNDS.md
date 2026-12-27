@@ -62,6 +62,7 @@
 | 33 | fat（英文不自然，改寫三次）、mental（英文用詞，改寫）、fellow（foreign 也有點通，改寫）、personality（fans 也有點通，改寫）、chemical（選項詞性與英文用詞，改寫）、anywhere（和例句太像，改寫） |  |
 | 35 | presentation、weak（英文用詞，改寫）、joint（secret 也有點通，改寫）、complaint（excuse 也有點通，改寫）、mission（mistake 也有點通，改寫） |  |
 | 36 | employer（customer 也有點通，改寫）、frequently（once 也有點通，改寫）、command（teacher 也有點通，改寫）、sick（fond 也有點通，改寫）、latter（換掉一個選項） |  |
+| 37 | column（statues 也有點通，改寫三次）、ill（英文用詞，改寫）、besides（Despite 也有點通，改寫）、county（islands 也有點通，改寫）、unlike（改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
