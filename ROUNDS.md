@@ -82,6 +82,7 @@
 | 54 | coverage（payment 也有點通，改寫）、profile、virtually（和例句或原題太像，改寫） |  |
 | 55 | persuade（helped 也有點通，改寫）、eliminate、false（和例句太像，改寫） |  |
 | 56 | nose（tail 也有點通，改寫）、perceive（ignore、caused 也有點通，改寫三次）、pace（標點，改寫）、sail（和例句太像，改寫） |  |
+| 57 | justify（enjoy、avoid 也有點通，改寫）、anger（size、silence 也有點通，改寫兩次）、vital、spare、sir（選項詞性，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
