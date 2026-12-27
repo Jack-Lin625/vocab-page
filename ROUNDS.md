@@ -98,6 +98,7 @@
 | 71 | valley（英文用詞，改寫）、mad（careful 也有點通，改寫）、survival（death 也有點通，改寫兩次）、barrier、motor、permission、greatly、visible（和例句太像，改寫）、electric（a/an 不合，改寫） |  |
 | 62 | entrance、shadow（英文用詞，改寫）、sugar（說法不正確，改寫）、harm（good 也有點通，改寫）、substance（英文用詞，改寫三次）、knee、god、extensive、independence、strip（和例句太像，改寫） |  |
 | 72 | mutual（a/an 不合、recent 也有點通，改寫兩次）、awareness、slave、architecture、journal、coal、successfully、depress、burst、rail（和例句太像，改寫） |  |
+| 73 | passion（hatred 也有點通，改寫）、fulfill（broken 也有點通，改寫）、march（drove 也有點通，改寫）、accomplish（lose 也有點通，改寫）、glance（stared、pointed 也有點通，改寫）、promotion、dust、roughly、evaluation（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
