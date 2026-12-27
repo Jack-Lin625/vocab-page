@@ -34,6 +34,7 @@
 | 6 | overall（英文不夠自然，選項詞性也不對，改寫）、speed、slow（和原題太像，改寫） |  |
 | 7 | apart（home 也說得通，改寫）、crime（fire、mistake 也有點通，改寫兩次）、federal（英文用詞，改寫）、launch、peace（和例句太像，改寫） |  |
 | 8 | grant（英文不自然、owe 也有點通，改寫兩次）、excite（bore、scare 也有點通，改寫兩次）、distance（window 也說得通，改寫）、guide、south（英文不夠自然，改寫）、expert（adult 也說得通，改寫） |  |
+| 9 | contrast（relation 也有點通，改寫）、camp（和例句太像，改寫；選項 crisis 換掉） |  |
 
 ### 沒把握的題目（quiz2）
 
