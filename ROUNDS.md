@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 67 輪
+狀態：進行中。下一輪：第 68 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -32,6 +32,7 @@
 | 64 | disturb（選項 visit 換成 trust） | ally 按鈕唸名詞音；bloody 註明是粗話 |
 | 65 | dealer（mechanic 也說得通）、criticize（copies 也說得通）、lip（nails 也說得通，改寫） | desert、attribute 名詞和動詞不同音，按鈕唸名詞，所以名詞排第一 |
 | 66 | 無 | advocate 按鈕唸名詞音，名詞排第一 |
+| 67 | characterize（選項 followed 換成 hidden）、angle（和第 23 輪 square 太像，改寫） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
