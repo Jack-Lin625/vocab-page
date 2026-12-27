@@ -20,11 +20,13 @@ files = [Path(f) for f in sys.argv[1:]] or sorted(root.glob('*.json'))
 bad, seen, said = [], {}, {}
 csv = root.parent / 'ngsl_1001_2809.csv'
 ngsl = dict(l.split(',') for l in csv.read_text(encoding='utf-8-sig').split()) if csv.exists() else {}
+LAST = -(-len(ngsl) // 20); REST = len(ngsl) - 20 * (LAST - 1)  # 字表最後一輪可以不滿 20 字，其他輪一律 20 字
 for f in files:
     data = json.loads(f.read_text(encoding='utf-8'))
     words = data['words']
     if data['round'] != int(f.stem): bad.append(f'{f.name}: round 和檔名不一致')
-    if len(words) != 20: bad.append(f'{f.name}: 有 {len(words)} 個字，應為 20')
+    need = REST if ngsl and data['round'] == LAST else 20
+    if len(words) != need: bad.append(f'{f.name}: 有 {len(words)} 個字，應為 {need}')
     for e in words:
         w = e.get('w', '?')
         err = lambda m: bad.append(f'{f.name} {w}: {m}')
