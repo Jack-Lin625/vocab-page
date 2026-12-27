@@ -74,6 +74,7 @@
 | 46 | reporter（singer 也有點通，改寫）、encounter（fed 也有點通，改寫）、tennis、chip（和原題或例句太像，改寫）、cope（換掉一個選項） |  |
 | 47 | massive（silent 也有點通，改寫）、calculate（hope 也有點通，改寫）、luck（解析不清楚，改寫） |  |
 | 48 | integrate（英文用詞，改寫兩次）、retain（release 也有點通，改寫）、secondly（lastly 也有點通，改寫）、snow（rain 也有點通，改寫）、severe（和例句太像，改寫） |  |
+| 49 | dramatic（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
