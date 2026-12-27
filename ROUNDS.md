@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 84 輪
+狀態：進行中。下一輪：第 85 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -49,6 +49,7 @@
 | 81 | composition（和第 59 輪 essay 太像，改寫） |  |
 | 82 | stair（和第 22 輪 climb 太像，改寫）、shine（選項 setting 換掉）、motivation（選項 education 換掉）、championship（選項 debate 換掉） |  |
 | 83 | excess、bias（改寫）、surprisingly、luxury（換掉說得通的選項）、knife（和第 35、43 輪太像，改寫） | extract 直接唸是名詞音，SAY 加動詞替代拼法 ickstract（Zira、David 音素確認） |
+| 84 | weekly（改寫，排除每月）、wherever（和第 38 輪 everywhere 太像，改寫）、adventure（修正不自然的英文）、reflection（選項 kitten 換掉） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
