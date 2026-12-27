@@ -41,6 +41,7 @@
 | 33 | mail（選項 hand 換成 mistake） | discount 按鈕唸名詞音，名詞排第一 |
 | 34 | guard（camera 也有點通，改寫題目） |  |
 | 35 | 無 |  |
+| 36 | 無 | reject 按鈕原本唸名詞，SAY 加 rijject；protest 按鈕唸名詞，名詞排第一 |
 
 ## 第 5～15 輪的修正
 
