@@ -36,6 +36,7 @@
 | 28 | 無 | export、abuse 按鈕唸名詞；graduate 原本唸名詞的音，加替代拼法 gradueight |
 | 29 | 無 |  |
 | 30 | narrow（busy 有弱疑慮，改 quiet） | permit 名詞、動詞重音不同，按鈕唸名詞，所以名詞排第一 |
+| 31 | import（made from imports 不自然，改寫題目） | import 按鈕唸名詞，所以名詞排第一；row 只教「排、划船」的音，說明另一個音 |
 
 ## 第 5～15 輪的修正
 
