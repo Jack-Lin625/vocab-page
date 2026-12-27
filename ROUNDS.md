@@ -106,6 +106,7 @@
 | 78 | wooden（英文用詞，改寫兩次）、curious（natural 也有點通，改寫）、democratic、bin（英文用詞，改寫） |  |
 | 80 | mere（weak 也有點通，改寫）、regulate（measures 也有點通，改寫）、flag（英文用詞，改寫） |  |
 | 83 | servant、biological（a/an 不合，換選項）、complexity（smallness 也有點通，改寫）、bias（英文用詞，改寫）、biological（和例句太像，改寫） |  |
+| 84 | fence（bench 也有點通，改寫）、nerve（camera 也有點通，改寫）、attraction、castle（和例句太像，改寫）、weekly（a/an 不合，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
