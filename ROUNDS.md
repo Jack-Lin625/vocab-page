@@ -54,6 +54,7 @@
 | 26 | commitment（divorce 也有點通，改寫）、victim（weapon 也有點通，改寫）、relevant（secret 也有點通，改寫）、explore（hides 也有點通，改寫）、necessarily（secretly 也說得通，改寫）、hole（nest 也有點通，改寫）、frame（換選項） |  |
 | 27 | threaten（surround 也有點通，改寫）、amaze（reminds 也有點通，改寫） |  |
 | 28 | strongly（faintly 也有點通，改寫）、master（trainer 也有點通，改寫） |  |
+| 29 | rent（一位測試者答錯，改寫）、guarantee（prevent 也有點通，改寫）、judgment（英文用詞，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
