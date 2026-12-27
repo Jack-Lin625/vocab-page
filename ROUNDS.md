@@ -42,6 +42,7 @@
 | 34 | guard（camera 也有點通，改寫題目） |  |
 | 35 | 無 |  |
 | 36 | 無 | reject 按鈕原本唸名詞，SAY 加 rijject；protest 按鈕唸名詞，名詞排第一 |
+| 37 | column（選項 diary 換成 headline） | implement 按鈕原本唸名詞，SAY 加 implimment |
 
 ## 第 5～15 輪的修正
 
