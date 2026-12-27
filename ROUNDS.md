@@ -54,6 +54,7 @@
 | 46 | breathe（選項 swim 換成 climb）、partly（選項 hardly 換成 rarely，題目補上紅燈） | excuse 按鈕唸名詞 /s/，名詞排第一 |
 | 47 | 無 | update 按鈕唸名詞音，名詞排第一 |
 | 48 | 無 |  |
+| 49 | premise（選項 weekends 換成 envelopes） |  |
 
 ## 第 5～15 輪的修正
 
