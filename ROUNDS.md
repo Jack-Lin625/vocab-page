@@ -40,6 +40,7 @@
 | 32 | 無 | stretch 題的 rest 被認為弱（站起來不是休息），保留 |
 | 33 | mail（選項 hand 換成 mistake） | discount 按鈕唸名詞音，名詞排第一 |
 | 34 | guard（camera 也有點通，改寫題目） |  |
+| 35 | 無 |  |
 
 ## 第 5～15 輪的修正
 
