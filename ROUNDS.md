@@ -46,6 +46,7 @@
 | 38 | hat（選項 scarf 換成 watch）、remark（選項 gesture 換成 decision） | construct 按鈕原本唸名詞，SAY 加 constrruct |
 | 39 | 無 |  |
 | 40 | prior（選項 further 換成 annual）、communicate（選項 argue 換成 collide） |  |
+| 41 | 無 |  |
 
 ## 第 5～15 輪的修正
 
