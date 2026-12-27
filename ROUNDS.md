@@ -2,7 +2,7 @@
 
 分支 `rounds-51-91`，從 main（531018f）開出。目標：第 51～91 輪，NGSL 第 2001～2809 名，共 809 字；第 91 輪只有 9 字。沒有推送，沒有動 main。
 
-狀態：進行中。下一輪：第 60 輪
+狀態：進行中。下一輪：第 61 輪
 
 ### 每輪的做法（第 51～91 輪）
 
@@ -25,6 +25,7 @@
 | 57 | external（選項 medical 換成 educational） |  |
 | 58 | naturally、initially、territory、stream、apparent（各有選項也說得通，換選項或改寫） |  |
 | 59 | withdraw（選項 borrow 換成 print）、wound（stain、tattoo 也有點通，換掉） | wound 按鈕唸名詞 /wuːnd/，core 說明 wind 的過去式唸 /waʊnd/ |
+| 60 | gradually（選項 hardly 換成 accidentally）、brilliant（選項 retired 換成 lazy） |  |
 
 ### 沒把握的題目（第 51～91 輪）
 
