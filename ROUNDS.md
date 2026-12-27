@@ -112,6 +112,7 @@
 | 82 | interior（entrance 也通，改寫）、motivation（英文用詞、excuse 也有點通，改寫兩次）、potato、championship（英文用詞，改寫）、pro、pray（和例句太像，改寫） |  |
 | 85 | confusion（anger 也有點通，改寫）、happiness（英文用詞，改寫） |  |
 | 86 | transportation（communication 也有點通，改寫）、chase（drove 也有點通，改寫） |  |
+| 87 | snap（begged 也有點通，改寫）、comprise（lacks 也有點通，改寫）、precise、stranger（英文用詞，改寫）、leather、shore（英文用詞、和例句太像，改寫兩次）、abstract（a/an 不合，換選項）、monthly（和原題太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
