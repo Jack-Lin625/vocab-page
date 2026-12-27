@@ -163,6 +163,32 @@
 - ebdd18f：ROUNDS.md：更正待重測的題目（lip 已用新句子測過）
 - 7f2ce61：第 59 輪 wound：改寫題目並重新盲測
 
+### 合併後的修正（分支 `fix-51-91`）
+
+從 main（69afe04）開出，沒有推送，沒有動 main。
+
+- 照指定內容改題目：continuous（light 換成 occasional）、hurry（改寫整題）、damn（詞性改成名詞、形容詞、感嘆詞，選項改標名詞）、fiction（true 換成 fact）、rid（hold 換成 afraid）、disorder（habit 換成 diary）、button（key 換成 window）。
+- 刪掉罕用的中文：stomach、shore、cake、steel、skirt、nose 的動詞；grand、drag 的名詞；pig「貪吃的人」；rat「卑鄙小人」。用到這些意思的例句和搭配詞也換掉。pitch 的名詞順序改成「推銷說詞；音高；（英式）球場」。
+- 檢查第 1～91 輪所有錯誤選項的詞性：用 `dict/` 比對、逐題看過，再請一位獨立的 `claude -p` 審查者檢查。除了上面指定的題目，另外修正 12 題：
+
+| 題 | 單字 | 問題 | 修正 |
+|---|---|---|---|
+| 10-18 | nuclear | wind、coal 只有名詞、動詞，標成形容詞 | hydroelectric、coal-fired |
+| 26-4 | relevant | childhood 是名詞，標成形容詞 | academic |
+| 38-9 | east | facing 後面是副詞，選項標名詞 | 句尾改成 looking to the [east] |
+| 54-17 | sensitive | attracted 是動詞的過去分詞，標成形容詞 | accustomed |
+| 55-5 | secondary | nursery 是名詞；driving school 的 driving 是動名詞 | elementary、medical |
+| 69-5 | ethnic | age 是名詞，標成形容詞 | political |
+| 78-4 | wooden | stone、brick、metal 主要是名詞，標成形容詞 | concrete、fireproof、damp |
+| 81-10 | regardless | because 是連接詞；short of 的 short 不是副詞用法 | instead、out |
+| 81-13 | racial | age 是名詞，標成形容詞 | political |
+| 84-2 | wherever | whoever 是代名詞，標成連接詞 | until |
+| 88-20 | organic | stolen 是動詞的過去分詞，標成形容詞 | plastic |
+| 90-16 | solar | glass、paper 主要是名詞，標成形容詞 | decorative、plastic |
+
+- 盲測：改過題目或選項的 19 題，兩個獨立的 `claude -p` 測試者（不同模型、空資料夾、沒有工具）都全部答對，第二答案最多是弱疑慮，英文都自然，不用重測。
+- `check_round.py`：91 個檔案都通過。`test_app.mjs`：全部通過，包含 60 天和 365 天模擬。
+
 ---
 
 # 第 16～50 輪進度
