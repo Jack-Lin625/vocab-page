@@ -71,6 +71,7 @@
 | 43 | elsewhere（here 也有點通，改寫）、effectively（quietly 也有點通，改寫）、sharp（gradual 也有點通，改寫） |  |
 | 44 | mechanism（a/an 不合，換選項）、negotiation、collapse（英文用詞，改寫）、defend、interaction、king（和例句或原題太像，改寫） |  |
 | 45 | presidential（private 也有點通，改寫）、personally（yet、seriously、secretly 也有點通，改寫四次）、valuable（painful 也有點通，改寫） |  |
+| 46 | reporter（singer 也有點通，改寫）、encounter（fed 也有點通，改寫）、tennis、chip（和原題或例句太像，改寫）、cope（換掉一個選項） |  |
 
 ### 沒把握的題目（quiz2）
 
