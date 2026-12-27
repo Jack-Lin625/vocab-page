@@ -100,6 +100,7 @@
 | 72 | mutual（a/an 不合、recent 也有點通，改寫兩次）、awareness、slave、architecture、journal、coal、successfully、depress、burst、rail（和例句太像，改寫） |  |
 | 73 | passion（hatred 也有點通，改寫）、fulfill（broken 也有點通，改寫）、march（drove 也有點通，改寫）、accomplish（lose 也有點通，改寫）、glance（stared、pointed 也有點通，改寫）、promotion、dust、roughly、evaluation（和例句太像，改寫） |  |
 | 74 | aggressive（和例句太像、用詞不正確，改寫兩次）、golf（英文用詞，改寫）、praise、silent、celebration、classical（和例句太像，改寫） |  |
+| 75 | friendship（rivalry 也通，改寫）、profession（medicine 也有點通，改寫）、deficit、literally、entertain、historic、remote（和例句太像，改寫） |  |
 
 ### 沒把握的題目（quiz2）
 
