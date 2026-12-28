@@ -2,6 +2,7 @@
 // 網站放在 /vocab-page/ 底下，和 GitHub Pages 相同；「離線」是真的把伺服器關掉，外部網站也連不到。只跑一部分：node tools/test_offline.mjs 更新
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {serve, browser, sleep, until} from "./browser.mjs";
 import {build} from "./build_sw.mjs";
 
@@ -161,6 +162,16 @@ const tests = {
     site.hook = f => f === "sw.js" ? 404 : null; await seed(deny, {}); const gone = await b.page(site.url); await until(async () => /還沒有下載完/.test(await status(gone)), "sw.js 不見"); await view(gone, "today"); assert.match(await gone.text("#v-today"), /今天背這 20 個字/);
     // 字型網站一直不回應：畫面照常，離線準備也要能完成
     site.hook = null; const slow = await b.page(); await slow.cmd("Fetch.enable", {patterns: [{urlPattern: "*fonts.googleapis*"}]}); await slow.cmd("Page.navigate", {url: site.url}); await until(async () => /今天背這 20 個字/.test(await slow.text("#v-today")), "字型不回應時的畫面", 4000); await ready(slow);
+  },
+  "升級：從沒有 Service Worker 的舊版（fce07da）升級，進度都在，之後可以離線使用": async (site, b) => {
+    const old = f => execFileSync("git", ["show", "fce07da:" + f], {cwd: new URL("../", import.meta.url), maxBuffer: 1e8}), had = new Set(String(execFileSync("git", ["ls-tree", "-r", "--name-only", "fce07da"], {cwd: new URL("../", import.meta.url)})).split("\n"));
+    site.over = new Map([["index.html", old("index.html")], ["rounds/001.json", old("rounds/001.json")], ["rounds/002.json", old("rounds/002.json")]]); site.hook = f => had.has(f) ? null : 404; // 舊版沒有 sw.js、manifest 和 vendor/
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); assert.equal(await p.text("#offline"), "", "舊版沒有離線功能"); assert.match(await p.text("#v-today"), /今日待複習 20 字/);
+    await p.click("[data-act=reviewStart]"); const s = await until(() => p.text("#v-today p.font-en"), "舊版的複習題目"), e = roundOf(1).find(e => plain(e.quiz2.s) === plain(s)); await p.click(`[data-act=dayPick][data-v="${e.quiz2.s.match(/\[(.+?)\]/)[1]}"]`); // 複習到一半
+    const before = await store(p); assert.equal(JSON.parse(before["vocab.review"])[e.w].s, 1);
+    site.over = new Map(); site.hook = null; await p.reload(); // 首頁和單字檔都還在瀏覽器的 10 分鐘快取裡
+    await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); await view(p, "today"); assert.match(await p.text("#v-today"), /今日待複習 19 字/);
+    await site.down(); await p.close(); const q = await b.page(site.url); assert.match(await q.text("#v-today"), /今日待複習 19 字/); assert.deepEqual(await store(q), before); await ready(q);
   },
   "停用：off 之後移除 Service Worker 和存好的檔案，學習資料和別的網站不受影響，on 之後恢復": async (site, b) => {
     const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p);
