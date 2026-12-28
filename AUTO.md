@@ -23,6 +23,7 @@
 | 3 | 完成 | inventory（furniture 也有點通，改寫兩次）、rental、warranty、attendant（英文不夠清楚）、bicycle（a/an 不合） |
 | 4 | 完成 | cellphone（情境不自然、flashlight 也有點通，改寫兩次） |
 | 5 | 完成 | keyboard（英文不夠自然）、passport（說法太絕對） |
+| 6 | 完成 | departure（arrival 也有點通）、unreal、banquet（英文不夠自然） |
 
 ## 紀錄
 
