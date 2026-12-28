@@ -39,13 +39,13 @@ export async function serve({base = "/vocab-page/", port = 0} = {}) {
 }
 
 const EXE = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"];
-/* outside：能不能連到外部網站（字型、線上字典） */
-export async function browser({outside = false} = {}) {
+/* outside：能不能連到外部網站（字型、線上字典）；dir：指定設定檔資料夾，關閉後保留，可以再開一次 */
+export async function browser({outside = false, dir: keep} = {}) {
   const exe = EXE.find(x => x && fs.existsSync(x)); if (!exe) throw Error("找不到 Chrome 或 Edge，請用環境變數 CHROME 指定路徑");
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vocab-test-"));
+  const dir = keep ?? fs.mkdtempSync(path.join(os.tmpdir(), "vocab-test-"));
   const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--mute-audio", "--hide-scrollbars", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", ...(outside ? [] : ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]), "about:blank"], {stdio: "ignore"});
-  process.once("exit", () => proc.kill()); // 測試中途失敗也不留下瀏覽器
-  const pf = path.join(dir, "DevToolsActivePort");
+  process.setMaxListeners(50); process.once("exit", () => proc.kill()); // 測試中途失敗也不留下瀏覽器
+  const pf = path.join(dir, "DevToolsActivePort"); fs.rmSync(pf, {force: true});
   const [port, wsPath] = await until(() => { const l = fs.existsSync(pf) && fs.readFileSync(pf, "utf8").split("\n"); return l?.[1] && l; }, "瀏覽器啟動");
   const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`); await once(ws, "open");
   let id = 0; const wait = new Map(), on = new Map();
@@ -75,5 +75,5 @@ export async function browser({outside = false} = {}) {
     if (url) await p.go(url);
     return p;
   }
-  return {page, send, close: async () => { const end = once(proc, "exit"); send("Browser.close").catch(() => {}); await end; for (let i = 0; i < 20; i++) try { fs.rmSync(dir, {recursive: true, force: true}); break; } catch { await sleep(200); } }};
+  return {page, send, close: async () => { const end = once(proc, "exit"); send("Browser.close").catch(() => {}); await end; if (!keep) for (let i = 0; i < 20; i++) try { fs.rmSync(dir, {recursive: true, force: true}); break; } catch { await sleep(200); } }};
 }

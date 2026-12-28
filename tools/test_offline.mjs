@@ -1,6 +1,8 @@
 // 用真的瀏覽器測試離線使用、更新和停用：node tools/test_offline.mjs。需要 Chrome 或 Edge，不用安裝套件。
 // 網站放在 /vocab-page/ 底下，和 GitHub Pages 相同；「離線」是真的把伺服器關掉，外部網站也連不到。只跑一部分：node tools/test_offline.mjs 更新
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {serve, browser, sleep, until} from "./browser.mjs";
@@ -162,6 +164,32 @@ const tests = {
     site.hook = f => f === "sw.js" ? 404 : null; await seed(deny, {}); const gone = await b.page(site.url); await until(async () => /還沒有下載完/.test(await status(gone)), "sw.js 不見"); await view(gone, "today"); assert.match(await gone.text("#v-today"), /今天背這 20 個字/);
     // 字型網站一直不回應：畫面照常，離線準備也要能完成
     site.hook = null; const slow = await b.page(); await slow.cmd("Fetch.enable", {patterns: [{urlPattern: "*fonts.googleapis*"}]}); await slow.cmd("Page.navigate", {url: site.url}); await until(async () => /今天背這 20 個字/.test(await slow.text("#v-today")), "字型不回應時的畫面", 4000); await ready(slow);
+  },
+  "更新：上一個新版還沒套用又發布新版，離線仍打得開": async (site, b) => {
+    const p = await b.page(site.url); await ready(p); release(site); await p.eval(`window.dispatchEvent(new Event("online"))`); await until(() => bar(p), "第一個新版");
+    const more = Array.from({length: 40}, (_, i) => `rounds/${String(i + 10).padStart(3, "0")}.json`).map(f => [f, Buffer.concat([raw(f), Buffer.from(" ")])]);
+    release(site, {title: "單字頁第三版", extra: [["sw.js", site.over.get("sw.js")], ...more]}); site.hook = f => f.startsWith("rounds/") ? 300 : null; site.log.length = 0; // 慢慢下載
+    await p.eval(`window.dispatchEvent(new Event("online"))`); await until(() => site.log.filter(f => f.startsWith("rounds/")).length > 18, "第三版下載到一半"); await p.click("[data-act=update]"); // 這時才套用第二版
+    await until(async () => (await p.text("h1")) === "單字頁第三版", "首頁換成第三版"); site.hook = null; await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !r.installing)"), "第三版下載完"); await ready(p);
+    await site.down(); await p.cmd("Network.clearBrowserCache"); await p.close(); await sleep(500); const q = await b.page(site.url); assert.match(await q.text("h1"), /新版|第三版/); await ready(q); assert.match(await q.text("#v-today") || (await view(q, "today"), await q.text("#v-today")), /今天背這 20 個字/);
+  },
+  "更新：網站一時又給舊首頁，不會退回舊版，也不會一直要求更新": async (site, b) => {
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p), n = await versionOf(p); release(site); await p.reload(); await until(async () => (await versionOf(p)) === n + 1, "換成新版");
+    const now = site.over; site.over = new Map([...now, ["index.html", raw("index.html")]]); await p.reload(); await sleep(1500); // 首頁是舊的，sw.js 是新的
+    assert.equal(await p.text("h1"), "單字頁新版"); assert.equal(await bar(p), false); assert.deepEqual(await store(p), before);
+    site.over = now; release(site, {title: "單字頁第三版", extra: [["sw.js", now.get("sw.js")]]}); await p.reload(); assert.equal(await p.text("h1"), "單字頁第三版", "之後照常更新");
+    // 沒有照 README 做、直接退回版本號比較小的檔案：關掉所有分頁再開，也要換得過去，不能卡住
+    await until(async () => (await versionOf(p)) === n + 2, "第三版"); site.over = new Map(); await p.reload(); await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !!r.waiting)"), "舊檔案下載完"); await p.close(); await sleep(500);
+    const q = await b.page(site.url); await until(async () => { if ((await q.text("h1")) === "單字頁") return true; await q.reload(); }, "換回舊檔案"); assert.deepEqual(await store(q), before);
+  },
+  "損壞：存好的檔案讀不出來時，有網路就能開啟，會自己補回來，資料不變": async site => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vocab-test-")); let b = await browser({dir});
+    try {
+      let p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p); await b.close();
+      const at = path.join(dir, "Default/Service Worker/CacheStorage"), hit = fs.readdirSync(at, {recursive: true}).filter(f => path.basename(f) === "index"); assert.ok(hit.length, "找不到要弄壞的檔案"); for (const f of hit) fs.writeFileSync(path.join(at, f), "x".repeat(50)); // 模擬斷電或磁碟錯誤
+      b = await browser({dir}); p = await b.page(site.url); assert.equal(await p.text("h1"), "單字頁"); assert.match(await p.text("#v-today"), /今日待複習 20 字/); await ready(p); assert.deepEqual(await store(p), before);
+      await site.down(); await p.cmd("Network.clearBrowserCache"); await p.reload(); assert.equal(await p.text("h1"), "單字頁"); await ready(p); assert.deepEqual(await store(p), before);
+    } finally { await b.close().catch(() => {}); fs.rmSync(dir, {recursive: true, force: true, maxRetries: 20, retryDelay: 200}); }
   },
   "升級：從沒有 Service Worker 的舊版（fce07da）升級，進度都在，之後可以離線使用": async (site, b) => {
     const old = f => execFileSync("git", ["show", "fce07da:" + f], {cwd: new URL("../", import.meta.url), maxBuffer: 1e8}), had = new Set(String(execFileSync("git", ["ls-tree", "-r", "--name-only", "fce07da"], {cwd: new URL("../", import.meta.url)})).split("\n"));

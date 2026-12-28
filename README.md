@@ -52,7 +52,7 @@ node tools/build_sw.mjs
 
 原理：`index.html` 和 `sw.js` 裡的 `const SITE` 記著版本號和每個檔案內容的指紋。首頁用指紋要檔案，指紋不符就不用，所以新舊版本不會混在一起。這一行不要手動改；合併分支時如果衝突，任選一邊再執行一次上面的指令。
 
-要退回舊版時，不要只退回檔案，退回後也要再執行一次 `node tools/build_sw.mjs`，而且版本號（`n`）要比線上的大。如果比較小，先把 `sw.js` 裡的 `n` 改成線上的數字再執行。
+要退回舊版時，不要只退回檔案，退回後也要再執行一次 `node tools/build_sw.mjs`，而且版本號（`n`）要比線上的大。如果比較小，使用者會繼續看到較新的那一版，要關掉所有分頁再開才會換過去；所以先把 `sw.js` 裡的 `n` 改成線上的數字再執行。
 
 ### 離線功能出問題時
 
@@ -69,6 +69,11 @@ node tools/build_sw.mjs on
 ```
 
 只有自己的瀏覽器有問題時：電腦版 Chrome 按 F12 → Application → Service workers → Unregister，再到 Cache storage 刪除 `vocab-page-files`，然後重新整理。不要按「Clear site data」，那會連學習紀錄一起清掉。手機要清除網站資料之前，先匯出備份。
+
+已知限制：
+
+- 網址沒有結尾斜線（`/vocab-page`）時，離線打不開，因為它不在 Service Worker 的範圍內。要用 `/vocab-page/`；加到桌面的版本不受影響。
+- 存好的檔案損壞時，會改從網路載入並自動補回；損壞後第一次開啟需要網路。
 
 ## 檔案結構
 
