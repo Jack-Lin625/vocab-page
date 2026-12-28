@@ -1,14 +1,41 @@
-狀態：進行中
+狀態：完成
 
 # 多益單字 201～400 名
 
 分支：`toeic-201-400`（從 main 的 b3e9477 開）。不推送、不動 main。
 
 - [x] 1. 單字表：`tsl_top200.csv` 改名 `tsl_top400.csv`，加上第 202～401 名
-- [ ] 2. `toeic/011.json`～`020.json`（完成一檔就 commit，看 git log 接著做）
-- [ ] 3. 盲測：每題兩個子代理
-- [ ] 4. 接到網站
-- [ ] 5. 測試與收尾
+- [x] 2. `toeic/011.json`～`020.json` 都寫完並 commit
+- [x] 3. 盲測：每題兩個子代理
+- [x] 4. 接到網站
+- [x] 5. 測試與收尾
+
+決定和測試結果寫在 FEATURES.md 最上面。檢查表沒有 commit。
+
+## 盲測
+
+每題由兩個沒看過答案的子代理作答（一個和我同模型，一個較小的模型），並列出其他說得通的選項。
+
+| 回合 | 題數 | 答錯 | 處理 |
+|---|--:|--:|---|
+| 1 | 400 | 0 | 有疑慮的 18 題全部修改 |
+| 2 | 18 | 0 | 3 題還有輕微疑慮，再改：accustom 第 1 題、congratulation 第 2 題、sightsee 第 2 題 |
+| 3 | 3 | 0 | 沒有疑慮 |
+
+改過的 18 題：
+
+- 第 1 題：trainer、completion、overdue、ferry、accustom
+- 第 2 題：accommodate、subscribe、authorize、congratulation、taker、sculpture、duration、defective、sightsee、casual、prediction、definite、pant
+
+## commit
+
+| 項目 | commit |
+|---|---|
+| 1. 單字表 | 354d5aa |
+| 2. 第 11～20 檔 | 29ef68d、3727791、cd501ea、ac284ba、ce28718、cd36e23、f62f32e、c4c3eb2、b8ee6a8、5ec19cb |
+| 3. 盲測修正 | d3382a7 |
+| 4、5. 網站與測試 | f04a801 |
+| 文件 | 最後一個 commit |
 
 ---
 
