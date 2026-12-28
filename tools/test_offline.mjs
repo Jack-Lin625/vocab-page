@@ -187,7 +187,7 @@ const tests = {
     try {
       let p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p); await b.close();
       const at = path.join(dir, "Default/Service Worker/CacheStorage"), hit = fs.readdirSync(at, {recursive: true}).filter(f => path.basename(f) === "index"); assert.ok(hit.length, "找不到要弄壞的檔案"); for (const f of hit) fs.writeFileSync(path.join(at, f), "x".repeat(50)); // 模擬斷電或磁碟錯誤
-      b = await browser({dir}); p = await b.page(site.url); assert.equal(await p.text("h1"), "單字頁"); assert.match(await p.text("#v-today"), /今日待複習 20 字/); await ready(p); assert.deepEqual(await store(p), before);
+      b = await browser({dir}); p = await b.page(site.url); assert.equal(await p.text("h1"), "單字頁"); assert.match(await p.text("#v-today"), /今日待複習 20 字/); await until(async () => { await p.eval(`window.dispatchEvent(new Event("online"))`); await sleep(500); return /可以離線使用/.test(await status(p)); }, "補回來"); assert.deepEqual(await store(p), before);
       await site.down(); await p.cmd("Network.clearBrowserCache"); await p.reload(); assert.equal(await p.text("h1"), "單字頁"); await ready(p); assert.deepEqual(await store(p), before);
     } finally { await b.close().catch(() => {}); fs.rmSync(dir, {recursive: true, force: true, maxRetries: 20, retryDelay: 200}); }
   },
