@@ -21,6 +21,7 @@
 | 1 | 完成 | client、mister（英文不夠自然） |
 | 2 | 完成 | résumé（代名詞不清楚） |
 | 3 | 完成 | inventory（furniture 也有點通，改寫兩次）、rental、warranty、attendant（英文不夠清楚）、bicycle（a/an 不合） |
+| 4 | 完成 | cellphone（情境不自然、flashlight 也有點通，改寫兩次） |
 
 ## 紀錄
 
