@@ -7,7 +7,7 @@ import {execFileSync} from "node:child_process";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, addDays, dueAll, dueToday, reviewed, roundNo, get D() { return D; }, get V() { return V; }";
+const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, addDays, dueAll, dueToday, reviewed, roundNo, get D() { return D; }, get V() { return V; }, get M() { return M; }";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -33,7 +33,7 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
   ctx.window = ctx; vm.createContext(ctx);
   for (const s of opt.scripts ?? scriptsNow) s.runInContext(ctx);
   const app = ctx.app;
-  return {app, store, clock, els, said, on, today: () => els["#v-today"].innerHTML,
+  return {app, ctx, store, clock, els, said, on, today: () => els["#v-today"].innerHTML,
     setDay: d => { clock.now = +new Date(d + "T10:00:00"); }, get: k => JSON.parse(store["vocab." + k] ?? "null")};
 }
 const settle = () => new Promise(r => setImmediate(r)); // 等載入單字檔（假的 fetch 不用真的等網路）
@@ -90,7 +90,7 @@ const tests = {
   },
   "備份：寫到一半空間不足要復原": async () => {
     const text = JSON.stringify(open(sample()).app.backupData());
-    for (const key of ["vocab.book", "vocab.daily", "vocab.review", "vocab.voice", "vocab.score"]) {
+    for (const key of ["vocab.book", "vocab.daily", "vocab.review", "vocab.voice", "vocab.score", "vocab.miss"]) {
       const opt = {}, b = open({"vocab.book": '{"comply":{"status":"known","at":8}}', "vocab.score": '{"right":1,"total":1}', "vocab.daily": JSON.stringify({done: [], words: {}, cur: null})}, "2026-01-10", opt), before = {...b.store};
       await b.app.readBackup(file(text)); let hit = false; opt.full = k => k === key && !hit && (hit = true);
       b.app.ACT.backupApply(); assert.equal(hit, true); assert.equal(b.app.B.bad, true); assert.deepEqual(b.store, before, key);
@@ -273,6 +273,47 @@ const tests = {
     p.setDay("2026-01-11"); await review(p); p.app.ACT.dayStart(); const w = roundWords(2)[0].w; p.app.ACT.dayKnown(w);
     const j = p.app.backupData(), q = open({}); await q.app.readBackup(file(JSON.stringify(j))); q.app.ACT.backupApply(); assert.deepEqual(q.get("daily").cur.known, [w]);
     j.data.daily.cur.known = "x"; await q.app.readBackup(file(JSON.stringify(j))); assert.equal(q.app.B.bad, true);
+  },
+  "常錯字：每日一輪答錯會累計，同一輪重考又錯只算一次": async () => {
+    const p = open({}); await settle(); p.app.ACT.dayStart(); while (p.app.D.cur.phase === "cards") p.app.ACT.dayStep(1);
+    const bad = p.app.T.q.e.w; let n = 0; // 同一個字錯 3 次，其他都對
+    while (p.app.D.cur) { const q = p.app.T.q; p.app.ACT.dayPick(q.e.w === bad && n++ < 3 ? q.opts.find(o => o !== q.a) : q.a); p.app.ACT.dayNext(); }
+    assert.equal(n, 4); assert.deepEqual(p.get("miss"), {[bad]: {n: 1, on: "2026-01-10", ok: []}}, "重考答對也不算");
+    p.setDay("2026-01-11"); await review(p, w => w !== bad); assert.deepEqual(p.get("miss")[bad], {n: 2, on: "2026-01-11", ok: []}); assert.equal(Object.keys(p.get("miss")).length, 1);
+    p.setDay("2026-01-12"); await home(p); await review(p); assert.deepEqual(p.get("miss")[bad].ok, ["2026-01-12"]);
+  },
+  "常錯字：在不同的 3 天答對才移出，中間答錯重新計算": async () => {
+    const p = open({}), e = {...roundWords(1)[0], src: "ai"}, w = e.w, {markMiss, DAILY} = p.app; await settle(); assert.ok(DAILY.has(w));
+    const go = (day, ok) => { p.setDay(day); markMiss(e, ok); return p.get("miss")?.[w]; };
+    markMiss(e, true); assert.equal(p.get("miss"), null, "沒錯過的字答對不會加入");
+    go("2026-01-01", false); go("2026-01-01", true); assert.equal(go("2026-01-01", true).ok.length, 1, "同一天只算一次"); assert.equal(go("2026-01-02", true).ok.length, 2);
+    assert.deepEqual(go("2026-01-03", false), {n: 2, on: "2026-01-03", ok: []}); go("2026-01-04", true); go("2026-01-05", true); assert.ok(go("2026-01-05", true)); assert.equal(go("2026-01-09", true), undefined);
+    assert.deepEqual(go("2026-01-10", false), {n: 1, on: "2026-01-10", ok: []}, "移出後再錯，從 1 次算起");
+    p.app.markMiss({w: "constructor", src: "local"}, false); assert.equal(p.get("miss").constructor.n, 1);
+  },
+  "常錯字：清單依次數排序，可以看單字卡、發音、開始練習": async () => {
+    const [a, b] = roundWords(1), miss = {[a.w]: {n: 1, on: "2026-01-05", ok: ["2026-01-06"]}, [b.w]: {n: 4, on: "2026-01-02", ok: []}, conduct: {n: 2, on: "2026-01-03", ok: []}};
+    const r = [...Array(HAVE)].findIndex((_, i) => roundWords(i + 1).some(e => e.w === "conduct")) + 1, st = {...old([1, r], () => "2026-01-01"), "vocab.miss": JSON.stringify(miss)};
+    const p = open(st, "2026-01-10", {hash: "#wordbook"}), book = () => p.els["#v-wordbook"].innerHTML; assert.match(book(), /常錯字 3/); p.app.ACT.bookTab("miss"); await settle(); await settle();
+    const at = [b.w, "conduct", a.w].map(w => book().indexOf(`朗讀 ${w}"`)); assert.ok(at.every(x => x > 0) && at[0] < at[1] && at[1] < at[2]); assert.match(book(), /錯 4 次/); assert.ok(book().includes(b.zh)); assert.match(book(), /已在 1 天答對，再 2 天就移出/);
+    assert.match(book(), /data-say="conducked"/, "發音用 SAY"); p.app.ACT.missCard(b.w); assert.ok(book().includes(b.col[0][0]) && book().includes("例句")); p.app.ACT.missCard(""); assert.match(book(), /開始練習/);
+    const before = [st["vocab.daily"], st["vocab.review"]]; p.app.ACT.missGo("cloze"); assert.equal(p.ctx.location.hash, "quiz"); p.ctx.location.hash = "#quiz"; p.on.hashchange[0](); await settle();
+    const q = p.app.S.quiz; assert.ok(Object.hasOwn(miss, q.w)); p.app.ACT.pick(q.opts.find(o => o !== q.w)); assert.equal(p.get("miss")[q.w].n, miss[q.w].n + 1); assert.deepEqual([st["vocab.daily"], st["vocab.review"]], before);
+    const none = open({}, "2026-01-10", {hash: "#wordbook"}); none.app.ACT.bookTab("miss"); assert.match(none.els["#v-wordbook"].innerHTML, /目前沒有常錯字/); assert.deepEqual(none.store, {});
+  },
+  "常錯字：載入失敗可以重試，查不到的字不會卡住": async () => {
+    let off = true; const st = {...old([1], () => "2026-01-01"), "vocab.miss": JSON.stringify({[roundWords(1)[0].w]: {n: 1, on: "2026-01-02", ok: []}, qqzzq: {n: 1, on: "2026-01-02", ok: []}})};
+    const p = open(st, "2026-01-10", {hash: "#wordbook", offline: () => off}), book = () => p.els["#v-wordbook"].innerHTML; p.app.ACT.bookTab("miss"); await settle(); await settle(); assert.match(book(), /沒有載入成功/);
+    off = false; p.app.ACT.missReload(); await settle(); await settle(); assert.doesNotMatch(book(), /沒有載入成功|載入中/); assert.match(book(), /找不到這個字的資料/); assert.ok(book().includes(roundWords(1)[0].zh));
+  },
+  "常錯字：備份包含清單，舊備份仍可匯入，合併取較新的": async () => {
+    const x = (n, on, ok = []) => ({n, on, ok}), a = open({...sample(), "vocab.miss": JSON.stringify({warm: x(3, "2026-01-05"), shoot: x(1, "2026-01-02", ["2026-01-09"])})}), j = JSON.parse(JSON.stringify(a.app.backupData()));
+    const b = open({}); await b.app.readBackup(file(JSON.stringify(j))); assert.equal(b.app.B.bad, false, b.app.B.msg); b.app.ACT.backupApply(); assert.deepEqual(b.get("miss"), a.get("miss")); assert.equal(b.app.missWords()[0], "warm");
+    await b.app.readBackup(file(JSON.stringify(b.app.backupData()))); b.app.ACT.backupApply(); assert.deepEqual(b.get("miss"), a.get("miss"), "重複匯入不變");
+    const mine = {warm: x(4, "2026-01-08"), shoot: x(2, "2026-01-08"), scene: x(1, "2026-01-08")}, c = open({"vocab.miss": JSON.stringify(mine)}); await c.app.readBackup(file(JSON.stringify(j))); c.app.ACT.backupApply();
+    assert.deepEqual(c.get("miss"), {...mine, shoot: j.data.miss.shoot});
+    const older = structuredClone(j); delete older.data.miss; const d = open({"vocab.miss": JSON.stringify(mine)}); await d.app.readBackup(file(JSON.stringify(older))); assert.equal(d.app.B.bad, false, d.app.B.msg); d.app.ACT.backupApply(); assert.deepEqual(d.get("miss"), mine, "舊備份不會清掉清單"); assert.equal(d.app.D.done.length, 2);
+    for (const f of [m => { m.warm.n = 0; }, m => { m.warm.on = "x"; }, m => { m.warm.ok = null; }, m => { m.warm.ok = ["2026-01-01", "2026-01-01"]; }, m => { m.warm.entry = {}; }]) { const k = structuredClone(j); f(k.data.miss); await d.app.readBackup(file(JSON.stringify(k))); assert.equal(d.app.B.bad, true); }
   },
   "模擬 60 天：每輪標記 0、8、15 個字，全部答對": async () => { await knownSim(0, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 1）": async () => { await knownSim(.2, 1); },

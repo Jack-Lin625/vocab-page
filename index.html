@@ -309,7 +309,7 @@ const S = {
   voice: load("voice", {accent: "us", rate: "normal"}),
   score: load("score", {right: 0, total: 0}),
   word: load("last", "allocate"),
-  filter: "all", card: 0, flipped: false, order: null,
+  tab: "book", missCard: "", filter: "all", card: 0, flipped: false, order: null,
   quizSrc: "lib", quiz: null, pair: ["affect", "effect"]
 };
 const entryOf = w => BUILTIN.get(w) || S.book[w]?.entry || S.cache[w];
@@ -563,7 +563,7 @@ function renderLookup() {
 /* ============ 6. 單字本與翻卡 ============ */
 function toggle(w) {
   if (S.book[w]) delete S.book[w];
-  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: DAILY.get(w) || entryOf(w)})};
+  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: DAILY.get(w) || entryOf(w) || infoOf(w)})};
   S.order = null; save("book", S.book); count();
 }
 const count = () => { const n = Object.keys(S.book).length; $("#bookCount").textContent = n || ""; };
@@ -573,15 +573,35 @@ function deck() {
   if (S.order) { const i = w => { const n = S.order.indexOf(w); return n < 0 ? 999 : n; }; return all.sort((a, b) => i(a) - i(b)); }
   return all.sort((a, b) => S.book[b].at - S.book[a].at);
 }
+const missLeft = m => m.ok.length ? `已在 ${m.ok.length} 天答對，再 ${MISS_DAYS - m.ok.length} 天就移出` : `在不同的 ${MISS_DAYS} 天答對就移出`;
+function renderMissList() {
+  const words = missWords(), wait = !missBad && words.some(pending), box = $("#v-wordbook"), top = bookTabs();
+  if (wait) loadMiss();
+  if (!words.length) { box.innerHTML = top + `<div class="max-w-xl py-6"><h2 class="text-4xl font-bold leading-tight">目前沒有常錯字</h2><p class="mt-3">每日一輪、複習和練習答錯的字會自動出現在這裡。在不同的 ${MISS_DAYS} 天答對，就會自動移出。</p></div>`; return; }
+  const c = Object.hasOwn(M, S.missCard) && infoOf(S.missCard);
+  if (c) {
+    box.innerHTML = top + `<div class="max-w-3xl mx-auto"><button class="btn" data-act="missCard" data-v="" id="missBack">回到常錯字清單</button>
+      <p class="mt-4 text-soft">錯 ${M[c.w].n} 次，${missLeft(M[c.w])}</p>${wordCard(c)}</div>`; return;
+  }
+  box.innerHTML = top + `<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-3xl font-bold">常錯字 <span class="tabular-nums">${words.length}</span> 個</h2>${voiceBar()}</div>
+  <p class="mt-2">錯最多次的在最前面。在不同的 ${MISS_DAYS} 天答對就會自動移出，中間答錯就重新計算。</p>
+  <div class="flex flex-wrap items-center gap-2 mt-4">${MISS_GO.map(([v, t], i) => `<button class="${i ? "btn" : "btn-main"}" data-act="missGo" data-v="${v}">${t}</button>`).join("")}</div>
+  ${missBad ? `<p class="mt-5 px-4 py-3 rounded-lg bg-badbg text-bad">有些單字沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="missReload">再試一次</button></p>` : ""}
+  <ul class="mt-6 divide-y divide-line border-y border-line">${words.map(w => { const e = infoOf(w); return `<li class="flex items-center gap-2 py-2"><button class="flex-1 text-left cursor-pointer min-h-11 hover:text-brand disabled:cursor-default" data-act="missCard" data-v="${esc(w)}" ${e ? "" : "disabled"} aria-label="看 ${esc(w)} 的單字卡"><b class="font-en text-lg mr-3">${esc(w)}</b><span class="text-soft">${e ? esc(e.zh) : wait ? "載入中" : "找不到這個字的資料"}</span><br><span class="text-soft text-sm">${missLeft(M[w])}</span></button>
+    <span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad tabular-nums">錯 ${M[w].n} 次</span>${sayBtn(e ? spoken(e) : w, "朗讀 " + esc(w))}</li>`; }).join("")}</ul>`;
+}
+const MISS_GO = [["cloze", "開始練習"]];
+const bookTabs = () => `<div class="mb-6">${seg("bookTab", S.tab, [["book", "我的收藏"], ["miss", `常錯字 ${Object.keys(M).length}`]], "單字本內容")}</div>`;
 function renderBook() {
+  if (S.tab === "miss") return renderMissList();
   const words = Object.keys(S.book), n = k => words.filter(w => k === "all" || S.book[w].status === k).length;
   if (!words.length) {
-    $("#v-wordbook").innerHTML = `<div class="max-w-xl py-6"><h2 class="text-4xl font-bold leading-tight">單字本還是空的</h2><p class="mt-3 mb-6">查單字時按「加入單字本」，單字就會出現在這裡，可以翻卡複習。也可以先放幾個內建單字試試看。</p>
+    $("#v-wordbook").innerHTML = bookTabs() + `<div class="max-w-xl py-6"><h2 class="text-4xl font-bold leading-tight">單字本還是空的</h2><p class="mt-3 mb-6">查單字時按「加入單字本」，單字就會出現在這裡，可以翻卡複習。也可以先放幾個內建單字試試看。</p>
       <div class="flex flex-wrap gap-2"><button class="btn-main" data-act="seed">加入 6 個內建單字</button><a class="btn" href="#lookup">去查單字</a></div></div>`; return;
   }
   const d = deck(); S.card = Math.max(0, Math.min(S.card, d.length - 1));
   const w = d[S.card], e = w && entryOf(w), st = w && S.book[w].status;
-  $("#v-wordbook").innerHTML = `
+  $("#v-wordbook").innerHTML = bookTabs() + `
   <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div class="max-w-full overflow-x-auto">${seg("filter", S.filter, [["all", "全部 " + n("all")], ["review", "待複習 " + n("review")], ["known", "已熟記 " + n("known")], ["new", "未標記 " + n("new")]], "篩選單字")}</div>${voiceBar()}</div>
   ${!e ? `<p class="py-16 text-center text-soft">這個分類目前沒有單字。</p>` : `
   <div class="scene max-w-3xl mx-auto"><div class="flip min-h-88 cursor-pointer ${S.flipped ? "on" : ""}" id="card" data-act="flip">
@@ -609,7 +629,7 @@ function renderBook() {
 const usable = e => e.ex.filter(x => x[1] && (x[0].match(/\[(.+?)\]/) || [])[1]?.toLowerCase() === e.w); // 只考原形，避免詞形洩漏答案
 let lastQ = [];
 function newQuiz() {
-  const lib = library(), pool = (S.quizSrc === "book" ? Object.keys(S.book).map(entryOf).filter(Boolean) : lib).filter(e => usable(e).length);
+  const lib = library(), pool = (S.quizSrc === "book" ? Object.keys(S.book).map(entryOf).filter(Boolean) : S.quizSrc === "miss" ? Object.keys(M).map(infoOf).filter(Boolean) : lib).filter(e => usable(e).length);
   S.quiz = null; if (!pool.length) return;
   const recent = lastQ.slice(-Math.min(8, pool.length - 1) || Infinity), fresh = pool.filter(e => !recent.includes(e.w));
   const e = shuffle(fresh.length ? fresh : pool)[0], x = shuffle(usable(e))[0], p = x[2] || e.pos[0];
@@ -619,15 +639,19 @@ function newQuiz() {
   const cand = shuffle(lib.filter(o => !bad.has(o.w) && !o.syn.includes(e.w)));
   const rank = o => o.pos[0] === p ? 0 : o.pos.includes(p) ? 1 : 2;
   const opts = cand.sort((a, b) => rank(a) - rank(b)).slice(0, 3).map(o => o.w);
-  S.quiz = {w: e.w, x, opts: shuffle([e.w, ...opts]), pick: null};
+  S.quiz = {w: e.w, e, x, opts: shuffle([e.w, ...opts]), pick: null};
 }
+let missBad = false; // 常錯字的詞條沒有載入成功
+function loadMiss() { ensure(Object.keys(M)).then(ok => { missBad = !ok; if (view() === "quiz" || view() === "wordbook") render(); }); }
 function renderQuiz() {
-  if (!S.quiz) newQuiz();
+  const wait = !S.quiz && S.quizSrc === "miss" && !missBad && Object.keys(M).some(pending);
+  if (wait) loadMiss(); else if (!S.quiz) newQuiz();
   const q = S.quiz, {right, total} = S.score, pct = total ? Math.round(right / total * 100) : 0;
-  const top = `<div class="flex flex-wrap items-center justify-between gap-3 mb-8">${seg("src", S.quizSrc, [["lib", "全部字庫"], ["book", "我的單字本"]], "題目來源")}
+  const top = `<div class="flex flex-wrap items-center justify-between gap-3 mb-8">${seg("src", S.quizSrc, [["lib", "全部字庫"], ["book", "我的單字本"], ["miss", "常錯字"]], "題目來源")}
     <div class="flex items-center gap-4"><p>答對率 <b class="text-3xl tabular-nums">${total ? pct + "%" : "尚未作答"}</b>${total ? ` <span class="text-soft">答對 ${right} 題，共 ${total} 題</span>` : ""}</p>${total ? `<button class="underline text-brand cursor-pointer min-h-11 shrink-0" data-act="resetScore">重新計算</button>` : ""}</div></div>`;
-  if (!q) { $("#v-quiz").innerHTML = top + `<p class="mb-4">單字本裡還沒有可以出題的單字。先收藏幾個有例句的單字，或改用全部字庫。</p><button class="btn-main" data-act="src" data-v="lib">用全部字庫出題</button>`; return; }
-  const done = q.pick !== null, ok = q.pick === q.w, e = entryOf(q.w);
+  if (wait) { $("#v-quiz").innerHTML = top + none("正在載入常錯字。"); return; }
+  if (!q) { $("#v-quiz").innerHTML = top + `<p class="mb-4">${S.quizSrc === "book" ? "單字本裡還沒有可以出題的單字。先收藏幾個有例句的單字，或改用全部字庫。" : missBad ? "常錯字沒有載入成功，請確認網路後再試一次，或先用全部字庫。" : Object.keys(M).length ? "常錯字裡沒有例句可以出克漏字的單字。" : "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。"}</p><button class="btn-main" data-act="src" data-v="lib">用全部字庫出題</button>`; return; }
+  const done = q.pick !== null, ok = q.pick === q.w;
   const sent = esc(q.x[0]).replace(/\b(a|an) \[/i, m => (m[0] === "A" ? "A(n)" : "a(n)") + " [").replace(/\[.+?\]/, done ? `<mark class="font-bold">${esc(q.w)}</mark>` : `<span class="inline-block w-32 border-b-4 border-brand" aria-label="空格"></span>`);
   $("#v-quiz").innerHTML = top + `<div class="max-w-3xl mx-auto">
     <p class="font-en text-2xl sm:text-3xl leading-relaxed sm:leading-relaxed">${sent}</p>
@@ -636,13 +660,13 @@ function renderQuiz() {
     ${done ? `<div class="mt-7" role="status"><p class="text-2xl font-bold ${ok ? "text-ok" : "text-bad"}">${ok ? "答對了" : "答錯了"}</p>
       <div class="flex items-start gap-2 mt-2"><p class="flex-1 text-lg">${esc(q.x[1]) || "這句沒有中文翻譯。"}</p>${sayBtn(q.x[0], "朗讀完整句子")}</div>
       <p class="mt-3 mb-1 font-bold">選項解析</p>
-      <ul class="space-y-1">${[q.w, ...q.opts.filter(o => o !== q.w)].map(o => { const y = entryOf(o); return `<li><b class="font-en">${esc(o)}</b> ${y.pos.map(pos).join(" ")} ${esc(y.zh)}${o === q.w && y.core ? `<br><span class="text-soft">${esc(y.core)}</span>` : ""}</li>`; }).join("")}</ul>
+      <ul class="space-y-1">${[q.w, ...q.opts.filter(o => o !== q.w)].map(o => { const y = o === q.w ? q.e : entryOf(o); return `<li><b class="font-en">${esc(o)}</b> ${y.pos.map(pos).join(" ")} ${esc(y.zh)}${o === q.w && y.core ? `<br><span class="text-soft">${esc(y.core)}</span>` : ""}</li>`; }).join("")}</ul>
       <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="next" id="nextQ">下一題</button><button class="btn" data-word="${esc(q.w)}">看完整詞條</button>${S.book[q.w] ? "" : `<button class="btn" data-act="toggle" data-v="${esc(q.w)}">${I.save(false)}加入單字本</button>`}</div></div>` : ""}</div>`;
 }
 function pick(o) {
   if (!S.quiz || S.quiz.pick !== null) return;
   S.quiz.pick = o; S.score.total++; if (o === S.quiz.w) S.score.right++;
-  save("score", S.score); renderQuiz(); $("#nextQ")?.focus({preventScroll: true});
+  save("score", S.score); markMiss(S.quiz.e, o === S.quiz.w); renderQuiz(); $("#nextQ")?.focus({preventScroll: true});
   $("#nextQ")?.scrollIntoView({block: "nearest"});
 }
 
@@ -691,6 +715,39 @@ const answerOf = z => z.s.match(/\[(.+?)\]/)[1]; // 空格可以是變化形，�
 const GAP = [1, 3, 7, 14], DAY_MAX = 30;
 let V = load("review", {});
 const addDays = (d, n) => { const [y, m, x] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, x + n)).toISOString().slice(0, 10); };
+/* ---- 常錯字 ----
+ 存在 vocab.miss：{單字:{n:錯幾次, on:上次答錯日, ok:[答錯之後答對的日期], entry?}}。
+ 在 MISS_DAYS 個不同的日子答對就移出；中間答錯，日期重新計算。
+ entry 只在字典和單字檔都找不回來時才存（線上查到或 Claude 產生的詞條） */
+const MISS_DAYS = 3;
+let M = load("miss", {});
+function markMiss(e, ok) {
+  const w = e.w, t = today(), m = Object.hasOwn(M, w) ? M[w] : null;
+  if (ok) {
+    if (!m || m.ok.includes(t)) return;
+    if (m.ok.length + 1 >= MISS_DAYS) delete M[w]; else m.ok.push(t);
+  } else {
+    M[w] = {n: (m?.n ?? 0) + 1, on: t, ok: []};
+    if (["ai", "dict"].includes(e.src) && !Object.hasOwn(D.words, w) && !DAILY.has(w)) M[w].entry = e;
+  }
+  save("miss", M);
+}
+const missWords = () => Object.keys(M).sort((a, b) => M[b].n - M[a].n || (M[a].on < M[b].on ? 1 : M[a].on > M[b].on ? -1 : a < b ? -1 : 1));
+/* 背過的字用單字檔的詞條（詞性和發音以它為準），其他用單字本或字典 */
+const LOCAL = new Map(); // 從離線字典找來的詞條，不寫進查詢紀錄
+const roundOf = w => Object.hasOwn(D.words, w) ? D.words[w].r : 0;
+const infoOf = w => ROUNDS[roundOf(w)]?.map?.get(w) || entryOf(w) || DAILY.get(w) || (Object.hasOwn(M, w) && M[w].entry) || LOCAL.get(w);
+const pending = w => { const r = roundOf(w); return r ? !ROUNDS[r] || !!ROUNDS[r].error || !infoOf(w) && !LOCAL.has(w) : !infoOf(w) && !LOCAL.has(w); };
+/* 載入這些字的詞條；回傳是否全部載入成功。查不到的字在 LOCAL 記成 null */
+async function ensure(words) {
+  let ok = true;
+  await Promise.all([...new Set(words.map(roundOf))].filter(r => r && !ROUNDS[r]?.map && !ROUNDS[r]?.missing).map(loadRound));
+  await Promise.all(words.map(async w => {
+    if (ROUNDS[roundOf(w)]?.error) ok = false;
+    if (!infoOf(w) && !LOCAL.has(w)) try { LOCAL.set(w, /^[a-z]/.test(w) ? await fromLocal(w) : null); } catch { ok = false; }
+  }));
+  return ok;
+}
 /* 替完成的輪次補上還沒有的複習紀錄，已經有的不動。舊紀錄的完成日是該輪最後一個字的作答日 */
 function fillReview(daily, review) {
   const by = {}; for (const [w, d] of Object.entries(daily.words)) (by[d.r] ??= []).push([w, d.on]);
@@ -722,7 +779,7 @@ function reviewPick(o) {
   const q = T.q; if (!q || q.pick !== null) return;
   const w = q.e.w, t = today(), s = V[w].s, ok = o === q.a; q.pick = o;
   V[w] = !ok ? {s: 0, due: addDays(t, GAP[0]), last: t} : s >= 3 ? {s: 4, due: null, last: t} : {s: s + 1, due: addDays(t, GAP[s + 1]), last: t};
-  save("review", V); renderToday(); dayFocus();
+  save("review", V); markMiss(q.e, ok); renderToday(); dayFocus();
 }
 function renderReview() {
   const box = $("#v-today");
@@ -793,15 +850,17 @@ function dayHome(R, n) {
   ${shut || fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
   <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 }
-function dayCard(R) {
-  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i], known = D.cur.known ?? [], on = known.includes(e.w);
-  return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
-    <div class="flex flex-wrap items-start justify-between gap-4 mt-6"><div>
+/* 每日一輪和常錯字共用的單字卡 */
+const wordCard = e => `<div class="flex flex-wrap items-start justify-between gap-4 mt-6"><div>
       <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(spoken(e), "朗讀單字")}</div>
       <p class="flex flex-wrap items-center gap-2 mt-1">${e.pos.map(pos).join("")}${ipa(e)}</p></div>${daySave(e.w)}</div>
     <p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>${e.core ? `<p class="mt-1 text-soft">${esc(e.core)}</p>` : ""}
     <h3 class="h3 mt-7">常見搭配詞</h3>${colList(e)}
-    <h3 class="h3 mt-7">例句</h3>${exList(e, 2)}
+    <h3 class="h3 mt-7">例句</h3>${exList(e, 2)}`;
+function dayCard(R) {
+  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i], known = D.cur.known ?? [], on = known.includes(e.w);
+  return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
+    ${wordCard(e)}
     <button class="btn w-full mt-7 ${on ? "!bg-okbg !text-ok !border-ok" : ""}" data-act="dayKnown" data-v="${esc(e.w)}" aria-pressed="${on}">${on ? "已標記會了，按這裡取消" : "這個字我會了"}</button>
     <p class="mt-1 text-soft text-sm">${known.length ? `已標記 ${known.length} 個字。` : ""}標記的字還是會考克漏字，第一次就答對的話，${GAP[KNOWN_S]} 天後才複習。</p>
     <div class="grid grid-cols-2 gap-2 mt-4"><button class="btn" data-act="dayStep" data-v="-1" ${i ? "" : "disabled"}>上一張</button>
@@ -835,7 +894,7 @@ function dayPick(o) {
   if (RV.on) return reviewPick(o);
   const c = D.cur, q = T.q; if (!T.on || !c || !q || q.pick !== null) return;
   const w = q.e.w, ok = o === q.a; q.pick = o; c.queue.shift();
-  if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; }
+  if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; markMiss(q.e, ok); } // 當輪重考不再計算
   if (!ok) c.queue.push(w);
   if (!c.queue.length) { T.show = {r: c.r, day: today()}; D.done.push({r: c.r, on: c.on ?? today(), end: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; addKnown(c, today()); }
   saveDaily(); syncReview(); renderToday(); dayFocus();
@@ -859,7 +918,7 @@ function dayKnown(w) {
 }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score}}，內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?}}（沒有 miss 的是舊備份），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -878,9 +937,10 @@ const CHECK = {
     && (x.cur === null || isObj(x.cur) && isInt(x.cur.r) && x.cur.r > 0 && may(x.cur.on, isDay) && ["cards", "quiz"].includes(x.cur.phase) && isInt(x.cur.card) && isInt(x.cur.right) && arrOf(isStr)(x.cur.queue) && may(x.cur.known, arrOf(isStr)))],
   review: ["複習紀錄", x => eachOf(x, d => isInt(d.s) && d.s <= 4 && (d.s === 4 ? d.due === null : isDay(d.due)) && (d.last === null || isDay(d.last)))],
   voice: ["設定", x => isObj(x) && ["us", "uk"].includes(x.accent) && ["normal", "slow"].includes(x.rate)],
-  score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total]
+  score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total],
+  miss: ["常錯字", x => eachOf(x, (d, w) => isInt(d.n) && d.n > 0 && isDay(d.on) && arrOf(isDay)(d.ok) && d.ok.length < MISS_DAYS && new Set(d.ok).size === d.ok.length && may(d.entry, e => isEntry(e, w)))]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {})});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -888,6 +948,7 @@ function parseBackup(text) {
   if (!isObj(j) || j.app !== "vocab-page" || !isObj(j.data)) throw Error("這不是單字頁的備份檔。");
   if (j.version !== 1) throw Error("這個備份檔的版本和目前的網頁不合，請先更新網頁。");
   if (!isStr(j.at) || isNaN(Date.parse(j.at))) throw Error("備份檔缺少匯出時間。");
+  if (j.data.miss === undefined) j.data.miss = {}; // 有常錯字之前的備份
   for (const k in CHECK) if (!CHECK[k][1](j.data[k])) throw Error(`備份檔的「${CHECK[k][0]}」內容有誤。`);
   return j;
 }
@@ -909,9 +970,15 @@ function mergeBackup(now, inc) {
     if (!Object.hasOwn(m.review, w) || (d.last ?? "") > (m.review[w].last ?? "")) { m.review[w] = d; review++; }
   }
   review += fillReview(m.daily, m.review);
+  // 常錯字：保留最近作答的一份；同一天就留錯比較多次的
+  const last = d => [d.on, ...d.ok].sort().at(-1); let miss = 0; m.miss ??= {};
+  for (const [w, d] of Object.entries(inc.miss ?? {})) {
+    const x = Object.hasOwn(m.miss, w) ? m.miss[w] : null;
+    if (!x || last(d) > last(x) || last(d) === last(x) && d.n > x.n) { m.miss[w] = d; miss++; }
+  }
   const voice = m.voice.accent !== inc.voice.accent || m.voice.rate !== inc.voice.rate, score = inc.score.total > m.score.total;
   m.voice = {...m.voice, ...inc.voice}; if (score) m.score = inc.score; // 相加會重複計算，所以取作答較多的一份
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score}};
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss}};
 }
 /* 全部寫入成功才算數；中途失敗就把每個項目放回原樣 */
 function writeAll(data) {
@@ -920,7 +987,7 @@ function writeAll(data) {
   catch { old.forEach(([k]) => localStorage.removeItem(k)); old.forEach(([k, v]) => v !== null && localStorage.setItem(k, v)); return false; }
 }
 function reloadState() {
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); RV.on = false; RV.skip.clear();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear();
   S.order = S.quiz = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -952,10 +1019,11 @@ function renderBackup() {
     ["收藏", `檔案裡有 ${Object.keys(d.book).length} 個，會新增 ${i.words.length} 個；${i.kept} 個這裡已經有，保留這裡的標記`],
     ["每日進度", `檔案裡完成 ${d.daily.done.length} 輪，會新增 ${i.rounds.length} 輪${i.cur ? `，並接上背到一半的第 ${p.data.daily.cur.r} 輪` : ""}`],
     ["複習紀錄", `檔案裡有 ${Object.keys(d.review).length} 個字，會新增或更新 ${i.review} 個`],
+    ["常錯字", `檔案裡有 ${Object.keys(d.miss).length} 個字，會新增或更新 ${i.miss} 個`],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -1009,7 +1077,11 @@ const ACT = {
     const d = deck(), w = d[S.card], it = S.book[w], same = it.status === v; it.status = same ? "new" : v; save("book", S.book);
     if (!same && deck().includes(w)) S.card = (S.card + 1) % d.length; S.flipped = false; render(); },
   remove: v => { const old = S.book[v]; toggle(v); S.flipped = false; render(); toastUndo(v, old); },
-  src: v => { S.quizSrc = v; newQuiz(); render(); },
+  src: v => { S.quizSrc = v; S.quiz = null; missBad = false; render(); },
+  bookTab: v => { S.tab = v; S.missCard = ""; missBad = false; render(); },
+  missCard: v => { const w = S.missCard; S.missCard = v; render(); window.scrollTo(0, 0); (v ? $("#missBack") : document.querySelector(`[data-act=missCard][data-v="${w}"]`))?.focus(); },
+  missReload: () => { missBad = false; render(); },
+  missGo: () => { ACT.src("miss"); location.hash = "quiz"; },
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
   dayMore: () => { T.show = null; render(); window.scrollTo(0, 0); },
@@ -1064,6 +1136,7 @@ window.addEventListener("storage", ev => {
   if (ev.key === "vocab.book") { S.book = load("book", {}); count(); }
   else if (ev.key === "vocab.daily") { D = loadDaily(); T.on = RV.on = false; T.q = T.show = null; }
   else if (ev.key === "vocab.review") { V = load("review", {}); RV.on = false; if (!T.on) T.q = null; }
+  else if (ev.key === "vocab.miss") M = load("miss", {});
   else return;
   if (view() === "today" || view() === "wordbook") render();
 });
