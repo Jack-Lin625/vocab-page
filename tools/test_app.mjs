@@ -7,7 +7,7 @@ import {execFileSync} from "node:child_process";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }";
+const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -403,15 +403,56 @@ const tests = {
   },
   "遊戲紀錄：備份包含紀錄，合併取較高的，舊備份仍可匯入": async () => {
     const a = open({...sample(), "vocab.game": '{"blitz":{"best":200,"combo":5}}'}), j = JSON.parse(JSON.stringify(a.app.backupData())), go = async (st, x) => { const b = open(st); await b.app.readBackup(file(JSON.stringify(x))); assert.equal(b.app.B.bad, false, b.app.B.msg); b.app.render(); b.app.ACT.backupApply(); return b; };
-    assert.deepEqual((await go({}, j)).get("game"), a.get("game")); assert.deepEqual((await go({"vocab.game": '{"blitz":{"best":100,"combo":9}}'}, j)).get("game").blitz, {best: 200, combo: 9});
+    assert.deepEqual((await go({}, j)).get("game"), {...a.get("game"), fight: {win: 0, combo: 0, boss: {}}}); assert.deepEqual((await go({"vocab.game": '{"blitz":{"best":100,"combo":9}}'}, j)).get("game").blitz, {best: 200, combo: 9});
     const older = structuredClone(j); delete older.data.game; const c = await go({"vocab.game": '{"blitz":{"best":100,"combo":9}}'}, older); assert.deepEqual(c.get("game").blitz, {best: 100, combo: 9}, "舊備份不會清掉紀錄"); assert.equal(c.app.D.done.length, 2); delete older.data.miss; await go({}, older);
-    for (const v of [null, [], {}, {blitz: {best: -1, combo: 0}}, {blitz: {best: 1, combo: "x"}}]) { const k = structuredClone(j); k.data.game = v; const b = open({}); await b.app.readBackup(file(JSON.stringify(k))); assert.equal(b.app.B.bad, true, JSON.stringify(v)); }
+    const F = (win, combo, boss) => JSON.stringify({blitz: {best: 1, combo: 1}, fight: {win, combo, boss}}), k = structuredClone(j); k.data.game = JSON.parse(F(3, 9, {1: 2, 2: 1})); assert.deepEqual((await go({"vocab.game": F(5, 4, {1: 1, 3: 4})}, k)).get("game").fight, {win: 5, combo: 9, boss: {1: 2, 2: 1, 3: 4}}); assert.deepEqual((await go({}, k)).get("game"), k.data.game); delete k.data.game.fight; await go({}, k);
+    for (const v of [null, [], {}, {blitz: {best: -1, combo: 0}}, {blitz: {best: 1, combo: "x"}}, {...j.data.game, fight: {win: 1, combo: 1, boss: {x: 1}}}, {...j.data.game, fight: {}}]) { const k = structuredClone(j); k.data.game = v; const b = open({}); await b.app.readBackup(file(JSON.stringify(k))); assert.equal(b.app.B.bad, true, JSON.stringify(v)); }
+  },
+  "打怪：連對加傷害、答錯扣血、打贏存紀錄，照練習的規則更新常錯字，不改複習進度": async () => {
+    const x = roundWords(1)[0].w, st = {...old([1, 2], () => "2026-01-01"), "vocab.miss": JSON.stringify({[x]: {n: 1, on: "2026-01-02", ok: ["2026-01-03", "2026-01-04"]}})}, p = await fight(st), before = [st["vocab.daily"], st["vocab.review"]], f = p.app.P.fight, F = p.app.FIGHT;
+    assert.equal(f.hp, F.mob.hp); assert.equal(f.me, F.me); let hp = f.hp, n = 0; const seen = new Set(), miss = {};
+    hit(p, false); assert.equal(f.me, F.me - F.mob.atk); assert.equal(f.hp, hp); assert.equal(p.get("miss")[f.q.e.w].n, f.q.e.w === x ? 2 : 1); miss[f.q.e.w] = 1; const again = f.me; p.app.ACT.setPick("zzz"); assert.equal(f.me, again, "不能重複作答"); p.app.ACT.fightNext();
+    while (f.win === null) { seen.add(f.q.type); const e = f.q.e; hit(p); hp -= F.hit + Math.min(n++ * F.extra, F.extraMax); assert.equal(f.hp, Math.max(0, hp)); if (e.w === x && !miss[x]) assert.ok(!Object.hasOwn(p.get("miss"), x), "第 3 天答對就移出"); if (f.win === null) p.app.ACT.fightNext(); }
+    assert.equal(f.win, true); assert.deepEqual([...seen].sort(), ["cloze", "listen", "spell"]); assert.deepEqual(p.get("game").fight, {win: 1, combo: n, boss: {}}, "分出勝負當下就存"); p.app.ACT.fightNext(); assert.match(p.quiz(), /打倒/); assert.deepEqual([st["vocab.daily"], st["vocab.review"]], before);
+    const q = await fight(p.store, null); assert.match(q.quiz(), /打倒 <b[^>]*>1<\/b> 隻一般怪/);
+  },
+  "打怪：輸了可以馬上重來，不扣學習進度": async () => {
+    const st = old([1], () => "2026-01-01"), p = await fight(st), before = [st["vocab.daily"], st["vocab.review"]], F = p.app.FIGHT; let n = 0;
+    while (p.app.P.fight.win === null) { hit(p, false); n++; if (p.app.P.fight.win === null) p.app.ACT.fightNext(); } assert.equal(n, Math.ceil(F.me / F.mob.atk)); assert.equal(p.app.P.fight.win, false); p.app.ACT.fightNext(); assert.match(p.quiz(), /輸給[\s\S]*再挑戰一次/); assert.equal(p.get("game").fight.win, 0);
+    await p.app.ACT.fightStart("0"); assert.equal(p.app.P.fight.me, F.me); assert.equal(p.app.P.fight.hp, F.mob.hp); assert.equal(p.app.P.fight.state, "ask"); assert.deepEqual([st["vocab.daily"], st["vocab.review"]], before);
+  },
+  "打怪：每背完 10 輪開放一隻魔王，優先考常錯字，不夠用背過的字補足": async () => {
+    const rounds = n => [...Array(n)].map((_, i) => i + 1), on = () => "2026-01-01", nine = await fight(old(rounds(9), on), null); assert.equal(nine.app.bossOpen(), 0); assert.match(nine.quiz(), /再背完 1 輪開放/); await nine.app.ACT.fightStart("1"); assert.equal(nine.app.P.fight, null, "還沒開放不能打");
+    const w = rounds(10).map(r => roundWords(r)[3].w), m = ws => JSON.stringify(Object.fromEntries(ws.map((x, i) => [x, {n: i + 1, on: "2026-01-02", ok: []}]))), other = roundWords(20)[0].w;
+    const p = await fight({...old(rounds(10), on), "vocab.miss": m([...w, other, "constructor"])}, 1), f = p.app.P.fight; assert.equal(f.hp, p.app.FIGHT.boss.hp); const first = f.list.slice(0, 20).map(e => e.w); for (const x of w) assert.ok(first.includes(x), x); assert.ok(f.list.every(e => Object.hasOwn(p.app.D.words, e.w)), "沒背過的常錯字不考"); assert.equal(new Set(first).size, 20);
+    while (f.win === null) { hit(p); if (f.win === null) p.app.ACT.fightNext(); } assert.deepEqual(p.get("game").fight.boss, {1: 1}); p.app.ACT.fightNext(); await p.app.ACT.fightStart("1"); assert.equal(p.app.P.fight.boss, 1); p.app.ACT.fightQuit(); assert.match(p.quiz(), /已打倒 1 次/);
+    const many = await fight({...old(rounds(HAVE), on), "vocab.miss": m(rounds(30).map(r => roundWords(r)[5].w))}, 9); assert.deepEqual([...many.app.P.fight.list].slice(0, 20).map(e => e.w).sort(), rounds(30).slice(10).map(r => roundWords(r)[5].w).sort(), "常錯字很多時考錯最多次的 20 個"); many.app.ACT.fightQuit(); assert.doesNotMatch(many.quiz(), /再背完/);
+    const none = await fight(old(rounds(10), on), 1); assert.equal(none.app.P.fight.state, "ask", "沒有常錯字也能打"); assert.ok(none.app.P.fight.list.length >= 20);
+  },
+  "打怪：沒有語音時略過聽力，播放失敗或聽不到就換題，不算答錯": async () => {
+    const st = () => old([1, 2], () => "2026-01-01"); for (const opt of [{mute: true}, {voices: []}]) { const p = await fight(st(), 0, opt); for (let i = 0; i < 4; i++) { assert.notEqual(p.app.P.fight.q.type, "listen"); hit(p); p.app.ACT.fightNext(); } p.app.ACT.fightQuit(); assert.match(p.quiz(), /找不到這台裝置的語音/); }
+    const c = await fight(st(), 0, {speak: u => u.onerror({error: "synthesis-failed"})}); for (let i = 0; i < 7; i++) { assert.notEqual(c.app.P.fight.q.type, "listen"); hit(c); c.app.ACT.fightNext(); } assert.equal(c.get("miss"), null);
+    const p = await fight(st()), f = p.app.P.fight; while (f.q.type !== "listen") { hit(p); p.app.ACT.fightNext(); } assert.equal(p.said.at(-1), p.app.spoken(f.q.e)); assert.match(p.quiz(), /聽不到，這場不考聽力/); const [n, me] = [f.n, f.me]; p.app.ACT.setNext(); assert.notEqual(f.q.type, "listen"); assert.deepEqual([f.n, f.me], [n, me]); assert.equal(p.get("miss"), null);
+  },
+  "打怪：沒有背過的字、字很少、載入失敗都不會卡住": async () => {
+    const p = await fight({}, null); assert.match(p.quiz(), /還沒有背過的單字/); assert.doesNotMatch(p.quiz(), /data-act="fightStart"/); await p.app.ACT.fightStart("0"); assert.equal(p.app.P.fight.state, "bad"); assert.match(p.quiz(), /還沒有背過的單字/);
+    for (const k of [1, 3]) { const d = {done: [{r: 1, on: "2026-01-01", right: k, total: k}], words: Object.fromEntries(roundWords(1).slice(0, k).map(e => [e.w, {r: 1, on: "2026-01-01", ok: true}])), cur: null}, q = await fight({"vocab.daily": JSON.stringify(d)}); let last; while (q.app.P.fight.win === null) { const w = q.app.P.fight.q.e.w; if (k > 1) assert.notEqual(w, last); last = w; hit(q); if (q.app.P.fight.win === null) q.app.ACT.fightNext(); } assert.equal(q.app.P.fight.win, true); }
+    let off = true; const q = await fight(old([1], () => "2026-01-01"), 0, {offline: () => off}); assert.match(q.quiz(), /沒有載入成功/); off = false; await q.app.ACT.fightStart("0"); assert.equal(q.app.P.fight.state, "ask");
+  },
+  "打怪：中途離開、換頁、重新整理": async () => {
+    const st = old([1], () => "2026-01-01"), p = await fight(st), f = p.app.P.fight; hit(p, false); const w = f.q.e.w; p.ctx.location.hash = "#lookup"; p.on.hashchange.forEach(g => g()); p.ctx.location.hash = "#quiz"; p.on.hashchange.forEach(g => g()); assert.equal(p.app.P.fight, f, "換頁回來接著打"); assert.match(p.quiz(), /data-act="fightNext"/);
+    const q = await fight(p.store, null); assert.equal(q.app.P.fight, null); assert.match(q.quiz(), /data-act="fightStart"/); assert.equal(q.get("miss")[w].n, 1, "答錯的已經記下"); assert.equal(q.get("game"), null);
+    p.app.ACT.fightQuit(); assert.match(p.quiz(), /data-act="fightStart"/); p.app.ACT.fightNext(); p.app.ACT.setPick("x"); assert.equal(p.app.P.fight, null); const run = p.app.ACT.fightStart("0"); p.app.ACT.mode("spell"); await run; assert.equal(p.app.P.fight, null); await p.app.ACT.setStart(); p.app.ACT.setPick(p.app.P.set.list[0].e.w); assert.equal(p.app.P.set.right, 1, "打怪後拼字照常");
   },
   "模擬 60 天：每輪標記 0、8、15 個字，全部答對": async () => { await knownSim(0, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 1）": async () => { await knownSim(.2, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 2）": async () => { await knownSim(.2, 2); },
   "複習：跨月、跨年、閏年的日期": () => { const {addDays} = open().app; assert.deepEqual([addDays("2026-12-31", 1), addDays("2028-02-28", 1), addDays("2026-02-28", 14)], ["2027-01-01", "2028-02-29", "2026-03-14"]); },
 };
+/* 打開打怪；boss 為 null 時停在選怪物的畫面 */
+async function fight(st, boss = 0, opt = {}) { const p = open(st, "2026-01-10", {hash: "#quiz", voices: [{lang: "en-US"}], ...opt}); p.app.ACT.mode("battle"); if (boss !== null) await p.app.ACT.fightStart(String(boss)); return p; }
+/* 答打怪目前這題 */
+const hit = (p, ok = true) => { const q = p.app.P.fight.q, a = q.type === "cloze" ? q.a : q.e.w; if (ok) p.app.ACT.setPick(a); else if (q.opts) p.app.ACT.setPick(q.opts.find(o => o !== a)); else p.app.ACT.setGiveUp(); assert.equal(p.app.P.fight.combo > 0, ok); };
 /* 打開快答；start 為 false 時停在開始畫面 */
 async function blitz(st, start = true, opt = {}) { const p = open(st, "2026-01-10", {hash: "#quiz", ...opt}); p.app.ACT.mode("blitz"); if (start) await p.app.ACT.blitzStart(); return p; }
 /* 測試用的第二題，內容和 quiz 完全不同 */
