@@ -40,7 +40,8 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 | `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
 | `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
 | `tools/` | 重新產生字典、檢查單字檔和測試的程式 |
-| `licenses/` | 資料來源的授權條款 |
+| `vendor/` | 放在專案裡的 Tailwind CSS 4.1.13（產生樣式用） |
+| `licenses/` | 資料來源和 Tailwind CSS 的授權條款 |
 
 學習紀錄存在瀏覽器的 localStorage，不會上傳：
 
@@ -115,6 +116,7 @@ node tools/build_near.mjs
 | [ipa-dict](https://github.com/open-dict-data/ipa-dict) | 音標 | MIT |
 | [New General Service List (NGSL)](https://www.newgeneralservicelist.com) | 每日一輪的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org/) | 中英例句 | CC BY 2.0 FR |
+| [Tailwind CSS](https://tailwindcss.com/) | 網頁樣式 | MIT |
 
 中文內容由簡體自動轉為繁體，例句經過篩選並標出目標單字。
 

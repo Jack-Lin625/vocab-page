@@ -6,8 +6,9 @@
 <title>單字頁英文學習</title>
 <meta name="claude:search" content="繁體中文介面的英文單字學習網頁。可以查單字的音標、搭配詞、例句與詞性家族，收藏到單字本做翻卡練習，做克漏字、拼字、聽音選字、60 秒快答和打怪練習，並排比較易混淆字。內建約十八萬筆英漢字典和多益高頻字，鈷藍色頂欄搭配白底版面。也可稱為 vocabulary app、flashcards、單字卡、多益單字。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13/dist/index.global.js"></script>
+<!-- 字型載入完才套用（media 先設成 print），離線或網路很慢時先用系統字型，不會卡住畫面 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<script src="vendor/tailwindcss-browser-4.1.13.js"></script>
 <!-- ============ 設計變數：想換顏色改這裡 ============ -->
 <style type="text/tailwindcss">
 @theme inline{
