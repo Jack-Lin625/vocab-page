@@ -88,7 +88,7 @@ node tools/build_sw.mjs on
 | `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
 | `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
 | `toeic/001.json` 起 | 多益單字，一輪一檔，格式和 `rounds/` 相同，每個字都有 `quiz` 和 `quiz2`。檔案只決定官方排名的順序，每輪背哪些字由快篩的星數決定；檔案數寫在 `index.html` 的 `TOEIC_FILES` |
-| `tsl_top200.csv` | 從 TSL 選出的 200 個字和官方排名，供出題與檢查使用 |
+| `tsl_top400.csv` | 從 TSL 選出的 200 個字和官方排名，供出題與檢查使用 |
 | `tools/` | 重新產生字典、檢查單字檔和測試的程式 |
 | `sw.js` | 離線使用：存好網站的檔案，檢查有沒有新版 |
 | `manifest.webmanifest`、`icons/` | 加到桌面時的名稱和圖示；圖示由 `tools/build_icons.mjs` 產生 |
@@ -183,4 +183,4 @@ node tools/build_near.mjs
 
 NGSL 的完整出處：New General Service List by Browne, C., Culligan, B., and Phillips, J.，<https://www.newgeneralservicelist.com>，以 CC BY-SA 4.0 授權。本專案有改動：`ngsl_1001_2809.csv` 只保留第 1001–2809 名的排名和單字。
 
-TSL 的完整出處：TOEIC Service List by Browne, C. and Culligan, B.，<https://www.newgeneralservicelist.com/toeic-service-list>，以 CC BY-SA 4.0 授權。本專案有改動：`tsl_top200.csv` 去掉和每日一輪重複的字後，依官方排名取前 200 個字，只保留排名和單字；`advisor`（第 179 名）和第 61 輪的 `adviser` 是同一個字，所以跳過。TOEIC 是 ETS 的註冊商標，本專案和 ETS 沒有關係。
+TSL 的完整出處：TOEIC Service List by Browne, C. and Culligan, B.，<https://www.newgeneralservicelist.com/toeic-service-list>，以 CC BY-SA 4.0 授權。本專案有改動：`tsl_top400.csv` 去掉和每日一輪重複的字後，依官方排名取前 200 個字，只保留排名和單字；`advisor`（第 179 名）和第 61 輪的 `adviser` 是同一個字，所以跳過。TOEIC 是 ETS 的註冊商標，本專案和 ETS 沒有關係。
