@@ -10,10 +10,20 @@
 - [ ] 4. 多益單字前 10 輪（toeic-words，從 stats-page 開）
 - [ ] 收尾
 
+**同時只能有一個 session 在做。** 如果最後一次 commit 不到 30 分鐘，表示另一個 session 還在跑，直接結束，不要改東西。
+
+### 多益單字進度
+
+每輪：寫完 → 兩個沒看過答案的子代理盲測 → 修正並用新的子代理重測 → `check_round.py` 通過 → commit → 才做下一輪。
+
+| 輪 | 狀態 | 盲測後改過的題目 |
+|--:|---|---|
+| 1 | 完成 | client、mister（英文不夠自然） |
+
 ## 紀錄
 
 - 2026-12-28 12:05 接手。離線功能的 FEATURES.md 四項都已勾選，最後一次 commit 是 4534883，工作目錄沒有未 commit 的程式。
-- stats-page 和 toeic-words 在獨立檢查時就先用 worktree 開好（避免影響審查者讀的檔案），離線修正後再把 offline-app 合併進去。如果切換分支時說已經被別的 worktree 使用，執行 `git worktree prune`；還在的話用 `git worktree list` 看位置，確認裡面沒有未 commit 的內容再 `git worktree remove`。
+- stats-page 和 toeic-words 在獨立檢查期間先開好，離線修正後再把 offline-app 合併進來，所以歷史裡有合併的 commit。
 
 ## 獨立檢查找到的問題
 
