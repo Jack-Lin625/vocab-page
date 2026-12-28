@@ -8,7 +8,7 @@ import {build} from "./build_sw.mjs";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }";
+const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -449,6 +449,26 @@ const tests = {
     const st = old([1], () => "2026-01-01"), p = await fight(st), f = p.app.P.fight; hit(p, false); const w = f.q.e.w; p.ctx.location.hash = "#lookup"; p.on.hashchange.forEach(g => g()); p.ctx.location.hash = "#quiz"; p.on.hashchange.forEach(g => g()); assert.equal(p.app.P.fight, f, "換頁回來接著打"); assert.match(p.quiz(), /data-act="fightNext"/);
     const q = await fight(p.store, null); assert.equal(q.app.P.fight, null); assert.match(q.quiz(), /data-act="fightStart"/); assert.equal(q.get("miss")[w].n, 1, "答錯的已經記下"); assert.equal(q.get("game"), null);
     p.app.ACT.fightQuit(); assert.match(p.quiz(), /data-act="fightStart"/); p.app.ACT.fightNext(); p.app.ACT.setPick("x"); assert.equal(p.app.P.fight, null); const run = p.app.ACT.fightStart("0"); p.app.ACT.mode("spell"); await run; assert.equal(p.app.P.fight, null); await p.app.ACT.setStart(); p.app.ACT.setPick(p.app.P.set.list[0].e.w); assert.equal(p.app.P.set.right, 1, "打怪後拼字照常");
+  },
+  "學習統計：輪數、字數、各階段、未來 7 天和常錯字都和紀錄相同": async () => {
+    const words = {}, review = {}, add = (w, r, x) => { words[w] = {r, on: "2026-01-01", ok: true}; if (x) review[w] = x; };
+    roundWords(1).forEach((e, i) => add(e.w, 1, i < 6 ? {s: 0, due: "2026-01-11", last: null} : i < 9 ? {s: 1, due: "2026-01-13", last: "2026-01-10"} : i < 11 ? {s: 2, due: "2026-01-17", last: null} : i < 12 ? {s: 3, due: "2026-01-18", last: "2026-01-04"} : i < 15 ? {s: 0, due: "2026-01-09", last: null} : {s: 4, due: null, last: "2026-01-09"}));
+    roundWords(2).slice(0, 4).forEach(e => add(e.w, 2)); review.gone = {s: 0, due: "2026-01-11", last: null}; // 背到一半的第 2 輪不算背完；沒有背過紀錄的字不會被複習，也不算
+    const miss = Object.fromEntries(Array.from({length: 12}, (_, i) => ["w" + String.fromCharCode(97 + i), {n: i + 1, on: "2026-01-09", ok: []}]));
+    const store = {"vocab.daily": JSON.stringify({done: [{r: 1, on: "2026-01-01", end: "2026-01-01", right: 20, total: 20}], words, cur: {r: 2, on: "2026-01-10", phase: "quiz", card: 19, queue: roundWords(2).slice(4).map(e => e.w), right: 4}}), "vocab.review": JSON.stringify(review), "vocab.miss": JSON.stringify(miss)}, before = {...store};
+    const a = open(store); await settle(); const s = a.app.statsData(), h = a.today().slice(a.today().indexOf('id="stats"'));
+    assert.equal(s.rounds, 1); assert.equal(s.words, 20); assert.deepEqual([...s.stages], [9, 3, 2, 1, 5]);
+    assert.deepEqual([...s.days].map(x => [x.day, x.n]), [["2026-01-11", 6], ["2026-01-12", 0], ["2026-01-13", 3], ["2026-01-14", 0], ["2026-01-15", 0], ["2026-01-16", 0], ["2026-01-17", 2]]);
+    assert.match(h, /明天 1\/11（日）/); assert.match(h, /目前有 <b class="tabular-nums">12<\/b> 個，下面是最常錯的 10 個/); assert.deepEqual([...h.matchAll(/錯 (\d+) 次/g)].map(m => +m[1]), [12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
+    assert.deepEqual(store, before, "看統計不會寫入任何資料");
+    a.app.ACT.reviewStart(); assert.ok(!a.today().includes('id="stats"'), "作答中不顯示");
+  },
+  "學習統計：沒有資料、只有常錯字、載入失敗、全部輪次背完": async () => {
+    let a = open(); await settle(); assert.match(a.today(), /背完第一輪後，這裡會顯示學習統計/); assert.doesNotMatch(a.today(), /NaN|undefined/);
+    a = open({"vocab.miss": '{"allocate":{"n":2,"on":"2026-01-09","ok":[]}}'}); await settle(); assert.match(a.today(), /背完 <b[^>]*>0<\/b> 輪/); assert.match(a.today(), /錯 2 次/); assert.doesNotMatch(a.today(), /未來 7 天/);
+    a = open(sample(), "2026-01-10", {offline: () => true}); await settle(); assert.match(a.today(), /沒有載入成功/); assert.match(a.today(), /背完 <b[^>]*>2<\/b> 輪，共 <b[^>]*>40<\/b> 個字/); assert.match(a.today(), /目前沒有常錯字/);
+    const words = {}, done = [], review = {}, last = fs.readdirSync(new URL("rounds", root)).length; for (let r = 1; r <= last; r++) { done.push({r, on: "2025-01-01", end: "2025-01-01", right: 20, total: 20}); for (const e of roundWords(r)) { words[e.w] = {r, on: "2025-01-01", ok: true}; review[e.w] = {s: 4, due: null, last: "2026-01-01"}; } }
+    a = open({"vocab.daily": JSON.stringify({done, words, cur: null}), "vocab.review": JSON.stringify(review)}); await settle(); assert.match(a.today(), /還沒準備好/); assert.equal(a.app.statsData().words, 1809); assert.deepEqual([...a.app.statsData().stages], [0, 0, 0, 0, 1809]); assert.deepEqual([...a.app.statsData().days].map(x => x.n), [0, 0, 0, 0, 0, 0, 0]);
   },
   "模擬 60 天：每輪標記 0、8、15 個字，全部答對": async () => { await knownSim(0, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 1）": async () => { await knownSim(.2, 1); },
