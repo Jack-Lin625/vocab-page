@@ -24,6 +24,7 @@
 | 4 | 完成 | cellphone（情境不自然、flashlight 也有點通，改寫兩次） |
 | 5 | 完成 | keyboard（英文不夠自然）、passport（說法太絕對） |
 | 6 | 完成 | departure（arrival 也有點通）、unreal、banquet（英文不夠自然） |
+| 7 | 完成 | shortly（選項詞性不對）、inspection（說法太絕對） |
 
 ## 紀錄
 
