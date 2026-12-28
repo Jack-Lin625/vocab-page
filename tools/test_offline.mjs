@@ -1,0 +1,234 @@
+// 用真的瀏覽器測試離線使用、更新和停用：node tools/test_offline.mjs。需要 Chrome 或 Edge，不用安裝套件。
+// 網站放在 /vocab-page/ 底下，和 GitHub Pages 相同；「離線」是真的把伺服器關掉，外部網站也連不到。只跑一部分：node tools/test_offline.mjs 更新
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {serve, browser, sleep, until} from "./browser.mjs";
+import {build} from "./build_sw.mjs";
+
+const raw = f => fs.readFileSync(new URL("../" + f, import.meta.url)), roundOf = n => JSON.parse(raw(`rounds/${String(n).padStart(3, "0")}.json`)).words;
+const iso = n => { const d = new Date(Date.now() + n * 864e5), p = x => String(x).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+/* 昨天背完第 1 輪，今天有 20 個字要複習 */
+const past = () => { const words = {}, review = {}; for (const e of roundOf(1)) { words[e.w] = {r: 1, on: iso(-1), ok: true}; review[e.w] = {s: 0, due: iso(0), last: null}; }
+  return {"vocab.daily": JSON.stringify({done: [{r: 1, on: iso(-1), end: iso(-1), right: 20, total: 20}], words, cur: null}), "vocab.review": JSON.stringify(review), "vocab.book": '{"allocate":{"status":"known","at":1}}', "vocab.voice": '{"accent":"uk","rate":"slow"}'}; };
+const store = p => p.eval("JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort()))").then(JSON.parse), get = async (p, k) => JSON.parse((await store(p))["vocab." + k] ?? "null");
+const seed = (p, data) => p.eval(`localStorage.clear(); for (const [k, v] of Object.entries(${JSON.stringify(data)})) localStorage.setItem(k, v)`);
+const errors = p => p.logs.filter(l => !/fonts\.googleapis/.test(l)); // 測試的瀏覽器連不到外部，字型一定失敗
+const view = async (p, v) => { await p.eval(`location.hash = "${v}"`); await sleep(50); };
+const status = async p => { await view(p, "backup"); return p.text("#offline"); };
+const ready = p => until(async () => (await status(p)).includes("可以離線使用"), "可以離線使用", 40000);
+const cached = p => p.eval(`(async () => { const l = []; for (const n of await caches.keys()) for (const q of await (await caches.open(n)).keys()) l.push(q.url); return l; })()`);
+const bar = p => p.eval(`!document.querySelector("#update").hidden && document.querySelector("#update").innerText`);
+/* 改過首頁標題和一個單字檔的新版 */
+function release(site, {title = "單字頁新版", zh = "新版的中文", extra = []} = {}) {
+  const r1 = JSON.parse(raw("rounds/001.json")); r1.words[0].zh = zh;
+  const over = new Map([["index.html", Buffer.from(raw("index.html").toString().replace(">單字頁</h1>", `>${title}</h1>`))], ["rounds/001.json", Buffer.from(JSON.stringify(r1))], ["sw.js", raw("sw.js")], ...extra]);
+  const r = build(over); assert.equal(r.ok, false); over.set("index.html", Buffer.from(r["index.html"])).set("sw.js", Buffer.from(r["sw.js"])); site.over = over; return r;
+}
+const versionOf = async p => (await until(() => p.eval(`(async () => { const r = await navigator.serviceWorker.getRegistration(); return new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = e => ok(e.data); r.active.postMessage({type: "info"}, [c.port2]); }); })()`), "版本")).n;
+
+/* 看完單字卡，再答完 20 題，第一題故意答錯；answers：單字檔裡每個答案 */
+async function doRound(p, n) {
+  const right = new Set(roundOf(n).map(e => e.quiz.s.match(/\[(.+?)\]/)[1])); let wrong = 0, asked = 0;
+  await p.click("#dayGo");
+  for (let i = 0; i < 20; i++) await p.click("#dayGo"); // 最後一張的按鈕是「開始考克漏字」
+  for (; asked < 60; asked++) {
+    const o = await p.eval(`[...document.querySelectorAll("[data-act=dayPick]")].map(b => b.dataset.v)`); if (!o.length) break;
+    const s = await p.text("#v-today p.font-en"), e = roundOf(n).find(e => plain(e.quiz.s) === plain(s)); assert.ok(e, "找不到題目：" + s);
+    const a = e.quiz.s.match(/\[(.+?)\]/)[1], v = wrong ? a : o.find(x => x !== a); wrong ||= 1;
+    await p.click(`[data-act=dayPick][data-v="${v}"]`); await p.click("[data-act=dayNext]");
+  }
+  assert.equal(asked, 21); assert.ok(right.size);
+}
+const plain = s => s.replace(/\[.*?\]/, "").replace(/\ba\(n\)|\ban\b|\ba\b/gi, "a").replace(/[^a-z]/gi, "").toLowerCase();
+
+const tests = {
+  "離線：關掉網路重新開啟，背一輪、複習、快答、打怪，進度都存下來": async (site, b) => {
+    const p = await b.page(site.url, {width: 375, height: 812}); await seed(p, past()); await p.reload(); await ready(p);
+    await site.down(); await p.close(); // 真的關掉伺服器，再開新的分頁
+    const q = await b.page(site.url, {width: 375, height: 812});
+    assert.match(await q.text("#v-today"), /今日待複習 20 字/); assert.equal(await q.eval("getComputedStyle(document.querySelector('header')).backgroundColor") !== "rgba(0, 0, 0, 0)", true, "樣式");
+    await q.click("[data-act=reviewStart]");
+    for (let i = 0; i < 20; i++) {
+      const s = await until(() => q.text("#v-today p.font-en"), "複習題目"), e = roundOf(1).find(e => plain(e.quiz2.s) === plain(s)); assert.ok(e, s);
+      await q.click(`[data-act=dayPick][data-v="${e.quiz2.s.match(/\[(.+?)\]/)[1]}"]`); await q.click("[data-act=dayNext]");
+    }
+    let v = await get(q, "review"); assert.ok(roundOf(1).every(e => v[e.w].s === 1 && v[e.w].due === iso(3)), "複習進度");
+    await until(() => q.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始第 2 輪"); await doRound(q, 2);
+    const d = await get(q, "daily"); assert.equal(d.cur, null); assert.deepEqual(d.done[1], {r: 2, on: iso(0), end: iso(0), right: 19, total: 20});
+    v = await get(q, "review"); assert.equal(Object.keys(v).length, 40); assert.equal(Object.keys(await get(q, "miss")).length, 1);
+    // 快答：跑滿 60 秒太久，把時鐘往前撥到時間到
+    await view(q, "quiz"); await q.click("[data-act=mode][data-v=blitz]"); await q.click("[data-act=blitzStart]"); await until(() => q.text("#blitzWord"), "快答");
+    const zh = new Map([1, 2].flatMap(n => roundOf(n).map(e => [e.w, e.zh])));
+    for (let i = 0; i < 5; i++) { await sleep(300); const w = await q.text("#blitzWord"); assert.ok(zh.has(w), w); await q.click(`[data-act=blitzPick][data-v="${w}"]`); }
+    await q.eval("{ const now = Date.now; Date.now = () => now() + 61000; }"); await until(async () => /時間到/.test(await q.text("#v-quiz")), "快答結束");
+    assert.deepEqual((await get(q, "game")).blitz, {best: 70, combo: 5}); await q.eval("{ const now = Date.now; Date.now = () => now() - 61000; }");
+    // 打怪：全部答對
+    await q.click("[data-act=mode][data-v=battle]"); await q.click("[data-act=fightStart]"); const all = [1, 2].flatMap(roundOf);
+    for (let i = 0; i < 40; i++) {
+      await until(() => q.eval(`!!document.querySelector("#v-quiz [data-act=setPick], #spellForm")`), "打怪題目");
+      const t = await q.text("#v-quiz");
+      if (t.includes("你聽到")) await q.click("[data-act=setNext]"); // 聽不到，換題
+      else if (await q.eval(`!!document.querySelector("#spellForm")`)) {
+        const c = await q.text("#v-quiz p.text-2xl"), e = all.filter(e => e.zh.replace(new RegExp(e.w, "gi"), "＿＿") === c && t.includes(`第一個字母是 ${e.w[0]}`)); assert.ok(e.length, c);
+        await q.eval(`document.querySelector("#spellIn").value = ${JSON.stringify(e[0].w)}; document.querySelector("#spellForm").requestSubmit()`);
+      } else {
+        const s = plain(await q.text("#v-quiz p.font-en")), e = all.flatMap(e => [e.quiz, e.quiz2]).find(z => plain(z.s) === s); assert.ok(e, s);
+        await q.click(`[data-act=setPick][data-v="${e.s.match(/\[(.+?)\]/)[1]}"]`);
+      }
+      const next = await q.eval(`!!document.querySelector("[data-act=fightNext]")`); if (next) await q.click("[data-act=fightNext]");
+      if ((await get(q, "game")).fight.win) break;
+    }
+    assert.equal((await get(q, "game")).fight.win, 1, "打贏一場");
+    const before = await store(q); await q.reload(); assert.deepEqual(await store(q), before, "重新整理後紀錄都在"); await view(q, "today"); assert.match(await q.text("#v-today"), /今天的 20 個字背完了/);
+    // 最後一輪之後，離線也要說明還沒有新的單字，不是載入失敗
+    const words = {}, done = []; for (let r = 1; r <= 91; r++) { done.push({r, on: iso(r - 200), end: iso(r - 200), right: 1, total: 20}); words[roundOf(r)[0].w] = {r, on: iso(r - 200), ok: true}; }
+    await seed(q, {"vocab.daily": JSON.stringify({done, words, cur: null}), "vocab.review": JSON.stringify(Object.fromEntries(Object.keys(words).map(w => [w, {s: 4, due: null, last: iso(-1)}])))}); await q.reload();
+    await until(async () => /第 92 輪的單字還沒準備好/.test(await q.text("#v-today")), "第 92 輪");
+  },
+  "離線：查有存和沒存的字典都不會卡住，外部結果和沒查過的字典不存": async (site, b) => {
+    const p = await b.page(site.url + "#lookup"); const look = async (q, w) => { await q.eval(`location.hash = "lookup"; document.querySelector("#q").value = ${JSON.stringify(w)}; document.querySelector("#searchForm").requestSubmit()`); };
+    await look(p, "zebra"); await until(async () => /斑馬/.test(await p.text("#v-lookup")), "zebra"); await ready(p);
+    await look(p, "quilt"); await until(async () => /被|棉/.test(await p.text("#v-lookup")), "quilt");
+    await until(async () => (await cached(p)).filter(u => /dict\/[a-z]\.json/.test(u)).length === 2, "兩個字母存好"); await until(async () => /q、z 開頭/.test(await status(p)), "列出存好的字母"); // z 是準備好之前查的，也要補存
+    await site.down(); await p.close(); const q = await b.page(site.url);
+    await look(q, "zeal"); await until(async () => /熱[心情忱]/.test(await q.text("#v-lookup")), "有存的字典", 3000);
+    await look(q, "xylophone"); await until(async () => /查這個字需要網路/.test(await q.text("#v-lookup")), "沒存的字典有說明", 3000);
+    await look(q, "zzzqq"); await until(async () => /內建字典沒有收錄/.test(await q.text("#v-lookup")), "查無此字", 5000);
+    await view(q, "compare"); await q.eval(`{ const i = document.querySelector("#cmp0"); i.value = "xenon"; i.dispatchEvent(new Event("change", {bubbles: true})); }`); await until(async () => /需要網路/.test(await q.text("#toast")), "比較頁有說明", 3000);
+    assert.match(await status(q), /q、z 開頭/);
+    const urls = await cached(q); assert.ok(urls.every(u => u.startsWith(site.url)), "只存自己的檔案"); assert.equal(urls.filter(u => /dict\/[a-z]\.json/.test(u)).length, 2);
+    // 有連線但完全沒有回應：首頁 3 秒內用存好的，查字典約 10 秒後說明
+    site.hook = () => "hang"; await site.up(); const t = Date.now(); await q.go(site.url + "?a"); const ms = Date.now() - t; assert.ok(ms > 2500 && ms < 5000, "首頁等了 " + ms);
+    await look(q, "xylophone"); await until(async () => /查這個字需要網路/.test(await q.text("#v-lookup")), "沒有回應時有說明", 13000);
+  },
+  "更新：按下更新後首頁和單字檔都是新的，學習資料不變": async (site, b) => {
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const n = await versionOf(p), before = await store(p);
+    await view(p, "today"); await p.click("[data-act=reviewStart]"); const loads = p.loads; // 複習到一半時發布新版
+    release(site); await p.eval(`window.dispatchEvent(new Event("online"))`);
+    await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !!r.waiting)"), "新版下載完"); await sleep(500);
+    assert.equal(await bar(p), false, "作答中不顯示"); assert.equal(p.loads, loads, "不能自動重新整理");
+    await p.click("[data-act=dayPause]"); assert.match(await until(() => bar(p), "更新提示"), /有新版本/); assert.equal(await p.text("h1"), "單字頁");
+    assert.ok(!(await p.text("#v-today")).includes("新版的中文"), "按更新前還是舊的單字");
+    // 按下更新時舊版剛好在忙，也要馬上換成新版
+    await p.eval(`navigator.serviceWorker.getRegistration().then(r => { const a = r.active; for (let i = 0; i < 20; i++) setTimeout(() => a.postMessage({type: "info"}, [new MessageChannel().port2]), i * 20); })`);
+    const t = Date.now(); await p.click("[data-act=update]"); await until(() => p.loads > loads, "重新整理"); assert.ok(Date.now() - t < 4500, "換手花了 " + (Date.now() - t)); await until(async () => /新版的中文/.test(await p.text("#v-today")) || (await p.text("h1")) === "單字頁新版", "新首頁");
+    await sleep(500); assert.equal(await p.text("h1"), "單字頁新版"); assert.equal(await p.loads, loads + 1, "只重新整理一次"); assert.equal(await bar(p), false); assert.equal(await versionOf(p), n + 1);
+    assert.deepEqual(await store(p), before, "localStorage 完全沒變"); await ready(p);
+    const zh = `(async () => (await (await fetch([...await (await caches.open("vocab-page-files")).keys()].map(q => q.url).filter(u => u.includes("rounds/001")).at(-1))).json()).words[0].zh)()`; assert.equal(await p.eval(zh), "新版的中文");
+    // 關掉網路後也都是新版
+    await site.down(); await p.reload(); assert.equal(await p.text("h1"), "單字頁新版"); await seed(p, {}); await view(p, "today"); await p.reload(); await until(async () => /新版的中文/.test(await p.text("#v-today")), "離線的新單字");
+  },
+  "更新：快答和打怪進行中不顯示也不重新整理，另一個分頁更新時也一樣": async (site, b) => {
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const q = await b.page(site.url);
+    await view(p, "quiz"); await p.click("[data-act=mode][data-v=blitz]"); await p.click("[data-act=blitzStart]"); await until(() => p.text("#blitzWord"), "快答"); const loads = p.loads;
+    release(site); await q.eval(`window.dispatchEvent(new Event("online"))`); await until(() => bar(q), "另一個分頁看到新版");
+    await sleep(300); assert.equal(await bar(p), false); await view(p, "lookup"); assert.equal(await bar(p), false, "切到其他頁面，快答還在計時"); await view(p, "quiz");
+    await q.click("[data-act=update]"); await until(async () => (await q.text("h1")) === "單字頁新版", "另一個分頁更新"); await sleep(500);
+    assert.equal(p.loads, loads); assert.ok(await p.text("#blitzWord"), "快答還在進行"); assert.equal(await bar(p), false);
+    await p.eval("{ const now = Date.now; Date.now = () => now() + 61000; }"); await until(() => bar(p), "時間到才顯示");
+    await p.click("[data-act=mode][data-v=battle]"); await p.click("[data-act=fightStart]"); await until(() => p.eval(`!!document.querySelector("#v-quiz [data-act=setPick], #spellForm")`), "打怪"); assert.equal(await bar(p), false, "打怪中不顯示");
+    await view(p, "lookup"); assert.match(await bar(p), /打怪會結束/); await p.click("[data-act=update]"); await until(async () => (await p.text("h1")) === "單字頁新版", "按了才更新");
+  },
+  "更新：首頁和單字檔不會混用不同版本": async (site, b) => {
+    // 舊首頁開著、還沒存好時網站換了新版：拿不到舊的單字檔就說明，不能顯示新版內容
+    site.hook = f => f === "rounds/090.json" ? 500 : null; // 讓離線準備無法完成
+    const p = await b.page(site.url); await until(async () => /準備中/.test(await status(p)), "準備中"); assert.equal(await p.text("h1"), "單字頁");
+    site.hook = null; await view(p, "backup"); await p.go("about:blank");
+    // 舊的 Service Worker 已經裝好，重新開啟時首頁直接是新版，單字也要是新版
+    const q = await b.page(site.url); await ready(q); release(site); site.hook = f => f === "rounds/050.json" ? 500 : null; // 新版下載不完
+    await q.go(site.url + "?x"); assert.equal(await q.text("h1"), "單字頁新版"); await until(async () => /新版的中文/.test(await q.text("#v-today")), "新首頁配新單字");
+    await sleep(1500); await site.down(); await q.go(site.url + "?y"); assert.equal(await q.text("h1"), "單字頁", "新版沒下載完，離線時整套用舊版");
+    await until(async () => /困難|difficulty/.test(await q.text("#v-today")), "舊單字"); assert.ok(!(await q.text("#v-today")).includes("新版的中文")); await ready(q);
+    // 直接驗證：拿舊指紋要已經換掉的檔案，會失敗而不是給新內容
+    site.hook = null; await site.up(); const old = build(); assert.ok(old.ok);
+    assert.equal(await q.eval(`fetch("rounds/001.json?v=0000000000000000").then(r => r.ok, () => "失敗")`), "失敗");
+  },
+  "下載：到一半斷線不能顯示可以離線使用，恢復後補完": async (site, b) => {
+    let n = 0; site.hook = f => f.startsWith("rounds/") && ++n > 40 ? "drop" : null; // 下載 40 個單字檔後斷線
+    const p = await b.page(site.url); await until(async () => /還沒有下載完/.test(await status(p)), "沒有下載完的說明", 30000);
+    assert.doesNotMatch(await status(p), /可以離線使用/); assert.equal(await p.eval("navigator.serviceWorker.getRegistration().then(r => !!r?.active)"), false); const kept = (await cached(p)).length; assert.ok(kept >= 30, "保留已下載的 " + kept);
+    site.hook = null; site.log.length = 0; await p.eval(`window.dispatchEvent(new Event("online"))`); await ready(p);
+    assert.ok(site.log.filter(f => f.startsWith("rounds/")).length <= 91 - 30, "只補還沒下載的"); await site.down(); await view(p, "today"); await p.reload(); assert.match(await p.text("#v-today"), /今天背這 20 個字/);
+    // 瀏覽器清掉一部分檔案：不能說可以離線使用，連上網路後補回來
+    await site.up(); await p.eval(`caches.open("vocab-page-files").then(async c => { for (const q of await c.keys()) if (/rounds\\/00/.test(q.url)) await c.delete(q); })`); site.hook = f => f.startsWith("rounds/") ? "drop" : null;
+    await p.reload(); await until(async () => /準備中/.test(await status(p)), "少了檔案"); site.hook = null; await p.eval(`window.dispatchEvent(new Event("online"))`); await until(async () => { await p.eval(`window.dispatchEvent(new Event("online"))`); return /可以離線使用/.test(await status(p)); }, "補回來");
+  },
+  "不支援：沒有 Service Worker 或註冊失敗，網站照常使用": async (site, b) => {
+    const none = await b.page(); await none.cmd("Page.addScriptToEvaluateOnNewDocument", {source: "delete Navigator.prototype.serviceWorker"}); await none.go(site.url);
+    assert.match(await none.text("#v-today"), /今天背這 20 個字/); assert.match(await status(none), /不支援離線使用/); assert.deepEqual(errors(none), []);
+    const deny = await b.page(); await deny.cmd("Page.addScriptToEvaluateOnNewDocument", {source: `ServiceWorkerContainer.prototype.register = () => Promise.reject(new DOMException("x", "SecurityError"))`}); await deny.go(site.url);
+    await until(async () => /不支援離線使用/.test(await status(deny)), "拒絕註冊"); await view(deny, "today"); await doRound(deny, 1); assert.equal((await get(deny, "daily")).done.length, 1); assert.deepEqual(errors(deny), []);
+    site.hook = f => f === "sw.js" ? 404 : null; await seed(deny, {}); const gone = await b.page(site.url); await until(async () => /還沒有下載完/.test(await status(gone)), "sw.js 不見"); await view(gone, "today"); assert.match(await gone.text("#v-today"), /今天背這 20 個字/);
+    // 字型網站一直不回應：畫面照常，離線準備也要能完成
+    site.hook = null; const slow = await b.page(); await slow.cmd("Fetch.enable", {patterns: [{urlPattern: "*fonts.googleapis*"}]}); await slow.cmd("Page.navigate", {url: site.url}); await until(async () => /今天背這 20 個字/.test(await slow.text("#v-today")), "字型不回應時的畫面", 4000); await ready(slow);
+  },
+  "更新：上一個新版還沒套用又發布新版，離線仍打得開": async (site, b) => {
+    const p = await b.page(site.url); await ready(p); release(site); await p.eval(`window.dispatchEvent(new Event("online"))`); await until(() => bar(p), "第一個新版");
+    const more = Array.from({length: 40}, (_, i) => `rounds/${String(i + 10).padStart(3, "0")}.json`).map(f => [f, Buffer.concat([raw(f), Buffer.from(" ")])]);
+    release(site, {title: "單字頁第三版", extra: [["sw.js", site.over.get("sw.js")], ...more]}); site.hook = f => f.startsWith("rounds/") ? 300 : null; site.log.length = 0; // 慢慢下載
+    await p.eval(`window.dispatchEvent(new Event("online"))`); await until(() => site.log.filter(f => f.startsWith("rounds/")).length > 18, "第三版下載到一半"); await p.click("[data-act=update]"); // 這時才套用第二版
+    await until(async () => (await p.text("h1")) === "單字頁第三版", "首頁換成第三版"); site.hook = null; await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !r.installing)"), "第三版下載完"); await ready(p);
+    await site.down(); await p.cmd("Network.clearBrowserCache"); await p.close(); await sleep(500); const q = await b.page(site.url); assert.match(await q.text("h1"), /新版|第三版/); await ready(q); assert.match(await q.text("#v-today") || (await view(q, "today"), await q.text("#v-today")), /今天背這 20 個字/);
+  },
+  "更新：網站一時又給舊首頁，不會退回舊版，也不會一直要求更新": async (site, b) => {
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p), n = await versionOf(p); release(site); await p.reload(); await until(async () => (await versionOf(p)) === n + 1, "換成新版");
+    const now = site.over; site.over = new Map([...now, ["index.html", raw("index.html")]]); await p.reload(); await sleep(1500); // 首頁是舊的，sw.js 是新的
+    assert.equal(await p.text("h1"), "單字頁新版"); assert.equal(await bar(p), false); assert.deepEqual(await store(p), before);
+    site.over = now; release(site, {title: "單字頁第三版", extra: [["sw.js", now.get("sw.js")]]}); await p.reload(); assert.equal(await p.text("h1"), "單字頁第三版", "之後照常更新");
+    // 沒有照 README 做、直接退回版本號比較小的檔案：關掉所有分頁再開，也要換得過去，不能卡住
+    await until(async () => (await versionOf(p)) === n + 2, "第三版"); site.over = new Map(); await p.reload(); await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !!r.waiting)"), "舊檔案下載完"); await p.close(); await sleep(500);
+    const q = await b.page(site.url); await until(async () => { if ((await q.text("h1")) === "單字頁") return true; await q.reload(); }, "換回舊檔案"); assert.deepEqual(await store(q), before);
+  },
+  "損壞：存好的檔案讀不出來時，有網路就能開啟，會自己補回來，資料不變": async site => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vocab-test-")); let b = await browser({dir});
+    try {
+      let p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p); await b.close();
+      const at = path.join(dir, "Default/Service Worker/CacheStorage"), hit = fs.readdirSync(at, {recursive: true}).filter(f => path.basename(f) === "index"); assert.ok(hit.length, "找不到要弄壞的檔案"); for (const f of hit) fs.writeFileSync(path.join(at, f), "x".repeat(50)); // 模擬斷電或磁碟錯誤
+      b = await browser({dir}); p = await b.page(site.url); assert.equal(await p.text("h1"), "單字頁"); assert.match(await p.text("#v-today"), /今日待複習 20 字/); await until(async () => { await p.eval(`window.dispatchEvent(new Event("online"))`); await sleep(500); return /可以離線使用/.test(await status(p)); }, "補回來"); assert.deepEqual(await store(p), before);
+      await site.down(); await p.cmd("Network.clearBrowserCache"); await p.reload(); assert.equal(await p.text("h1"), "單字頁"); await ready(p); assert.deepEqual(await store(p), before);
+    } finally { await b.close().catch(() => {}); fs.rmSync(dir, {recursive: true, force: true, maxRetries: 20, retryDelay: 200}); }
+  },
+  "升級：從沒有 Service Worker 的舊版（fce07da）升級，進度都在，之後可以離線使用": async (site, b) => {
+    const old = f => execFileSync("git", ["show", "fce07da:" + f], {cwd: new URL("../", import.meta.url), maxBuffer: 1e8}), had = new Set(String(execFileSync("git", ["ls-tree", "-r", "--name-only", "fce07da"], {cwd: new URL("../", import.meta.url)})).split("\n"));
+    site.over = new Map([["index.html", old("index.html")], ["rounds/001.json", old("rounds/001.json")], ["rounds/002.json", old("rounds/002.json")]]); site.hook = f => had.has(f) ? null : 404; // 舊版沒有 sw.js、manifest 和 vendor/
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); assert.equal(await p.text("#offline"), "", "舊版沒有離線功能"); assert.match(await p.text("#v-today"), /今日待複習 20 字/);
+    await p.click("[data-act=reviewStart]"); const s = await until(() => p.text("#v-today p.font-en"), "舊版的複習題目"), e = roundOf(1).find(e => plain(e.quiz2.s) === plain(s)); await p.click(`[data-act=dayPick][data-v="${e.quiz2.s.match(/\[(.+?)\]/)[1]}"]`); // 複習到一半
+    const before = await store(p); assert.equal(JSON.parse(before["vocab.review"])[e.w].s, 1);
+    site.over = new Map(); site.hook = null; await p.reload(); // 首頁和單字檔都還在瀏覽器的 10 分鐘快取裡
+    await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); await view(p, "today"); assert.match(await p.text("#v-today"), /今日待複習 19 字/);
+    await site.down(); await p.close(); const q = await b.page(site.url); assert.match(await q.text("#v-today"), /今日待複習 19 字/); assert.deepEqual(await store(q), before); await ready(q);
+  },
+  "停用：off 之後移除 Service Worker 和存好的檔案，學習資料和別的網站不受影響，on 之後恢復": async (site, b) => {
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p);
+    await p.eval(`caches.open("other-site").then(c => c.put("/other/x", new Response("x")))`);
+    const off = build(new Map(), "off"); site.over = new Map([["index.html", Buffer.from(off["index.html"])], ["sw.js", Buffer.from(off["sw.js"])]]);
+    await p.go(site.url + "?off"); await until(async () => /目前暫停/.test(await status(p)), "暫停");
+    await until(() => p.eval(`(async () => !(await navigator.serviceWorker.getRegistration()) && (await caches.keys()).join() === "other-site")()`), "移除乾淨");
+    assert.deepEqual(await store(p), before); await p.reload(); assert.equal(await p.eval("!!navigator.serviceWorker.controller"), false); assert.match(await p.text("#v-today") || (await view(p, "today"), await p.text("#v-today")), /今日待複習/);
+    site.over = new Map(); await p.go(site.url + "?on"); await ready(p); assert.deepEqual(await store(p), before);
+    // 首頁還是舊的（例如首頁壞掉），只有 sw.js 換成停用版，也要能自己移除
+    site.over = new Map([["sw.js", Buffer.from(off["sw.js"])]]); await p.eval("navigator.serviceWorker.getRegistration().then(r => r.update())"); await until(() => p.eval(`caches.keys().then(k => !k.includes("vocab-page-files"))`), "只換 sw.js 也會移除", 45000); // 舊版剛好在忙時，瀏覽器會等約 30 秒才換手
+  },
+  "桌面版：manifest、圖示和範圍都在 /vocab-page/，正常連線時 Console 沒有錯誤": async (site, b) => {
+    for (const [width, height] of [[375, 812], [1280, 800]]) {
+      const p = await b.page(site.url, {width, height}); await ready(p);
+      const m = await p.cmd("Page.getAppManifest"), j = JSON.parse(m.data); assert.equal(m.url, site.url + "manifest.webmanifest"); assert.deepEqual(m.errors, []); assert.deepEqual((await p.cmd("Page.getInstallabilityErrors")).installabilityErrors, []);
+      assert.equal(new URL(j.start_url, m.url).href, site.url); assert.equal(new URL(j.scope, m.url).href, site.url); assert.equal(await p.eval("navigator.serviceWorker.getRegistration().then(r => r.scope)"), site.url);
+      for (const v of ["today", "lookup", "wordbook", "quiz", "compare", "backup"]) { await view(p, v); await sleep(200); assert.equal(await p.eval("document.documentElement.scrollWidth - innerWidth"), 0, `${width} ${v} 左右捲動`); }
+      assert.deepEqual(errors(p), []);
+    }
+    assert.ok(site.log.every(f => f !== "favicon.ico"));
+  }
+};
+const only = process.argv[2]; let bad = 0; const list = Object.entries(tests).filter(([n]) => !only || n.includes(only));
+await Promise.all(Array.from({length: 5}, async () => { // 每項用自己的伺服器和瀏覽器，五項同時跑
+  for (let x; x = list.shift();) {
+    const [name, f] = x, t = Date.now(), site = await serve(); let b;
+    try { b = await browser(); await f(site, b); console.log(`通過  ${name}（${Math.round((Date.now() - t) / 1000)} 秒）`); } catch (e) { bad++; console.log("失敗  " + name + "\n" + e.stack); }
+    await b?.close(); await site.down().catch(() => {});
+  }
+}));
+process.exit(bad ? 1 : 0);

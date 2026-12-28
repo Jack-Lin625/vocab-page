@@ -1,5 +1,5 @@
 """檢查每輪單字檔的格式：python tools/check_round.py（檢查全部）或加上檔名。"""
-import json, re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 CJK = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
@@ -84,4 +84,7 @@ for f in files:
     missing += len(words) - have
 if missing: print(f'還沒寫 quiz2：{missing} 個字（已寫 {second} 個）')
 print('\n'.join(bad) or f'{len(files)} 個檔案都通過')
+site = json.loads(re.search(r'^const SITE = (.*?);\r?$', (root.parent / 'sw.js').read_text(encoding='utf-8'), re.M)[1])['files']
+if any(site.get('rounds/' + f.name) != hashlib.sha256(f.read_bytes().replace(b'\r', b'')).hexdigest()[:16] for f in root.glob('*.json')):
+    print('單字檔改過：發布前要執行 node tools/build_sw.mjs，使用者才會拿到新版')
 sys.exit(bool(bad))
