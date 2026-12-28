@@ -8,16 +8,18 @@ import {build} from "./build_sw.mjs";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }";
+const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
+let toeicList; /* 200 個多益單字，依官方排名 */
+const toeicAll = () => toeicList ??= fs.readdirSync(new URL("toeic", root)).sort().flatMap(f => JSON.parse(fs.readFileSync(new URL("toeic/" + f, root), "utf8")).words);
 const compile = (h, names) => { const [a, b] = scripts(h); return [new vm.Script(a), new vm.Script(b.replace(/\}\s*$/, `;globalThis.app = {${names}};\n}`))]; }, scriptsNow = compile(html, NAMES);
 
 /* 開一個「分頁」。store 是 localStorage 的內容，clock.now 是現在時間 */
 function open(store = {}, day = "2026-01-10", opt = {}) {
   const clock = {now: +new Date(day + "T10:00:00")}, els = {}, said = [], rates = [];
-  const el = () => ({innerHTML: "", textContent: "", hidden: false, classList: {toggle() {}}, focus() {}, scrollIntoView() {}, addEventListener() {}, append() {}, setAttribute() {}, removeAttribute() {}, click() {}});
+  const el = () => ({innerHTML: "", textContent: "", hidden: false, classList: {toggle() {}}, focus() {}, scrollIntoView() {}, querySelector: () => null, addEventListener() {}, append() {}, setAttribute() {}, removeAttribute() {}, click() {}});
   class FakeDate extends Date { constructor(...a) { a.length ? super(...a) : super(clock.now); } static now() { return clock.now; } }
   const on = {};
   const ctx = {
@@ -26,7 +28,7 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
     localStorage: {getItem: k => Object.hasOwn(store, k) ? store[k] : null, removeItem: k => { delete store[k]; },
       setItem: (k, v) => { if (opt.full?.(k, v)) throw Error("QuotaExceeded"); store[k] = String(v); }},
     document: {hidden: false, querySelector: q => els[q] ??= el(), querySelectorAll: () => [], getElementById: () => null, createElement: el, body: el(), addEventListener: (t, f) => { (on[t] ??= []).push(f); }},
-    SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
+    CSS: {escape: s => s}, SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
     speechSynthesis: opt.mute ? undefined : {getVoices: () => opt.voices ?? [], cancel() {}, speak: u => { said.push(u.text); rates.push(u.rate); opt.speak?.(u); }},
     fetch: async p => { p = p.split("?")[0]; const made = opt.round?.(p); if (made) return {ok: true, status: 200, json: async () => made}; if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
     addEventListener: (t, f) => { (on[t] ??= []).push(f); }, scrollTo() {}
@@ -473,6 +475,41 @@ const tests = {
   "模擬 60 天：每輪標記 0、8、15 個字，全部答對": async () => { await knownSim(0, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 1）": async () => { await knownSim(.2, 1); },
   "模擬 60 天：每輪標記 0、8、15 個字，答錯 20%（種子 2）": async () => { await knownSim(.2, 2); },
+  "快篩：一頁 20 個字，沒評分前不顯示中文，評分、修改、清除都會存下來": async () => {
+    const p = open({}, "2026-01-10", {hash: "#toeic"}); await settle(); const all = toeicAll().map(e => e.w), box = () => p.els["#v-toeic"].innerHTML, rows = () => [...box().matchAll(/data-row="([^"]+)"/g)].map(m => m[1].replace("&#39;", "'"));
+    assert.deepEqual(rows(), all.slice(0, 20)); assert.deepEqual(p.store, {}, "只是打開不寫入資料");
+    for (const e of toeicAll().slice(0, 20)) assert.ok(!box().includes(e.zh + "<"), e.w + " 還沒評分就顯示中文");
+    for (const t of ["完全沒看過", "看過但想不起意思", "大概知道但不確定", "知道意思", "很熟而且會用"]) assert.ok(box().includes(t), t);
+    const [a, b] = all, zh = toeicAll()[0].zh; p.app.ACT.rateOpen(a); assert.ok(!box().includes(`>${zh}<`), "先評分再看中文");
+    p.app.ACT.rate("3|" + a); assert.equal(p.get("toeic").stars[a].s, 3); assert.equal(rows()[0], a, "評完留在原位"); assert.match(box(), /已評 <b[^>]*>1<\/b> \/ 200/);
+    p.app.ACT.rateOpen(a); assert.ok(box().includes(`>${zh}<`)); p.app.ACT.rate("5|" + a); assert.ok(box().includes(`>${zh}<`), "看過中文後還能改"); assert.equal(p.get("toeic").stars[a].s, 5);
+    p.app.ACT.rate("1|" + b); const q = open(p.store, "2026-01-11", {hash: "#toeic"}); await settle(); assert.equal(q.app.starOf(a), 5); assert.equal(q.app.starOf(b), 1);
+    assert.match(q.els["#v-toeic"].innerHTML, new RegExp(`data-row="${all[2]}"`)); assert.ok(!q.els["#v-toeic"].innerHTML.includes(`data-row="${a}"`), "下次從還沒評的字接著評");
+    q.app.ACT.rateFilter("5"); assert.ok(q.els["#v-toeic"].innerHTML.includes(`data-row="${a}"`)); assert.ok(!q.els["#v-toeic"].innerHTML.includes(`data-row="${b}"`)); q.app.ACT.rateClear(a);
+    assert.deepEqual(Object.keys(q.get("toeic").stars), [b]); assert.equal(q.app.starOf(a), 0); assert.ok(!q.els["#v-toeic"].innerHTML.includes(`>${zh}<`), "清除後又看不到中文");
+  },
+  "快篩：數字鍵評分後跳到下一個字，星等數量和換頁正確": async () => {
+    const p = open({}, "2026-01-10", {hash: "#toeic"}); await settle(); const all = toeicAll().map(e => e.w), box = () => p.els["#v-toeic"].innerHTML;
+    const key = (k, more = {}) => p.on.keydown.forEach(f => f({key: k, target: {closest: () => null}, preventDefault() {}, ...more}));
+    for (const k of ["1", "2", "3", "4", "5", "6", "0"]) key(k); key("1", {repeat: true}); key("1", {ctrlKey: true});
+    assert.deepEqual(all.slice(0, 6).map(p.app.starOf), [1, 2, 3, 4, 5, 0]); assert.equal(p.app.Q.at, all[5]);
+    for (let i = 5; i < 20; i++) key("2"); assert.equal(p.app.Q.at, all[19], "最後一個字留在原地"); assert.equal(p.app.starOf(all[20]), 0);
+    p.app.ACT.ratePage("1"); assert.ok(box().includes(`data-row="${all[20]}"`)); assert.ok(!box().includes(`data-row="${all[0]}"`));
+    for (const [f, n] of [["none", 180], ["all", 200], ["1", 1], ["2", 16], ["5", 1]]) assert.match(box(), new RegExp(`data-v="${f}" aria-pressed="[a-z]+"><span>[^<]+</span><span[^>]*>${n} 字`), f);
+    p.app.ACT.rateFilter("all"); for (let i = 1; i < 10; i++) p.app.ACT.ratePage("1"); assert.equal((box().match(/data-row/g)).length, 20); assert.ok(box().includes(`data-row="${all[199]}"`));
+    for (const w of all) p.app.ACT.rate("4|" + w); p.app.ACT.rateFilter("none"); assert.match(box(), /200 個字都評完了/);
+  },
+  "快篩：單字載入失敗可以重試，評分不受影響": async () => {
+    let off = true; const st = {"vocab.toeic": JSON.stringify({stars: {client: {s: 2, at: 1}}})}, before = st["vocab.toeic"], p = open(st, "2026-01-10", {hash: "#toeic", offline: f => off && f.includes("toeic/007")}); await settle();
+    assert.match(p.els["#v-toeic"].innerHTML, /沒有載入成功/); off = false; p.app.ACT.dayReload(); await settle(); assert.match(p.els["#v-toeic"].innerHTML, /已評 <b[^>]*>1</); assert.equal(st["vocab.toeic"], before);
+  },
+  "備份：包含多益評分，舊備份沒有這項也能匯入，兩邊都有時取最近評的": async () => {
+    const st = {...sample(), "vocab.toeic": JSON.stringify({stars: {client: {s: 2, at: 10}, "résumé": {s: 5, at: 20}, "o'clock": {s: 1, at: 30}}})}, a = open(st), text = JSON.stringify(a.app.backupData());
+    const b = open({}); await b.app.readBackup(file(text)); assert.equal(b.app.B.bad, false, b.app.B.msg); b.app.ACT.backupApply(); assert.deepEqual(b.get("toeic"), a.get("toeic"));
+    const c = open({"vocab.toeic": JSON.stringify({stars: {client: {s: 4, at: 15}, "résumé": {s: 1, at: 5}}})}); await c.app.readBackup(file(text)); c.app.ACT.backupApply(); assert.deepEqual(Object.fromEntries(Object.entries(c.get("toeic").stars).map(([w, d]) => [w, d.s])), {client: 4, "résumé": 5, "o'clock": 1});
+    const j = JSON.parse(text); delete j.data.toeic; const before = c.store["vocab.toeic"]; await c.app.readBackup(file(JSON.stringify(j))); assert.equal(c.app.B.bad, false, c.app.B.msg); c.app.ACT.backupApply(); assert.equal(c.store["vocab.toeic"], before, "舊備份不影響評分");
+    for (const f of [t => { t.stars.client.s = 6; }, t => { t.stars.client.s = 0; }, t => { t.stars.client = 3; }, t => { t.stars = []; }]) { const k = JSON.parse(text); f(k.data.toeic); await c.app.readBackup(file(JSON.stringify(k))); assert.equal(c.app.B.bad, true); assert.match(c.app.B.msg, /多益單字/); }
+  },
   "複習：跨月、跨年、閏年的日期": () => { const {addDays} = open().app; assert.deepEqual([addDays("2026-12-31", 1), addDays("2028-02-28", 1), addDays("2026-02-28", 14)], ["2027-01-01", "2028-02-29", "2026-03-14"]); },
 };
 /* 打開打怪；boss 為 null 時停在選怪物的畫面 */

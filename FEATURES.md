@@ -3,7 +3,7 @@
 分支 `toeic-course`，從 toeic-words 的 463984e 開始，合併 main 的 abe1bbe。
 
 - [x] 1. 修 3 題（luggage、eligible、weekday）
-- [ ] 2. 快篩：1～5 顆星的熟悉度
+- [x] 2. 快篩：1～5 顆星的熟悉度
 - [ ] 3. 多益的每日一輪
 - [ ] 4. 離線
 - [ ] 收尾：完整測試、實際操作、README
