@@ -15,9 +15,36 @@ def plain(s):
     """去掉標記、標點和大小寫，用來比對重複的句子"""
     return ' '.join(re.findall(r"[a-z0-9']+", s.lower()))
 
+def check(e, q, name, f, err):
+    """檢查一題克漏字；quiz 和 quiz2 用同一套規則"""
+    w = e['w']
+    a = re.findall(r'\[(.+?)\]', q['s'])
+    if len(a) != 1: return err(f'{name}要剛好有一個 [答案]')
+    opts = a + [o[0] for o in q['opts']]
+    if len(q['opts']) != 3 or len({o.lower() for o in opts}) != 4: err(f'{name}要有四個不同的選項')
+    art = re.search(r'\b(an?)\s+\[', q['s'], re.I)
+    if art:
+        for o in opts:
+            if vowel(o) != (art[1].lower() == 'an'): err(f'{name}空格前是 {art[1]}，和選項 {o} 的開頭發音不合')
+    key, me = plain(q['s']), (f.name, w, name)
+    same = [x for x in said.get(key, []) if x != me]
+    if same: err(f'{name}和 {same[0][0]} {same[0][1]} 的{same[0][2]}重複')
+    if any(CJK.search(t) for t in [q['s'], *opts]): err(f'{name}或選項出現中文')
+    if q['s'] in [x[0] for x in e['ex']]: err(f'{name}和卡片例句相同')
+    if any(len(o) != 4 or not o[1] or not CJK.search(o[2]) or not CJK.search(o[3]) for o in q['opts']): err(f'{name}的選項解析不完整')
+    if any(o[1] != e['pos'][0] for o in q['opts']): err(f'{name}的選項詞性和答案不同')
+    if not CJK.search(q.get('why', '')): err(f'{name}缺少正確答案的說明')
+    if not CJK.search(q.get('zh', '')): err(f'{name}缺少中文翻譯')
+
 root = Path(__file__).resolve().parent.parent / 'rounds'
 files = [Path(f) for f in sys.argv[1:]] or sorted(root.glob('*.json'))
-bad, seen, said = [], {}, {}
+bad, seen, said, cards = [], {}, {}, {}
+second = missing = 0
+for f in {p.resolve() for p in [*root.glob('*.json'), *files]}:  # 只檢查一個檔案時，也要和其他輪比對重複
+    for e in json.loads(f.read_text(encoding='utf-8'))['words']:
+        for k, name in (('quiz', '題目'), ('quiz2', '第二題')):
+            if isinstance(e.get(k), dict) and e[k].get('s'): said.setdefault(plain(e[k]['s']), []).append((f.name, e.get('w', '?'), name))
+        for x in e.get('ex') or []: cards.setdefault(plain(x[0]), f"{f.name} {e.get('w', '?')}")
 csv = root.parent / 'ngsl_1001_2809.csv'
 ngsl = dict(l.split(',') for l in csv.read_text(encoding='utf-8-sig').split()) if csv.exists() else {}
 LAST = -(-len(ngsl) // 20); REST = len(ngsl) - 20 * (LAST - 1)  # 字表最後一輪可以不滿 20 字，其他輪一律 20 字
@@ -45,23 +72,16 @@ for f in files:
             if CJK.search(x[0]) or not CJK.search(x[1]): err(f'英文或中文欄位有誤：{x[0]}')
         for x in e['ex']:
             if len(re.findall(r'\[.+?\]', x[0])) != 1: err(f'例句要剛好標出一個目標單字：{x[0]}')
-        q = e['quiz']
-        a = re.findall(r'\[(.+?)\]', q['s'])
-        if len(a) != 1: err('題目要剛好有一個 [答案]'); continue
-        opts = a + [o[0] for o in q['opts']]
-        if len(q['opts']) != 3 or len({o.lower() for o in opts}) != 4: err('要有四個不同的選項')
-        art = re.search(r'\b(an?)\s+\[', q['s'], re.I)
-        if art:
-            for o in opts:
-                if vowel(o) != (art[1].lower() == 'an'): err(f'空格前是 {art[1]}，和選項 {o} 的開頭發音不合')
-        key = plain(q['s'])
-        if key in said: err(f'題目和 {said[key]} 的題目重複')
-        said[key] = f'{f.name} {w}'
-        if any(CJK.search(t) for t in [q['s'], *opts]): err('題目或選項出現中文')
-        if q['s'] in [x[0] for x in e['ex']]: err('題目和卡片例句相同')
-        if any(len(o) != 4 or not o[1] or not CJK.search(o[2]) or not CJK.search(o[3]) for o in q['opts']): err('選項解析不完整')
-        if any(o[1] != e['pos'][0] for o in q['opts']): err('選項詞性和答案不同')
-        if not CJK.search(q.get('why', '')): err('缺少正確答案的說明')
-        if not CJK.search(q.get('zh', '')): err('題目缺少中文翻譯')
+        check(e, e['quiz'], '題目', f, err)
+        if 'quiz2' in e:
+            second += 1
+            q2 = e['quiz2']
+            if not isinstance(q2, dict) or not all(q2.get(k) for k in ('s', 'opts')): err('第二題的格式不完整'); continue
+            check(e, q2, '第二題', f, err)
+            if plain(q2['s']) in cards: err(f"第二題和 {cards[plain(q2['s'])]} 的例句重複")
+    have = sum('quiz2' in e for e in words)
+    if 0 < have < len(words): bad.append(f"{f.name}: 只有 {have} 個字有 quiz2，同一輪要全部寫完：缺 {'、'.join(e.get('w', '?') for e in words if 'quiz2' not in e)}")
+    missing += len(words) - have
+if missing: print(f'還沒寫 quiz2：{missing} 個字（已寫 {second} 個）')
 print('\n'.join(bad) or f'{len(files)} 個檔案都通過')
 sys.exit(bool(bad))

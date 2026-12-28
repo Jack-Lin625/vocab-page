@@ -215,8 +215,44 @@ const tests = {
     const q = open({}); await q.app.readBackup(file(older)); q.app.ACT.backupApply(); await q.app.readBackup(file(newer)); q.app.ACT.backupApply(); assert.deepEqual(q.get("review"), JSON.parse(now));
     const j = JSON.parse(newer); j.data.review.shoot.due = "明天"; await q.app.readBackup(file(JSON.stringify(j))); assert.equal(q.app.B.bad, true);
   },
+  "複習：四個階段輪流考 quiz2、quiz，新的一輪只考 quiz": async () => {
+    const all = roundWords(1).map((e, i) => ({...e, quiz2: second(e, i)})), round = f => f.includes("001") ? {round: 1, words: structuredClone(all)} : null, by = new Map(all.map(e => [e.w, e]));
+    const p = open({}, "2026-01-10", {round}); await settle(); p.app.ACT.dayStart(); for (let i = 0; i < 20; i++) p.app.ACT.dayStep(1);
+    while (p.app.D.cur) { const e = by.get(p.app.T.q.e.w); same(p, e.quiz, e.quiz2); p.app.ACT.dayNext(); }
+    for (const [s, day] of ["2026-01-11", "2026-01-14", "2026-01-21", "2026-02-04"].entries()) {
+      p.setDay(day); await home(p); p.app.ACT.reviewStart(); await settle(); let n = 0;
+      while (p.app.RV.on) { const e = by.get(p.app.T.q.e.w); assert.equal(p.app.V[e.w].s, s); same(p, ...(s % 2 ? [e.quiz, e.quiz2] : [e.quiz2, e.quiz])); p.app.ACT.dayNext(); n++; }
+      assert.equal(n, 20, day);
+    }
+    assert.ok(Object.values(p.get("review")).every(x => x.s === 4 && Object.keys(x).join() === "s,due,last"), "複習紀錄的格式不變");
+  },
+  "複習：答錯回到階段 0，隔天考 quiz2；部分單字沒有 quiz2 時考 quiz": async () => {
+    const all = roundWords(1).map((e, i) => { const {quiz2, ...x} = e; return i % 2 ? x : {...x, quiz2: second(e, i)}; }), round = f => f.includes("001") ? {round: 1, words: structuredClone(all)} : null, by = new Map(all.map(e => [e.w, e]));
+    const p = open(old([1], () => "2026-01-10"), "2026-01-11", {round}); await settle();
+    const turn = async (day, wrong) => { p.setDay(day); await home(p); p.app.ACT.reviewStart(); await settle(); let n = 0;
+      while (p.app.RV.on) { const e = by.get(p.app.T.q.e.w), z = p.app.V[e.w].s % 2 === 0 && e.quiz2 || e.quiz; same(p, z, z === e.quiz ? null : e.quiz, wrong); p.app.ACT.dayNext(); n++; } return n; };
+    assert.equal(await turn("2026-01-11"), 20); assert.equal(await turn("2026-01-14", true), 20); assert.ok(Object.values(p.app.V).every(x => x.s === 0)); assert.equal(await turn("2026-01-15"), 20);
+  },
+  "第二題：收藏、舊進度和舊備份的格式不變": async () => {
+    const all = roundWords(1).map((e, i) => ({...e, quiz2: second(e, i)})), round = f => f.includes("001") ? {round: 1, words: structuredClone(all)} : null;
+    const text = JSON.stringify(open(sample()).app.backupData()), st = {...sample()}, before = {...st}, p = open(st, "2026-01-10", {round}); await settle();
+    for (const k in before) assert.equal(st[k], before[k], k); assert.equal(await review(p), 30); assert.equal(st["vocab.daily"], before["vocab.daily"]);
+    p.app.ACT.toggle("purchase"); const e = p.get("book").purchase.entry; assert.ok(e.quiz); assert.ok(!("quiz2" in e), "收藏不存第二題");
+    const q = open({}, "2026-01-10", {round}); await q.app.readBackup(file(text)); assert.equal(q.app.B.bad, false); q.app.ACT.backupApply(); assert.deepEqual(q.get("daily"), JSON.parse(before["vocab.daily"])); assert.equal(await review(q), 30);
+  },
   "複習：跨月、跨年、閏年的日期": () => { const {addDays} = open().app; assert.deepEqual([addDays("2026-12-31", 1), addDays("2028-02-28", 1), addDays("2026-02-28", 14)], ["2027-01-01", "2028-02-29", "2026-03-14"]); },
 };
+/* 測試用的第二題，內容和 quiz 完全不同 */
+const second = (e, i) => ({s: `Second sentence ${i} has an [answer${i}] here.`, zh: `第二題翻譯${i}`, why: `第二題說明${i}`, opts: ["x", "y", "z"].map(k => [k + i, e.pos[0], `選項${k}${i}`, `解析${k}${i}`])});
+/* 作答目前這題，確認題目、答案、選項、翻譯、解析和朗讀都來自 z，沒有混到 other */
+function same(p, z, other, wrong) {
+  const q = p.app.T.q, a = z.s.match(/\[(.+?)\]/)[1], esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"), has = s => p.today().includes(s) || p.today().includes(esc(s));
+  assert.equal(q.a, a); assert.deepEqual([...q.opts].sort(), [a, ...z.opts.map(o => o[0])].sort());
+  assert.ok(has(z.s.split("[")[1].split("]")[1])); assert.ok(!has(z.zh), "作答前不顯示翻譯");
+  p.app.ACT.dayPick(wrong ? q.opts.find(o => o !== a) : a);
+  for (const s of [z.zh, z.why, ...z.opts.flatMap(o => [o[0], o[2], o[3]])]) assert.ok(has(s), s);
+  assert.ok([z.s, z.s.replace(/[[\]]/g, "")].some(has), "朗讀的句子"); if (other) for (const s of [other.zh, other.why, other.s, other.s.replace(/[[\]]/g, "")]) assert.ok(!has(s), "混到另一題：" + s);
+}
 const home = async p => { p.app.ACT.dayPause(); await settle(); };
 /* 舊版存下的資料：完成了 rounds 這幾輪，沒有 end 也沒有 vocab.review */
 const old = (rounds, on) => { const words = {}; for (const r of rounds) for (const e of roundWords(r)) words[e.w] = {r, on: on(r), ok: true}; return {"vocab.daily": JSON.stringify({done: rounds.map(r => ({r, on: on(r), right: 20, total: 20})), words, cur: null})}; };
