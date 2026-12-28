@@ -135,6 +135,18 @@
 - 78 whilst：英式、較正式的字，美式多用 while。
 - 91 alright：有人認為 all right 才是標準拼法。
 
+### 上線前的修正（quiz2）
+
+使用者指定的 5 題：entire（10）、seal（67）、random（72）換新句子和選項；entitle（66）、nowhere（82）只換選項。random 的選項 regular 有一位測試者給中等疑慮，換成 elderly 後通過。
+
+再檢查全部 5427 個選項的詞性（兩位獨立稽核者逐題檢查，再用離線字典比對一次），修了這些：
+
+- 句子裡的詞性和標示不同，改寫句子：west（27，原句是副詞用法）、appoint（40，原句是形容詞用法）、retail（52，原句是修飾名詞）。
+- 選項沒有標示的詞性，或字典通常不收，換掉選項：abuse（28：free）、mobile（37：stone）、northern（39）、urban（46）、eastern（69）的 desert、effectively（43：unclearly）、numerous（54：two、no）、nowadays（61：anciently）、overcome（62：bored、finished、satisfied）、mature（64：baby）、remote（75：bedside）、wooden（78：metal、paper、stone）。
+- 選項不變，只把中文改成符合詞性的說法：none（1：plenty）、sample（4：bath）、vary（18：match）、protection（29：fun）、somehow（35：nowhere）、origin（50：residence）、anger（57：relief）、surgery（68：makeup）、diversity（79：absence）、inquiry（79：injuries）、veteran（84：stranger）、confusion（85：sleep）、comedy（86：horror）、uncertainty（87：knowledge）、thirst（91：dislike）、achievement（51：injury）、recognition（51：fear、search）、wealth（60：loss）、recovery（67：sale）、participation（77：injury、silence）、excess（83：sleep）。
+
+改過句子或選項的題目都由兩個新的測試者盲測通過。瀏覽器試用也通過：隔 1、3、7、14 天依序考 quiz2、quiz、quiz2、quiz，答錯隔天考 quiz2。
+
 ### commit 編號（quiz2）
 
 - `5a7f4f9` 複習時 quiz 和 quiz2 兩題輪流考，check_round.py 檢查 quiz2
