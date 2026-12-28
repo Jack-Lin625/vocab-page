@@ -672,7 +672,7 @@ function renderCompare() {
  進度存在 vocab.daily：
    done  [{r:第幾輪, on:開始日, end:完成日, right, total}]   一輪算在開始那天，跨午夜完成也一樣；舊紀錄沒有 end
    words {單字:{r, on, ok}}          第一次作答的結果
-   cur   {r, on:開始日, phase:"cards|quiz", card, queue:[還沒答對的單字], right} 或 null */
+   cur   {r, on:開始日, phase:"cards|quiz", card, queue:[還沒答對的單字], right, known?:[標記「我會了」的單字]} 或 null */
 const today = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const loadDaily = () => ({done: [], words: {}, cur: null, ...load("daily", {})});
 let D = loadDaily();
@@ -700,6 +700,13 @@ function fillReview(daily, review) {
     for (const [w] of list) if (!Object.hasOwn(review, w)) { review[w] = {s: 0, due: addDays(end, GAP[0]), last: null}; n++; }
   }
   return n;
+}
+/* 標記「我會了」而且第一次就答對的字，從階段 KNOWN_S 開始複習；沒標記或答錯的由 fillReview 排在階段 0 */
+const KNOWN_S = 2;
+function addKnown(c, end) {
+  let n = 0;
+  for (const w of c.known ?? []) if (D.words[w]?.r === c.r && D.words[w].ok && !Object.hasOwn(V, w)) { V[w] = {s: KNOWN_S, due: addDays(end, GAP[KNOWN_S]), last: null}; n++; }
+  if (n) save("review", V);
 }
 const syncReview = () => { if (fillReview(D, V)) save("review", V); };
 const RV = {on: false, skip: new Set()}; // on：正在複習；skip：單字檔裡已經沒有的字
@@ -778,15 +785,16 @@ function dayHome(R, n) {
   const miss = R.words.filter(e => wrong(e.w)).length;
   const due = dueAll().length, now = dueToday().length, rest = due - now;
   const wait = !c && !fin && due > 0, shut = wait && rest > 0; // wait：先複習再背新的一輪，背到一半的可以接著背；shut：今天複習不完，不開新的一輪
+  const knew = R.words.filter(e => V[e.w]?.s === KNOWN_S && V[e.w].last === null).length; // 還沒複習過就在階段 2，只有標記「我會了」又答對的字
   const head = shut ? "今天先不背新的單字" : more ? `第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
-  const note = shut ? `${now ? `每天最多複習 ${DAY_MAX} 字，今天複習完還會剩 ${rest} 字` : `今天的複習做完了，但還有 ${rest} 字到期沒複習`}，所以今天不開新的一輪。明天先複習，到期的字全部複習完就會開放第 ${n} 輪。` : wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${more ? `這輪算在開始的那天，${due ? `到期的字全部複習完，就可以背第 ${n + 1} 輪。` : `今天還可以背第 ${n + 1} 輪。`}` : `明天起，到期的字全部複習完就開放第 ${n + 1} 輪。`}`
+  const note = shut ? `${now ? `每天最多複習 ${DAY_MAX} 字，今天複習完還會剩 ${rest} 字` : `今天的複習做完了，但還有 ${rest} 字到期沒複習`}，所以今天不開新的一輪。明天先複習，到期的字全部複習完就會開放第 ${n} 輪。` : wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${knew} 個字已經會，${GAP[KNOWN_S]} 天後再複習；${all - knew} 個字要從頭複習。${more ? `這輪算在開始的那天，${due ? `到期的字全部複習完，就可以背第 ${n + 1} 輪。` : `今天還可以背第 ${n + 1} 輪。`}` : `明天起，到期的字全部複習完就開放第 ${n + 1} 輪。`}`
     : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
   return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
   ${shut || fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
   <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 }
 function dayCard(R) {
-  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i];
+  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i], known = D.cur.known ?? [], on = known.includes(e.w);
   return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
     <div class="flex flex-wrap items-start justify-between gap-4 mt-6"><div>
       <div class="flex flex-wrap items-center gap-x-3"><h2 class="font-en font-bold text-5xl sm:text-6xl leading-tight break-words">${esc(e.w)}</h2>${sayBtn(spoken(e), "朗讀單字")}</div>
@@ -794,7 +802,9 @@ function dayCard(R) {
     <p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>${e.core ? `<p class="mt-1 text-soft">${esc(e.core)}</p>` : ""}
     <h3 class="h3 mt-7">常見搭配詞</h3>${colList(e)}
     <h3 class="h3 mt-7">例句</h3>${exList(e, 2)}
-    <div class="grid grid-cols-2 gap-2 mt-6"><button class="btn" data-act="dayStep" data-v="-1" ${i ? "" : "disabled"}>上一張</button>
+    <button class="btn w-full mt-7 ${on ? "!bg-okbg !text-ok !border-ok" : ""}" data-act="dayKnown" data-v="${esc(e.w)}" aria-pressed="${on}">${on ? "已標記會了，按這裡取消" : "這個字我會了"}</button>
+    <p class="mt-1 text-soft text-sm">${known.length ? `已標記 ${known.length} 個字。` : ""}標記的字還是會考克漏字，第一次就答對的話，${GAP[KNOWN_S]} 天後才複習。</p>
+    <div class="grid grid-cols-2 gap-2 mt-4"><button class="btn" data-act="dayStep" data-v="-1" ${i ? "" : "disabled"}>上一張</button>
     <button class="btn-main" data-act="dayStep" data-v="1" id="dayGo">${i === all - 1 ? "開始考克漏字" : "下一張"}</button></div></div>`;
 }
 /* z：這次考的題目（quiz 或 quiz2），畫面和朗讀的內容都從這裡拿 */
@@ -827,7 +837,7 @@ function dayPick(o) {
   const w = q.e.w, ok = o === q.a; q.pick = o; c.queue.shift();
   if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; }
   if (!ok) c.queue.push(w);
-  if (!c.queue.length) { T.show = {r: c.r, day: today()}; D.done.push({r: c.r, on: c.on ?? today(), end: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; }
+  if (!c.queue.length) { T.show = {r: c.r, day: today()}; D.done.push({r: c.r, on: c.on ?? today(), end: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; addKnown(c, today()); }
   saveDaily(); syncReview(); renderToday(); dayFocus();
 }
 const dayFocus = () => { const b = $("#dayGo"); b?.focus({preventScroll: true}); b?.scrollIntoView({block: "nearest"}); };
@@ -836,6 +846,16 @@ function dayStep(v) {
   if (+v > 0 && c.card === all.length - 1) Object.assign(c, {phase: "quiz", queue: shuffle(all.map(e => e.w)), right: 0});
   else c.card = Math.max(0, c.card + +v);
   T.q = null; saveDaily(); renderToday(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true});
+}
+
+/* 標記後跳到下一張；最後一張留在原地，才來得及取消 */
+function dayKnown(w) {
+  const c = D.cur; if (!T.on || c?.phase !== "cards") return;
+  const all = ROUNDS[c.r].words, on = c.known?.includes(w);
+  c.known = on ? c.known.filter(x => x !== w) : [...c.known ?? [], w];
+  if (!c.known.length) delete c.known;
+  if (!on && c.card < all.length - 1) return dayStep(1);
+  saveDaily(); renderToday(); $("#dayGo")?.focus({preventScroll: true});
 }
 
 /* ============ 8c. 備份與還原 ============
@@ -855,7 +875,7 @@ const CHECK = {
   book: [ "收藏", x => eachOf(x, (b, w) => Object.hasOwn(ST, b.status) && Number.isFinite(b.at) && may(b.entry, e => isEntry(e, w)))],
   daily: ["學習進度", x => isObj(x) && arrOf(d => isObj(d) && isInt(d.r) && d.r > 0 && isDay(d.on) && isInt(d.right) && isInt(d.total) && d.right <= d.total && may(d.end, isDay))(x.done) && new Set(x.done.map(d => d.r)).size === x.done.length
     && eachOf(x.words, d => isInt(d.r) && d.r > 0 && isDay(d.on) && typeof d.ok === "boolean")
-    && (x.cur === null || isObj(x.cur) && isInt(x.cur.r) && x.cur.r > 0 && may(x.cur.on, isDay) && ["cards", "quiz"].includes(x.cur.phase) && isInt(x.cur.card) && isInt(x.cur.right) && arrOf(isStr)(x.cur.queue))],
+    && (x.cur === null || isObj(x.cur) && isInt(x.cur.r) && x.cur.r > 0 && may(x.cur.on, isDay) && ["cards", "quiz"].includes(x.cur.phase) && isInt(x.cur.card) && isInt(x.cur.right) && arrOf(isStr)(x.cur.queue) && may(x.cur.known, arrOf(isStr)))],
   review: ["複習紀錄", x => eachOf(x, d => isInt(d.s) && d.s <= 4 && (d.s === 4 ? d.due === null : isDay(d.due)) && (d.last === null || isDay(d.last)))],
   voice: ["設定", x => isObj(x) && ["us", "uk"].includes(x.accent) && ["normal", "slow"].includes(x.rate)],
   score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total]
@@ -994,7 +1014,7 @@ const ACT = {
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
   dayMore: () => { T.show = null; render(); window.scrollTo(0, 0); },
   dayStart: () => { T.show = null; if (!D.cur) { if (!canStart()) return renderToday(); D.cur = {r: roundNo(), on: today(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
-  dayStep, dayPick,
+  dayStep, dayPick, dayKnown,
   dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
   reviewStart: () => { RV.on = true; T.on = false; T.q = T.show = null; render(); window.scrollTo(0, 0); },
   dayPause: () => { T.on = RV.on = false; T.q = null; render(); window.scrollTo(0, 0); },
