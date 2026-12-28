@@ -41,7 +41,7 @@ def check(e, q, name, f, err):
     if not CJK.search(q.get('zh', '')): err(f'{name}缺少中文翻譯')
 
 root = Path(__file__).resolve().parent.parent / 'rounds'
-toeic = root.parent / 'toeic'  # 多益單字，格式和 rounds/ 相同，但還沒有接到網站
+toeic = root.parent / 'toeic'  # 多益單字，格式和 rounds/ 相同
 every = [*sorted(root.glob('*.json')), *sorted(toeic.glob('*.json'))]
 files = [Path(f).resolve() for f in sys.argv[1:]] or every
 bad, seen, said, cards = [], {}, {}, {}
@@ -102,6 +102,6 @@ for f in files:
 if missing: print(f'還沒寫 quiz2：{missing} 個字（已寫 {second} 個）')
 print('\n'.join(bad) or f'{len(files)} 個檔案都通過')
 site = json.loads(re.search(r'^const SITE = (.*?);\r?$', (root.parent / 'sw.js').read_text(encoding='utf-8'), re.M)[1])['files']
-if any(site.get('rounds/' + f.name) != hashlib.sha256(f.read_bytes().replace(b'\r', b'')).hexdigest()[:16] for f in root.glob('*.json')):
+if any(site.get(f'{f.parent.name}/{f.name}') != hashlib.sha256(f.read_bytes().replace(b'\r', b'')).hexdigest()[:16] for f in every):
     print('單字檔改過：發布前要執行 node tools/build_sw.mjs，使用者才會拿到新版')
 sys.exit(bool(bad))
