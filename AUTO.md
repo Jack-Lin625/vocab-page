@@ -27,6 +27,7 @@
 | 7 | 完成 | shortly（選項詞性不對）、inspection（說法太絕對） |
 | 8 | 完成 | merger（opening 也有點通）、indoor（wild 也有點通，改寫兩次）、soccer（內容會過時）、certificate（a/an 不合） |
 | 9 | 完成 | briefcase（jacket 也有點通）、respondent（driver 也有點通）、dessert（meat、breakfast 也有點通）、overnight、battery（英文不夠自然） |
+| 10 | 完成 | 無 |
 
 ## 紀錄
 
