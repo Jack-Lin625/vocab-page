@@ -2,7 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2544cf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#22327f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="單字頁">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>單字頁英文學習</title>
 <meta name="claude:search" content="繁體中文介面的英文單字學習網頁。可以查單字的音標、搭配詞、例句與詞性家族，收藏到單字本做翻卡練習，做克漏字、拼字、聽音選字、60 秒快答和打怪練習，並排比較易混淆字。內建約十八萬筆英漢字典和多益高頻字，鈷藍色頂欄搭配白底版面。也可稱為 vocabulary app、flashcards、單字卡、多益單字。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +33,7 @@
   .seg{@apply inline-flex rounded-lg bg-panel p-1}
   .seg button{@apply min-h-10 px-3 rounded-md text-soft cursor-pointer text-[15px]}
   .seg button[aria-pressed=true]{@apply bg-bg text-ink font-bold shadow-sm}
-  .wrap{@apply max-w-6xl mx-auto px-4 sm:px-8}
+  .wrap{@apply max-w-6xl mx-auto}
 }
 </style>
 <style>
@@ -40,6 +46,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
+/* 從桌面開啟時，避開瀏海和底部橫條；一般瀏覽器裡這些距離都是 0 */
+header{padding-top:env(safe-area-inset-top,0px)}body{padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{--side:1rem;padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px))}@media(min-width:40rem){.wrap{--side:2rem}}
+#toast{bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:2px}
 nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
@@ -96,7 +106,7 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
   <section id="v-backup" hidden></section>
 </main>
 <footer class="wrap pb-8"><a href="#backup" class="inline-flex items-center min-h-11 underline text-brand">備份與還原</a></footer>
-<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-6 max-w-[90vw] px-5 py-3 rounded-lg bg-ink text-bg" hidden></div>
+<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 max-w-[90vw] px-5 py-3 rounded-lg bg-ink text-bg" hidden></div>
 
 <!-- ============ 1. 內建單字庫 ============
  例句中的 [方括號] 是目標單字；ex 第三欄可指定該句的詞性。
@@ -1383,8 +1393,16 @@ function renderBackup() {
       <div class="flex flex-wrap gap-2 mt-4"><button class="btn-main" data-act="backupApply">確認匯入</button><button class="btn" data-act="backupCancel">取消</button></div></section>`
     : `<h3 class="h3 mt-8">匯出</h3><button class="btn-main" data-act="backupExport">下載備份檔</button>
       <h3 class="h3 mt-8">匯入</h3><p class="mb-3">選擇檔案後會先顯示內容，確認後才會寫入。</p>
-      <input type="file" id="backupFile" accept=".json,application/json" aria-label="選擇備份檔" class="block w-full min-h-11 p-2 rounded-lg border border-line">`}</div>`;
+      <input type="file" id="backupFile" accept=".json,application/json" aria-label="選擇備份檔" class="block w-full min-h-11 p-2 rounded-lg border border-line">${installHelp}`}</div>`;
 }
+const steps = a => `<ol class="list-decimal pl-6 space-y-1">${a.map(x => `<li>${x}</li>`).join("")}</ol>`;
+const installHelp = `<section class="mt-10 pt-8 border-t border-line"><h3 class="text-2xl font-bold">加到手機桌面</h3><p class="mt-2">加到桌面後，可以像 App 一樣直接開啟，用全螢幕背單字。</p>
+  <h4 class="h3 mt-6">iPhone</h4>
+  <p class="mb-3 px-4 py-3 rounded-lg bg-panel"><b>桌面版和 Safari 的資料是分開的。</b>如果已經在 Safari 背過單字，要先在 Safari 匯出備份，再到桌面版匯入，進度才會接上。</p>
+  ${steps(["在 Safari 開啟這一頁，按上面的「下載備份檔」。還沒有進度的話，可以跳過這一步。", "按「分享」按鈕，選「加入主畫面」，再按「加入」。", "從桌面開啟「單字頁」，到最下面的「備份與還原」。", "在「匯入」選剛才的備份檔（通常在「檔案」的「下載項目」），再按「確認匯入」。", "之後都從桌面開啟，進度才會記在同一個地方。"])}
+  <h4 class="h3 mt-6">Android</h4>
+  ${steps(["用 Chrome 開啟這個網站。", "按右上角的「⋮」，選「加到主畫面」或「安裝應用程式」。", "按「安裝」，再從桌面開啟「單字頁」。"])}
+  <p class="mt-2 text-soft">Android 的桌面版和 Chrome 共用資料，不用搬移。如果平常用的是其他瀏覽器，要先在那裡匯出備份。</p></section>`;
 
 /* ============ 9. 切換頁面與事件 ============ */
 const VIEWS = {today: renderToday, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
