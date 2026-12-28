@@ -1,4 +1,4 @@
-狀態：進行中
+狀態：全部完成
 
 # 自動接續任務
 
@@ -7,13 +7,79 @@
 - [x] 1. 完成離線使用（offline-app）：接手時已完成（552c581、b9f362d、f4f2224、4534883），重跑測試都通過
 - [x] 2. 獨立檢查離線功能（offline-app）：1 個高、2 個中的問題已修正，補了 4 項測試
 - [x] 3. 學習統計（stats-page，從 offline-app 開）
-- [ ] 4. 多益單字前 10 輪（toeic-words，從 stats-page 開）
-- [ ] 收尾
+- [x] 4. 多益單字前 10 輪（toeic-words，從 stats-page 開）
+- [x] 收尾
+
+沒有跳過的項目。沒有推送、沒有動 main，`rounds/`、`dict/` 的資料和 `vocab.*` 的格式都沒有改。
+
+## 你要檢查的步驟
+
+1. 目前停在 `toeic-words`，它包含 `offline-app` 和 `stats-page` 的全部內容。**排程要停用，或讓專案留在這個分支**：另外兩個分支的 AUTO.md 還是「進行中」，切過去的話排程會以為沒做完。
+2. 執行 `python -m http.server 8000`，開 <http://localhost:8000>，看「今日」頁最下面的學習統計。
+3. 到「備份與還原」頁，等到顯示「可以離線使用」，關掉伺服器再重新整理，網站要能照常使用。
+4. 看下面「替你做的決定」和「沒把握的題目」，抽查 `toeic/` 幾題。
+5. 沒問題的話，把想上線的分支合併到 main（只要離線就合併 `offline-app`，加統計就合併 `stats-page`），執行 `node tools/build_sw.mjs`，再推送。
+6. 上線後用真的 iPhone 和 Android 試一次：安裝到桌面、開飛航模式重新開啟。這部分我沒辦法測。
+
+## commit
+
+| 項目 | commit |
+|---|---|
+| 1. 離線使用 | 552c581、b9f362d、f4f2224、4534883（接手前就有） |
+| 2. 獨立檢查與修正 | 2032874（升級測試）、06c6f30（修正）、d2096ec（還原有副作用的寫法） |
+| 3. 學習統計 | 457cdc8、29ea337（合併離線修正） |
+| 4. 多益第 1～10 輪 | b51106b、e554179、2065d0f、f819777、f5304ea、d8cf0c2、a44f2bf、4cf68b2、e2bf6d2、9b84ad8，overtime 的修正在最後一個 commit |
+| 進度紀錄 | 0daf55e、6b86716、10414f0、9f3014f、最後一個 commit |
+
+## 測試結果（toeic-words）
+
+- `check_round.py`：101 個檔案都通過（原本 91 個加多益 10 個）。故意弄壞檔案測過，`rounds/` 的檢查結果和改之前相同。
+- `test_app.mjs`：60 項都通過，新增 2 項（學習統計）。
+- `test_offline.mjs`：13 項都通過，新增 4 項（從 fce07da 升級、連續發布新版、網站一時給舊首頁、存檔損壞），在 `/vocab-page/` 用 Chrome 實測，離線是真的關掉伺服器。
+- 實際操作（電腦 1280 px、手機 375 px）：背完一輪、答錯一題、看統計、離線狀態、六個頁面、關掉伺服器後重新整理，都正常。沒有左右捲動，Console 沒有訊息，網站沒有讀取 `toeic/`，也沒有存進離線快取。
+- 沒有測到：真的手機、Safari、真正的 GitHub Pages。
+
+## 多益單字：替你做的決定
+
+- 授權：官網的 TSL 頁面寫明 CC BY-SA 4.0，已寫進 README。字表是官方的 TSL 1.2（`TSL_12_stats.csv`）。
+- TSL 和現有 1809 字沒有拼法完全相同的字。第 179 名 `advisor` 就是第 61 輪的 `adviser`，算重複跳過，由第 201 名 `cleaner` 補上。
+- `résumé`、`café` 照官方拼法保留重音符號，卡片註明也寫成 resume、cafe。**接到網站前要處理**：拼字題打不出重音符號，字典也只收沒有符號的寫法。
+- 新增 `tsl_top200.csv`，讓檢查程式核對單字和官方排名。
+- `distractor`（干擾選項）、`mister` 這類字對一般人不算實用，但照官方排名保留。
+- 每輪都用兩個新的子代理盲測（一個和我同模型、一個用較小的模型），只給題目和選項，並要求不讀其他檔案。
+- `banquet` 第一題和 `indoor` 第二題最後只照測試者的建議修順英文，選項沒變，所以沒有再測一次。其他改過的題目都重測通過。
+
+## 沒把握的題目
+
+最後的版本都沒有中等或強的疑慮。下面幾題請優先看：
+
+- 6 distractor：考試術語，兩題都在講出題，情境比較窄。
+- 6 mini：so small that 的意思和 mini 重複，測試者說可以接受。
+- 1 fax：情境比較過時，但它是官方第 9 名。
+- 9 overtime：選項 holiday、vacation 要靠「六點以後」才能排除。
+- 多數題目的錯誤選項比 `rounds/` 容易排除，因為優先確保只有一個答案。
+
+### 多益單字進度
+
+每輪：寫完 → 兩個沒看過答案的子代理盲測 → 修正並用新的子代理重測 → `check_round.py` 通過 → commit → 才做下一輪。
+
+| 輪 | 狀態 | 盲測後改過的題目 |
+|--:|---|---|
+| 1 | 完成 | client、mister（英文不夠自然） |
+| 2 | 完成 | résumé（代名詞不清楚） |
+| 3 | 完成 | inventory（furniture 也有點通，改寫兩次）、rental、warranty、attendant（英文不夠清楚）、bicycle（a/an 不合） |
+| 4 | 完成 | cellphone（情境不自然、flashlight 也有點通，改寫兩次） |
+| 5 | 完成 | keyboard（英文不夠自然）、passport（說法太絕對） |
+| 6 | 完成 | departure（arrival 也有點通）、unreal、banquet（英文不夠自然） |
+| 7 | 完成 | shortly（選項詞性不對）、inspection（說法太絕對） |
+| 8 | 完成 | merger（opening 也有點通）、indoor（wild 也有點通，改寫兩次）、soccer（內容會過時）、certificate（a/an 不合） |
+| 9 | 完成 | briefcase（jacket 也有點通）、respondent（driver 也有點通）、dessert（meat、breakfast 也有點通）、overnight、battery（英文不夠自然） |
+| 10 | 完成 | 無 |
 
 ## 紀錄
 
 - 2026-12-28 12:05 接手。離線功能的 FEATURES.md 四項都已勾選，最後一次 commit 是 4534883，工作目錄沒有未 commit 的程式。
-- stats-page 和 toeic-words 在獨立檢查時就先用 worktree 開好（避免影響審查者讀的檔案），離線修正後再把 offline-app 合併進去。如果切換分支時說已經被別的 worktree 使用，執行 `git worktree prune`；還在的話用 `git worktree list` 看位置，確認裡面沒有未 commit 的內容再 `git worktree remove`。
+- stats-page 和 toeic-words 在獨立檢查期間先開好，離線修正後再把 offline-app 合併進來，所以歷史裡有合併的 commit。
 
 ## 獨立檢查找到的問題
 

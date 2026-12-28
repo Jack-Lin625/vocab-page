@@ -10,6 +10,16 @@ import {build} from "./build_sw.mjs";
 
 const raw = f => fs.readFileSync(new URL("../" + f, import.meta.url)), roundOf = n => JSON.parse(raw(`rounds/${String(n).padStart(3, "0")}.json`)).words;
 const iso = n => { const d = new Date(Date.now() + n * 864e5), p = x => String(x).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const toeicWords = () => fs.readdirSync(new URL("../toeic/", import.meta.url)).sort().flatMap(f => JSON.parse(raw("toeic/" + f)).words);
+/* 在畫面上評 20 個字、選多益、背完一輪；第 1 個字評 5 顆星，第 21 個字補上 */
+async function toeicOnScreen(p) {
+  await view(p, "today"); await p.click("a.btn[href='#toeic']"); const all = toeicWords().map(e => e.w);
+  await until(() => p.eval(`document.querySelectorAll("[data-row]").length === 20`), "快篩"); for (const [i, w] of all.slice(0, 20).entries()) await p.click(`.stars button[data-v="${i ? i % 3 + 1 : 5}|${w}"]`);
+  await p.click("#rateNext"); await p.click(`.stars button[data-v="1|${all[20]}"]`); await view(p, "today"); await until(() => p.eval(`!!document.querySelector("[data-act=course]")`), "選單字"); await p.click("[data-act=course][data-v=toeic]");
+  await until(() => p.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始多益"); await doRound(p, "toeic");
+  const t = await get(p, "toeic"); assert.equal(t.cur, null); assert.deepEqual(t.done, [{r: 1, on: iso(0), end: iso(0), right: 19, total: 20}]); assert.deepEqual(Object.keys(t.words).sort(), all.slice(1, 21).sort());
+  const v = await get(p, "review"); assert.ok(Object.keys(t.words).every(w => v[w].s === 0 && v[w].due === iso(1)), "排進複習"); return t;
+}
 /* 昨天背完第 1 輪，今天有 20 個字要複習 */
 const past = () => { const words = {}, review = {}; for (const e of roundOf(1)) { words[e.w] = {r: 1, on: iso(-1), ok: true}; review[e.w] = {s: 0, due: iso(0), last: null}; }
   return {"vocab.daily": JSON.stringify({done: [{r: 1, on: iso(-1), end: iso(-1), right: 20, total: 20}], words, cur: null}), "vocab.review": JSON.stringify(review), "vocab.book": '{"allocate":{"status":"known","at":1}}', "vocab.voice": '{"accent":"uk","rate":"slow"}'}; };
@@ -31,12 +41,12 @@ const versionOf = async p => (await until(() => p.eval(`(async () => { const r =
 
 /* 看完單字卡，再答完 20 題，第一題故意答錯；answers：單字檔裡每個答案 */
 async function doRound(p, n) {
-  const right = new Set(roundOf(n).map(e => e.quiz.s.match(/\[(.+?)\]/)[1])); let wrong = 0, asked = 0;
+  const words = n === "toeic" ? toeicWords() : roundOf(n), right = new Set(words.map(e => e.quiz.s.match(/\[(.+?)\]/)[1])); let wrong = 0, asked = 0;
   await p.click("#dayGo");
   for (let i = 0; i < 20; i++) await p.click("#dayGo"); // 最後一張的按鈕是「開始考克漏字」
   for (; asked < 60; asked++) {
     const o = await p.eval(`[...document.querySelectorAll("[data-act=dayPick]")].map(b => b.dataset.v)`); if (!o.length) break;
-    const s = await p.text("#v-today p.font-en"), e = roundOf(n).find(e => plain(e.quiz.s) === plain(s)); assert.ok(e, "找不到題目：" + s);
+    const s = await p.text("#v-today p.font-en"), e = words.find(e => plain(e.quiz.s) === plain(s)); assert.ok(e, "找不到題目：" + s);
     const a = e.quiz.s.match(/\[(.+?)\]/)[1], v = wrong ? a : o.find(x => x !== a); wrong ||= 1;
     await p.click(`[data-act=dayPick][data-v="${v}"]`); await p.click("[data-act=dayNext]");
   }
@@ -87,6 +97,18 @@ const tests = {
     const words = {}, done = []; for (let r = 1; r <= 91; r++) { done.push({r, on: iso(r - 200), end: iso(r - 200), right: 1, total: 20}); words[roundOf(r)[0].w] = {r, on: iso(r - 200), ok: true}; }
     await seed(q, {"vocab.daily": JSON.stringify({done, words, cur: null}), "vocab.review": JSON.stringify(Object.fromEntries(Object.keys(words).map(w => [w, {s: 4, due: null, last: iso(-1)}])))}); await q.reload();
     await until(async () => /第 92 輪的單字還沒準備好/.test(await q.text("#v-today")), "第 92 輪");
+  },
+  "升級：線上版（abe1bbe）背到一半時升級，離線評分、背完一輪多益，進度都存下來": async (site, b) => {
+    const cwd = new URL("../", import.meta.url), old = f => execFileSync("git", ["show", "abe1bbe:" + f], {cwd, maxBuffer: 1e8}), had = new Set(String(execFileSync("git", ["ls-tree", "-r", "--name-only", "abe1bbe"], {cwd})).split("\n"));
+    site.over = new Map(["index.html", "sw.js", "dict/near.json"].map(f => [f, old(f)])); site.hook = f => had.has(f) ? null : 404;
+    const p = await b.page(site.url, {width: 375, height: 812}), done = past(), r = JSON.parse(done["vocab.review"]); for (const w in r) r[w].due = iso(3); await seed(p, {...done, "vocab.review": JSON.stringify(r)}); await p.reload(); await ready(p); assert.ok(!(await p.text("#v-today")).includes("多益"));
+    await view(p, "today"); await p.click("#dayGo"); await p.click("#dayGo"); const before = await store(p); assert.equal(JSON.parse(before["vocab.daily"]).cur.card, 1); // NGSL 第 2 輪看到第 2 張卡
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await until(async () => (await versionOf(p)) === build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變");
+    await site.down(); await p.close(); const q = await b.page(site.url, {width: 375, height: 812}); assert.deepEqual(await store(q), before); assert.match(await q.text("#v-today"), /第 2 張單字卡/); assert.equal(await q.eval(`!!document.querySelector("[data-act=course]")`), false, "背到一半不能換");
+    // 沒背到一半的進度，離線背一輪多益
+    const d = JSON.parse(before["vocab.daily"]); d.cur = null; await seed(q, {...before, "vocab.daily": JSON.stringify(d)}); await q.reload(); await toeicOnScreen(q);
+    const now = await store(q); assert.equal(now["vocab.daily"], JSON.stringify(d), "NGSL 的進度不變"); await q.reload(); assert.deepEqual(await store(q), now); assert.match(await q.text("#v-today"), /多益第 1 輪/); assert.match(await q.text("#v-today"), /今天的 20 個字背完了/);
+    await site.up(); await q.reload(); assert.deepEqual(await store(q), now); await ready(q); assert.deepEqual(errors(q), []);
   },
   "離線：查有存和沒存的字典都不會卡住，外部結果和沒查過的字典不存": async (site, b) => {
     const p = await b.page(site.url + "#lookup"); const look = async (q, w) => { await q.eval(`location.hash = "lookup"; document.querySelector("#q").value = ${JSON.stringify(w)}; document.querySelector("#searchForm").requestSubmit()`); };
@@ -217,7 +239,7 @@ const tests = {
       const p = await b.page(site.url, {width, height}); await ready(p);
       const m = await p.cmd("Page.getAppManifest"), j = JSON.parse(m.data); assert.equal(m.url, site.url + "manifest.webmanifest"); assert.deepEqual(m.errors, []); assert.deepEqual((await p.cmd("Page.getInstallabilityErrors")).installabilityErrors, []);
       assert.equal(new URL(j.start_url, m.url).href, site.url); assert.equal(new URL(j.scope, m.url).href, site.url); assert.equal(await p.eval("navigator.serviceWorker.getRegistration().then(r => r.scope)"), site.url);
-      for (const v of ["today", "lookup", "wordbook", "quiz", "compare", "backup"]) { await view(p, v); await sleep(200); assert.equal(await p.eval("document.documentElement.scrollWidth - innerWidth"), 0, `${width} ${v} 左右捲動`); }
+      for (const v of ["today", "toeic", "lookup", "wordbook", "quiz", "compare", "backup"]) { await view(p, v); await sleep(200); assert.equal(await p.eval("document.documentElement.scrollWidth - innerWidth"), 0, `${width} ${v} 左右捲動`); }
       assert.deepEqual(errors(p), []);
     }
     assert.ok(site.log.every(f => f !== "favicon.ico"));

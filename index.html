@@ -56,6 +56,12 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 #libChips{scrollbar-width:none}#libChips::-webkit-scrollbar{display:none}
 .day-bar{display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;appearance:none;background:var(--panel);color:var(--brand)}
 .day-bar::-webkit-progress-bar{background:var(--panel)}.day-bar::-webkit-progress-value{background:var(--brand)}.day-bar::-moz-progress-bar{background:var(--brand)}
+/* 快篩的星星：大小寫在這裡，樣式還沒產生前也不會縮小。每顆至少 48 px 高，中間留 8 px */
+.stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stars button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--soft);cursor:pointer;line-height:1.2;touch-action:manipulation}
+.stars button:hover{border-color:var(--brand)}.stars button.lit{color:var(--brand)}.stars button[aria-pressed=true]{border-color:var(--brand);background:var(--panel);font-weight:700;text-decoration:underline}
+.rate{padding:.75rem .5rem;border-bottom:1px solid var(--line);border-left:4px solid transparent}.rate[aria-current=true]{border-left-color:var(--brand)}
+@media(min-width:768px){.rate{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:0 1.5rem;align-items:center}}
 /* 打怪。圖的大小寫在這裡，不用 Tailwind：它的樣式晚一步才產生，圖會先用預設寬度把手機畫面撐寬 */
 .foe{position:relative;flex-shrink:0;width:5rem}.foe.mid{width:7rem}.foe.big{width:11rem}.foe svg{display:block;width:100%;height:auto}
 @media(min-width:640px){.foe{width:7rem}.foe.mid{width:11rem}}
@@ -100,6 +106,7 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 <div id="update" class="wrap" role="status" hidden></div>
 <main class="wrap py-8 pb-20">
   <section id="v-today"></section>
+  <section id="v-toeic" hidden></section>
   <section id="v-lookup" hidden aria-live="polite"></section>
   <section id="v-wordbook" hidden></section>
   <section id="v-quiz" hidden></section>
@@ -312,11 +319,12 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":4,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","dict/near.json":"35f2868d251be0a5","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"}};
+const SITE = {"n":9,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","dict/near.json":"c787bb021c645a0c","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, " ");
+const fold = s => String(s).normalize("NFD").replace(/\p{M}/gu, ""); // 去掉重音符號：résumé → resume
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem("vocab." + k)) ?? d; } catch { return d; } };
 let warned = false;
@@ -377,6 +385,7 @@ const SAY = {
   reject: {"v.": "rijject"},                  // /rɪˈdʒekt/，不是名詞 /ˈriːdʒekt/
   implement: {"v.": "implimment"},            // 字尾 /ment/，不是名詞的 /mənt/
   construct: {"v.": "constrruct"},            // /kənˈstrʌkt/，不是名詞 /ˈkɑːnstrʌkt/
+  "résumé": {"n.": "rezza-may"},              // /ˈrezəmeɪ/，Windows 的語音會唸成動詞 resume /rɪˈzuːm/
   extract: {"v.": "ickstract"}               // 動詞唸 /ɪkˈstrækt/；直接唸會變成名詞音
 };
 const spoken = e => { const t = Object.hasOwn(SAY, e.w) && SAY[e.w][e.pos?.[0]]; return !t ? e.w : typeof t === "string" ? t : t[S.voice.accent === "uk" ? 1 : 0]; };
@@ -414,7 +423,7 @@ function shard(c) {
   })().catch(e => { delete SHARDS[c]; throw e; });
 }
 async function fromLocal(w) {
-  const r = (await shard(w[0])).map.get(w); if (!r) return null;
+  const r = (await shard(fold(w)[0])).map.get(w); if (!r) return null;
   const [, us = "", uk = "", zhs = [], dom = [], defs = [], ex = [], syn = [], ant = [], fam = [], col = [], root = [], rank = 0, tags = [], base = ""] = r;
   const first = zhs[0]?.[1] || dom[0]?.[1] || "";
   return {w, src: "local", pos: [...new Set(zhs.map(z => z[0]).filter(Boolean))], us, uk, zh: first.split("；").slice(0, 4).join("；"), zhs, dom, core: "", defs, ex, syn, ant, fam, col, root, tip: "", rank, tags, base};
@@ -423,13 +432,14 @@ async function fromLocal(w) {
 async function suggest(w) {
   const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
     const x = a.slice(i), y = b.slice(i); return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
-  try { return (await shard(w[0])).rows.filter(r => r[12] && near(w, r[0])).sort((a, b) => a[12] - b[12]).slice(0, 5).map(r => r[0]); } catch { return []; }
+  w = fold(w); try { return (await shard(w[0])).rows.filter(r => r[12] && near(w, r[0])).sort((a, b) => a[12] - b[12]).slice(0, 5).map(r => r[0]); } catch { return []; }
 }
-/* 取得詞條：內建精選 → 單字本與查過的 → 離線字典 → 線上 */
+/* 取得詞條：內建精選 → 單字本與查過的 → 離線字典 → 多益單字（字典沒收 résumé、fax 等寫法）→ 去掉重音符號再查 → 線上 */
 async function getEntry(w) {
   const e = entryOf(w); if (e && e.src !== "dict") return {entry: e};
   let r = {};
   try { r.entry = await fromLocal(w); } catch { r.offline = true; }
+  if (!r.entry && !e) { r.entry = await toeicEntry(w); if (!r.entry && fold(w) !== w) return getEntry(fold(w)); }
   if (!r.entry) r = e ? {entry: e} : {...r, ...window.navigator?.onLine === false ? {} : await fetchOnline(w)};
   if (r.entry) remember(r.entry);
   return r;
@@ -445,7 +455,7 @@ let ticket = 0;
 async function lookup(raw) {
   const w = norm(raw);
   if (!w) return;
-  if (!/^[a-z][a-z' -]{0,40}$/.test(w)) return toast("請輸入英文單字");
+  if (!/^[a-z][a-z' -]{0,40}$/.test(fold(w))) return toast("請輸入英文單字");
   const my = ++ticket; $("#q").value = w;
   let e = entryOf(w);
   if (!e || e.src === "dict") {
@@ -572,7 +582,7 @@ function renderLookup() {
       <p class="flex flex-wrap items-center gap-2 mt-1">${e.pos.map(pos).join("")}${ipa(e)}</p>
       ${e.zhs?.length ? `<div class="mt-3 space-y-1">${e.zhs.map((z, i) => `<p class="${i ? "text-lg" : "text-2xl font-bold"}">${e.zhs.length > 1 && z[0] ? pos(z[0]) + " " : ""}${esc(z[1])}</p>`).join("")}</div>` : `<p class="text-2xl font-bold mt-3">${esc(e.zh)}</p>`}
       ${e.dom?.length ? `<p class="mt-2 text-soft">專業用語：${e.dom.map(d => `${esc(d[0])}　${esc(d[1])}`).join("；")}</p>` : ""}
-      ${e.rank || e.tags?.length ? `<p class="mt-2 text-soft">${[e.tags?.length ? "收錄於" + e.tags.map(esc).join("、") + "字表" : "", e.rank ? "詞頻約第 " + (+e.rank).toLocaleString() + " 名" : ""].filter(Boolean).join("，")}</p>` : ""}
+      ${e.rank || e.tags?.length ? `<p class="mt-2 text-soft">${[e.tags?.length ? "收錄於" + e.tags.map(esc).join("、") + "字表" : "", e.rank ? (e.list === "TSL" ? "多益字表第 " : "詞頻約第 ") + (+e.rank).toLocaleString() + " 名" : ""].filter(Boolean).join("，")}</p>` : ""}
       ${e.core ? `<p class="mt-1 text-soft max-w-2xl">${esc(e.core)}</p>` : ""}
       ${e.defs?.length ? `<ul class="mt-3 space-y-1 max-w-2xl font-en">${e.defs.map(d => `<li>${pos(d[1])} ${esc(d[0])}</li>`).join("")}</ul>` : ""}
     </div>
@@ -715,7 +725,7 @@ function pick(o) {
 const SET_SIZE = 10;
 const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null};
 const SETS = {
-  learned: ["背過的單字", () => { const r = new Set(D.done.map(d => d.r)); return Object.keys(D.words).filter(w => r.has(D.words[w].r)); }, "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
+  learned: ["背過的單字", () => [D, X].flatMap(doneWords), "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
   miss: ["常錯字", () => Object.keys(M), "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。", "today", "去背今天的單字"],
   book: ["單字本", () => Object.keys(S.book), "單字本還是空的。查單字時按「加入單字本」，收藏的字就會出現在這裡。", "lookup", "去查單字"]
 };
@@ -731,12 +741,14 @@ function distance(a, b) {
 }
 /* 三個錯的選項：從發音最接近的 12 個字裡挑，四個選項彼此都不能同音；沒有音標的字無法確認，不拿來當選項 */
 function listenOpts(e) {
-  const all = new Map(); for (const x of [...Object.values(ROUNDS).flatMap(R => R.words ?? []), ...WORDS, ...Object.values(S.book).map(b => b.entry).filter(Boolean)]) if (x.w !== e.w && soundsOf(x).length) all.set(x.w, x);
+  const all = new Map(); for (const x of [...poolWords(), ...WORDS, ...Object.values(S.book).map(b => b.entry).filter(Boolean)]) if (x.w !== e.w && soundsOf(x).length) all.set(x.w, x);
   const s = soundsOf(e)[0], near = [...all.values()].map(x => [distance(s, soundsOf(x)[0]), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), out = [e];
   const add = list => { for (const x of list) if (out.length < 4 && !out.some(o => o.w === x.w || sameSound(o, x))) out.push(x); };
   add(shuffle(near.slice(0, 12))); add(near.slice(12));
   return shuffle(out.map(x => x.w));
 }
+/* 可以當錯誤選項的詞條；多益單字一次載入全部，只用背過的 */
+const poolWords = () => Object.entries(ROUNDS).flatMap(([k, R]) => (R.words ?? []).filter(e => k !== "toeic" || Object.hasOwn(X.words, e.w)));
 const fits = {spell: e => !!e.zh && !e.zh.startsWith("（暫時無法"), listen: e => soundsOf(e).length > 0};
 async function startSet(mode, src) {
   const my = P.set = {mode, src, state: "load", list: [], i: 0, pick: null, ok: false, right: 0, skip: 0, wrong: []}, all = shuffle(SETS[src][1]());
@@ -760,7 +772,7 @@ function askSet() {
   if (!setNow() || view() !== "quiz") return;
   if (P.mode === "listen") playSet(); else $("#spellIn")?.focus();
 }
-const sameSpell = (v, w) => norm(v.replace(/[‘’]/g, "'")) === norm(w);
+const sameSpell = (v, w) => fold(norm(v.replace(/[‘’]/g, "'"))) === fold(norm(w)); // 重音符號打不出來，resume 也算對
 function answerSet(v) {
   const q = setNow(), s = P.set; if (!q || s.pick !== null) return;
   s.pick = v; s.ok = sameSpell(v, q.e.w);
@@ -773,8 +785,8 @@ function nextSet() {
   s.pick = null; if (++s.i >= s.list.length) s.state = "end";
   synth?.cancel(); render(); window.scrollTo(0, 0); askSet();
 }
-const letters = w => w.replace(/[^a-z]/gi, "").length;
-const blanks = w => [...w].map((c, i) => i && /[a-z]/i.test(c) ? "_" : c === " " ? "\u00a0\u00a0" : c).join(" ");
+const letters = w => w.replace(/[^\p{L}]/gu, "").length;
+const blanks = w => [...w].map((c, i) => i && /\p{L}/u.test(c) ? "_" : c === " " ? "\u00a0\u00a0" : c).join(" ");
 const hideWord = e => e.zh.replace(new RegExp(e.w, "gi"), "＿＿"); // 有些中文解釋裡會寫出英文單字
 function renderSet() {
   const box = $("#v-quiz"), top = modeBar(), s = P.set?.mode === P.mode ? P.set : null, listen = P.mode === "listen", name = MODES.find(m => m[0] === P.mode)[1];
@@ -837,7 +849,7 @@ async function loadNear() {
   try { const r = await getJson("dict/near.json"); if (!r.data) throw 0; NEAR = new Set(Object.entries(r.data).flatMap(([a, l]) => l.map(b => [a, b].sort().join("|")))); return true; } catch { return false; }
 }
 /* 選項上的中文：拿掉含英文的括號（例如「複數 glasses」），免得洩漏答案 */
-const meaning = e => e.zh.replace(/（[^（）]*[a-z][^（）]*）/gi, "").replace(new RegExp(e.w.replace(/[^a-z' -]/gi, ""), "gi"), "＿＿").replace(/^；|；$/g, "").trim();
+const meaning = e => e.zh.replace(/（[^（）]*[a-z][^（）]*）/gi, "").replace(new RegExp(e.w.replace(/[^\p{L}' -]/gu, ""), "gi"), "＿＿").replace(/^；|；$/g, "").trim();
 const HAN = new WeakMap(), hanOf = e => HAN.get(e) ?? HAN.set(e, new Set([e.zh, ...(e.zhs ?? []).map(z => z[1])].join("；").replace(/（[^（）]*）/g, "").match(/\p{Script=Han}/gu)?.filter(c => !"的地得使".includes(c)))).get(e);
 /* 意思相同或相近，寧可多排除：中文有任何一個相同的字、互為相似詞或同家族、或列在 near.json */
 function alike(a, b) {
@@ -846,7 +858,7 @@ function alike(a, b) {
 }
 /* 四個選項彼此的意思都不能相近；優先挑詞性相同的，不能只看詞性就猜到 */
 function blitzOpts(e) {
-  const all = new Map(); for (const x of [...Object.values(ROUNDS).flatMap(R => R.words ?? []), ...WORDS]) all.set(x.w, x);
+  const all = new Map(); for (const x of [...poolWords(), ...WORDS]) all.set(x.w, x);
   const cand = shuffle([...all.values()].filter(x => meaning(x) && !alike(e, x))), same = x => x.pos[0] === e.pos[0], out = [e];
   for (const x of [...cand.filter(same), ...cand.filter(x => !same(x))]) { if (out.length === 4) break; if (!out.some(o => alike(o, x))) out.push(x); }
   return shuffle(out);
@@ -858,7 +870,7 @@ async function gather(words, want, ok, first = 0) { // first：最前面這幾�
   return {list: ready(), fail};
 }
 async function moreRounds() { // 至少載入 5 輪，選項才夠多樣；失敗也沒關係
-  const more = [1, 2, 3, 4, 5].filter(n => !ROUNDS[n]).slice(0, Math.max(0, 5 - Object.values(ROUNDS).filter(R => R.words).length));
+  const more = [1, 2, 3, 4, 5].filter(n => !ROUNDS[n]).slice(0, Math.max(0, 5 - Object.keys(ROUNDS).filter(k => k !== "toeic" && ROUNDS[k].words).length));
   await Promise.all(more.map(async n => { await loadRound(n); if (ROUNDS[n].error) delete ROUNDS[n]; }));
 }
 let blitzT;
@@ -955,7 +967,8 @@ function beast(boss, look) {
   return `<svg viewBox="0 0 200 140" width="80" height="56" aria-hidden="true">${body}</svg>`;
 }
 const beastName = f => f.boss ? BOSSES[f.boss - 1] : MOBS[f.look];
-const bossOpen = () => Math.min(BOSSES.length, Math.floor(D.done.length / FIGHT.every)); // 開放到第幾隻魔王
+const roundsDone = () => D.done.length + X.done.length;
+const bossOpen = () => Math.min(BOSSES.length, Math.floor(roundsDone() / FIGHT.every)); // 開放到第幾隻魔王
 const canHear = () => canSay() && !sayBad && synth.getVoices().length > 0; // 沒有語音就不出聽力題
 let lastLook = -1;
 async function startFight(boss = 0) {
@@ -1029,7 +1042,7 @@ function renderFight() {
       ${f.wrong.length ? `<h3 class="h3 mt-7">答錯的字</h3>${wrongList(f.wrong)}` : `<p class="mt-3">這次沒有答錯的字。</p>`}
       <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="fightStart" data-v="${f.boss}">${!f.win ? "再挑戰一次" : f.boss ? "再打一次" : "再打一隻"}</button><button class="btn" data-act="fightQuit">選怪物</button><button class="btn" data-act="missOpen">看常錯字清單</button></div></div>`; return;
   }
-  const [, words, empty, href, go] = SETS.learned, n = words().length, open = bossOpen(), more = (open + 1) * FIGHT.every - D.done.length;
+  const [, words, empty, href, go] = SETS.learned, n = words().length, open = bossOpen(), more = (open + 1) * FIGHT.every - roundsDone();
   const card = (boss, name, text, on) => `<li class="flex items-center gap-4 py-3"><div class="foe ${on ? "" : "locked"}">${beast(boss, 0)}</div><div class="flex-1"><b class="text-lg">${name}</b><p class="text-soft text-[15px]">${text}</p></div>${on ? `<button class="${boss ? "btn" : "btn-main"} shrink-0" data-act="fightStart" data-v="${boss}" aria-label="挑戰${name}">挑戰</button>` : ""}</li>`;
   box.innerHTML = modeBar() + `<div class="max-w-2xl"><h2 class="text-3xl font-bold">打怪</h2>
     <p class="mt-3">答對扣怪物的血，連對傷害更高；答錯扣自己的血。題目混合克漏字、拼字和聽音選字，只考背過的單字。</p><p class="mt-1 text-soft">對錯會更新常錯字，不影響複習的進度。</p>
@@ -1061,7 +1074,8 @@ function renderCompare() {
 
 /* ============ 8b. 今日：每日一輪 ============
  單字放在 rounds/001.json 起，一輪一檔，只載入當天那輪；格式見 README。
- 進度存在 vocab.daily：
+ NGSL 的進度存在 vocab.daily，多益的存在 vocab.toeic，兩邊的輪次各自編號；下面的程式用 d 代表其中一份。
+ vocab.daily：
    done  [{r:第幾輪, on:開始日, end:完成日, right, total}]   一輪算在開始那天，跨午夜完成也一樣；舊紀錄沒有 end
    words {單字:{r, on, ok}}          第一次作答的結果
    cur   {r, on:開始日, phase:"cards|quiz", card, queue:[還沒答對的單字], right, known?:[標記「我會了」的單字]} 或 null */
@@ -1071,9 +1085,31 @@ let D = loadDaily();
 const saveDaily = () => save("daily", D);
 const ROUNDS = {}, DAILY = new Map(); // DAILY：這次載入過的每日單字，收藏時整筆存進單字本
 const T = {on: false, q: null, show: null}; // on：正在背；q：目前這題；show：剛完成、正在看結果的那一輪
-const lastDone = () => D.done.at(-1);
-const doneToday = () => lastDone()?.on === today();
-const roundNo = () => D.cur?.r ?? (lastDone() ? lastDone().r + (doneToday() ? 0 : 1) : 1);
+const lastDone = (d = D) => d.done.at(-1);
+const doneOn = d => lastDone(d)?.on === today();
+const doneToday = () => doneOn(D) || doneOn(X); // 兩種單字合計一天一輪
+const nextNo = d => 1 + Math.max(0, ...d.done.map(x => x.r));
+const roundNo = (d = D) => d.cur?.r ?? (doneOn(d) ? lastDone(d).r : d === D ? (lastDone()?.r ?? 0) + 1 : nextNo(d));
+const active = () => D.cur ? D : X.cur ? X : null; // 背到一半的那一輪
+const kindOf = d => d === X ? "toeic" : "ngsl", storeOf = k => k === "toeic" ? X : D;
+const saveCur = d => d === X ? saveToeic() : saveDaily();
+const recOf = w => Object.hasOwn(D.words, w) ? D.words[w] : Object.hasOwn(X.words, w) ? X.words[w] : null; // 背過或正在背的紀錄
+const doneWords = d => { const r = new Set(d.done.map(x => x.r)); return Object.keys(d.words).filter(w => r.has(d.words[w].r)); };
+const roundName = (d, n) => `${d === X ? "多益" : "NGSL "}第 ${n} 輪`;
+/* 這一輪的單字：NGSL 一輪一檔；多益是開始時選好的名單（cur.list），背完後看每個字記的輪次 */
+function roundData(d, n) {
+  if (d === D) return ROUNDS[n];
+  const R = ROUNDS.toeic; if (!R?.map) return R;
+  const list = d.cur?.r === n ? d.cur.list : d.done.some(x => x.r === n) ? R.words.map(e => e.w).filter(w => Object.hasOwn(d.words, w) && d.words[w].r === n) : pickToeic().list;
+  return {words: list.map(w => R.map.get(w)).filter(Boolean), map: R.map};
+}
+const curWords = () => { const d = active(); return roundData(d, d.cur.r).words; };
+/* 選下一輪的多益單字：1～3 顆星、還沒背過的，星數少的優先，同星數依官方排名。不到 20 個時要先把其他字評完 */
+function pickToeic() {
+  const fresh = (ROUNDS.toeic?.words ?? []).filter(e => !Object.hasOwn(X.words, e.w)).map(e => e.w), pool = fresh.filter(w => starOf(w) && starOf(w) <= STAR_LEARN), left = fresh.filter(w => !starOf(w)).length;
+  const list = [1, 2, 3].flatMap(s => pool.filter(w => starOf(w) === s)).slice(0, ROUND_SIZE);
+  return {list, n: pool.length, left, ok: list.length === ROUND_SIZE || list.length > 0 && !left};
+}
 const answerOf = z => z.s.match(/\[(.+?)\]/)[1]; // 空格可以是變化形，不一定等於單字
 
 /* ---- 間隔複習 ----
@@ -1096,14 +1132,14 @@ function markMiss(e, ok) {
     if (m.ok.length + 1 >= MISS_DAYS) delete M[w]; else m.ok.push(t);
   } else {
     M[w] = {n: (m?.n ?? 0) + 1, on: t, ok: []};
-    if (["ai", "dict"].includes(e.src) && !Object.hasOwn(D.words, w) && !DAILY.has(w)) M[w].entry = e;
+    if (["ai", "dict"].includes(e.src) && !recOf(w) && !DAILY.has(w)) M[w].entry = e;
   }
   save("miss", M);
 }
 const missWords = () => Object.keys(M).sort((a, b) => M[b].n - M[a].n || (M[a].on < M[b].on ? 1 : M[a].on > M[b].on ? -1 : a < b ? -1 : 1));
 /* 背過的字用單字檔的詞條（詞性和發音以它為準），其他用單字本或字典 */
 const LOCAL = new Map(); // 從離線字典找來的詞條，不寫進查詢紀錄
-const roundOf = w => Object.hasOwn(D.words, w) ? D.words[w].r : 0;
+const roundOf = w => Object.hasOwn(D.words, w) ? D.words[w].r : Object.hasOwn(X.words, w) ? "toeic" : 0; // ROUNDS 的鍵
 const infoOf = w => ROUNDS[roundOf(w)]?.map?.get(w) || entryOf(w) || DAILY.get(w) || (Object.hasOwn(M, w) && M[w].entry) || LOCAL.get(w);
 const pending = w => { const r = roundOf(w); return r ? !ROUNDS[r] || !!ROUNDS[r].error || !infoOf(w) && !LOCAL.has(w) : !infoOf(w) && !LOCAL.has(w); };
 /* 載入這些字的詞條；回傳是否全部載入成功。查不到的字在 LOCAL 記成 null */
@@ -1112,7 +1148,7 @@ async function ensure(words) {
   await Promise.all([...new Set(words.map(roundOf))].filter(r => r && !ROUNDS[r]?.map && !ROUNDS[r]?.missing).map(loadRound));
   await Promise.all(words.map(async w => {
     if (ROUNDS[roundOf(w)]?.error) ok = false;
-    if (!infoOf(w) && !LOCAL.has(w)) try { LOCAL.set(w, /^[a-z]/.test(w) ? await fromLocal(w) : null); } catch { ok = false; }
+    if (!infoOf(w) && !LOCAL.has(w)) try { LOCAL.set(w, /^[a-z]/.test(fold(w)) ? await fromLocal(w) ?? await toeicEntry(w) : null); } catch { ok = false; }
   }));
   return ok;
 }
@@ -1128,16 +1164,16 @@ function fillReview(daily, review) {
 }
 /* 標記「我會了」而且第一次就答對的字，從階段 KNOWN_S 開始複習；沒標記或答錯的由 fillReview 排在階段 0 */
 const KNOWN_S = 2;
-function addKnown(c, end) {
+function addKnown(d, c, end) {
   let n = 0;
-  for (const w of c.known ?? []) if (D.words[w]?.r === c.r && D.words[w].ok && !Object.hasOwn(V, w)) { V[w] = {s: KNOWN_S, due: addDays(end, GAP[KNOWN_S]), last: null}; n++; }
+  for (const w of c.known ?? []) if (d.words[w]?.r === c.r && d.words[w].ok && !Object.hasOwn(V, w)) { V[w] = {s: KNOWN_S, due: addDays(end, GAP[KNOWN_S]), last: null}; n++; }
   if (n) save("review", V);
 }
-const syncReview = () => { if (fillReview(D, V)) save("review", V); };
+const syncReview = () => { if (fillReview(D, V) + fillReview(X, V)) save("review", V); };
 const RV = {on: false, skip: new Set()}; // on：正在複習；skip：單字檔裡已經沒有的字
 const reviewed = () => { const t = today(); return Object.values(V).filter(x => x.last === t).length; };
-/* 所有到期的字，逾期最久的在前面；同一天到期的依輪次 */
-const dueAll = () => { const t = today(); return Object.keys(V).filter(w => V[w].due && V[w].due <= t && Object.hasOwn(D.words, w) && !RV.skip.has(w)).sort((a, b) => V[a].due < V[b].due ? -1 : V[a].due > V[b].due ? 1 : D.words[a].r - D.words[b].r); };
+/* 所有到期的字，逾期最久的在前面；同一天到期的先考早背的 */
+const dueAll = () => { const t = today(); return Object.keys(V).filter(w => V[w].due && V[w].due <= t && recOf(w) && !RV.skip.has(w)).sort((a, b) => { const x = recOf(a), y = recOf(b); return V[a].due < V[b].due ? -1 : V[a].due > V[b].due ? 1 : x.on < y.on ? -1 : x.on > y.on ? 1 : x.r - y.r; }); };
 const dueToday = () => dueAll().slice(0, Math.max(0, DAY_MAX - reviewed()));
 /* 到期的字全部複習完才開新的一輪；超過每天上限而順延的也算，這樣積壓的字不會越來越多 */
 const canStart = () => !doneToday() && !dueAll().length;
@@ -1155,11 +1191,11 @@ function renderReview() {
     let w, R;
     for (;;) { // 找下一個載得到題目的字
       w = dueToday()[0]; if (!w) { RV.on = false; return renderToday(); }
-      R = ROUNDS[D.words[w].r]; if (!R || R.error) break;
+      R = ROUNDS[roundOf(w)]; if (!R || R.error) break;
       if (R.map?.has(w)) break;
       RV.skip.add(w);
     }
-    if (!R) { box.innerHTML = `<p class="py-10 text-soft">正在載入複習的單字。</p>`; loadRound(D.words[w].r).then(() => RV.on && view() === "today" && renderToday()); return; }
+    if (!R) { box.innerHTML = `<p class="py-10 text-soft">正在載入複習的單字。</p>`; loadRound(roundOf(w)).then(() => RV.on && view() === "today" && renderToday()); return; }
     if (R.error) { box.innerHTML = `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">複習的單字沒有載入成功</h2><p class="mt-3 mb-6">請確認網路後再試一次，你的進度不會受影響。</p><button class="btn-main" data-act="dayReload">再試一次</button></div>`; return; }
     const e = R.map.get(w); T.q = newQ(e, {}, reviewQuiz(e, V[w].s));
   }
@@ -1175,10 +1211,10 @@ function reviewPanel() {
     <p class="mt-1 text-soft">${[did ? `今天已複習 ${did} 字。` : "", n ? rest ? "先複習這些單字。" : "先複習，再背新的一輪。" : did ? "今天的複習完成了。" : "今天沒有到期的單字。", rest ? `每天最多複習 ${DAY_MAX} 字，另外 ${rest} 字順延到之後。` : ""].join("")}</p>
     ${n ? `<button class="btn-main mt-4" data-act="reviewStart" id="reviewGo">${did ? "繼續複習" : "開始複習"}</button>` : ""}</section>`;
 }
-/* 學習統計：每次都從 vocab.daily、vocab.review、vocab.miss 現算，不另外儲存 */
+/* 學習統計：每次都從 vocab.daily、vocab.toeic、vocab.review、vocab.miss 現算，不另外儲存 */
 function statsData() {
-  const done = new Set(D.done.map(d => d.r)), t = today(), plan = Object.keys(V).filter(w => Object.hasOwn(D.words, w)).map(w => V[w]);
-  return {rounds: done.size, words: Object.values(D.words).filter(d => done.has(d.r)).length,
+  const t = today(), plan = Object.keys(V).filter(recOf).map(w => V[w]);
+  return {rounds: roundsDone(), toeic: X.done.length, words: doneWords(D).length + doneWords(X).length,
     stages: [0, 1, 2, 3, 4].map(s => plan.filter(x => x.s === s).length),
     days: [1, 2, 3, 4, 5, 6, 7].map(i => addDays(t, i)).map(day => ({day, n: plan.filter(x => x.due === day).length})),
     miss: missWords()};
@@ -1190,53 +1226,135 @@ function statsPanel() {
   if (!s.rounds && !learned && !top.length) return `<section id="stats" class="${box}"><h2 class="text-2xl font-bold">學習統計</h2><p class="mt-2 text-soft">背完第一輪後，這裡會顯示學習統計。</p></section>`;
   const big = (n, unit) => `<b class="text-3xl tabular-nums">${n}</b> ${unit}`;
   return `<section id="stats" class="${box}"><h2 class="text-2xl font-bold">學習統計</h2>
-  <p class="mt-3">背完 ${big(s.rounds, "輪")}，共 ${big(s.words, "個字")}</p>
+  <p class="mt-3">背完 ${big(s.rounds, "輪")}，共 ${big(s.words, "個字")}</p>${s.toeic ? `<p class="mt-1 text-soft">NGSL ${s.rounds - s.toeic} 輪，多益 ${s.toeic} 輪。</p>` : ""}
   ${learned ? `<div class="grid md:grid-cols-2 gap-x-12 gap-y-8 mt-7"><div><h3 class="h3">複習進度</h3>${statBars([...GAP.map((d, i) => [`第 ${i + 1} 次（隔 ${d} 天）`, s.stages[i]]), ["全部複習完", s.stages[4]]])}<p class="mt-2 text-sm text-soft">每個字接下來要做第幾次複習。答錯會回到第 1 次。</p></div>
     <div><h3 class="h3">未來 7 天到期的字</h3>${statBars(s.days.map((x, i) => [dayName(x.day, i), x.n]))}<p class="mt-2 text-sm text-soft">依目前的進度計算，不含今天和之前到期、還沒複習的字。每次複習後會重新排日期。</p></div></div>` : ""}
   <h3 class="h3 mt-8">常錯字</h3>${top.length ? `<p>目前有 <b class="tabular-nums">${s.miss.length}</b> 個${s.miss.length > top.length ? `，下面是最常錯的 ${top.length} 個` : ""}。</p>
   <ol class="mt-3 grid md:grid-cols-2 gap-x-12 border-t border-line">${top.map(w => `<li class="flex items-center gap-3 py-2 border-b border-line"><b class="flex-1 font-en text-lg break-words">${esc(w)}</b><span class="shrink-0 tabular-nums">錯 ${M[w].n} 次</span></li>`).join("")}</ol>` : `<p class="text-soft">目前沒有常錯字。</p>`}</section>`;
 }
+function keepRound(n, list) {
+  const words = list.map(e => ({src: "ai", core: "", syn: [], ant: [], fam: [], root: [], tip: "", ...e}));
+  words.forEach(({quiz2, ...e}) => DAILY.set(e.w, e)); // 收藏的詞條格式不變，不存第二題
+  return ROUNDS[n] = {words, map: new Map(words.map(e => [e.w, e]))};
+}
 async function loadRound(n) {
+  if (n === "toeic") return loadToeicWords();
   try {
     const r = await getJson(`rounds/${String(n).padStart(3, "0")}.json`);
     if (r.status === 404) return ROUNDS[n] = {missing: true};
     if (!r.data) throw Error("round " + r.status);
-    const words = r.data.words.map(e => ({src: "ai", core: "", syn: [], ant: [], fam: [], root: [], tip: "", ...e}));
-    words.forEach(({quiz2, ...e}) => DAILY.set(e.w, e)); // 收藏的詞條格式不變，不存第二題
-    ROUNDS[n] = {words, map: new Map(words.map(e => [e.w, e]))};
+    keepRound(n, r.data.words);
   } catch { ROUNDS[n] = {error: true}; connect(); } // 可能是網站剛更新，舊版的單字檔已經抓不到，所以檢查有沒有新版
 }
 function renderToday() {
   if (RV.on) return renderReview();
   // 跨午夜完成時 roundNo() 已經是下一輪，但解析和結果要留在剛完成的那一輪
-  const n = T.q?.pick != null ? T.q.r : T.show?.day === today() ? T.show.r : roundNo(), R = ROUNDS[n], box = $("#v-today");
+  const show = T.q?.pick != null ? T.q : T.show?.day === today() ? T.show : null, d = show ? storeOf(show.k) : active() ?? (doneOn(X) ? X : doneOn(D) ? D : storeOf(X.pick));
+  const n = show?.r ?? roundNo(d), R = roundData(d, n), box = $("#v-today"), top = () => reviewPanel() + coursePanel(!show && !active() && !doneToday());
   if (!R) {
     box.innerHTML = `<p class="py-10 text-soft">正在載入今天的單字。</p>`;
-    loadRound(n).then(() => view() === "today" && renderToday()); return;
+    loadRound(d === X ? "toeic" : n).then(() => view() === "today" && renderToday()); return;
   }
-  if (R.error) { box.innerHTML = reviewPanel() + `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">今天的單字沒有載入成功</h2><p class="mt-3 mb-6">請確認網路後再試一次，你的進度不會受影響。</p><button class="btn-main" data-act="dayReload">再試一次</button></div>` + statsPanel(); return; }
-  if (R.missing) { box.innerHTML = reviewPanel() + `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">第 ${n} 輪的單字還沒準備好</h2><p class="mt-3 mb-6">${lastDone() ? `你已經完成前 ${lastDone().r} 輪。` : ""}新的單字加入後，會直接出現在這裡。</p><a class="btn" href="#wordbook">去單字本複習</a></div>` + statsPanel(); return; }
-  const c = D.cur;
+  if (R.error) { box.innerHTML = top() + `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">今天的單字沒有載入成功</h2><p class="mt-3 mb-6">請確認網路後再試一次，你的進度不會受影響。</p><button class="btn-main" data-act="dayReload">再試一次</button></div>` + statsPanel(); return; }
+  if (R.missing) { box.innerHTML = top() + `<div class="max-w-xl py-6"><h2 class="text-3xl font-bold">${X.done.length ? "NGSL " : ""}第 ${n} 輪的單字還沒準備好</h2><p class="mt-3 mb-6">${lastDone() ? `你已經完成前 ${lastDone().r} 輪。` : ""}新的單字加入後，會直接出現在這裡。</p><a class="btn" href="#wordbook">去單字本複習</a></div>` + statsPanel(); return; }
+  const c = d.cur;
   if (c?.phase === "quiz") { // 單字檔改過時，略過已經不存在的字
     c.queue = c.queue.filter(w => R.map.has(w));
     if (!c.queue.length) Object.assign(c, {phase: "cards", card: 0, right: 0});
   }
-  box.innerHTML = T.q?.pick != null || (T.on && c?.phase === "quiz") ? dayQuiz(R) : T.on && c ? dayCard(R) : reviewPanel() + dayHome(R, n) + statsPanel();
+  box.innerHTML = T.q?.pick != null || (T.on && c?.phase === "quiz") ? dayQuiz(R) : T.on && c ? dayCard(R) : top() + (d === X && !c && !show && !doneOn(X) && !pickToeic().ok ? toeicWait() : dayHome(R, n, d)) + statsPanel();
+}
+/* 選下一輪要背哪一種，和快篩的入口。背到一半或今天已經背完時只顯示入口 */
+const coursePanel = pick => `<section class="mb-8 flex flex-wrap items-center gap-3">${pick ? `<div class="flex flex-wrap items-center gap-3"><b>新的一輪要背</b>${seg("course", X.pick, [["ngsl", "NGSL"], ["toeic", "多益"]], "新的一輪要背哪一種單字")}</div>` : ""}${toeicLink()}</section>`;
+/* 多益還不能開新的一輪：字還沒評完，或已經沒有要背的字 */
+function toeicWait() {
+  const {n, left} = pickToeic();
+  return `<div class="max-w-xl py-2"><h2 class="text-3xl font-bold leading-tight">${left ? "先繼續評多益單字" : "沒有要背的多益單字了"}</h2><p class="mt-3 mb-6">${left
+    ? `1～${STAR_LEARN} 顆星、還沒背過的字有 ${n} 個，要 ${ROUND_SIZE} 個才能開一輪。還有 ${left} 個字沒評，請繼續評分；全部評完後，不到 ${ROUND_SIZE} 個也可以背。`
+    : `${X.done.length ? `你已經背完 ${X.done.length} 輪多益單字。` : ""}其他的字都是 4～5 顆星。可以改背 NGSL，或到快篩把還不熟的字改成 1～${STAR_LEARN} 顆星。`}</p><a class="btn-main" href="#toeic">${left ? "繼續評分" : "修改評分"}</a></div>`;
 }
 const bar = (t, now, all, act = "dayPause", stop = "先休息") => `<div class="flex items-center justify-between gap-3 mb-2"><p>${t} <b class="tabular-nums">${now} / ${all}</b></p><button class="underline text-brand cursor-pointer min-h-11" data-act="${act}">${stop}</button></div>
   <progress class="day-bar" value="${now}" max="${all}" aria-label="${t}進度"></progress>`;
+/* ---- 多益單字 ----
+ 單字在 toeic/001.json 起共 TOEIC_FILES 檔，依官方排名排列；一次全部載入，放在 ROUNDS.toeic。
+ 紀錄存在 vocab.toeic：
+   pick  新的一輪要背 "ngsl" 或 "toeic"，記住上次的選擇
+   stars {單字:{s:1～5 顆星, at:評分時間}}，沒有評分的字就是還沒篩。只決定選字和順序，不影響已經開始的輪次和複習
+   done、words、cur 和 vocab.daily 的格式相同，輪次自己從 1 編號；cur 多了 list:[這一輪的單字]，開始後就固定 */
+const TOEIC_FILES = 10, TOEIC_ALL = TOEIC_FILES * 20;
+const STAR = ["", "完全沒看過", "看過但想不起意思", "大概知道但不確定", "知道意思", "很熟而且會用"], STAR_LEARN = 3; // STAR_LEARN 顆星以下的字才要背
+const noToeic = () => ({pick: "ngsl", stars: {}, done: [], words: {}, cur: null}), loadToeic = () => ({...noToeic(), ...load("toeic", {})});
+let X = loadToeic();
+const saveToeic = () => save("toeic", X);
+const starOf = w => Object.hasOwn(X.stars, w) ? X.stars[w].s : 0;
+const ROUND_SIZE = 20;
+let toeicJob = null;
+const loadToeicWords = () => toeicJob ??= (async () => {
+  try {
+    const all = await Promise.all(Array.from({length: TOEIC_FILES}, async (_, i) => { const r = await getJson(`toeic/${String(i + 1).padStart(3, "0")}.json`); if (!r.data) throw Error("toeic " + r.status); return r.data.words; }));
+    return keepRound("toeic", all.flat());
+  } catch { ROUNDS.toeic = {error: true}; connect(); } finally { toeicJob = null; }
+})();
+
+/* 查單字用：多益單字的詞條，沒有這個字或載入失敗時是 undefined */
+async function toeicEntry(w) {
+  if (!ROUNDS.toeic) await loadToeicWords();
+  if (ROUNDS.toeic?.error) delete ROUNDS.toeic; return ROUNDS.toeic?.map.has(w) ? DAILY.get(w) : undefined;
+}
+
+/* ---- 快篩 ----
+ Q：filter 是 "none 還沒評 | all | 1～5"；list 是選好篩選時的名單，評分後不會變，免得畫面移動按錯；page 是第幾頁；at 是數字鍵要評的字；open 是點開看中文的字 */
+const Q_SIZE = 20, Q = {filter: "none", list: null, page: 0, at: "", open: new Set()};
+const starIcon = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/></svg>`;
+const toeicWords = () => ROUNDS.toeic?.words ?? [];
+const starred = f => toeicWords().filter(e => f === "all" || starOf(e.w) === (f === "none" ? 0 : +f)).map(e => e.w);
+const qPage = () => (Q.list ?? []).slice(Q.page * Q_SIZE, (Q.page + 1) * Q_SIZE);
+function qShow(f) { Q.filter = f; Q.list = starred(f); Q.page = 0; Q.open.clear(); Q.at = Q.list[0] ?? ""; }
+function rateRow(w) {
+  const e = ROUNDS.toeic.map.get(w), s = starOf(w), open = s && Q.open.has(w);
+  return `<li class="rate" data-row="${esc(w)}" ${Q.at === w ? 'aria-current="true"' : ""}>
+    <div class="flex items-center gap-2"><b class="flex-1 font-en text-2xl break-words" lang="en">${esc(w)}</b>${sayBtn(spoken(e), "朗讀 " + esc(w))}<button type="button" class="btn !px-3 shrink-0" data-act="rateOpen" data-v="${esc(w)}" aria-expanded="${!!open}" aria-label="${open ? "收起" : "看"} ${esc(w)} 的中文" ${s ? "" : "disabled"}>${open ? "收起" : "看中文"}</button></div>
+    <div class="mt-2 md:mt-0"><div class="stars" role="group" aria-label="${esc(w)} 的熟悉度">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= s ? "lit" : ""}" data-act="rate" data-v="${n}|${esc(w)}" aria-pressed="${n === s}" aria-label="${n} 顆星：${STAR[n]}">${starIcon(n <= s)}<span>${n}</span></button>`).join("")}</div>
+    <div class="flex items-center justify-between gap-2 min-h-11"><p class="${s ? "" : "text-soft"}">${s ? `<b>${s} 顆星</b>：${STAR[s]}` : "還沒評分"}${Object.hasOwn(X.words, w) || X.cur?.list.includes(w) ? `<span class="text-soft">（${X.cur?.list.includes(w) ? "這輪正在背" : "已背過"}）</span>` : ""}</p>${s ? `<button type="button" class="underline min-h-11 px-3 shrink-0 cursor-pointer" data-act="rateClear" data-v="${esc(w)}" aria-label="清除 ${esc(w)} 的評分">清除</button>` : ""}</div></div>
+    ${open ? `<div class="md:col-span-2 mb-2 px-4 py-3 rounded-lg bg-panel"><p class="flex flex-wrap items-center gap-2">${e.pos.map(pos).join("")}${ipa(e)}</p><p class="text-xl font-bold mt-1">${esc(e.zh)}</p>${e.core ? `<p class="text-soft">${esc(e.core)}</p>` : ""}<p class="font-en mt-2">${hi(e.ex[0][0])}</p><p class="text-soft">${esc(e.ex[0][1])}</p></div>` : ""}</li>`;
+}
+function renderToeic() {
+  const box = $("#v-toeic"), R = ROUNDS.toeic, back = `<a class="inline-flex items-center min-h-11 underline text-brand" href="#today">回今日</a>`, title = `<h2 class="text-3xl font-bold leading-tight">多益單字快篩</h2>`;
+  if (!R) { box.innerHTML = back + title + `<p class="py-6 text-soft">正在載入多益單字。</p>`; loadToeicWords().then(() => view() === "toeic" && renderToeic()); return; }
+  if (R.error) { box.innerHTML = back + title + `<div class="max-w-xl py-6"><p class="mb-6">單字沒有載入成功，請確認網路後再試一次。評過的分數不會受影響。</p><button class="btn-main" data-act="dayReload">再試一次</button></div>`; return; }
+  if (!Q.list) qShow(starred("none").length ? "none" : "all");
+  const n = f => starred(f).length, all = R.words.length, left = n("none"), page = qPage(), pages = Math.ceil(Q.list.length / Q_SIZE), more = Q.page + 1 < pages;
+  const pick = (f, t, wide) => `<button type="button" class="btn !justify-between text-left ${wide ? "sm:col-span-1 col-span-2" : ""} ${Q.filter === f ? "!border-brand !border-2 font-bold" : ""}" data-act="rateFilter" data-v="${f}" aria-pressed="${Q.filter === f}"><span>${t}</span><span class="tabular-nums shrink-0">${n(f)} 字</span></button>`;
+  box.innerHTML = back + title + `<p class="mt-3 max-w-2xl">先看英文，評完熟悉度再看中文，看過後也可以改。每按一次就會儲存，隨時可以離開，下次會接著評。1～${STAR_LEARN} 顆星的字會排進多益的每日一輪，4～5 顆星的不會。已經開始背的字，改星數不影響那一輪和複習。</p>
+    <p class="mt-4 text-lg">已評 <b class="text-3xl tabular-nums">${all - left}</b> / ${all} 個字</p><progress class="day-bar mt-1" value="${all - left}" max="${all}" aria-hidden="true"></progress>
+    <h3 class="h3 mt-6">星等說明和篩選</h3><div class="grid grid-cols-2 lg:grid-cols-3 gap-2" role="group" aria-label="依星等篩選">${pick("none", "還沒評")}${pick("all", "全部")}${[1, 2, 3, 4, 5].map(s => pick(String(s), `${s} 顆星：${STAR[s]}`, true)).join("")}</div>
+    <h3 class="h3 mt-8 scroll-mt-4" id="rateTop" tabindex="-1">${Q.filter === "none" ? "還沒評的字" : Q.filter === "all" ? "全部的字" : `${Q.filter} 顆星的字`}${pages > 1 ? `，第 ${Q.page + 1} / ${pages} 頁` : ""}</h3>
+    ${page.length ? `<p class="hidden md:block text-soft mb-2">用電腦時，可以按數字鍵 1～5 替左邊有標線的字評分，再自動跳到下一個字。</p><ul class="border-t border-line">${page.map(rateRow).join("")}</ul>` : `<p class="py-6">${Q.filter === "none" ? `${all} 個字都評完了。` : "這個星等目前沒有單字。"}</p>`}
+    <div class="flex flex-wrap gap-2 mt-6">${Q.page ? `<button class="btn" data-act="ratePage" data-v="-1">上一頁</button>` : ""}${more ? `<button class="btn-main" data-act="ratePage" data-v="1" id="rateNext">下 ${Math.min(Q_SIZE, Q.list.length - (Q.page + 1) * Q_SIZE)} 個字</button>` : left && !(Q.filter === "none" && page.every(w => !starOf(w))) ? `<button class="btn-main" data-act="rateFilter" data-v="none" id="rateNext">看還沒評的 ${left} 個字</button>` : ""}<a class="btn" href="#today">回今日</a></div>`;
+}
+/* 重畫後把焦點放回同一個按鈕；next：數字鍵評完跳到下一個字，這頁最後一個字就留在原地 */
+function rate(w, s, next) {
+  if (!ROUNDS.toeic?.map?.has(w)) return;
+  if (s) X.stars[w] = {s, at: Date.now()}; else { delete X.stars[w]; Q.open.delete(w); }
+  saveToeic(); const l = qPage(), to = next ? l[l.indexOf(w) + 1] ?? w : w; Q.at = to; renderToeic();
+  const row = document.querySelector(`[data-row="${CSS.escape(to)}"]`), b = row?.querySelector(next || !s ? "[data-say]" : `.stars button:nth-child(${s})`);
+  b?.focus({preventScroll: true}); if (next) row?.scrollIntoView({block: "center"});
+}
+/* 今日頁的入口 */
+const toeicLink = () => { const n = Object.keys(X.stars).length; return `<a class="btn" href="#toeic">多益單字快篩　<span class="tabular-nums text-soft">已評 ${n} / ${TOEIC_ALL}</span></a>`; };
 const daySave = w => S.book[w] ? `<button type="button" class="btn" data-act="remove" data-v="${esc(w)}" aria-pressed="true">${I.save(true)}已收藏</button>` : `<button type="button" class="btn" data-act="toggle" data-v="${esc(w)}" aria-pressed="false">${I.save(false)}加入單字本</button>`;
-function dayHome(R, n) {
-  const c = D.cur, l = lastDone(), fin = !c && l?.r === n, more = fin && !doneToday(), all = R.words.length, wrong = w => D.words[w]?.r === n && !D.words[w].ok;
+function dayHome(R, n, d) {
+  const c = d.cur, l = lastDone(d), fin = !c && l?.r === n, more = fin && !doneToday(), all = R.words.length, wrong = w => Object.hasOwn(d.words, w) && d.words[w].r === n && !d.words[w].ok;
   const miss = R.words.filter(e => wrong(e.w)).length;
   const due = dueAll().length, now = dueToday().length, rest = due - now;
   const wait = !c && !fin && due > 0, shut = wait && rest > 0; // wait：先複習再背新的一輪，背到一半的可以接著背；shut：今天複習不完，不開新的一輪
   const knew = R.words.filter(e => V[e.w]?.s === KNOWN_S && V[e.w].last === null).length; // 還沒複習過就在階段 2，只有標記「我會了」又答對的字
-  const head = shut ? "今天先不背新的單字" : more ? `第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
-  const note = shut ? `${now ? `每天最多複習 ${DAY_MAX} 字，今天複習完還會剩 ${rest} 字` : `今天的複習做完了，但還有 ${rest} 字到期沒複習`}，所以今天不開新的一輪。明天先複習，到期的字全部複習完就會開放第 ${n} 輪。` : wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${knew} 個字已經會，${GAP[KNOWN_S]} 天後再複習；${all - knew} 個字要從頭複習。${more ? `這輪算在開始的那天，${due ? `到期的字全部複習完，就可以背第 ${n + 1} 輪。` : `今天還可以背第 ${n + 1} 輪。`}` : `明天起，到期的字全部複習完就開放第 ${n + 1} 輪。`}`
+  const plain = d === D && X.pick === "ngsl", nextName = plain ? `第 ${n + 1} 輪` : "新的一輪"; // 下一輪可能是另一種單字，就不寫編號
+  const head = shut ? "今天先不背新的單字" : more ? `${d === X ? "多益" : ""}第 ${n} 輪的 ${all} 個字背完了` : fin ? `今天的 ${all} 個字背完了` : `今天背這 ${all} 個字`;
+  const note = shut ? `${now ? `每天最多複習 ${DAY_MAX} 字，今天複習完還會剩 ${rest} 字` : `今天的複習做完了，但還有 ${rest} 字到期沒複習`}，所以今天不開新的一輪。明天先複習，到期的字全部複習完就會開放${d === X ? "多益" : ""}第 ${n} 輪。` : wait ? "複習完上面的單字，就可以開始這一輪。" : fin ? `第一次作答答對 ${l.right} 題，共 ${l.total} 題。${miss ? `答錯的 ${miss} 個字標在下面，可以再看一次。` : ""}${knew} 個字已經會，${GAP[KNOWN_S]} 天後再複習；${all - knew} 個字要從頭複習。${more ? `這輪算在開始的那天，${due ? `到期的字全部複習完，就可以背${nextName}。` : `今天還可以背${nextName}。`}` : `明天起，到期的字全部複習完就開放${nextName}。`}`
     : !c ? "先看單字卡，再考克漏字，大約 15 到 20 分鐘。" : c.phase === "cards" ? `上次看到第 ${c.card + 1} 張單字卡，接著看就好。` : `單字卡看完了，克漏字還剩 ${c.queue.length} 題。`;
-  return `<p class="text-soft">第 ${n} 輪</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
-  ${shut || fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? `看第 ${n + 1} 輪` : c ? "繼續" : "開始"}</button>`}
+  return `<p class="text-soft">${roundName(d, n)}</p><h2 class="text-3xl sm:text-4xl font-bold leading-tight mt-1">${head}</h2><p class="mt-3 max-w-2xl">${note}</p>
+  ${shut || fin && !more ? "" : `<button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="${more ? "dayMore" : "dayStart"}" id="dayGo" ${wait ? "disabled" : ""}>${more ? plain ? `看第 ${n + 1} 輪` : "看新的一輪" : c ? "繼續" : "開始"}</button>`}
   <ul class="mt-9 grid md:grid-cols-2 gap-x-10 border-t border-line">${R.words.map(e => `<li class="flex items-center gap-2 py-1.5 border-b border-line"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span></div>${wrong(e.w) ? '<span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad">答錯過</span>' : ""}${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 }
 /* 每日一輪和常錯字共用的單字卡 */
@@ -1247,7 +1365,7 @@ const wordCard = e => `<div class="flex flex-wrap items-start justify-between ga
     <h3 class="h3 mt-7">常見搭配詞</h3>${colList(e)}
     <h3 class="h3 mt-7">例句</h3>${exList(e, 2)}`;
 function dayCard(R) {
-  const all = R.words.length, i = D.cur.card = Math.max(0, Math.min(D.cur.card, all - 1)), e = R.words[i], known = D.cur.known ?? [], on = known.includes(e.w);
+  const c = active().cur, all = R.words.length, i = c.card = Math.max(0, Math.min(c.card, all - 1)), e = R.words[i], known = c.known ?? [], on = known.includes(e.w);
   return `<div class="max-w-3xl mx-auto">${bar("單字卡", i + 1, all)}
     ${wordCard(e)}
     <button class="btn w-full mt-7 ${on ? "!bg-okbg !text-ok !border-ok" : ""}" data-act="dayKnown" data-v="${esc(e.w)}" aria-pressed="${on}">${on ? "已標記會了，按這裡取消" : "這個字我會了"}</button>
@@ -1258,8 +1376,9 @@ function dayCard(R) {
 /* z：這次考的題目（quiz 或 quiz2），畫面和朗讀的內容都從這裡拿 */
 const newQ = (e, more, z = e.quiz) => ({e, z, a: answerOf(z), pick: null, opts: shuffle([answerOf(z), ...z.opts.map(o => o[0])]), ...more});
 function dayQuiz(R) {
-  if (!T.q) { const e = R.map.get(D.cur.queue[0]); T.q = newQ(e, {r: D.cur.r, again: !!D.words[e.w] && D.words[e.w].r === D.cur.r}); }
-  const all = R.words.length, left = D.cur ? D.cur.queue.length : 0;
+  const d = T.q ? storeOf(T.q.k) : active(), c = d.cur;
+  if (!T.q) { const e = R.map.get(c.queue[0]); T.q = newQ(e, {k: kindOf(d), r: c.r, again: Object.hasOwn(d.words, e.w) && d.words[e.w].r === c.r}); }
+  const all = R.words.length, left = c ? c.queue.length : 0;
   return quizView(T.q, bar("已答對", all - left, all), T.q.again ? "這題剛才答錯，再試一次。" : "", left ? "下一題" : "看這輪的結果", "答對了", "答錯了，這個字等一下會再考一次");
 }
 /* 每日一輪、間隔複習和打怪共用的題目畫面 */
@@ -1281,33 +1400,33 @@ function quizView({e, z, a, pick: p, opts}, top, hint, next, right, wrong, pickA
 /* 作答當下就存檔，所以看解析時關掉網頁也不會重考或漏算 */
 function dayPick(o) {
   if (RV.on) return reviewPick(o);
-  const c = D.cur, q = T.q; if (!T.on || !c || !q || q.pick !== null) return;
+  const d = active(), c = d?.cur, q = T.q; if (!T.on || !c || !q || q.pick !== null) return;
   const w = q.e.w, ok = o === q.a; q.pick = o; c.queue.shift();
-  if (!q.again) { D.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; markMiss(q.e, ok); } // 當輪重考不再計算
+  if (!q.again) { d.words[w] = {r: c.r, on: today(), ok}; if (ok) c.right++; markMiss(q.e, ok); } // 當輪重考不再計算
   if (!ok) c.queue.push(w);
-  if (!c.queue.length) { T.show = {r: c.r, day: today()}; D.done.push({r: c.r, on: c.on ?? today(), end: today(), right: c.right, total: ROUNDS[c.r].words.length}); D.cur = null; addKnown(c, today()); }
-  saveDaily(); syncReview(); renderToday(); dayFocus();
+  if (!c.queue.length) { const total = curWords().length; T.show = {k: kindOf(d), r: c.r, day: today()}; d.done.push({r: c.r, on: c.on ?? today(), end: today(), right: c.right, total}); d.cur = null; addKnown(d, c, today()); }
+  saveCur(d); syncReview(); renderToday(); dayFocus();
 }
 const dayFocus = () => { const b = $("#dayGo"); b?.focus({preventScroll: true}); b?.scrollIntoView({block: "nearest"}); };
 function dayStep(v) {
-  const c = D.cur, all = ROUNDS[c.r].words;
+  const d = active(), c = d.cur, all = curWords();
   if (+v > 0 && c.card === all.length - 1) Object.assign(c, {phase: "quiz", queue: shuffle(all.map(e => e.w)), right: 0});
   else c.card = Math.max(0, c.card + +v);
-  T.q = null; saveDaily(); renderToday(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true});
+  T.q = null; saveCur(d); renderToday(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true});
 }
 
 /* 標記後跳到下一張；最後一張留在原地，才來得及取消 */
 function dayKnown(w) {
-  const c = D.cur; if (!T.on || c?.phase !== "cards") return;
-  const all = ROUNDS[c.r].words, on = c.known?.includes(w);
+  const d = active(), c = d?.cur; if (!T.on || c?.phase !== "cards") return;
+  const all = curWords(), on = c.known?.includes(w);
   c.known = on ? c.known.filter(x => x !== w) : [...c.known ?? [], w];
   if (!c.known.length) delete c.known;
   if (!on && c.card < all.length - 1) return dayStep(1);
-  saveDaily(); renderToday(); $("#dayGo")?.focus({preventScroll: true});
+  saveCur(d); renderToday(); $("#dayGo")?.focus({preventScroll: true});
 }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?}}（沒有 miss、game 的是舊備份），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?}}（沒有 miss、game、toeic 的是舊備份），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -1328,9 +1447,11 @@ const CHECK = {
   voice: ["設定", x => isObj(x) && ["us", "uk"].includes(x.accent) && ["normal", "slow"].includes(x.rate)],
   score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total],
   miss: ["常錯字", x => eachOf(x, (d, w) => isInt(d.n) && d.n > 0 && isDay(d.on) && arrOf(isDay)(d.ok) && d.ok.length < MISS_DAYS && new Set(d.ok).size === d.ok.length && may(d.entry, e => isEntry(e, w)))],
-  game: ["遊戲紀錄", x => isObj(x) && isObj(x.blitz) && isInt(x.blitz.best) && isInt(x.blitz.combo) && may(x.fight, f => isObj(f) && isInt(f.win) && isInt(f.combo) && isObj(f.boss) && Object.entries(f.boss).every(([k, n]) => /^\d+$/.test(k) && isInt(n)))]
+  game: ["遊戲紀錄", x => isObj(x) && isObj(x.blitz) && isInt(x.blitz.best) && isInt(x.blitz.combo) && may(x.fight, f => isObj(f) && isInt(f.win) && isInt(f.combo) && isObj(f.boss) && Object.entries(f.boss).every(([k, n]) => /^\d+$/.test(k) && isInt(n)))],
+  toeic: ["多益單字", x => isObj(x) && ["ngsl", "toeic"].includes(x.pick) && eachOf(x.stars, d => [1, 2, 3, 4, 5].includes(d.s) && Number.isFinite(d.at)) && CHECK.daily[1](x)
+    && (x.cur === null || arrOf(w => isStr(w) && isWord(w))(x.cur.list) && x.cur.list.length > 0 && x.cur.list.length <= ROUND_SIZE && new Set(x.cur.list).size === x.cur.list.length && x.cur.queue.every(w => x.cur.list.includes(w)))]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame()});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic()});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -1340,6 +1461,7 @@ function parseBackup(text) {
   if (!isStr(j.at) || isNaN(Date.parse(j.at))) throw Error("備份檔缺少匯出時間。");
   if (j.data.miss === undefined) j.data.miss = {}; // 有常錯字之前的備份
   if (j.data.game === undefined) j.data.game = {blitz: {best: 0, combo: 0}, fight: {win: 0, combo: 0, boss: {}}}; // 有遊戲之前的備份
+  if (j.data.toeic === undefined) j.data.toeic = {...noToeic(), old: true}; // 有多益單字之前的備份
   for (const k in CHECK) if (!CHECK[k][1](j.data[k])) throw Error(`備份檔的「${CHECK[k][0]}」內容有誤。`);
   return j;
 }
@@ -1352,15 +1474,16 @@ function mergeBackup(now, inc) {
   const done = new Set(m.daily.done.map(d => d.r));
   if (m.daily.cur && done.has(m.daily.cur.r)) m.daily.cur = null; // 這輪在備份裡已經背完
   let cur = false;
-  if (!m.daily.cur && inc.daily.cur?.r === (m.daily.done.at(-1)?.r ?? 0) + 1) { m.daily.cur = inc.daily.cur; take.add(inc.daily.cur.r); cur = true; }
+  if (!m.daily.cur && !m.toeic?.cur && inc.daily.cur?.r === (m.daily.done.at(-1)?.r ?? 0) + 1) { m.daily.cur = inc.daily.cur; take.add(inc.daily.cur.r); cur = true; }
   for (const [w, d] of Object.entries(inc.daily.words)) if (take.has(d.r)) m.daily.words[w] = d;
+  const toeic = mergeToeic(m, inc.toeic);
   // 複習紀錄：保留上次複習日較新的一份；完成的輪次缺少的紀錄再補排
-  const over = new Set(m.daily.done.map(d => d.r)); let review = 0;
+  const over = new Set([m.daily, m.toeic].flatMap(doneWords)); let review = 0;
   for (const [w, d] of Object.entries(inc.review)) {
-    if (!Object.hasOwn(m.daily.words, w) || !over.has(m.daily.words[w].r)) continue;
+    if (!over.has(w)) continue;
     if (!Object.hasOwn(m.review, w) || (d.last ?? "") > (m.review[w].last ?? "")) { m.review[w] = d; review++; }
   }
-  review += fillReview(m.daily, m.review);
+  review += fillReview(m.daily, m.review) + fillReview(m.toeic, m.review);
   // 常錯字：保留最近作答的一份；同一天就留錯比較多次的
   const last = d => [d.on, ...d.ok].sort().at(-1); let miss = 0; m.miss ??= {};
   for (const [w, d] of Object.entries(inc.miss ?? {})) {
@@ -1371,7 +1494,22 @@ function mergeBackup(now, inc) {
   let game = false; if (inc.game) { const best = maxGame(m.game ?? inc.game, inc.game); game = JSON.stringify(best) !== JSON.stringify(m.game); m.game = best; }
   const voice = m.voice.accent !== inc.voice.accent || m.voice.rate !== inc.voice.rate, score = inc.score.total > m.score.total;
   m.voice = {...m.voice, ...inc.voice}; if (score) m.score = inc.score; // 相加會重複計算，所以取作答較多的一份
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game}};
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic}};
+}
+/* 多益的輪次是依評分選的，兩台裝置的第 1 輪可能是不同的字，所以不能只比輪次：備份的輪次裡，這裡還沒背過的字才補上，並接著這裡的編號 */
+function mergeToeic(m, inc) {
+  const t = m.toeic = {...noToeic(), ...m.toeic}, info = {stars: 0, rounds: 0, cur: false}; if (!inc || inc.old) return info; // 舊備份沒有多益的資料
+  for (const [w, d] of Object.entries(inc.stars)) if (!Object.hasOwn(t.stars, w) || d.at > t.stars[w].at) { t.stars[w] = d; info.stars++; } // 保留最近評的
+  t.pick = inc.pick;
+  const theirs = new Set(doneWords(inc)), of = r => Object.keys(inc.words).filter(w => inc.words[w].r === r);
+  if (t.cur?.list.every(w => theirs.has(w))) { for (const w in t.words) if (t.words[w].r === t.cur.r) delete t.words[w]; t.cur = null; } // 這輪在備份裡已經背完
+  for (const d of inc.done) {
+    const add = of(d.r).filter(w => !Object.hasOwn(t.words, w) && !t.cur?.list.includes(w)); if (!add.length) continue;
+    const r = Math.max(nextNo(t), (t.cur?.r ?? 0) + 1); t.done.push({...d, r}); for (const w of add) t.words[w] = {...inc.words[w], r}; info.rounds++;
+  }
+  t.done.sort((a, b) => a.on < b.on ? -1 : a.on > b.on ? 1 : a.r - b.r); // 最後一筆要是最近背的，才知道今天背過了沒有
+  if (inc.cur && !t.cur && !m.daily.cur && inc.cur.list.every(w => !Object.hasOwn(t.words, w))) { const r = nextNo(t); t.cur = {...inc.cur, r}; for (const w of of(inc.cur.r)) t.words[w] = {...inc.words[w], r}; info.cur = true; }
+  return info;
 }
 const maxGame = (a, b) => { const top = (x = {}, y = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(k => [k, Math.max(x[k] ?? 0, y[k] ?? 0)])), p = a.fight ?? {}, q = b.fight ?? {};
   return {blitz: top(a.blitz, b.blitz), fight: {win: Math.max(p.win ?? 0, q.win ?? 0), combo: Math.max(p.combo ?? 0, q.combo ?? 0), boss: top(p.boss, q.boss)}}; };
@@ -1382,7 +1520,7 @@ function writeAll(data) {
   catch { old.forEach(([k]) => localStorage.removeItem(k)); old.forEach(([k, v]) => v !== null && localStorage.setItem(k, v)); return false; }
 }
 function reloadState() {
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); blitzQuit(); P.fight = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Q.list = null; blitzQuit(); P.fight = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -1398,12 +1536,12 @@ function exportBackup() {
   let warn = ""; try { parseBackup(text); } catch (e) { warn = `備份已下載，但之後可能無法匯入：${e.message}`; }
   a.href = URL.createObjectURL(new Blob([text], {type: "application/json"})); a.download = `單字頁備份-${today()}.json`;
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  Object.assign(B, {file: null, bad: !!warn, msg: warn || `已匯出 ${Object.keys(j.data.book).length} 個收藏和 ${j.data.daily.done.length} 輪進度，檔案在瀏覽器的下載資料夾。`}); render();
+  Object.assign(B, {file: null, bad: !!warn, msg: warn || `已匯出 ${Object.keys(j.data.book).length} 個收藏和 ${j.data.daily.done.length + j.data.toeic.done.length} 輪進度，檔案在瀏覽器的下載資料夾。`}); render();
 }
 function applyBackup() {
   if (!B.file) return;
   const {data, info} = mergeBackup(stored(), B.file.data), ok = writeAll(data); // 用確認當下的資料合併，預覽後才新增的收藏也會保留
-  Object.assign(B, {file: null, bad: !ok, msg: ok ? `匯入完成，新增 ${info.words.length} 個收藏和 ${info.rounds.length} 輪進度。` : "瀏覽器的儲存空間不足，沒有匯入。你的資料已恢復原狀。"});
+  Object.assign(B, {file: null, bad: !ok, msg: ok ? `匯入完成，新增 ${info.words.length} 個收藏和 ${info.rounds.length + info.toeic.rounds} 輪進度。` : "瀏覽器的儲存空間不足，沒有匯入。你的資料已恢復原狀。"});
   reloadState(); render();
 }
 const VOICE = v => `${v.accent === "uk" ? "英式" : "美式"}、${v.rate === "slow" ? "慢速" : "正常語速"}`;
@@ -1415,11 +1553,12 @@ function renderBackup() {
     ["每日進度", `檔案裡完成 ${d.daily.done.length} 輪，會新增 ${i.rounds.length} 輪${i.cur ? `，並接上背到一半的第 ${p.data.daily.cur.r} 輪` : ""}`],
     ["複習紀錄", `檔案裡有 ${Object.keys(d.review).length} 個字，會新增或更新 ${i.review} 個`],
     ["常錯字", `檔案裡有 ${Object.keys(d.miss).length} 個字，會新增或更新 ${i.miss} 個`],
+    ["多益單字", d.toeic.old ? "檔案裡沒有這項，保留這裡的紀錄" : `檔案裡評了 ${Object.keys(d.toeic.stars).length} 個字，會新增或更新 ${i.toeic.stars} 個；完成 ${d.toeic.done.length} 輪，會新增 ${i.toeic.rounds} 輪${i.toeic.cur ? "，並接上背到一半的那輪" : ""}`],
     ["遊戲紀錄", i.game ? "有比這裡更高的紀錄，會更新" : "保留這裡的紀錄"],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、遊戲紀錄和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -1452,7 +1591,7 @@ function offlineNote() {
 }
 const drawOffline = () => { if (view() === "backup" && !B.file) { const x = $("#offline"); if (x) x.innerHTML = offlineNote(); } };
 /* 作答到一半時不顯示，免得按鈕移位按錯；快答有時間限制，切到其他頁面也算進行中 */
-const playing = () => ["load", "ask"].includes(P.blitz?.state) || view() === "today" && (T.on || RV.on) || view() === "quiz" && [P.set, P.fight].some(x => ["load", "ask"].includes(x?.state));
+const playing = () => view() === "toeic" || ["load", "ask"].includes(P.blitz?.state) || view() === "today" && (T.on || RV.on) || view() === "quiz" && [P.set, P.fight].some(x => ["load", "ask"].includes(x?.state));
 function drawUpdate() {
   const box = $("#update"), on = O.newer && !playing(); if (on === !box.hidden && !on) return;
   box.hidden = !on; if (!on) return;
@@ -1511,15 +1650,15 @@ async function startOffline() {
 }
 
 /* ============ 9. 切換頁面與事件 ============ */
-const VIEWS = {today: renderToday, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
+const VIEWS = {today: renderToday, toeic: renderToeic, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
 const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "today";
 const render = () => VIEWS[view()]();
 function route() {
   const v = view();
   for (const k in VIEWS) $("#v-" + k).hidden = k !== v;
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (v === "toeic" ? "today" : v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#searchBand").hidden = v !== "lookup"; $("header").classList.toggle("pb-4", v !== "lookup");
-  synth?.cancel();
+  synth?.cancel(); Q.list = null; // 重新進入快篩時，從還沒評的字接著評
   if (!(v === "lookup" && $("#loading"))) render(); window.scrollTo(0, 0);
   drawUpdate(); if (v === "backup" && O.reg) checkOffline();
 }
@@ -1527,7 +1666,7 @@ function fillList(words) { $("#wordList").innerHTML = (words || library().map(e 
 let typed = 0;
 document.addEventListener("input", async ev => { // 打兩個字母以上就依詞頻列出建議
   if (ev.target.getAttribute("list") !== "wordList") return;
-  const q = norm(ev.target.value), my = ++typed;
+  const q = fold(norm(ev.target.value)), my = ++typed;
   if (!/^[a-z][a-z' -]+$/.test(q)) return fillList();
   try {
     const {rows} = await shard(q[0]); if (my !== typed) return;
@@ -1575,12 +1714,21 @@ const ACT = {
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
   dayMore: () => { T.show = null; render(); window.scrollTo(0, 0); },
-  dayStart: () => { T.show = null; if (!D.cur) { if (!canStart()) return renderToday(); D.cur = {r: roundNo(), on: today(), phase: "cards", card: 0, queue: [], right: 0}; saveDaily(); } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
+  course: v => { X.pick = v; saveToeic(); render(); },
+  dayStart: () => { T.show = null;
+    if (!active()) {
+      const d = storeOf(X.pick), p = d === X ? pickToeic() : null; if (!canStart() || p && !p.ok) return renderToday();
+      d.cur = {r: roundNo(d), on: today(), phase: "cards", card: 0, queue: [], right: 0, ...(p ? {list: p.list} : {})}; saveCur(d);
+    } T.on = true; T.q = null; render(); window.scrollTo(0, 0); $("#dayGo")?.focus({preventScroll: true}); },
   dayStep, dayPick, dayKnown,
-  dayNext: () => { T.q = null; if (!D.cur) T.on = false; render(); window.scrollTo(0, 0); },
+  dayNext: () => { T.q = null; if (T.show || !active()) T.on = false; render(); window.scrollTo(0, 0); },
   reviewStart: () => { RV.on = true; T.on = false; T.q = T.show = null; render(); window.scrollTo(0, 0); },
   dayPause: () => { T.on = RV.on = false; T.q = null; render(); window.scrollTo(0, 0); },
   dayReload: () => { for (const n in ROUNDS) if (ROUNDS[n].error) delete ROUNDS[n]; render(); },
+  rate: v => { const [s, w] = v.split("|"); rate(w, +s); }, rateClear: w => rate(w, 0),
+  rateOpen: w => { if (!starOf(w)) return; Q.at = w; if (!Q.open.delete(w)) Q.open.add(w); renderToeic(); document.querySelector(`[data-act=rateOpen][data-v="${CSS.escape(w)}"]`)?.focus({preventScroll: true}); },
+  rateFilter: v => { qShow(v); renderToeic(); $("#rateTop")?.scrollIntoView(); $("#rateTop")?.focus({preventScroll: true}); },
+  ratePage: v => { Q.page = Math.max(0, Q.page + +v); Q.open.clear(); Q.at = qPage()[0] ?? ""; renderToeic(); $("#rateTop")?.scrollIntoView(); $("#rateTop")?.focus({preventScroll: true}); },
   update: updateNow,
   backupExport: exportBackup, backupApply: applyBackup, backupCancel: () => { B.file = null; B.msg = "已取消，你的資料沒有變動。"; B.bad = false; render(); },
   pair: v => { S.pair = [PAIRS[v].a, PAIRS[v].b]; render(); },
@@ -1600,7 +1748,7 @@ document.addEventListener("click", ev => {
 document.addEventListener("change", ev => { if (ev.target.id === "backupFile") { if (ev.target.files[0]) readBackup(ev.target.files[0]); return; } if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
 async function setPair(i, raw) {
   const w = norm(raw); if (!w) return render();
-  const r = /^[a-z][a-z' -]{0,40}$/.test(w) ? await getEntry(w) : {};
+  const r = /^[a-z][a-z' -]{0,40}$/.test(fold(w)) ? await getEntry(w) : {};
   if (r.entry) S.pair[i] = r.entry.w; else toast(r.offline && !r.missing ? `查「${w}」需要網路` : `找不到「${w}」`);
   if (view() === "compare") render();
 }
@@ -1614,9 +1762,10 @@ document.addEventListener("keydown", ev => {
   if (v === "today" && (T.on || RV.on)) {
     if (T.q && /^[1-4]$/.test(ev.key)) dayPick(T.q.opts[ev.key - 1]);
     else if (RV.on) return;
-    else if (D.cur?.phase === "cards" && ev.key === "ArrowRight" && D.cur.card < ROUNDS[D.cur.r].words.length - 1) dayStep(1);
-    else if (D.cur?.phase === "cards" && ev.key === "ArrowLeft") dayStep(-1);
+    else if (active()?.cur.phase === "cards" && ev.key === "ArrowRight" && active().cur.card < curWords().length - 1) dayStep(1);
+    else if (active()?.cur.phase === "cards" && ev.key === "ArrowLeft") dayStep(-1);
   }
+  if (v === "toeic" && !ev.repeat && /^[1-5]$/.test(ev.key)) { const w = ev.target.closest("[data-row]")?.dataset.row ?? Q.at; if (qPage().includes(w)) rate(w, +ev.key, true); }
   if (v === "wordbook" && $("#card")) {
     if (ev.key === "ArrowRight") ACT.step(1); else if (ev.key === "ArrowLeft") ACT.step(-1);
     else if (ev.key === " " && !ev.target.closest("button,a")) { ev.preventDefault(); ACT.flip(); }
@@ -1637,8 +1786,9 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.review") { V = load("review", {}); RV.on = false; if (!T.on) T.q = null; }
   else if (ev.key === "vocab.miss") M = load("miss", {});
   else if (ev.key === "vocab.game") G = loadGame();
+  else if (ev.key === "vocab.toeic") { const old = JSON.stringify([X.cur, X.done]); X = loadToeic(); if (JSON.stringify([X.cur, X.done]) !== old) { T.on = RV.on = false; T.q = T.show = null; } }
   else return;
-  if (view() === "today" || view() === "wordbook") render();
+  if (["today", "toeic", "wordbook"].includes(view())) render();
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on) render(); }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
