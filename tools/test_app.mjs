@@ -3,6 +3,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
+import {build} from "./build_sw.mjs";
 
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
@@ -20,14 +21,14 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
   class FakeDate extends Date { constructor(...a) { a.length ? super(...a) : super(clock.now); } static now() { return clock.now; } }
   const on = {};
   const ctx = {
-    console, Date: FakeDate, Blob, Response, URL, structuredClone, AbortSignal, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 1, clearInterval() {}, performance: {now: () => clock.mono ?? clock.now}, // 計時器不會自己跑，測試時用 tick() 觸發
+    console, Date: FakeDate, Blob, Response, URL, structuredClone, AbortSignal, AbortController, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 1, clearInterval() {}, performance: {now: () => clock.mono ?? clock.now}, // 計時器不會自己跑，測試時用 tick() 觸發
     location: {hash: opt.hash ?? "#today"},
     localStorage: {getItem: k => Object.hasOwn(store, k) ? store[k] : null, removeItem: k => { delete store[k]; },
       setItem: (k, v) => { if (opt.full?.(k, v)) throw Error("QuotaExceeded"); store[k] = String(v); }},
     document: {hidden: false, querySelector: q => els[q] ??= el(), querySelectorAll: () => [], getElementById: () => null, createElement: el, body: el(), addEventListener: (t, f) => { (on[t] ??= []).push(f); }},
     SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
     speechSynthesis: opt.mute ? undefined : {getVoices: () => opt.voices ?? [], cancel() {}, speak: u => { said.push(u.text); rates.push(u.rate); opt.speak?.(u); }},
-    fetch: async p => { const made = opt.round?.(p); if (made) return {ok: true, status: 200, json: async () => made}; if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
+    fetch: async p => { p = p.split("?")[0]; const made = opt.round?.(p); if (made) return {ok: true, status: 200, json: async () => made}; if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
     addEventListener: (t, f) => { (on[t] ??= []).push(f); }, scrollTo() {}
   };
   ctx.window = ctx; vm.createContext(ctx); if (opt.random) vm.runInContext("Math", ctx).random = opt.random;
@@ -39,6 +40,11 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
 const settle = () => new Promise(r => setImmediate(r)); // 等載入單字檔（假的 fetch 不用真的等網路）
 
 const tests = {
+  "版本：改過網站的檔案後，有執行 node tools/build_sw.mjs": () => {
+    assert.ok(build().ok, "檔案改過，但版本號和指紋沒有更新，使用者拿不到新版。請執行 node tools/build_sw.mjs");
+    const add = f => new Map([[f, Buffer.concat([fs.readFileSync(new URL(f, root)), Buffer.from(" ")])]]), {n} = build();
+    for (const f of ["index.html", "sw.js", "rounds/001.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
+  },
   "發音：每輪單字用第一個詞性的音": async () => {
     const {app} = open(), n = fs.readdirSync(new URL("rounds", root)).length;
     for (let i = 1; i <= n; i++) await app.loadRound(i);

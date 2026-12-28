@@ -15,6 +15,7 @@
 - **打怪**（練習頁）：克漏字、拼字、聽音選字混合出題，答對扣怪物的血，答錯扣自己的血。只考背過的單字；每背完 10 輪開放一隻魔王，優先考常錯字。遊戲不影響複習進度
 - **易混淆字**：並排比較任兩個字
 - **備份與還原**（頁尾連結）：把收藏、進度、複習紀錄、常錯字、遊戲紀錄和設定匯出成 JSON；匯入時先顯示摘要，確認後才合併，不刪除現有收藏
+- **離線使用**：開啟網站一次，等「備份與還原」頁顯示「可以離線使用」，之後沒有網路也能背單字、複習、練習和玩遊戲；字典只存查過的字母
 - **加到手機桌面**：從桌面全螢幕開啟，安裝步驟寫在「備份與還原」頁
 
 ## 在自己的電腦執行
@@ -31,6 +32,44 @@ python3 -m http.server 8000
 
 Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root)` → Save。
 
+## 發布新版
+
+使用者的裝置上存著整個網站，所以**每次改完單字或程式，推送前都要更新版本號**：
+
+```bash
+node tools/build_sw.mjs
+```
+
+然後把 `index.html` 和 `sw.js` 跟其他改動一起 commit。`index.html`、`rounds/`、`dict/`、`vendor/`、`icons/`、`manifest.webmanifest` 任何一個改過都要執行；沒有改動時不會變。執行 `build_near.mjs` 時會自動做這一步。
+
+忘記執行的話，`node tools/test_app.mjs` 的「版本」測試會失敗。推送出去就會有問題：已經存好的使用者看不到新內容，第一次來的使用者會載入不到改過的那一輪。補執行一次再推送就會恢復。
+
+使用者怎麼拿到新版：
+
+- 有網路時開啟網站，首頁直接是新版，單字檔也會用新版的內容，其他改過的檔案在背景下載。
+- 網站一直開著時，回到畫面（離上次檢查超過 30 分鐘）會檢查新版。下載完顯示「有新版本」，按「更新」才會重新載入；背單字、練習或遊戲進行中不會顯示。
+- 只會下載改過的檔案，學習紀錄不受影響。
+
+原理：`index.html` 和 `sw.js` 裡的 `const SITE` 記著版本號和每個檔案內容的指紋。首頁用指紋要檔案，指紋不符就不用，所以新舊版本不會混在一起。這一行不要手動改；合併分支時如果衝突，任選一邊再執行一次上面的指令。
+
+要退回舊版時，不要只退回檔案，退回後也要再執行一次 `node tools/build_sw.mjs`，而且版本號（`n`）要比線上的大。如果比較小，先把 `sw.js` 裡的 `n` 改成線上的數字再執行。
+
+### 離線功能出問題時
+
+停用，讓網站回到直接從網路載入：
+
+```bash
+node tools/build_sw.mjs off
+```
+
+commit `index.html` 和 `sw.js` 並推送。使用者下次連上網路開啟網站時，會移除 Service Worker 和存好的檔案，**學習紀錄不會被清除**。不要直接刪掉 `sw.js`：瀏覽器找不到檔案時會繼續用舊的。修好後重新啟用：
+
+```bash
+node tools/build_sw.mjs on
+```
+
+只有自己的瀏覽器有問題時：電腦版 Chrome 按 F12 → Application → Service workers → Unregister，再到 Cache storage 刪除 `vocab-page-files`，然後重新整理。不要按「Clear site data」，那會連學習紀錄一起清掉。手機要清除網站資料之前，先匯出備份。
+
 ## 檔案結構
 
 | 路徑 | 內容 |
@@ -41,6 +80,7 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 | `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
 | `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
 | `tools/` | 重新產生字典、檢查單字檔和測試的程式 |
+| `sw.js` | 離線使用：存好網站的檔案，檢查有沒有新版 |
 | `manifest.webmanifest`、`icons/` | 加到桌面時的名稱和圖示；圖示由 `tools/build_icons.mjs` 產生 |
 | `vendor/` | 放在專案裡的 Tailwind CSS 4.1.13（產生樣式用） |
 | `licenses/` | 資料來源和 Tailwind CSS 的授權條款 |
@@ -79,7 +119,7 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 
 克漏字的錯誤選項要和句子主題相關，或和空格前後的字搭配相近，難度約多益 600–750，不能一看就無關。但放進句子後，仍必須只有一個答案說得通。這一點檢查程式看不出來，要逐題人工確認。
 
-寫完後檢查格式，並更新快答用的相近單字：
+寫完後檢查格式，並更新快答用的相近單字和版本號：
 
 ```bash
 python3 tools/check_round.py
@@ -94,6 +134,13 @@ node tools/build_near.mjs
 node tools/test_app.mjs
 node tools/test_app.mjs "!模擬"   # 略過較慢的模擬測試
 node tools/test_app.mjs sim        # 列出 60 天模擬每天的數字
+```
+
+離線、更新和停用要用真的瀏覽器測試，需要 Chrome 或 Edge。會開一個全新的暫存設定檔，不影響平常用的瀏覽器：
+
+```bash
+node tools/test_offline.mjs
+node tools/test_offline.mjs 更新   # 只跑名稱有「更新」的
 ```
 
 ## 重新產生字典

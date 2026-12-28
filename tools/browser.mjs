@@ -43,7 +43,7 @@ const EXE = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chr
 export async function browser({outside = false} = {}) {
   const exe = EXE.find(x => x && fs.existsSync(x)); if (!exe) throw Error("找不到 Chrome 或 Edge，請用環境變數 CHROME 指定路徑");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vocab-test-"));
-  const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--mute-audio", "--hide-scrollbars", ...(outside ? [] : ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]), "about:blank"], {stdio: "ignore"});
+  const proc = spawn(exe, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--mute-audio", "--hide-scrollbars", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", ...(outside ? [] : ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]), "about:blank"], {stdio: "ignore"});
   process.once("exit", () => proc.kill()); // 測試中途失敗也不留下瀏覽器
   const pf = path.join(dir, "DevToolsActivePort");
   const [port, wsPath] = await until(() => { const l = fs.existsSync(pf) && fs.readFileSync(pf, "utf8").split("\n"); return l?.[1] && l; }, "瀏覽器啟動");
@@ -62,6 +62,7 @@ export async function browser({outside = false} = {}) {
       if (m === "Log.entryAdded" && ["error", "warning"].includes(x.entry.level)) p.logs.push(x.entry.text + " " + (x.entry.url ?? ""));
     });
     for (const d of ["Page", "Runtime", "Log"]) await cmd(d + ".enable");
+    await cmd("Emulation.setFocusEmulationEnabled", {enabled: true}); // 同時開好幾個分頁時，背景分頁不會被降速
     p.size = (w, h) => cmd("Emulation.setDeviceMetricsOverride", {width: w, height: h, deviceScaleFactor: 1, mobile: w < 768}); await p.size(width, height);
     await cmd("Emulation.setEmulatedMedia", {features: [{name: "prefers-color-scheme", value: dark ? "dark" : "light"}]});
     p.eval = async js => { const r = await cmd("Runtime.evaluate", {expression: js, awaitPromise: true, returnByValue: true}); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };

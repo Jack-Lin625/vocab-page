@@ -2,6 +2,7 @@
 // 新增一輪單字後執行：node tools/build_near.mjs（字典要先產生好）。寧可多列，多排除幾個選項不影響出題。
 import fs from "node:fs";
 import vm from "node:vm";
+import {update} from "./build_sw.mjs";
 
 const root = new URL("../", import.meta.url), read = p => fs.readFileSync(new URL(p, root), "utf8");
 const dict = new Map("abcdefghijklmnopqrstuvwxyz".split("").flatMap(c => JSON.parse(read(`dict/${c}.json`)).map(r => [r[0], r])));
@@ -23,3 +24,4 @@ list.forEach((a, i) => list.slice(i + 1).forEach(b => {
 }));
 fs.writeFileSync(new URL("dict/near.json", root), JSON.stringify(near) + "\n");
 console.log(`${list.length} 個字，${n} 組相近`);
+update(); // 單字檔和 near.json 改過，版本號也要更新
