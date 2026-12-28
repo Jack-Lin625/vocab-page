@@ -56,7 +56,7 @@ for f in {p.resolve() for p in [*every, *files]}:  # 只檢查一個檔案時，
 csv = root.parent / 'ngsl_1001_2809.csv'
 ngsl = dict(l.split(',') for l in csv.read_text(encoding='utf-8-sig').split()) if csv.exists() else {}
 tcsv = root.parent / 'tsl_top400.csv'
-tsl = dict(l.split(',') for l in tcsv.read_text(encoding='utf-8-sig').split()) if tcsv.exists() else {}
+tsl = dict(l.split(',') for l in tcsv.read_text(encoding='utf-8-sig').splitlines()) if tcsv.exists() else {}
 LAST = -(-len(ngsl) // 20); REST = len(ngsl) - 20 * (LAST - 1)  # 字表最後一輪可以不滿 20 字，其他輪一律 20 字
 for f in files:
     data = json.loads(f.read_text(encoding='utf-8'))
