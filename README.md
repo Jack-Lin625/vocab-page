@@ -80,6 +80,8 @@ node tools/build_sw.mjs on
 | `dict/near.json` | 意思相近的單字，快答用來避開有爭議的選項 |
 | `rounds/001.json` 起 | 每日一輪的單字，一輪一檔 |
 | `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
+| `toeic/001.json` 起 | 多益單字，一輪一檔，格式和 `rounds/` 相同，每個字都有 `quiz` 和 `quiz2`；還沒有接到網站，也不放進離線使用 |
+| `tsl_top200.csv` | 從 TSL 選出的 200 個字和官方排名，供出題與檢查使用 |
 | `tools/` | 重新產生字典、檢查單字檔和測試的程式 |
 | `sw.js` | 離線使用：存好網站的檔案，檢查有沒有新版 |
 | `manifest.webmanifest`、`icons/` | 加到桌面時的名稱和圖示；圖示由 `tools/build_icons.mjs` 產生 |
@@ -165,9 +167,12 @@ node tools/build_near.mjs
 | [WordNet 3.0](https://wordnet.princeton.edu/) | 英文解釋、相似詞、相反詞、詞性家族 | WordNet License |
 | [ipa-dict](https://github.com/open-dict-data/ipa-dict) | 音標 | MIT |
 | [New General Service List (NGSL)](https://www.newgeneralservicelist.com) | 每日一輪的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [TOEIC Service List (TSL) 1.2](https://www.newgeneralservicelist.com/toeic-service-list) | 多益單字的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org/) | 中英例句 | CC BY 2.0 FR |
 | [Tailwind CSS](https://tailwindcss.com/) | 網頁樣式 | MIT |
 
 中文內容由簡體自動轉為繁體，例句經過篩選並標出目標單字。
 
 NGSL 的完整出處：New General Service List by Browne, C., Culligan, B., and Phillips, J.，<https://www.newgeneralservicelist.com>，以 CC BY-SA 4.0 授權。本專案有改動：`ngsl_1001_2809.csv` 只保留第 1001–2809 名的排名和單字。
+
+TSL 的完整出處：TOEIC Service List by Browne, C. and Culligan, B.，<https://www.newgeneralservicelist.com/toeic-service-list>，以 CC BY-SA 4.0 授權。本專案有改動：`tsl_top200.csv` 去掉和每日一輪重複的字後，依官方排名取前 200 個字，只保留排名和單字；`advisor`（第 179 名）和第 61 輪的 `adviser` 是同一個字，所以跳過。TOEIC 是 ETS 的註冊商標，本專案和 ETS 沒有關係。
