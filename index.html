@@ -628,10 +628,10 @@ function renderBook() {
     <span class="text-sm px-2 py-0.5 rounded shrink-0 ${s === "known" ? "bg-okbg text-ok" : s === "review" ? "bg-badbg text-bad" : "bg-panel text-soft"}">${ST[s]}</span><span class="hidden sm:block">${sayBtn(spoken(y), "朗讀 " + esc(x))}</span><button class="min-h-11 px-2 text-soft hover:text-bad cursor-pointer shrink-0" data-act="remove" data-v="${esc(x)}" aria-label="移除 ${esc(x)}">移除</button></li>`; }).join("")}</ul>`;
 }
 
-/* ============ 7. 練習：克漏字、拼字、聽音選字 ============
+/* ============ 7. 練習：克漏字、拼字、聽音選字、快答 ============
  網址沿用 #quiz。結果只影響常錯字清單（克漏字另外算答對率），不改每日一輪和間隔複習的進度 */
-const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"]];
-const modeBar = () => `<div class="mb-6">${seg("mode", P.mode, MODES, "練習方式")}</div>`;
+const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"]];
+const modeBar = () => `<div class="mb-6 max-w-full overflow-x-auto">${seg("mode", P.mode, MODES, "練習方式")}</div>`;
 const usable = e => e.ex.filter(x => x[1] && (x[0].match(/\[(.+?)\]/) || [])[1]?.toLowerCase() === e.w); // 只考原形，避免詞形洩漏答案
 let lastQ = [];
 function newQuiz() {
@@ -650,6 +650,7 @@ function newQuiz() {
 let missBad = false; // 常錯字的詞條沒有載入成功
 function loadMiss() { ensure(Object.keys(M)).then(ok => { missBad = !ok; if (view() === "quiz" || view() === "wordbook") render(); }); }
 function renderQuiz() {
+  if (P.mode === "blitz") return renderBlitz();
   if (P.mode !== "cloze") return renderSet();
   const wait = !S.quiz && S.quizSrc === "miss" && !missBad && Object.keys(M).some(pending);
   if (wait) loadMiss(); else if (!S.quiz) newQuiz();
@@ -680,7 +681,7 @@ function pick(o) {
 /* ---- 拼字和聽音選字 ----
  set：{mode, src, state:"load|ask|end|bad|none", list:[{e, opts?}], i:第幾題, pick:作答內容或 null, ok, right, skip, wrong:[{e, pick}]} */
 const SET_SIZE = 10;
-const P = {mode: "cloze", src: "learned", set: null};
+const P = {mode: "cloze", src: "learned", set: null, blitz: null};
 const SETS = {
   learned: ["背過的單字", () => { const r = new Set(D.done.map(d => d.r)); return Object.keys(D.words).filter(w => r.has(D.words[w].r)); }, "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
   miss: ["常錯字", () => Object.keys(M), "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。", "today", "去背今天的單字"],
@@ -714,10 +715,7 @@ async function startSet(mode, src) {
     if (P.set !== my) return;
     got.push(...part.filter(w => !pending(w)).map(infoOf).filter(e => e && fits[mode](e)));
   }
-  if (mode === "listen" && got.length) { // 至少載入 5 輪，才挑得到發音接近的選項；失敗也沒關係
-    const more = [1, 2, 3, 4, 5].filter(n => !ROUNDS[n]).slice(0, Math.max(0, 5 - Object.values(ROUNDS).filter(R => R.words).length));
-    await Promise.all(more.map(async n => { await loadRound(n); if (ROUNDS[n].error) delete ROUNDS[n]; }));
-  }
+  if (mode === "listen" && got.length) await moreRounds();
   if (P.set !== my) return;
   my.list = got.slice(0, SET_SIZE).map(e => mode === "listen" ? {e, opts: listenOpts(e)} : {e});
   my.state = my.list.length ? "ask" : fail ? "bad" : "none";
@@ -785,9 +783,114 @@ function listenView(s) {
       return `<button class="min-h-15 px-5 rounded-xl border-2 text-left font-en text-xl ${c}" data-act="setPick" data-v="${esc(o)}" ${done ? "disabled" : ""}><span class="text-soft text-base mr-3">${i + 1}</span>${esc(o)}${done && o === e.w ? '<span class="float-right font-sans text-base">正確答案</span>' : done && o === s.pick ? '<span class="float-right font-sans text-base">你的答案</span>' : ""}</button>`; }).join("")}</div>
     ${done ? answerInfo(e, s, "答錯了") + setNext(s) : `<button class="btn mt-6" data-act="setNext">聽不到，跳過這題</button>`}</div>`;
 }
+const wrongList = (list, font = "font-en") => `<ul class="divide-y divide-line border-y border-line">${list.map(({e, pick}) => `<li class="flex items-center gap-2 py-2"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span><br><span class="text-soft text-sm break-words">${pick.trim() ? `你的答案：<span class="${font}">${esc(pick.trim())}</span>` : "沒有作答"}</span></div>${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>`;
 const endView = s => `<div class="max-w-2xl"><h2 class="text-3xl font-bold">答對 ${s.right} 題，共 ${s.list.length} 題</h2>${s.skip ? `<p class="mt-2 text-soft">跳過 ${s.skip} 題，沒有計入常錯字。</p>` : ""}
-    ${s.wrong.length ? `<h3 class="h3 mt-7">答錯的字</h3><ul class="divide-y divide-line border-y border-line">${s.wrong.map(({e, pick}) => `<li class="flex items-center gap-2 py-2"><div class="flex-1"><b class="font-en text-lg mr-3">${esc(e.w)}</b><span class="text-soft">${esc(e.zh)}</span><br><span class="text-soft text-sm break-words">${pick.trim() ? `你的答案：<span class="font-en">${esc(pick.trim())}</span>` : "沒有作答"}</span></div>${sayBtn(spoken(e), "朗讀 " + esc(e.w))}</li>`).join("")}</ul>` : s.right ? `<p class="mt-3">這次沒有答錯的字。</p>` : ""}
+    ${s.wrong.length ? `<h3 class="h3 mt-7">答錯的字</h3>${wrongList(s.wrong)}` : s.right ? `<p class="mt-3">這次沒有答錯的字。</p>` : ""}
     <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="setStart">再練一次</button><button class="btn" data-act="setQuit">換題目來源</button><button class="btn" data-act="missOpen">看常錯字清單</button></div></div>`;
+
+/* ============ 7b. 遊戲紀錄 ============
+ 存在 vocab.game：{blitz:{best:最高分, combo:最高連對}}。遊戲只會改這一項和常錯字，不碰 vocab.daily 和 vocab.review */
+const loadGame = () => { const g = load("game", {}); return {blitz: {best: 0, combo: 0, ...g.blitz}}; };
+let G = loadGame();
+const saveGame = () => save("game", G);
+
+/* ---- 60 秒快答 ----
+ blitz：{state:"load|ask|end|bad|few", list:要考的詞條, i, e, opts:[詞條], at／mark:開始時間, shown:這題出現的時間, score, right, total, combo, top, last:上一題, wrong:[{e, pick}], record} */
+const BLITZ = {sec: 60, min: 4, words: 60, point: 10, extra: 2, extraMax: 10, guard: 250}; // guard：換題後這段時間（毫秒）內的點擊不算，避免連點誤答
+let NEAR = null; // dict/near.json：意思相近但中文沒有相同字的單字，由 tools/build_near.mjs 產生
+async function loadNear() {
+  if (NEAR) return true;
+  try { const r = await fetch("dict/near.json"); if (!r.ok) throw 0; NEAR = new Set(Object.entries(await r.json()).flatMap(([a, l]) => l.map(b => [a, b].sort().join("|")))); return true; } catch { return false; }
+}
+/* 選項上的中文：拿掉含英文的括號（例如「複數 glasses」），免得洩漏答案 */
+const meaning = e => e.zh.replace(/（[^（）]*[a-z][^（）]*）/gi, "").replace(new RegExp(e.w.replace(/[^a-z' -]/gi, ""), "gi"), "＿＿").replace(/^；|；$/g, "").trim();
+const HAN = new WeakMap(), hanOf = e => HAN.get(e) ?? HAN.set(e, new Set([e.zh, ...(e.zhs ?? []).map(z => z[1])].join("；").replace(/（[^（）]*）/g, "").match(/\p{Script=Han}/gu)?.filter(c => !"的地得使".includes(c)))).get(e);
+/* 意思相同或相近，寧可多排除：中文有任何一個相同的字、互為相似詞或同家族、或列在 near.json */
+function alike(a, b) {
+  const has = (x, y) => [...x.syn ?? [], ...(x.fam ?? []).map(f => f[0])].includes(y.w), h = hanOf(b);
+  return a.w === b.w || has(a, b) || has(b, a) || !!NEAR?.has([a.w, b.w].sort().join("|")) || [...hanOf(a)].some(c => h.has(c));
+}
+/* 四個選項彼此的意思都不能相近；優先挑詞性相同的，不能只看詞性就猜到 */
+function blitzOpts(e) {
+  const all = new Map(); for (const x of [...Object.values(ROUNDS).flatMap(R => R.words ?? []), ...WORDS]) all.set(x.w, x);
+  const cand = shuffle([...all.values()].filter(x => meaning(x) && !alike(e, x))), same = x => x.pos[0] === e.pos[0], out = [e];
+  for (const x of [...cand.filter(same), ...cand.filter(x => !same(x))]) { if (out.length === 4) break; if (!out.some(o => alike(o, x))) out.push(x); }
+  return shuffle(out);
+}
+/* 載入足夠的詞條，回傳能用的那些。一輪單字檔有 20 個字，所以載入幾輪就夠了 */
+async function gather(words, want, ok) {
+  const ready = () => words.filter(w => !pending(w)).map(infoOf).filter(e => e && ok(e)); let fail = 0;
+  for (let i = 0; i < words.length && fail < 3 && ready().length < want; i += 10) if (!await ensure(words.slice(i, i + 10))) fail++;
+  return {list: ready(), fail};
+}
+async function moreRounds() { // 至少載入 5 輪，選項才夠多樣；失敗也沒關係
+  const more = [1, 2, 3, 4, 5].filter(n => !ROUNDS[n]).slice(0, Math.max(0, 5 - Object.values(ROUNDS).filter(R => R.words).length));
+  await Promise.all(more.map(async n => { await loadRound(n); if (ROUNDS[n].error) delete ROUNDS[n]; }));
+}
+let blitzT;
+const blitzQuit = () => { clearInterval(blitzT); P.blitz = null; };
+async function startBlitz() {
+  blitzQuit(); const my = P.blitz = {state: "load"}; render();
+  const near = await loadNear(), {list, fail} = await gather(shuffle(SETS[P.src][1]()), BLITZ.words, e => fits.spell(e) && !!meaning(e)); await moreRounds();
+  if (P.blitz !== my) return;
+  if (view() !== "quiz") return blitzQuit(); // 載入時離開就不開始，免得時間白白走掉
+  if (!near || list.length < BLITZ.min) { Object.assign(my, {state: !near || fail ? "bad" : "few", n: list.length}); return render(); }
+  Object.assign(my, {state: "ask", list: shuffle(list), i: 0, at: Date.now(), mark: performance.now(), score: 0, right: 0, total: 0, combo: 0, top: 0, last: null, wrong: []});
+  blitzT = setInterval(blitzTick, 200); blitzAsk();
+}
+/* 用開始到現在實際經過的時間算，不是數計時器跑了幾次，所以切到背景也照樣扣。兩個時鐘取較大的：一個怕系統時間被調回去，一個怕電腦睡眠時不走 */
+const blitzLeft = g => BLITZ.sec * 1000 - Math.max(Date.now() - g.at, performance.now() - g.mark);
+const blitzOn = () => view() === "quiz" && P.mode === "blitz";
+function blitzTick() {
+  const g = P.blitz; if (g?.state !== "ask") return clearInterval(blitzT);
+  const left = blitzLeft(g); if (left <= 0) return blitzEnd();
+  if (blitzOn()) { $("#blitzLeft").textContent = Math.ceil(left / 1000); $("#blitzBar").value = left; }
+}
+function blitzAsk() {
+  const g = P.blitz; if (g.i >= g.list.length) { const last = g.e; g.i = 0; g.list = shuffle(g.list); if (g.list[0] === last) g.list.push(g.list.shift()); } // 考完一遍就重新洗牌，同一個字不會連續出現
+  g.e = g.list[g.i++]; g.opts = blitzOpts(g.e); g.shown = performance.now(); render(); $("#blitzWord")?.focus({preventScroll: true});
+}
+function blitzPick(w) {
+  const g = P.blitz; if (g?.state !== "ask") return;
+  if (blitzLeft(g) <= 0) return blitzEnd(); // 時間到才按下的不算
+  const o = g.opts.find(x => x.w === w); if (!o || performance.now() - g.shown < BLITZ.guard) return;
+  const ok = o === g.e; g.total++;
+  if (ok) { const add = BLITZ.point + Math.min(g.combo * BLITZ.extra, BLITZ.extraMax); g.score += add; g.right++; g.top = Math.max(g.top, ++g.combo); g.last = {ok, e: g.e, add}; }
+  else { g.combo = 0; g.last = {ok, e: g.e}; if (!g.wrong.some(x => x.e === g.e)) { g.wrong.push({e: g.e, pick: meaning(o)}); markMiss(g.e, false); } } // 答對可能是猜的，不更新常錯字；同一場同一個字只算錯一次
+  blitzAsk();
+}
+function blitzEnd() {
+  const g = P.blitz, b = G.blitz; clearInterval(blitzT); g.state = "end"; g.record = g.score > b.best;
+  if (g.record || g.top > b.combo) { b.best = Math.max(b.best, g.score); b.combo = Math.max(b.combo, g.top); saveGame(); }
+  if (blitzOn()) { render(); window.scrollTo(0, 0); $("#blitzDone")?.focus({preventScroll: true}); }
+}
+const note = (t, bad) => `<p class="mt-5 px-4 py-3 rounded-lg ${bad ? "bg-badbg text-bad" : "bg-panel"}" role="status">${t}</p>`;
+function renderBlitz() {
+  const box = $("#v-quiz"), g = P.blitz, b = G.blitz;
+  if (g?.state === "load") { box.innerHTML = modeBar() + none("正在準備題目。"); return; }
+  if (g?.state === "ask") {
+    const left = Math.max(0, blitzLeft(g)), l = g.last;
+    box.innerHTML = `<div class="max-w-3xl mx-auto"><div class="flex items-center justify-between gap-3 mb-2"><p>剩下 <b class="text-3xl tabular-nums" id="blitzLeft">${Math.ceil(left / 1000)}</b> 秒</p><p class="tabular-nums"><b>${g.score}</b> 分　連對 <b>${g.combo}</b></p><button class="underline text-brand cursor-pointer min-h-11" data-act="blitzQuit">結束</button></div>
+      <progress class="day-bar" id="blitzBar" value="${left}" max="${BLITZ.sec * 1000}" aria-label="剩下的時間"></progress>
+      <h2 id="blitzWord" tabindex="-1" class="font-en font-bold text-4xl sm:text-5xl break-words mt-6 outline-none" lang="en">${esc(g.e.w)}</h2>
+      <div class="grid sm:grid-cols-2 gap-3 mt-5">${g.opts.map((o, i) => `<button class="min-h-15 px-4 py-2 rounded-xl border-2 border-line hover:border-brand cursor-pointer text-left text-lg leading-snug flex items-center" data-act="blitzPick" data-v="${esc(o.w)}"><span class="text-soft text-base mr-3">${i + 1}</span><span>${esc(meaning(o))}</span></button>`).join("")}</div>
+      <p class="mt-5 min-h-13 ${l ? l.ok ? "text-ok" : "text-bad" : "text-soft"}" role="status">${!l ? "選出這個字的意思。" : l.ok ? `答對，加 ${l.add} 分` : `答錯。<b class="font-en">${esc(l.e.w)}</b> 是「${esc(meaning(l.e))}」`}</p></div>`; return;
+  }
+  if (g?.state === "end") {
+    box.innerHTML = modeBar() + `<div class="max-w-2xl"><h2 class="text-3xl font-bold outline-none" id="blitzDone" tabindex="-1">時間到，${g.score} 分</h2>
+      ${g.record ? `<p class="mt-2 text-ok font-bold">新的最高分</p>` : ""}<p class="mt-2">答對 ${g.right} 題，共作答 ${g.total} 題，這次最多連對 ${g.top} 題。</p><p class="mt-1 text-soft">最高分 ${b.best} 分，最高連對 ${b.combo} 題。</p>
+      ${g.wrong.length ? `<h3 class="h3 mt-7">答錯的字</h3>${wrongList(g.wrong, "font-sans")}` : g.total ? `<p class="mt-5">這次沒有答錯的字。</p>` : ""}
+      <div class="flex flex-wrap gap-2 mt-6"><button class="btn-main" data-act="blitzStart">再玩一次</button><button class="btn" data-act="blitzQuit">換題目來源</button><button class="btn" data-act="missOpen">看常錯字清單</button></div></div>`; return;
+  }
+  const [, words, empty, href, go] = SETS[P.src], n = words().length;
+  box.innerHTML = modeBar() + `<div class="max-w-2xl"><h2 class="text-3xl font-bold">60 秒快答</h2>
+    <p class="mt-3">看英文，從四個中文裡選出意思。答對得 ${BLITZ.point} 分，連對時每題多加 ${BLITZ.extra} 分，最多多加 ${BLITZ.extraMax} 分。</p><p class="mt-1 text-soft">開始後切換到其他頁面，時間還是會繼續走。答錯的字會加進常錯字；答對可能是猜的，不算進移出常錯字的天數。</p>
+    <p class="mt-4">${b.best ? `最高分 <b class="tabular-nums">${b.best}</b> 分，最高連對 <b class="tabular-nums">${b.combo}</b> 題` : "還沒有紀錄。"}</p>
+    <h3 class="h3 mt-7">題目來源</h3>${seg("setSrc", P.src, Object.entries(SETS).map(([k, v]) => [k, v[0]]), "題目來源")}
+    ${!n ? `<p class="mt-5">${empty}</p><a class="btn mt-4" href="#${href}">${go}</a>`
+    : n < BLITZ.min ? note(`這個來源只有 ${n} 個字，至少要 ${BLITZ.min} 個字才能玩，不然會一直重複。請換一個來源，或先多背幾個字。`)
+    : (g?.state === "bad" ? note("單字沒有載入成功，請確認網路後再試一次。", true) : g?.state === "few" ? note(`這個來源有中文解釋、可以出題的只有 ${g.n} 個字，至少要 ${BLITZ.min} 個。請換一個來源。`) : "") + `<p class="mt-4 text-soft">共 ${n} 個字。</p><button class="btn-main mt-6 !min-h-14 !px-8 text-lg" data-act="blitzStart">開始</button>`}</div>`;
+}
 
 /* ============ 8. 易混淆字比較 ============ */
 function renderCompare() {
@@ -1037,7 +1140,7 @@ function dayKnown(w) {
 }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?}}（沒有 miss 的是舊備份），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?}}（沒有 miss、game 的是舊備份），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -1057,9 +1160,10 @@ const CHECK = {
   review: ["複習紀錄", x => eachOf(x, d => isInt(d.s) && d.s <= 4 && (d.s === 4 ? d.due === null : isDay(d.due)) && (d.last === null || isDay(d.last)))],
   voice: ["設定", x => isObj(x) && ["us", "uk"].includes(x.accent) && ["normal", "slow"].includes(x.rate)],
   score: ["答對率", x => isObj(x) && isInt(x.right) && isInt(x.total) && x.right <= x.total],
-  miss: ["常錯字", x => eachOf(x, (d, w) => isInt(d.n) && d.n > 0 && isDay(d.on) && arrOf(isDay)(d.ok) && d.ok.length < MISS_DAYS && new Set(d.ok).size === d.ok.length && may(d.entry, e => isEntry(e, w)))]
+  miss: ["常錯字", x => eachOf(x, (d, w) => isInt(d.n) && d.n > 0 && isDay(d.on) && arrOf(isDay)(d.ok) && d.ok.length < MISS_DAYS && new Set(d.ok).size === d.ok.length && may(d.entry, e => isEntry(e, w)))],
+  game: ["遊戲紀錄", x => isObj(x) && isObj(x.blitz) && isInt(x.blitz.best) && isInt(x.blitz.combo)]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame()});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -1068,6 +1172,7 @@ function parseBackup(text) {
   if (j.version !== 1) throw Error("這個備份檔的版本和目前的網頁不合，請先更新網頁。");
   if (!isStr(j.at) || isNaN(Date.parse(j.at))) throw Error("備份檔缺少匯出時間。");
   if (j.data.miss === undefined) j.data.miss = {}; // 有常錯字之前的備份
+  if (j.data.game === undefined) j.data.game = {blitz: {best: 0, combo: 0}}; // 有遊戲之前的備份
   for (const k in CHECK) if (!CHECK[k][1](j.data[k])) throw Error(`備份檔的「${CHECK[k][0]}」內容有誤。`);
   return j;
 }
@@ -1095,10 +1200,13 @@ function mergeBackup(now, inc) {
     const x = Object.hasOwn(m.miss, w) ? m.miss[w] : null;
     if (!x || last(d) > last(x) || last(d) === last(x) && d.n > x.n) { m.miss[w] = d; miss++; }
   }
+  // 遊戲紀錄：每一項取較高的
+  let game = false; if (inc.game) { const best = maxGame(m.game ?? inc.game, inc.game); game = JSON.stringify(best) !== JSON.stringify(m.game); m.game = best; }
   const voice = m.voice.accent !== inc.voice.accent || m.voice.rate !== inc.voice.rate, score = inc.score.total > m.score.total;
   m.voice = {...m.voice, ...inc.voice}; if (score) m.score = inc.score; // 相加會重複計算，所以取作答較多的一份
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss}};
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game}};
 }
+const maxGame = (a, b) => ({blitz: {best: Math.max(a.blitz.best, b.blitz.best), combo: Math.max(a.blitz.combo, b.blitz.combo)}});
 /* 全部寫入成功才算數；中途失敗就把每個項目放回原樣 */
 function writeAll(data) {
   const old = Object.keys(data).map(k => ["vocab." + k, localStorage.getItem("vocab." + k)]);
@@ -1106,7 +1214,7 @@ function writeAll(data) {
   catch { old.forEach(([k]) => localStorage.removeItem(k)); old.forEach(([k, v]) => v !== null && localStorage.setItem(k, v)); return false; }
 }
 function reloadState() {
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); blitzQuit(); missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -1139,10 +1247,11 @@ function renderBackup() {
     ["每日進度", `檔案裡完成 ${d.daily.done.length} 輪，會新增 ${i.rounds.length} 輪${i.cur ? `，並接上背到一半的第 ${p.data.daily.cur.r} 輪` : ""}`],
     ["複習紀錄", `檔案裡有 ${Object.keys(d.review).length} 個字，會新增或更新 ${i.review} 個`],
     ["常錯字", `檔案裡有 ${Object.keys(d.miss).length} 個字，會新增或更新 ${i.miss} 個`],
+    ["遊戲紀錄", i.game ? "有比這裡更高的紀錄，會更新" : "保留這裡的紀錄"],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、遊戲紀錄和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -1202,11 +1311,12 @@ const ACT = {
   missReload: () => { missBad = false; render(); },
   missOpen: () => { S.tab = "miss"; S.missCard = ""; missBad = false; location.hash = "wordbook"; },
   missGo: v => { // 換頁時會停止朗讀，所以等換好頁再出題
-    P.mode = v; P.set = null; if (v === "cloze") { S.quizSrc = "miss"; S.quiz = null; missBad = false; } else P.src = "miss";
+    blitzQuit(); P.mode = v; P.set = null; if (v === "cloze") { S.quizSrc = "miss"; S.quiz = null; missBad = false; } else P.src = "miss";
     if (v !== "cloze") window.addEventListener("hashchange", () => { if (view() === "quiz") startSet(v, "miss"); }, {once: true});
     location.hash = "quiz"; },
-  mode: v => { synth?.cancel(); P.mode = v; render(); },
-  setSrc: v => { P.src = v; P.set = null; render(); },
+  mode: v => { synth?.cancel(); blitzQuit(); P.mode = v; render(); },
+  setSrc: v => { P.src = v; P.set = null; blitzQuit(); render(); },
+  blitzStart: startBlitz, blitzPick, blitzQuit: () => { blitzQuit(); render(); window.scrollTo(0, 0); },
   setStart: () => { if (P.mode === "listen" && !canSay()) return render(); return startSet(P.mode, P.src); },
   setPick: answerSet, setGiveUp: () => answerSet(""), setNext: nextSet, setPlay: v => playSet(v === "slow" || undefined),
   setQuit: () => { synth?.cancel(); P.set = null; render(); window.scrollTo(0, 0); },
@@ -1245,6 +1355,7 @@ document.addEventListener("keydown", ev => {
   if (ev.target.closest("input,select") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const v = view();
   if (v === "quiz" && P.mode === "listen" && setNow() && /^[1-4]$/.test(ev.key)) { const o = setNow().opts[ev.key - 1]; if (o) answerSet(o); }
+  if (v === "quiz" && P.mode === "blitz" && P.blitz?.state === "ask" && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = P.blitz.opts[ev.key - 1]; if (o) blitzPick(o.w); }
   if (v === "quiz" && P.mode === "cloze" && S.quiz && /^[1-4]$/.test(ev.key)) { const o = S.quiz.opts[ev.key - 1]; if (o) pick(o); }
   if (v === "today" && (T.on || RV.on)) {
     if (T.q && /^[1-4]$/.test(ev.key)) dayPick(T.q.opts[ev.key - 1]);
@@ -1271,10 +1382,11 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.daily") { D = loadDaily(); T.on = RV.on = false; T.q = T.show = null; }
   else if (ev.key === "vocab.review") { V = load("review", {}); RV.on = false; if (!T.on) T.q = null; }
   else if (ev.key === "vocab.miss") M = load("miss", {});
+  else if (ev.key === "vocab.game") G = loadGame();
   else return;
   if (view() === "today" || view() === "wordbook") render();
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && view() === "today" && !T.on && !RV.on) render(); }); // 隔天回來時換成新的一輪
+document.addEventListener("visibilitychange", () => { if (!document.hidden) blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on) render(); }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
 syncReview(); count(); fillList(); route();
 }
