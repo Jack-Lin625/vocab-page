@@ -110,6 +110,28 @@ const tests = {
     const now = await store(q); assert.equal(now["vocab.daily"], JSON.stringify(d), "NGSL 的進度不變"); await q.reload(); assert.deepEqual(await store(q), now); assert.match(await q.text("#v-today"), /多益第 1 輪/); assert.match(await q.text("#v-today"), /今天的 20 個字背完了/);
     await site.up(); await q.reload(); assert.deepEqual(await store(q), now); await ready(q); assert.deepEqual(errors(q), []);
   },
+  "升級：200 字版（b3e9477）評完、背到一半時升級，離線評新單字、背一輪，進度都存下來，375 px 沒有跑版": async (site, b) => {
+    const cwd = new URL("../", import.meta.url), old = f => execFileSync("git", ["show", "b3e9477:" + f], {cwd, maxBuffer: 1e8}), had = new Set(String(execFileSync("git", ["ls-tree", "-r", "--name-only", "b3e9477"], {cwd})).split("\n")), all = toeicWords().map(e => e.w); assert.equal(all.length, 400);
+    site.over = new Map(["index.html", "sw.js", "dict/near.json"].map(f => [f, old(f)])); site.hook = f => had.has(f) ? null : 404;
+    // 舊版：評完 200 字，複習還沒到期，在畫面上開一輪，看到第 3 張單字卡
+    const p = await b.page(site.url, {width: 375, height: 812}), done = past(), r = JSON.parse(done["vocab.review"]); for (const w in r) r[w].due = iso(3); const stars = Object.fromEntries(all.slice(0, 200).map((w, i) => [w, {s: i % 5 + 1, at: 1}]));
+    await seed(p, {...done, "vocab.review": JSON.stringify(r), "vocab.toeic": JSON.stringify({pick: "toeic", stars, done: [], words: {}, cur: null})}); await p.reload(); await ready(p); await view(p, "toeic"); await until(async () => /200 \/ 200 個字/.test(await p.text("#v-toeic")), "舊版只有 200 字");
+    await view(p, "today"); for (let i = 0; i < 3; i++) await p.click("#dayGo"); const before = await store(p), cur = JSON.parse(before["vocab.toeic"]).cur; assert.equal(cur.card, 2); assert.equal(cur.list.length, 20);
+    // 升級：資料完全沒變，20 個檔案都存好
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await until(async () => (await versionOf(p)) === build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); await ready(p); assert.equal(new Set((await cached(p)).map(u => u.match(/toeic\/(\d+)\.json/)?.[1]).filter(Boolean)).size, 20);
+    await site.down(); await p.close(); const q = await b.page(site.url, {width: 375, height: 812}); assert.deepEqual(await store(q), before); assert.match(await q.text("#v-today"), /第 3 張單字卡/);
+    // 離線評新單字，正在背的那一輪不變
+    const wide = async what => assert.equal(await q.eval("document.documentElement.scrollWidth - innerWidth"), 0, what + " 左右捲動"), page = () => q.eval(`[...document.querySelectorAll("[data-row]")].map(x => x.dataset.row)`);
+    await view(q, "toeic"); await until(async () => /200 \/ 400 個字/.test(await q.text("#v-toeic")), "新單字還沒評"); assert.deepEqual(await page(), all.slice(200, 220)); for (const [i, w] of all.slice(200, 220).entries()) await q.click(`.stars button[data-v="${i % 3 + 1}|${w}"]`);
+    let t = await get(q, "toeic"); assert.equal(Object.keys(t.stars).length, 220); assert.deepEqual(t.cur, cur); for (const w in stars) assert.deepEqual(t.stars[w], stars[w]);
+    // 每一頁都展開中文，375 px 不能左右捲動；沒評分的字不能展開，所以先用另一份評完的資料
+    await seed(q, {"vocab.toeic": JSON.stringify({...t, stars: Object.fromEntries(all.map(w => [w, {s: 1, at: 1}]))})}); await q.reload(); await view(q, "toeic"); await until(async () => /400 \/ 400 個字/.test(await q.text("#v-toeic")), "全部評完"); await q.click("[data-act=rateFilter][data-v=all]");
+    for (let i = 0, seen = []; i < 20; i++) { const l = await page(); seen.push(...l); await q.eval(`document.querySelectorAll("[data-act=rateOpen]").length`); for (const w of l) await q.eval(`document.querySelector('[data-act=rateOpen][data-v="' + CSS.escape(${JSON.stringify(w)}) + '"]').click()`); await wide(`快篩第 ${i + 1} 頁`); if (i < 19) await q.click("#rateNext"); else assert.deepEqual(seen, all); }
+    // 背一輪新單字：舊的都評 5 顆星，只剩剛評的 20 個；每張單字卡和題目都檢查寬度
+    await seed(q, {...before, "vocab.toeic": JSON.stringify({...t, cur: null, stars: {...t.stars, ...Object.fromEntries(all.slice(0, 200).map(w => [w, {s: 5, at: 2}]))}})}); await q.reload(); await view(q, "today"); await until(() => q.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始"); await doRound(q, "toeic"); t = await get(q, "toeic"); assert.deepEqual(Object.keys(t.words).sort(), all.slice(200, 220).sort()); assert.deepEqual(t.done, [{r: 1, on: iso(0), end: iso(0), right: 19, total: 20}]); await wide("結果頁");
+    const v = await get(q, "review"); assert.ok(Object.keys(t.words).every(w => v[w].s === 0 && v[w].due === iso(1)), "排進複習"); for (const w in r) assert.deepEqual(v[w], r[w], "原本的複習不變");
+    const now = await store(q); await q.reload(); assert.deepEqual(await store(q), now); await site.up(); await q.reload(); assert.deepEqual(await store(q), now); await ready(q); assert.deepEqual(errors(q), []);
+  },
   "離線：查有存和沒存的字典都不會卡住，外部結果和沒查過的字典不存": async (site, b) => {
     const p = await b.page(site.url + "#lookup"); const look = async (q, w) => { await q.eval(`location.hash = "lookup"; document.querySelector("#q").value = ${JSON.stringify(w)}; document.querySelector("#searchForm").requestSubmit()`); };
     await look(p, "zebra"); await until(async () => /斑馬/.test(await p.text("#v-lookup")), "zebra"); await ready(p);

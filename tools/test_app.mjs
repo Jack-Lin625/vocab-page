@@ -12,7 +12,7 @@ const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeB
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
-let toeicList; /* 200 個多益單字，依官方排名 */
+let toeicList; /* 400 個多益單字，依官方排名 */
 const toeicAll = () => toeicList ??= fs.readdirSync(new URL("toeic", root)).sort().flatMap(f => JSON.parse(fs.readFileSync(new URL("toeic/" + f, root), "utf8")).words);
 const compile = (h, names) => { const [a, b] = scripts(h); return [new vm.Script(a), new vm.Script(b.replace(/\}\s*$/, `;globalThis.app = {${names}};\n}`))]; }, scriptsNow = compile(html, NAMES);
 
@@ -481,7 +481,7 @@ const tests = {
     for (const e of toeicAll().slice(0, 20)) assert.ok(!box().includes(e.zh + "<"), e.w + " 還沒評分就顯示中文");
     for (const t of ["完全沒看過", "看過但想不起意思", "大概知道但不確定", "知道意思", "很熟而且會用"]) assert.ok(box().includes(t), t);
     const [a, b] = all, zh = toeicAll()[0].zh; p.app.ACT.rateOpen(a); assert.ok(!box().includes(`>${zh}<`), "先評分再看中文");
-    p.app.ACT.rate("3|" + a); assert.equal(p.get("toeic").stars[a].s, 3); assert.equal(rows()[0], a, "評完留在原位"); assert.match(box(), /已評 <b[^>]*>1<\/b> \/ 200/);
+    p.app.ACT.rate("3|" + a); assert.equal(p.get("toeic").stars[a].s, 3); assert.equal(rows()[0], a, "評完留在原位"); assert.match(box(), /已評 <b[^>]*>1<\/b> \/ 400/);
     p.app.ACT.rateOpen(a); assert.ok(box().includes(`>${zh}<`)); p.app.ACT.rate("5|" + a); assert.ok(box().includes(`>${zh}<`), "看過中文後還能改"); assert.equal(p.get("toeic").stars[a].s, 5);
     p.app.ACT.rate("1|" + b); const q = open(p.store, "2026-01-11", {hash: "#toeic"}); await settle(); assert.equal(q.app.starOf(a), 5); assert.equal(q.app.starOf(b), 1);
     assert.match(q.els["#v-toeic"].innerHTML, new RegExp(`data-row="${all[2]}"`)); assert.ok(!q.els["#v-toeic"].innerHTML.includes(`data-row="${a}"`), "下次從還沒評的字接著評");
@@ -495,9 +495,9 @@ const tests = {
     assert.deepEqual(all.slice(0, 6).map(p.app.starOf), [1, 2, 3, 4, 5, 0]); assert.equal(p.app.Q.at, all[5]);
     for (let i = 5; i < 20; i++) key("2"); assert.equal(p.app.Q.at, all[19], "最後一個字留在原地"); assert.equal(p.app.starOf(all[20]), 0);
     p.app.ACT.ratePage("1"); assert.ok(box().includes(`data-row="${all[20]}"`)); assert.ok(!box().includes(`data-row="${all[0]}"`));
-    for (const [f, n] of [["none", 180], ["all", 200], ["1", 1], ["2", 16], ["5", 1]]) assert.match(box(), new RegExp(`data-v="${f}" aria-pressed="[a-z]+"><span>[^<]+</span><span[^>]*>${n} 字`), f);
-    p.app.ACT.rateFilter("all"); for (let i = 1; i < 10; i++) p.app.ACT.ratePage("1"); assert.equal((box().match(/data-row/g)).length, 20); assert.ok(box().includes(`data-row="${all[199]}"`));
-    for (const w of all) p.app.ACT.rate("4|" + w); p.app.ACT.rateFilter("none"); assert.match(box(), /200 個字都評完了/);
+    for (const [f, n] of [["none", 380], ["all", 400], ["1", 1], ["2", 16], ["5", 1]]) assert.match(box(), new RegExp(`data-v="${f}" aria-pressed="[a-z]+"><span>[^<]+</span><span[^>]*>${n} 字`), f);
+    p.app.ACT.rateFilter("all"); for (let i = 1; i < 20; i++) p.app.ACT.ratePage("1"); assert.equal((box().match(/data-row/g)).length, 20); assert.ok(box().includes(`data-row="${all[399]}"`));
+    for (const w of all) p.app.ACT.rate("4|" + w); p.app.ACT.rateFilter("none"); assert.match(box(), /400 個字都評完了/);
   },
   "快篩：單字載入失敗可以重試，評分不受影響": async () => {
     let off = true; const st = {"vocab.toeic": JSON.stringify({stars: {client: {s: 2, at: 1}}})}, before = st["vocab.toeic"], p = open(st, "2026-01-10", {hash: "#toeic", offline: f => off && f.includes("toeic/007")}); await settle();
@@ -513,18 +513,18 @@ const tests = {
   "多益：1、2、3 顆星混合時，星數少的先、同星數依官方排名，4、5 顆星不會選到": async () => {
     const all = toeicAll().map(e => e.w), star = i => [3, 5, 1, 4, 2][i % 5], p = open(rated((w, i) => star(i))); await settle();
     const by = n => all.filter((w, i) => star(i) === n), want = [...by(1), ...by(2), ...by(3)]; let day = "2026-01-10"; const got = [];
-    for (let r = 1; r <= 6; r++, day = p.app.addDays(day, 40)) {
+    for (let r = 1; r <= 12; r++, day = p.app.addDays(day, 40)) {
       p.setDay(day); await home(p); while (p.app.dueToday().length) { await review(p); p.setDay(day = p.app.addDays(day, 1)); await home(p); }
       assert.match(p.today(), new RegExp(`多益第 ${r} 輪`)); const l = await toeicRound(p); assert.deepEqual(l, want.slice(got.length, got.length + 20), "第 " + r + " 輪"); got.push(...l);
     }
-    assert.deepEqual(got, want); assert.deepEqual([...p.app.X.done.map(d => d.r)], [1, 2, 3, 4, 5, 6]); assert.equal(p.app.D.done.length, 0);
+    assert.deepEqual(got, want); assert.deepEqual([...p.app.X.done.map(d => d.r)], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]); assert.equal(p.app.D.done.length, 0);
     p.setDay("2030-01-01"); while (p.app.dueAll().length) { await home(p); await review(p); p.setDay(p.app.addDays(new Date(p.clock.now).toISOString().slice(0, 10), 1)); } await home(p); assert.match(p.today(), /沒有要背的多益單字了/); assert.ok(!/id="dayGo"/.test(p.today()));
     assert.ok(Object.keys(p.app.V).every(w => star(all.indexOf(w)) <= 3), "4、5 顆星不進複習"); assert.ok(p.app.SETS.learned[1]().every(w => star(all.indexOf(w)) <= 3), "也不進練習和遊戲");
   },
   "多益：不到 20 個字時，還有字沒評就先請我評，全部評完才用剩下的字": async () => {
     const p = open(rated((w, i) => i < 19 ? 2 : i < 150 ? 5 : 0)); await settle(); const all = toeicAll().map(e => e.w);
-    assert.match(p.today(), /先繼續評多益單字/); assert.match(p.today(), /有 19 個/); assert.match(p.today(), /還有 50 個字沒評/); p.app.ACT.dayStart(); assert.equal(p.app.X.cur, null);
-    p.app.ACT.rate("4|" + all[150]); p.app.render(); assert.match(p.today(), /還有 49 個字沒評/); p.app.ACT.rate("1|" + all[199]); p.app.render(); assert.match(p.today(), /id="dayGo" >開始/, "湊滿 20 個就能開"); p.app.ACT.rate("5|" + all[199]);
+    assert.match(p.today(), /先繼續評多益單字/); assert.match(p.today(), /有 19 個/); assert.match(p.today(), /還有 250 個字沒評/); p.app.ACT.dayStart(); assert.equal(p.app.X.cur, null);
+    p.app.ACT.rate("4|" + all[150]); p.app.render(); assert.match(p.today(), /還有 249 個字沒評/); p.app.ACT.rate("1|" + all[399]); p.app.render(); assert.match(p.today(), /id="dayGo" >開始/, "湊滿 20 個就能開"); p.app.ACT.rate("5|" + all[399]);
     for (const w of all.slice(150)) p.app.ACT.rate("5|" + w); p.app.render(); const l = await toeicRound(p); assert.deepEqual(l, all.slice(0, 19)); assert.deepEqual([p.app.X.done[0].total, p.app.X.done[0].right], [19, 19]); assert.match(p.today(), /19 個字背完了/);
   },
   "多益：全部 5 顆星、全部 1 顆星、完全沒評": async () => {
@@ -547,16 +547,16 @@ const tests = {
     p.setDay("2026-01-11"); await home(p); for (const k of ["ngsl", "toeic"]) { p.app.ACT.course(k); await settle(); assert.match(p.today(), /id="dayGo" disabled/); p.app.ACT.dayStart(); assert.equal(p.app.D.cur ?? p.app.X.cur, null, k); }
     await review(p); p.app.ACT.course("ngsl"); await settle(); p.app.ACT.dayStart(); assert.equal(p.app.D.cur.r, 1); finish(p); p.app.ACT.course("toeic"); p.app.ACT.dayStart(); assert.equal(p.app.X.cur, null, "今天背過 NGSL 就不能再背多益");
   },
-  "多益：和 NGSL 交替背 10 輪，兩邊的輪次都不跳號也不重複": async () => {
+  "多益：和 NGSL 交替背 20 輪，兩邊的輪次都不跳號也不重複": async () => {
     const p = open(rated((w, i) => i % 3 + 1)); await settle(); let day = "2026-01-10"; const seen = [];
-    for (let i = 0; i < 20;) {
+    for (let i = 0; i < 40;) {
       p.setDay(day); await home(p); if (p.app.dueToday().length) await review(p);
       if (!p.app.dueAll().length) { const k = i % 2 ? "toeic" : "ngsl"; p.app.ACT.course(k); await settle(); p.app.ACT.dayStart(); const c = k === "toeic" ? p.app.X.cur : p.app.D.cur; assert.equal(c.r, (i >> 1) + 1, day); finish(p); seen.push(...Object.entries((k === "toeic" ? p.app.X : p.app.D).words).filter(([, d]) => d.r === c.r).map(x => x[0])); i++; }
       day = p.app.addDays(day, 1);
     }
-    const ten = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; assert.deepEqual([...p.app.D.done.map(d => d.r)], ten); assert.deepEqual([...p.app.X.done.map(d => d.r)], ten); assert.equal(seen.length, 400); assert.equal(new Set(seen).size, 400);
-    assert.deepEqual(Object.keys(p.app.X.words).sort(), toeicAll().map(e => e.w).sort()); assert.deepEqual(Object.keys(p.app.D.words).sort(), ten.flatMap(roundWords).map(e => e.w).sort());
-    const s = p.app.statsData(); assert.deepEqual([s.rounds, s.toeic, s.words], [20, 10, 400]); await home(p); assert.match(p.today(), /NGSL 10 輪，多益 10 輪/); assert.equal(p.app.bossOpen(), 2);
+    const all = Array.from({length: 20}, (_, i) => i + 1); assert.deepEqual([...p.app.D.done.map(d => d.r)], all); assert.deepEqual([...p.app.X.done.map(d => d.r)], all); assert.equal(seen.length, 800); assert.equal(new Set(seen).size, 800);
+    assert.deepEqual(Object.keys(p.app.X.words).sort(), toeicAll().map(e => e.w).sort()); assert.deepEqual(Object.keys(p.app.D.words).sort(), all.flatMap(roundWords).map(e => e.w).sort());
+    const s = p.app.statsData(); assert.deepEqual([s.rounds, s.toeic, s.words], [40, 20, 800]); await home(p); assert.match(p.today(), /NGSL 20 輪，多益 20 輪/); assert.equal(p.app.bossOpen(), 4);
   },
   "多益：複習輪流考 quiz2、quiz，答錯回到隔 1 天並進常錯字，「我會了」一樣有效": async () => {
     const p = open(rated(() => 3)); await settle(); p.app.ACT.dayStart(); const by = new Map(toeicAll().map(e => [e.w, e])), [a, b] = p.app.X.cur.list; p.app.ACT.dayKnown(b);
@@ -566,7 +566,7 @@ const tests = {
   },
   "多益：練習、快答、打怪、常錯字都有背過的多益單字": async () => {
     const p = open(rated((w, i) => i < 20 ? 1 : 5)); await settle(); const list = await toeicRound(p, w => w !== "fax"), q = open(p.store, "2026-01-10", {hash: "#quiz", voices: [{lang: "en-US"}]});
-    for (const m of ["spell", "listen"]) { q.app.ACT.mode(m); await q.app.ACT.setStart(); assert.equal(q.app.P.set.state, "ask", m); assert.equal(q.app.P.set.list.length, 10); for (const x of q.app.P.set.list) { assert.ok(list.includes(x.e.w)); if (x.opts) { assert.equal(new Set(x.opts).size, 4); assert.ok(!x.opts.some(w => toeicAll().some((e, i) => i >= 20 && e.w === w && !["inventory", "postpone", "expire", "eligible"].includes(w))), "5 顆星的字不出現在選項（內建單字除外）"); } } }
+    for (const m of ["spell", "listen"]) { q.app.ACT.mode(m); await q.app.ACT.setStart(); assert.equal(q.app.P.set.state, "ask", m); assert.equal(q.app.P.set.list.length, 10); for (const x of q.app.P.set.list) { assert.ok(list.includes(x.e.w)); if (x.opts) { assert.equal(new Set(x.opts).size, 4); assert.ok(!x.opts.some(w => toeicAll().some((e, i) => i >= 20 && e.w === w && !["inventory", "postpone", "expire", "eligible", "promptly", "economical", "reimburse"].includes(w))), "5 顆星的字不出現在選項（內建單字除外）"); } } }
     q.app.ACT.mode("blitz"); await q.app.ACT.blitzStart(); assert.equal(q.app.P.blitz.state, "ask"); assert.ok(q.app.P.blitz.list.every(e => list.includes(e.w))); q.app.ACT.blitzQuit();
     q.app.ACT.mode("battle"); await q.app.ACT.fightStart("0"); assert.equal(q.app.P.fight.state, "ask"); for (let i = 0; i < 3; i++) { hit(q); q.app.ACT.fightNext(); }
     const m = open(p.store, "2026-01-10", {hash: "#wordbook"}); m.app.ACT.bookTab("miss"); await settle(); await settle(); assert.match(m.els["#v-wordbook"].innerHTML, /傳真/);
@@ -605,6 +605,38 @@ const tests = {
       // 新的備份拿回線上版也能匯入，多益的部分會略過
       const back = open({}, "2026-01-12", {scripts}); await back.app.readBackup(file(JSON.stringify(p.app.backupData()))); assert.equal(back.app.B.bad, false, back.app.B.msg);
     }
+  },
+  "升級：200 字版（b3e9477）評完、背到一半，升級到 400 字後評分、進度、那一輪和複習都不變，備份互通": async () => {
+    const src = execFileSync("git", ["show", "b3e9477:index.html"], {cwd: root, encoding: "utf8", maxBuffer: 1e8}).replace(/\r\n/g, "\n"), scripts = compile(src, "S, ACT, T, B, RV, backupData, readBackup, dueToday, dueAll, addDays, starOf, pickToeic, get D() { return D; }, get V() { return V; }, get X() { return X; }");
+    const all = toeicAll().map(e => e.w), had = all.slice(0, 200), fresh = all.slice(200), put = async (p, t) => { await p.app.readBackup(file(t)); assert.equal(p.app.B.bad, false, p.app.B.msg); p.app.ACT.backupApply(); assert.equal(p.app.B.bad, false, p.app.B.msg); };
+    for (const stage of ["單字卡", "克漏字", "背完"]) {
+      // 在舊版評完 200 字、背完一輪（錯一題）、複習一次，再開第 2 輪
+      const z = open({}, "2026-01-10", {scripts, hash: "#toeic"}); await settle(); for (const [i, w] of had.entries()) z.app.ACT.rate(`${i % 5 + 1}|${w}`); const o = open(z.store, "2026-01-10", {scripts}); await settle(); assert.equal(Object.keys(o.get("toeic").stars).length, 200);
+      await toeicRound(o, w => w !== had[0]); o.setDay("2026-01-11"); await home(o); await review(o); o.app.ACT.dayStart(); assert.equal(o.app.X.cur.r, 2); const list = [...o.app.X.cur.list]; o.app.ACT.dayKnown(list[1]);
+      if (stage !== "單字卡") while (o.app.X.cur.phase === "cards") o.app.ACT.dayStep(1); else for (let i = 0; i < 3; i++) o.app.ACT.dayStep(1);
+      if (stage === "克漏字") for (let i = 0; i < 5; i++) { o.app.ACT.dayPick(o.app.T.q.a); o.app.ACT.dayNext(); } if (stage === "背完") finish(o);
+      const text = JSON.stringify(o.app.backupData()), before = {...o.store}, next = [...o.app.pickToeic().list].map(e => e.w ?? e);
+      // 換成新版：打開今日和快篩都不會動到資料
+      const p = open(o.store, "2026-01-11"); await settle(); const f = open(o.store, "2026-01-11", {hash: "#toeic"}); await settle(); assert.deepEqual(o.store, before, "開啟後資料完全沒變");
+      assert.match(f.els["#v-toeic"].innerHTML, /已評 <b[^>]*>200<\/b> \/ 400/); assert.deepEqual(had.map(f.app.starOf), had.map((w, i) => i % 5 + 1)); assert.ok(fresh.every(w => f.app.starOf(w) === 0), "新單字沒有評分");
+      assert.deepEqual([...f.els["#v-toeic"].innerHTML.matchAll(/data-row="([^"]+)"/g)].map(m => m[1]), fresh.slice(0, 20), "從新單字接著評"); assert.match(f.els["#v-toeic"].innerHTML, /data-v="none" aria-pressed="true"><span>還沒評<\/span><span[^>]*>200 字/);
+      assert.deepEqual([...p.app.pickToeic().list].map(e => e.w ?? e), next, "沒評新單字之前，下一輪選的字和舊版相同");
+      if (stage !== "背完") { assert.deepEqual([...p.app.X.cur.list], list); const was = JSON.parse(before["vocab.toeic"]).cur; assert.ok(stage === "單字卡" ? was.card === 4 : was.queue.length === 15); assert.ok(p.today().includes(stage === "單字卡" ? `上次看到第 ${was.card + 1} 張單字卡` : `克漏字還剩 ${was.queue.length} 題`)); for (const w of fresh.slice(0, 5)) p.app.ACT.rate("1|" + w); assert.deepEqual([...p.app.X.cur.list], list, "評新單字不影響正在背的那一輪"); await home(p); finish(p); }
+      assert.deepEqual([...p.app.X.done.map(d => [d.r, d.total])], [[1, 20], [2, 20]]); assert.deepEqual(Object.keys(p.app.V).sort(), [...new Set([...Object.keys(JSON.parse(before["vocab.review"])), ...list])].sort()); for (const [w, d] of Object.entries(JSON.parse(before["vocab.review"]))) assert.deepEqual(p.get("review")[w], d, "原本的複習不變");
+      // 舊備份匯入新版：全新的裝置拿回一樣的資料；已經評過新單字的裝置，新的評分留著
+      const q = open({}, "2026-01-11"); await put(q, text); for (const k of ["toeic", "review", "miss"]) assert.deepEqual(q.get(k), JSON.parse(before["vocab." + k]), k);
+      const r = open({"vocab.toeic": JSON.stringify({stars: {[fresh[0]]: {s: 2, at: 5}}})}, "2026-01-11"); await put(r, text); assert.equal(r.app.starOf(fresh[0]), 2); assert.equal(Object.keys(r.get("toeic").stars).length, 201);
+      // 新單字的評分匯出再匯入（包含中間有空格的 ice cream），舊版也讀得進去
+      for (const [i, w] of fresh.entries()) f.app.ACT.rate(`${i % 5 + 1}|${w}`); const full = JSON.stringify(f.app.backupData()), s = open({}, "2026-01-11"); await put(s, full); assert.deepEqual(s.get("toeic"), f.get("toeic")); assert.equal(Object.keys(s.get("toeic").stars).length, 400); assert.ok(s.app.starOf("ice cream") > 0); const once = {...s.store}; await put(s, full); assert.deepEqual(s.store, once, "重複匯入不變");
+      const back = open({}, "2026-01-11", {scripts}); await put(back, full); assert.deepEqual(back.get("toeic").stars, f.get("toeic").stars);
+    }
+  },
+  "多益：背完前 200 字後接著評新單字，新的一輪選到新單字並排進複習；ice cream 拼字、查單字正常": async () => {
+    const all = toeicAll().map(e => e.w), words = {}, review0 = {}, done = []; for (let r = 1; r <= 10; r++) { const on = open().app.addDays("2025-06-01", r * 10); done.push({r, on, end: on, right: 20, total: 20}); for (const w of all.slice(r * 20 - 20, r * 20)) { words[w] = {r, on, ok: true}; review0[w] = {s: 4, due: null, last: "2025-12-01"}; } }
+    const p = open({...rated((w, i) => i < 200 ? 1 : 0, {done, words}), "vocab.review": JSON.stringify(review0)}); await settle(); assert.match(p.today(), /先繼續評多益單字/); assert.match(p.today(), /還有 200 個字沒評/);
+    for (const w of [...all.slice(200, 219), "ice cream"]) p.app.ACT.rate("2|" + w); p.app.render(); const l = await toeicRound(p); assert.deepEqual(l, [...all.slice(200, 219), "ice cream"]); assert.equal(p.app.X.done.at(-1).r, 11); assert.ok(l.every(w => p.app.V[w].s === 0 && p.app.V[w].due === "2026-01-11"));
+    const ok = p.app.sameSpell; assert.ok(ok("Ice  Cream", "ice cream")); assert.ok(!ok("ice", "ice cream"));
+    const q = open({}, "2026-01-10", {hash: "#lookup"}); await q.app.lookup("ice cream"); assert.equal(q.app.S.word, "ice cream"); assert.match(q.els["#v-lookup"].innerHTML, /冰淇淋|冰激凌/);
   },
   "模擬 60 天：NGSL 和多益交替，全部答對": async () => { checkMix(await simulate(60, 0, 1, false, 0, true)); },
   "模擬 60 天：NGSL 和多益交替，答錯 20%": async () => { for (const seed of [1, 2, 3]) checkMix(await simulate(60, .2, seed, false, 0, true)); },
@@ -679,7 +711,7 @@ async function simulate(days, wrong, seed, real = false, known = 0, mix = false)
     const p = open(store, day, {round, random}); await settle(); // 每天重新開網頁
     const due = p.app.dueAll().length; let miss = 0;
     const n = due ? await review(p, () => { const ok = right(); if (!ok) miss++; return ok; }) : 0, left = p.app.dueAll().length;
-    if (mix && !left) { p.app.ACT.course(turn % 2 && p.app.X.done.length < 10 ? "toeic" : "ngsl"); await settle(); }
+    if (mix && !left) { p.app.ACT.course(turn % 2 && p.app.X.done.length < toeicAll().length / 20 ? "toeic" : "ngsl"); await settle(); }
     const shown = /id="dayGo" >開始/.test(p.today()); if (!shown && !left) assert.match(p.today(), /還沒準備好/);
     if (shown) p.app.ACT.dayStart(); // 和使用者一樣，畫面上有能按的「開始」才按
     const kind = p.app.X.cur ? "toeic" : "ngsl", r = (p.app.X.cur ?? p.app.D.cur)?.r ?? null; if (r) { turn++; for (let k = 0; k < known; k++) p.app.ACT.dayKnown(p.today().match(/data-act="dayKnown" data-v="([^"]+)"/)[1]); finish(p, right); }
