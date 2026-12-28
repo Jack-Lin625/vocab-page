@@ -30,7 +30,7 @@ function open(store = {}, day = "2026-01-10", opt = {}) {
     fetch: async p => { const made = opt.round?.(p); if (made) return {ok: true, status: 200, json: async () => made}; if (opt.offline?.(p)) throw Error("offline"); const f = new URL(p, root); return fs.existsSync(f) ? {ok: true, status: 200, json: async () => JSON.parse(fs.readFileSync(f, "utf8"))} : {ok: false, status: 404}; },
     addEventListener: (t, f) => { (on[t] ??= []).push(f); }, scrollTo() {}
   };
-  ctx.window = ctx; vm.createContext(ctx);
+  ctx.window = ctx; vm.createContext(ctx); if (opt.random) vm.runInContext("Math", ctx).random = opt.random;
   for (const s of opt.scripts ?? scriptsNow) s.runInContext(ctx);
   const app = ctx.app;
   return {app, ctx, store, clock, els, said, rates, quiz: () => els["#v-quiz"].innerHTML, on, today: () => els["#v-today"].innerHTML,
@@ -296,7 +296,7 @@ const tests = {
     const r = [...Array(HAVE)].findIndex((_, i) => roundWords(i + 1).some(e => e.w === "conduct")) + 1, st = {...old([1, r], () => "2026-01-01"), "vocab.miss": JSON.stringify(miss)};
     const p = open(st, "2026-01-10", {hash: "#wordbook"}), book = () => p.els["#v-wordbook"].innerHTML; assert.match(book(), /常錯字 3/); p.app.ACT.bookTab("miss"); await settle(); await settle();
     const at = [b.w, "conduct", a.w].map(w => book().indexOf(`朗讀 ${w}"`)); assert.ok(at.every(x => x > 0) && at[0] < at[1] && at[1] < at[2]); assert.match(book(), /錯 4 次/); assert.ok(book().includes(b.zh)); assert.match(book(), /已在 1 天答對，再 2 天就移出/);
-    assert.match(book(), /data-say="conducked"/, "發音用 SAY"); p.app.ACT.missCard(b.w); assert.ok(book().includes(b.col[0][0]) && book().includes("例句")); p.app.ACT.missCard(""); assert.match(book(), /開始拼字[\s\S]*開始聽音選字[\s\S]*開始克漏字/);
+    assert.match(book(), /data-say="conducked"/, "發音用 SAY"); p.app.ACT.missCard(b.w); assert.ok(book().includes(b.col[0][0]) && book().includes("例句")); p.app.ACT.missCard(""); assert.match(book(), /開始練習[\s\S]*拼字<[\s\S]*聽音選字<[\s\S]*克漏字</);
     const before = [st["vocab.daily"], st["vocab.review"]]; p.app.ACT.missGo("cloze"); assert.equal(p.ctx.location.hash, "quiz"); p.ctx.location.hash = "#quiz"; p.on.hashchange[0](); await settle();
     const q = p.app.S.quiz; assert.ok(Object.hasOwn(miss, q.w)); p.app.ACT.pick(q.opts.find(o => o !== q.w)); assert.equal(p.get("miss")[q.w].n, miss[q.w].n + 1); assert.deepEqual([st["vocab.daily"], st["vocab.review"]], before);
     const none = open({}, "2026-01-10", {hash: "#wordbook"}); none.app.ACT.bookTab("miss"); assert.match(none.els["#v-wordbook"].innerHTML, /目前沒有常錯字/); assert.deepEqual(none.store, {});
@@ -416,10 +416,11 @@ const HAVE = fs.readdirSync(new URL("rounds", root)).length; // 現有幾輪單�
 /* 模擬每天準時做：先複習，能開新的一輪就背完它。還沒寫的輪次，用現有單字檔的內容改名代替；real：只用真的單字檔；known：每輪把前幾個字標記為「我會了」 */
 async function simulate(days, wrong, seed, real = false, known = 0) {
   let x = seed; const right = () => { x = (x * 48271) % 2147483647; return x / 2147483647 >= wrong; }; // 固定種子，每次結果相同
+  let y = seed + 1; const random = () => (y = (y * 48271) % 2147483647) / 2147483647; // 題目順序也要固定，不然標記的字答錯幾個每次不同
   const round = f => { const r = +f.match(/rounds\/(\d+)/)?.[1]; return !real && r > HAVE ? {round: r, words: roundWords((r - 1) % HAVE + 1).map(e => ({...e, w: e.w + r}))} : null; };
   const store = {}, rows = [], {addDays} = open().app; let day = "2026-01-01";
   for (let i = 1; i <= days; i++, day = addDays(day, 1)) {
-    const p = open(store, day, {round}); await settle(); // 每天重新開網頁
+    const p = open(store, day, {round, random}); await settle(); // 每天重新開網頁
     const due = p.app.dueAll().length; let miss = 0;
     const n = due ? await review(p, () => { const ok = right(); if (!ok) miss++; return ok; }) : 0, left = p.app.dueAll().length;
     const shown = /id="dayGo" >開始/.test(p.today()); if (!shown && !left) assert.match(p.today(), /還沒準備好/);

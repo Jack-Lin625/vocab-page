@@ -588,12 +588,12 @@ function renderMissList() {
   }
   box.innerHTML = top + `<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-3xl font-bold">常錯字 <span class="tabular-nums">${words.length}</span> 個</h2>${voiceBar()}</div>
   <p class="mt-2">錯最多次的在最前面。在不同的 ${MISS_DAYS} 天答對就會自動移出，中間答錯就重新計算。</p>
-  <div class="flex flex-wrap items-center gap-2 mt-4">${MISS_GO.map(([v, t], i) => `<button class="${i ? "btn" : "btn-main"}" data-act="missGo" data-v="${v}">${t}</button>`).join("")}</div>
+  <h3 class="h3 mt-5">開始練習</h3><div class="flex flex-wrap items-center gap-2">${MISS_GO.map(([v, t], i) => `<button class="${i ? "btn" : "btn-main"}" data-act="missGo" data-v="${v}">${t}</button>`).join("")}</div>
   ${missBad ? `<p class="mt-5 px-4 py-3 rounded-lg bg-badbg text-bad">有些單字沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="missReload">再試一次</button></p>` : ""}
-  <ul class="mt-6 divide-y divide-line border-y border-line">${words.map(w => { const e = infoOf(w); return `<li class="flex items-center gap-2 py-2"><button class="flex-1 text-left cursor-pointer min-h-11 hover:text-brand disabled:cursor-default" data-act="missCard" data-v="${esc(w)}" ${e ? "" : "disabled"} aria-label="看 ${esc(w)} 的單字卡"><b class="font-en text-lg mr-3">${esc(w)}</b><span class="text-soft">${e ? esc(e.zh) : wait ? "載入中" : "找不到這個字的資料"}</span><br><span class="text-soft text-sm">${missLeft(M[w])}</span></button>
+  <ul class="mt-6 divide-y divide-line border-y border-line">${words.map(w => { const e = infoOf(w); return `<li class="flex items-center gap-2 py-2"><button class="flex-1 text-left cursor-pointer min-h-11 hover:text-brand disabled:cursor-default" data-act="missCard" data-v="${esc(w)}" ${e ? "" : "disabled"} aria-label="看 ${esc(w)} 的單字卡"><b class="font-en text-lg mr-3">${esc(w)}</b><span class="text-soft">${e ? esc(e.zh) : wait ? "載入中" : "找不到這個字的資料"}</span>${M[w].ok.length ? `<br><span class="text-soft text-sm">${missLeft(M[w])}</span>` : ""}</button>
     <span class="text-sm px-2 py-0.5 rounded shrink-0 bg-badbg text-bad tabular-nums">錯 ${M[w].n} 次</span>${sayBtn(e ? spoken(e) : w, "朗讀 " + esc(w))}</li>`; }).join("")}</ul>`;
 }
-const MISS_GO = [["spell", "開始拼字"], ["listen", "開始聽音選字"], ["cloze", "開始克漏字"]];
+const MISS_GO = [["spell", "拼字"], ["listen", "聽音選字"], ["cloze", "克漏字"]];
 const bookTabs = () => `<div class="mb-6">${seg("bookTab", S.tab, [["book", "我的收藏"], ["miss", `常錯字 ${Object.keys(M).length}`]], "單字本內容")}</div>`;
 function renderBook() {
   if (S.tab === "miss") return renderMissList();
@@ -714,7 +714,10 @@ async function startSet(mode, src) {
     if (P.set !== my) return;
     got.push(...part.filter(w => !pending(w)).map(infoOf).filter(e => e && fits[mode](e)));
   }
-  if (mode === "listen" && got.length && !Object.values(ROUNDS).some(R => R.words)) await loadRound(1); // 多一些字可以當選項，失敗也沒關係
+  if (mode === "listen" && got.length) { // 至少載入 5 輪，才挑得到發音接近的選項；失敗也沒關係
+    const more = [1, 2, 3, 4, 5].filter(n => !ROUNDS[n]).slice(0, Math.max(0, 5 - Object.values(ROUNDS).filter(R => R.words).length));
+    await Promise.all(more.map(async n => { await loadRound(n); if (ROUNDS[n].error) delete ROUNDS[n]; }));
+  }
   if (P.set !== my) return;
   my.list = got.slice(0, SET_SIZE).map(e => mode === "listen" ? {e, opts: listenOpts(e)} : {e});
   my.state = my.list.length ? "ask" : fail ? "bad" : "none";
