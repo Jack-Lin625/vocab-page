@@ -1,5 +1,5 @@
 {"story": 24, "kind": "fantasy", "title": "The Moon Post Office", "zh": "月亮郵局", "scene": "月亮郵局", "parts": [
- {"s": "On the moon, there is a small post office. Pip was its only [courier]. Every night, he flew down to Earth and brought letters to people's doors.",
+ {"s": "On the moon, there was a small post office. Pip was its only [courier]. Every night, he flew down to Earth and brought letters to people's doors.",
   "zh": "月亮上有一間小郵局。皮普是那裡唯一的信差。每天晚上，他飛到地球，把信送到人們的門口。",
   "w": "courier", "pos": "n.", "mean": "信差；快遞員", "why": "把信送到人們門口的人是信差。",
   "opts": [["painter", "n.", "畫家", "送信的人不是畫家。"], ["king", "n.", "國王", "送信的人不是國王。"], ["cook", "n.", "廚師", "送信的人不是廚師。"]]},

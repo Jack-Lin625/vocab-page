@@ -24,7 +24,7 @@
   "zh": "奧托想了一整晚，他想到的點子很創新。以前從來沒有人試過：他要用溫暖的回憶做一件外套。",
   "w": "innovative", "pos": "adj.", "mean": "創新的", "why": "以前沒有人試過，所以是創新的。",
   "opts": [["ancient", "adj.", "古老的", "沒有人試過的點子不是古老的。"], ["ordinary", "adj.", "平常的", "沒有人試過的點子並不平常。"], ["boring", "adj.", "無聊的", "用回憶做外套並不無聊。"]],
-  "turn": {"s": "First, he put in a bad memory by mistake. The coat began to cry, and its sleeves grew wet. Otto carefully took it out again.", "zh": "他先不小心放進了一段不好的回憶。外套哭了起來，袖子都溼了。奧托小心地把那段回憶拿出來。"}},
+  "turn": {"s": "First, he put in a bad memory by mistake. The coat began to cry, and its sleeves grew wet. Otto carefully took the memory out again.", "zh": "他先不小心放進了一段不好的回憶。外套哭了起來，袖子都溼了。奧托小心地把那段回憶拿出來。"}},
  {"s": "The coat was thin and very [compact]. Bree could fold it up and carry it in one small pocket.",
   "zh": "這件外套很薄，也非常小巧。布莉可以把它摺起來，放進一個小口袋帶著走。",
   "w": "compact", "pos": "adj.", "mean": "小巧的；不占空間的", "why": "摺起來能放進小口袋，表示很小巧。",

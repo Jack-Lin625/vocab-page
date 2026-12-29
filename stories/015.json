@@ -33,7 +33,7 @@
   "zh": "於是雨果把工作分給每個人一部分。大家現在工作更有效率，三點前就做完一整天的工作。",
   "w": "efficiently", "pos": "adv.", "mean": "有效率地", "why": "三點就做完一天的工作，表示很有效率。",
   "opts": [["slowly", "adv.", "緩慢地", "他們提早做完，不是緩慢。"], ["lazily", "adv.", "懶散地", "他們提早做完，不是懶散。"], ["sadly", "adv.", "悲傷地", "說的是工作速度，不是悲傷。"]],
-  "turn": {"s": "The first day was not so easy. Two people did the same part, and nobody made the covers. Dee drew a simple plan, and that helped.", "zh": "第一天沒有這麼順利。有兩個人做了同一個部分，卻沒有人做封面。蒂畫了簡單的分工表，很有幫助。"}},
+  "turn": {"s": "The first day was not so easy. Two people did the same part, and nobody made the covers. Eva drew a simple plan, and that helped.", "zh": "第一天沒有這麼順利。有兩個人做了同一個部分，卻沒有人做封面。伊娃畫了簡單的分工表，很有幫助。"}},
  {"s": "At the end of the year, the owner was so happy that everyone got a [bonus]: three hundred extra dollars, like a gift.",
   "zh": "到了年底，老闆非常高興，每個人都得到獎金：額外的三百元，就像禮物一樣。",
   "w": "bonus", "pos": "n.", "mean": "獎金", "why": "年底額外得到的錢是獎金。",

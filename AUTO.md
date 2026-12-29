@@ -1,4 +1,4 @@
-狀態：進行中
+狀態：完成
 
 # 填空劇情
 
@@ -7,15 +7,11 @@
 - [x] 1. 故事格式和 `tools/check_story.py`
 - [x] 2. 遊玩畫面、`vocab.story`、備份
 - [x] 3. 用自己的單字：prompt、貼回 JSON、保存、重玩、刪除
-- [ ] 4. 24 篇故事（每次 4 篇：寫完 → 盲測 → 修改 → 檢查通過 → commit）
-- [ ] 5. 盲測
-- [ ] 6. 完整測試、FEATURES.md、回報
+- [x] 4. 24 篇故事（每次 4 篇：寫完 → 盲測 → 修改 → 檢查通過 → commit）
+- [x] 5. 盲測
+- [x] 6. 完整測試、FEATURES.md、回報
 
-## 接著做的方法
-
-1. 看下面的表，從第一個還沒完成的批次開始，一批 4 篇（第 1～4 篇、第 5～8 篇…）。格式寫在 README「新增一篇填空劇情」。
-2. 每篇給兩個沒看過答案的子代理作答：先只給題目和打散的選項，答完再看分支劇情，回報其他合理答案、不通順和矛盾的地方。有問題就改，改過的換新的子代理重測。
-3. 更新 `STORY_FILES`，執行 `check_story.py`、`build_sw.mjs`、`test_app.mjs`、`test_offline.mjs`，更新下面的表再 commit。
+盲測和測試結果寫在 FEATURES.md 最上面。
 
 ## 故事進度
 
@@ -23,30 +19,30 @@
 
 | 篇 | 類型 | 情境 | 答案 | 狀態 |
 |--:|---|---|---|---|
-| 1 | 懸疑 | 機場 | briefcase、terminal、departure、identification、contradict、attendant、inquire、baggage、destination、promptly | 寫好、已盲測和修改，最後一次重測中 |
-| 2 | 校園 | 申請實習 | internship、résumé、applicant、eligible、enclose、certificate、proficiency、submission、deadline、sincerely | 寫好、已盲測和修改，最後一次重測中 |
-| 3 | 職場 | 商店退貨 | merchandise、refund、warranty、cashier、coupon、replacement、defect、bargain、retailer、receipt | 寫好、已盲測和修改，最後一次重測中 |
-| 4 | 奇幻 | 飛天渡輪 | ferry、captain、cabin、depart、aisle、luggage、commuter、shortly、obtain、prohibit | 寫好、已盲測和修改，最後一次重測中 |
-| 5 | 懸疑 | 飯店 | reservation、housekeeper、suite、lobby、receptionist、complimentary、cancellation、occupancy、confidential、jewelry | 寫好、已盲測和修改，最後一次重測中 |
-| 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness | 寫好、已盲測和修改，最後一次重測中 |
-| 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace | 寫好、已盲測和修改，最後一次重測中 |
-| 8 | 奇幻 | 龍的晚餐 | ingredient、flavor、recipe、beverage、dine、cater、patron、luncheon、spacious、accommodate | 寫好、已盲測和修改，最後一次重測中 |
-| 9 | 懸疑 | 美術館 | sculpture、clue、inspect、thoroughly、exit、cabinet、fountain、logical、spite、notify | 寫好、已盲測和修改，最後一次重測中 |
-| 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity | 寫好、已盲測和修改，最後一次重測中 |
-| 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability | 寫好、已盲測和修改，最後一次重測中 |
-| 12 | 奇幻 | 時間圖書館 | renew、expire、valid、precede、unreal、alike、subscription、annually、photocopy、manual | 寫好、已盲測和修改，最後一次重測中 |
-| 13 | 懸疑 | 公寓漏水 | tenant、leak、plumber、lease、closet、drawer、seldom、vacancy、ladder、correspondence | 寫好、已盲測和修改，最後一次重測中 |
-| 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical | 寫好、已盲測和修改，最後一次重測中 |
-| 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker | 寫好、已盲測和修改，最後一次重測中 |
-| 16 | 奇幻 | 裁縫店 | garment、protective、compact、affordable、showroom、oval、casual、exclusive、designate、innovative | 寫好、已盲測和修改，最後一次重測中 |
-| 17 | 懸疑 | 倉庫 | inventory、shipment、warehouse、container、dock、stack、carrier、machinery、defective、overnight | 寫好、已盲測和修改，最後一次重測中 |
-| 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment | 寫好、已盲測和修改，最後一次重測中 |
-| 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact | 寫好、已盲測和修改，最後一次重測中 |
-| 20 | 奇幻 | 鐵皮助手 | instruct、appliance、battery、mechanic、upgrade、disposal、recycle、usage、productive、technician | 寫好、已盲測和修改，最後一次重測中 |
-| 21 | 懸疑 | 查帳 | audit、accountant、transaction、invoice、deduction、password、folder、delete、accurately、cumulative | 寫好、已盲測和修改，最後一次重測中 |
-| 22 | 校園 | 演講比賽 | presenter、projector、microphone、announcer、interrupt、duration、outstanding、congratulation、frustrate、preview | 寫好、已盲測和修改，最後一次重測中 |
-| 23 | 職場 | 報帳 | reimburse、commute、fare、transit、voucher、overdue、automate、incur、authorize、administrative | 寫好、已盲測和修改，最後一次重測中 |
-| 24 | 奇幻 | 月亮郵局 | courier、packet、stationery、distribution、urgent、worldwide、behalf、signature、verify、anniversary | 寫好、已盲測和修改，最後一次重測中 |
+| 1 | 懸疑 | 機場 | briefcase、terminal、departure、identification、contradict、attendant、inquire、baggage、destination、promptly | 完成 |
+| 2 | 校園 | 申請實習 | internship、résumé、applicant、eligible、enclose、certificate、proficiency、submission、deadline、sincerely | 完成 |
+| 3 | 職場 | 商店退貨 | merchandise、refund、warranty、cashier、coupon、replacement、defect、bargain、retailer、receipt | 完成 |
+| 4 | 奇幻 | 飛天渡輪 | ferry、captain、cabin、depart、aisle、luggage、commuter、shortly、obtain、prohibit | 完成 |
+| 5 | 懸疑 | 飯店 | reservation、housekeeper、suite、lobby、receptionist、complimentary、cancellation、occupancy、confidential、jewelry | 完成 |
+| 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness | 完成 |
+| 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace | 完成 |
+| 8 | 奇幻 | 龍的晚餐 | ingredient、flavor、recipe、beverage、dine、cater、patron、luncheon、spacious、accommodate | 完成 |
+| 9 | 懸疑 | 美術館 | sculpture、clue、inspect、thoroughly、exit、cabinet、fountain、logical、spite、notify | 完成 |
+| 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity | 完成 |
+| 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability | 完成 |
+| 12 | 奇幻 | 時間圖書館 | renew、expire、valid、precede、unreal、alike、subscription、annually、photocopy、manual | 完成 |
+| 13 | 懸疑 | 公寓漏水 | tenant、leak、plumber、lease、closet、drawer、seldom、vacancy、ladder、correspondence | 完成 |
+| 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical | 完成 |
+| 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker | 完成 |
+| 16 | 奇幻 | 裁縫店 | garment、protective、compact、affordable、showroom、oval、casual、exclusive、designate、innovative | 完成 |
+| 17 | 懸疑 | 倉庫 | inventory、shipment、warehouse、container、dock、stack、carrier、machinery、defective、overnight | 完成 |
+| 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment | 完成 |
+| 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact | 完成 |
+| 20 | 奇幻 | 鐵皮助手 | instruct、appliance、battery、mechanic、upgrade、disposal、recycle、usage、productive、technician | 完成 |
+| 21 | 懸疑 | 查帳 | audit、accountant、transaction、invoice、deduction、password、folder、delete、accurately、cumulative | 完成 |
+| 22 | 校園 | 演講比賽 | presenter、projector、microphone、announcer、interrupt、duration、outstanding、congratulation、frustrate、preview | 完成 |
+| 23 | 職場 | 報帳 | reimburse、commute、fare、transit、voucher、overdue、automate、incur、authorize、administrative | 完成 |
+| 24 | 奇幻 | 月亮郵局 | courier、packet、stationery、distribution、urgent、worldwide、behalf、signature、verify、anniversary | 完成 |
 
 ## 替你做的決定
 
@@ -60,7 +56,7 @@
 
 ## 紀錄
 
-- 開始前先跑一次測試：`test_offline.mjs` 的「網站一時又給舊首頁」失敗一次，單獨重跑通過。這是改動之前就有的不穩定，沒有改那項測試。
+- 開始前先跑一次測試：`test_offline.mjs` 的「網站一時又給舊首頁」失敗一次，單獨重跑通過。後來找到原因是測試問得太頻繁，已修正，詳見 FEATURES.md。
 
 ---
 

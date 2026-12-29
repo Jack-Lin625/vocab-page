@@ -38,6 +38,8 @@ function release(site, {title = "單字頁新版", zh = "新版的中文", extra
   const r = build(over); assert.equal(r.ok, false); over.set("index.html", Buffer.from(r["index.html"])).set("sw.js", Buffer.from(r["sw.js"])); site.over = over; return r;
 }
 const versionOf = async p => (await until(() => p.eval(`(async () => { const r = await navigator.serviceWorker.getRegistration(); return new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = e => ok(e.data); r.active.postMessage({type: "info"}, [c.port2]); }); })()`), "版本")).n;
+// 每秒問一次就好：一直問會讓舊版 Service Worker 忙個不停，瀏覽器就不會換成新版
+const swapped = (p, n, what) => until(async () => { await sleep(1000); return (await versionOf(p)) === n; }, what);
 
 /* 看完單字卡，再答完 20 題，第一題故意答錯；answers：單字檔裡每個答案 */
 async function doRound(p, n) {
@@ -115,7 +117,7 @@ const tests = {
     site.over = new Map(["index.html", "sw.js", "dict/near.json"].map(f => [f, old(f)])); site.hook = f => had.has(f) ? null : 404;
     const p = await b.page(site.url, {width: 375, height: 812}), done = past(), r = JSON.parse(done["vocab.review"]); for (const w in r) r[w].due = iso(3); await seed(p, {...done, "vocab.review": JSON.stringify(r)}); await p.reload(); await ready(p); assert.ok(!(await p.text("#v-today")).includes("多益"));
     await view(p, "today"); await p.click("#dayGo"); await p.click("#dayGo"); const before = await store(p); assert.equal(JSON.parse(before["vocab.daily"]).cur.card, 1); // NGSL 第 2 輪看到第 2 張卡
-    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await until(async () => (await versionOf(p)) === build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變");
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await swapped(p, build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變");
     await site.down(); await p.close(); const q = await b.page(site.url, {width: 375, height: 812}); assert.deepEqual(await store(q), before); assert.match(await q.text("#v-today"), /第 2 張單字卡/); assert.equal(await q.eval(`!!document.querySelector("[data-act=course]")`), false, "背到一半不能換");
     // 沒背到一半的進度，離線背一輪多益
     const d = JSON.parse(before["vocab.daily"]); d.cur = null; await seed(q, {...before, "vocab.daily": JSON.stringify(d)}); await q.reload(); await toeicOnScreen(q);
@@ -130,7 +132,7 @@ const tests = {
     await seed(p, {...done, "vocab.review": JSON.stringify(r), "vocab.toeic": JSON.stringify({pick: "toeic", stars, done: [], words: {}, cur: null})}); await p.reload(); await ready(p); await view(p, "toeic"); await until(async () => /200 \/ 200 個字/.test(await p.text("#v-toeic")), "舊版只有 200 字");
     await view(p, "today"); for (let i = 0; i < 3; i++) await p.click("#dayGo"); const before = await store(p), cur = JSON.parse(before["vocab.toeic"]).cur; assert.equal(cur.card, 2); assert.equal(cur.list.length, 20);
     // 升級：資料完全沒變，20 個檔案都存好
-    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await until(async () => (await versionOf(p)) === build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); await ready(p); assert.equal(new Set((await cached(p)).map(u => u.match(/toeic\/(\d+)\.json/)?.[1]).filter(Boolean)).size, 20);
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await swapped(p, build().n, "換成新版"); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); await ready(p); assert.equal(new Set((await cached(p)).map(u => u.match(/toeic\/(\d+)\.json/)?.[1]).filter(Boolean)).size, 20);
     await site.down(); await p.close(); const q = await b.page(site.url, {width: 375, height: 812}); assert.deepEqual(await store(q), before); assert.match(await q.text("#v-today"), /第 3 張單字卡/);
     // 離線評新單字，正在背的那一輪不變
     const wide = async what => assert.equal(await q.eval("document.documentElement.scrollWidth - innerWidth"), 0, what + " 左右捲動"), page = () => q.eval(`[...document.querySelectorAll("[data-row]")].map(x => x.dataset.row)`);
@@ -150,7 +152,7 @@ const tests = {
     const p = await b.page(site.url, {width: 375, height: 812}), done = past(), r = JSON.parse(done["vocab.review"]); for (const w in r) r[w].due = iso(3); const stars = Object.fromEntries(all.map((w, i) => [w, {s: i % 5 + 1, at: 1}]));
     await seed(p, {...done, "vocab.review": JSON.stringify(r), "vocab.toeic": JSON.stringify({pick: "toeic", stars, done: [], words: {}, cur: null})}); await p.reload(); await ready(p); await view(p, "quiz"); assert.equal(await p.eval(`!!document.querySelector("[data-act=mode][data-v=story]")`), false, "舊版沒有填空劇情");
     await view(p, "today"); await until(() => p.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始"); for (let i = 0; i < 3; i++) await p.click("#dayGo"); const before = await store(p), cur = JSON.parse(before["vocab.toeic"]).cur; assert.equal(cur.card, 2);
-    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await until(async () => (await versionOf(p)) === build().n, "換成新版"); await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); assert.equal((await cached(p)).filter(u => /stories\/\d+\.json/.test(u)).length, storyFiles().length);
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await swapped(p, build().n, "換成新版"); await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); assert.equal((await cached(p)).filter(u => /stories\/\d+\.json/.test(u)).length, storyFiles().length);
     await site.down(); await p.close(); const q = await b.page(site.url + "#quiz", {width: 375, height: 812}); await q.click("[data-act=mode][data-v=story]"); await until(() => q.eval(`!!document.querySelector("[data-act=storyOpen]")`), "故事清單"); await playStory(q, storyFiles()[0], [0]);
     const now = await store(q); for (const k in before) assert.equal(now[k], before[k], k); assert.deepEqual(Object.keys(now).filter(k => !(k in before)).sort(), ["vocab.miss", "vocab.story"]); assert.deepEqual(Object.keys(JSON.parse(now["vocab.miss"])), [storyFiles()[0].parts[0].w]);
     await view(q, "wordbook"); await q.click("[data-act=bookTab][data-v=miss]"); await until(async () => /公事包/.test(await q.text("#v-wordbook")), "離線時常錯字也看得到中文");
@@ -259,12 +261,12 @@ const tests = {
     await site.down(); await p.cmd("Network.clearBrowserCache"); await p.close(); await sleep(500); const q = await b.page(site.url); assert.match(await q.text("h1"), /新版|第三版/); await ready(q); assert.match(await q.text("#v-today") || (await view(q, "today"), await q.text("#v-today")), /今天背這 20 個字/);
   },
   "更新：網站一時又給舊首頁，不會退回舊版，也不會一直要求更新": async (site, b) => {
-    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p), n = await versionOf(p); release(site); await p.reload(); await until(async () => (await versionOf(p)) === n + 1, "換成新版");
+    const p = await b.page(site.url); await seed(p, past()); await p.reload(); await ready(p); const before = await store(p), n = await versionOf(p); release(site); await p.reload(); await swapped(p, n + 1, "換成新版");
     const now = site.over; site.over = new Map([...now, ["index.html", raw("index.html")]]); await p.reload(); await sleep(1500); // 首頁是舊的，sw.js 是新的
     assert.equal(await p.text("h1"), "單字頁新版"); assert.equal(await bar(p), false); assert.deepEqual(await store(p), before);
     site.over = now; release(site, {title: "單字頁第三版", extra: [["sw.js", now.get("sw.js")]]}); await p.reload(); assert.equal(await p.text("h1"), "單字頁第三版", "之後照常更新");
     // 沒有照 README 做、直接退回版本號比較小的檔案：關掉所有分頁再開，也要換得過去，不能卡住
-    await until(async () => (await versionOf(p)) === n + 2, "第三版"); site.over = new Map(); await p.reload(); await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !!r.waiting)"), "舊檔案下載完"); await p.close(); await sleep(500);
+    await swapped(p, n + 2, "第三版"); site.over = new Map(); await p.reload(); await until(() => p.eval("navigator.serviceWorker.getRegistration().then(r => !!r.waiting)"), "舊檔案下載完"); await p.close(); await sleep(500);
     const q = await b.page(site.url); await until(async () => { if ((await q.text("h1")) === "單字頁") return true; await q.reload(); }, "換回舊檔案"); assert.deepEqual(await store(q), before);
   },
   "損壞：存好的檔案讀不出來時，有網路就能開啟，會自己補回來，資料不變": async site => {

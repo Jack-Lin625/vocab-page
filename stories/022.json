@@ -37,10 +37,10 @@
   "zh": "她深吸一口氣。「這份早餐裡的番茄是我奶奶種的，」她說，「每一盤食物都有故事。」那是一場傑出的演講，是當天最好的。",
   "w": "outstanding", "pos": "adj.", "mean": "傑出的", "why": "當天最好的演講，就是傑出的。",
   "opts": [["awful", "adj.", "糟糕的", "當天最好的演講，不會糟糕。"], ["ordinary", "adj.", "普通的", "當天最好的演講，不會普通。"], ["empty", "adj.", "空的", "她說了很多，不是空的。"]],
-  "turn": {"s": "But it had not begun well. After the phone rang, her voice was so small that someone shouted, \"Louder!\"", "zh": "不過開頭並不順利。電話響過之後，她的聲音小到有人大喊：「大聲一點！」"}},
+  "turn": {"s": "It had not been easy. After the phone rang, her voice was so small that someone shouted, \"Louder!\" But she had gone on.", "zh": "這並不容易。電話響過之後，她的聲音小到有人大喊：「大聲一點！」但她還是繼續講下去。"}},
  {"s": "Everyone stood up. \"[Congratulations]!\" said her teacher, and she shook Lin's hand. \"You were great up there!\"",
   "zh": "大家都站了起來。「恭喜！」老師說著，和林握手。「妳在臺上表現得太棒了！」",
   "w": "congratulation", "pos": "n.", "mean": "恭喜（常用複數）", "why": "表現很好，老師握手說的是恭喜。",
   "opts": [["Apologies", "n.", "道歉", "老師在稱讚她，不是道歉。"], ["Complaints", "n.", "抱怨", "老師在稱讚她，不是抱怨。"], ["Directions", "n.", "指示；方向", "老師在稱讚她，不是指路。"]]}],
  "end": {"good": {"s": "Lin won first prize, a trip to London. She sent her grandmother a photo of the gold cup. The answer came quickly: \"Lovely, dear. Are you eating enough tomatoes?\"", "zh": "林得到第一名，獎品是倫敦之旅。她把金盃的照片傳給奶奶。回覆很快就來了：「真棒，親愛的。妳番茄有吃夠嗎？」"},
-  "bad": {"s": "But in the noise, Lin had not heard the bell. She had spoken for four minutes, so she could not win. That night, her grandmother called. \"I don't care about prizes,\" she said. \"Tell me the whole talk.\"", "zh": "但是在笑聲和掌聲中，林沒有聽到鈴聲。她講了四分鐘，所以不能得獎。那天晚上，奶奶打電話來。「我不在乎得不得獎，」她說，「把整場演講講給我聽吧。」"}}}
+  "bad": {"s": "But Lin had been so excited that she had not heard the bell. She had spoken for four minutes, so she could not win. That night, her grandmother called. \"I don't care about prizes,\" she said. \"Tell me the whole talk.\"", "zh": "但是林太興奮了，沒有聽到鈴聲。她講了四分鐘，所以不能得獎。那天晚上，奶奶打電話來。「我不在乎得不得獎，」她說，「把整場演講講給我聽吧。」"}}}
