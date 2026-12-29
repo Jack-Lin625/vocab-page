@@ -1,0 +1,1635 @@
+{
+ "mock": 2,
+ "p5": [
+  {
+   "t": "詞性",
+   "tip": "所有格或冠詞後面、of 前面要用名詞",
+   "s": "The software update was released earlier than planned, much to the [satisfaction] of long-time users.",
+   "zh": "軟體更新比預定時間更早推出，讓長期使用者非常滿意。",
+   "opts": [
+    [
+     "satisfied",
+     "感到滿意的",
+     "形容詞後面還要有名詞，不能直接接 of。"
+    ],
+    [
+     "satisfy",
+     "使滿意",
+     "動詞原形不能放在 the 後面。"
+    ],
+    [
+     "satisfactory",
+     "令人滿意的",
+     "形容詞後面還要有名詞，不能直接接 of。"
+    ],
+    [
+     "satisfaction",
+     "",
+     "much to the satisfaction of 是「讓……非常滿意」，the 和 of 之間要用名詞。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "satisfaction",
+    "satisfy",
+    "satisfactory",
+    "software",
+    "update",
+    "user"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "be 動詞和形容詞之間用副詞",
+   "s": "The consultant's recommendations were [largely] responsible for the company's return to profitability.",
+   "zh": "公司能恢復獲利，主要歸功於顧問的建議。",
+   "opts": [
+    [
+     "largely",
+     "",
+     "空格修飾形容詞 responsible，要用副詞，largely 是「主要地」。"
+    ],
+    [
+     "largest",
+     "最大的",
+     "最高級形容詞不能修飾 responsible。"
+    ],
+    [
+     "large",
+     "大的",
+     "形容詞不能修飾另一個形容詞 responsible。"
+    ],
+    [
+     "larger",
+     "較大的",
+     "比較級形容詞不能修飾 responsible。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "largely",
+    "large",
+    "recommendation",
+    "responsible"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "數量詞和名詞之間放形容詞",
+   "s": "Applicants for the position must provide proof of residency and two [professional] references.",
+   "zh": "應徵這個職位的人必須提供居住證明和兩位職場推薦人。",
+   "opts": [
+    [
+     "profession",
+     "職業",
+     "名詞，沒有 two profession references 這種說法。"
+    ],
+    [
+     "professionally",
+     "專業地",
+     "副詞不能修飾名詞 references。"
+    ],
+    [
+     "professions",
+     "職業（複數）",
+     "複數名詞不能放在 references 前面修飾它。"
+    ],
+    [
+     "professional",
+     "",
+     "空格修飾後面的名詞 references，要用形容詞，professional references 是「職場推薦人」。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "professional",
+    "profession",
+    "professionally",
+    "applicant",
+    "proof"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "分詞 working 後面說明方式，用副詞",
+   "s": "Working [cooperatively], the two design teams finished the prototype three weeks ahead of schedule.",
+   "zh": "兩個設計團隊互相合作，比預定時間提早三週完成原型。",
+   "opts": [
+    [
+     "cooperative",
+     "合作的",
+     "形容詞不能修飾動作 working。"
+    ],
+    [
+     "cooperatively",
+     "",
+     "空格修飾 Working，說明「怎麼做」，要用副詞 cooperatively。"
+    ],
+    [
+     "cooperation",
+     "合作",
+     "名詞不能直接放在 working 後面說明方式。"
+    ],
+    [
+     "cooperate",
+     "合作",
+     "working 後面不能直接接另一個動詞原形。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "cooperative",
+    "cooperation",
+    "cooperate",
+    "schedule"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "given 當介系詞是「考慮到」，後面接名詞",
+   "s": "Given the [complexity] of the tax code, many small businesses hire an outside accountant.",
+   "zh": "考慮到稅法很複雜，許多小公司會請外面的會計師。",
+   "opts": [
+    [
+     "complexly",
+     "複雜地",
+     "副詞不能放在 the 和 of 之間。"
+    ],
+    [
+     "complicated",
+     "複雜的",
+     "形容詞後面還要有名詞，不能直接接 of。"
+    ],
+    [
+     "complexity",
+     "",
+     "空格在 the 和 of 之間，要用名詞 complexity「複雜性」。"
+    ],
+    [
+     "complicate",
+     "使複雜",
+     "動詞不能放在 the 後面。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "complexity",
+    "complicate",
+    "code",
+    "hire",
+    "accountant"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "find + 受詞 + 形容詞；讓人困惑用 -ing，感到困惑用 -ed",
+   "s": "Customers who find the instructions [confusing] can request a printed guide with illustrations.",
+   "zh": "覺得說明書難懂的顧客，可以索取有插圖的紙本指南。",
+   "opts": [
+    [
+     "confused",
+     "感到困惑的",
+     "是人感到困惑，說明書不會感到困惑。"
+    ],
+    [
+     "confusion",
+     "困惑",
+     "受詞 the instructions 後面要接形容詞來說明它。"
+    ],
+    [
+     "confusing",
+     "",
+     "find 後面的受詞是說明書，說明書「令人困惑」，用 confusing。"
+    ],
+    [
+     "confusingly",
+     "令人困惑地",
+     "副詞不能說明受詞的性質。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "confuse",
+    "confusion",
+    "instruction",
+    "request",
+    "print",
+    "guide",
+    "illustration"
+   ]
+  },
+  {
+   "t": "詞性",
+   "tip": "被動語態後面說明方式，用副詞",
+   "s": "The bank has tightened its procedures to ensure that customer data is handled [securely].",
+   "zh": "銀行加強了作業程序，確保客戶資料獲得安全的處理。",
+   "opts": [
+    [
+     "secure",
+     "安全的",
+     "形容詞不能修飾動詞 is handled。"
+    ],
+    [
+     "security",
+     "安全",
+     "名詞不能修飾動詞 is handled。"
+    ],
+    [
+     "secures",
+     "確保；固定",
+     "句子已經有動詞 is handled，不能再接一個動詞。"
+    ],
+    [
+     "securely",
+     "",
+     "空格修飾被動語態 is handled，說明「怎麼處理」，要用副詞。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "secure",
+    "security",
+    "procedure",
+    "ensure",
+    "handle"
+   ]
+  },
+  {
+   "t": "時態語態",
+   "tip": "主詞是被做的對象，後面又有 by，用被動語態",
+   "s": "The annual report, which [was written] by three senior analysts, will be distributed to shareholders tomorrow.",
+   "zh": "由三位資深分析師撰寫的年報，明天會發給股東。",
+   "opts": [
+    [
+     "was written",
+     "",
+     "報告是「被」寫的，後面有 by three senior analysts，用 was written。"
+    ],
+    [
+     "writing",
+     "寫",
+     "which 子句需要動詞，-ing 形不能單獨當動詞。"
+    ],
+    [
+     "has written",
+     "已經寫了",
+     "主動語態，也缺少受詞。"
+    ],
+    [
+     "wrote",
+     "寫了",
+     "主動語態，報告不會寫東西。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "write",
+    "annual",
+    "senior",
+    "analyst",
+    "distribute",
+    "shareholder"
+   ]
+  },
+  {
+   "t": "時態語態",
+   "tip": "和過去事實相反：If + had + 過去分詞，主要子句用 could have + 過去分詞",
+   "s": "If the supplier [had informed] us of the delay sooner, we could have arranged for an alternative.",
+   "zh": "要是供應商早點通知我們會延誤，我們就能安排別的辦法了。",
+   "opts": [
+    [
+     "had informed",
+     "",
+     "後面是 could have arranged，說的是和過去相反的事，if 子句用 had informed。"
+    ],
+    [
+     "would inform",
+     "會通知",
+     "這種 if 子句裡不用 would。"
+    ],
+    [
+     "has informed",
+     "已經通知",
+     "現在完成式不能表示和過去事實相反。"
+    ],
+    [
+     "informs",
+     "通知",
+     "現在式用在可能發生的情況，不能配 could have arranged。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "inform",
+    "supplier",
+    "delay",
+    "arrange",
+    "alternative"
+   ]
+  },
+  {
+   "t": "時態語態",
+   "tip": "過去某件事之前已經持續的動作，用過去完成式",
+   "s": "Mr. Dalton [had worked] as a freelance photographer for ten years before he joined the magazine in 2019.",
+   "zh": "Dalton 先生在 2019 年加入雜誌社之前，已經當了十年的自由攝影師。",
+   "opts": [
+    [
+     "has worked",
+     "（到現在）已經工作",
+     "現在完成式算到現在，不能配 before he joined。"
+    ],
+    [
+     "will have worked",
+     "（到未來）將已經工作",
+     "未來完成式不能表示過去的事。"
+    ],
+    [
+     "had worked",
+     "",
+     "加入雜誌社是過去的事，在那之前已經持續十年，用過去完成式。"
+    ],
+    [
+     "works",
+     "工作",
+     "現在式不能表示 2019 年以前的事。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "work",
+    "photographer"
+   ]
+  },
+  {
+   "t": "時態語態",
+   "tip": "未來的計畫、主詞被處理：will be + 過去分詞",
+   "s": "The west entrance [will be closed] from Monday through Friday next week while the doors are being replaced.",
+   "zh": "下週一到週五更換門的期間，西側入口會關閉。",
+   "opts": [
+    [
+     "closing",
+     "關閉",
+     "句子缺少動詞，-ing 形不能單獨當動詞。"
+    ],
+    [
+     "has closed",
+     "已經關閉",
+     "現在完成式不能配 next week。"
+    ],
+    [
+     "was closed",
+     "（過去）被關閉",
+     "過去式不能配 next week。"
+    ],
+    [
+     "will be closed",
+     "",
+     "時間是 next week，入口是「被」關閉，用未來被動式。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "close",
+    "west",
+    "entrance"
+   ]
+  },
+  {
+   "t": "時態語態",
+   "tip": "時間子句（as soon as、when）用現在式表示未來",
+   "s": "As soon as the contract [is signed], the construction crew will begin clearing the site.",
+   "zh": "合約一簽好，施工人員就會開始清理工地。",
+   "opts": [
+    [
+     "was signed",
+     "（過去）被簽署",
+     "主要子句是 will begin，合約還沒簽，不能用過去式。"
+    ],
+    [
+     "will be signed",
+     "將被簽署",
+     "時間子句裡不能用 will 表示未來。"
+    ],
+    [
+     "is signed",
+     "",
+     "as soon as 子句用現在式代替未來，合約是「被」簽，所以是 is signed。"
+    ],
+    [
+     "signs",
+     "簽署",
+     "主動語態，合約不會自己簽東西。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "sign",
+    "construction",
+    "crew"
+   ]
+  },
+  {
+   "t": "介系詞",
+   "tip": "owing to 表示原因，後面接名詞",
+   "s": "[Owing to] a shortage of raw materials, the factory will operate on a reduced schedule this month.",
+   "zh": "由於原料短缺，工廠這個月會縮短運作時間。",
+   "opts": [
+    [
+     "Except for",
+     "除了……以外",
+     "短缺不是被排除的項目。"
+    ],
+    [
+     "Owing to",
+     "",
+     "原料短缺是縮短運作的原因，用 Owing to「由於」。"
+    ],
+    [
+     "Instead of",
+     "代替",
+     "縮短運作不是用來代替短缺。"
+    ],
+    [
+     "On behalf of",
+     "代表",
+     "後面接人或團體，不能代表短缺。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "except",
+    "instead",
+    "behalf",
+    "shortage",
+    "factory",
+    "schedule"
+   ]
+  },
+  {
+   "t": "介系詞",
+   "tip": "rank among 表示「名列……之中」",
+   "s": "The museum's photography collection ranks [among] the finest in the country.",
+   "zh": "這間博物館的攝影收藏是全國數一數二的。",
+   "opts": [
+    [
+     "toward",
+     "朝向",
+     "表示方向，不能表示排名。"
+    ],
+    [
+     "among",
+     "",
+     "rank among the finest 是「名列最好的之一」，用 among。"
+    ],
+    [
+     "amid",
+     "在……當中",
+     "表示處在某種情況或環境中，不和 rank 搭配。"
+    ],
+    [
+     "between",
+     "在（兩者）之間",
+     "用在兩者之間，全國最好的收藏不只兩個。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "among",
+    "toward",
+    "amid",
+    "photography",
+    "collection",
+    "rank"
+   ]
+  },
+  {
+   "t": "介系詞",
+   "tip": "be limited to 表示「限制在……以內」",
+   "s": "Enrollment in the evening course is limited [to] twenty participants.",
+   "zh": "夜間課程限收二十人。",
+   "opts": [
+    [
+     "with",
+     "和……一起",
+     "沒有 limited with 加人數的用法。"
+    ],
+    [
+     "to",
+     "",
+     "be limited to 加數量，表示上限。"
+    ],
+    [
+     "for",
+     "為了",
+     "limited for 不表示人數上限。"
+    ],
+    [
+     "from",
+     "從",
+     "限制在某個數量要用 to，from 表示起點或來源。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "participant"
+   ]
+  },
+  {
+   "t": "介系詞",
+   "tip": "including 表示「包括」，後面舉出範圍內的例子",
+   "s": "The shop is offering discounts on all items, [including] those already marked down for clearance.",
+   "zh": "這家店所有商品都有折扣，包括已經降價出清的商品。",
+   "opts": [
+    [
+     "including",
+     "",
+     "出清的商品也在「所有商品」裡面，用 including。"
+    ],
+    [
+     "following",
+     "在……之後",
+     "表示時間先後，出清商品不是一個事件。"
+    ],
+    [
+     "regarding",
+     "關於",
+     "表示主題，不能用來舉出包含的項目。"
+    ],
+    [
+     "considering",
+     "考慮到",
+     "表示考慮的理由，這裡是說明範圍。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "including",
+    "following",
+    "regarding",
+    "consider",
+    "discount"
+   ]
+  },
+  {
+   "t": "連接詞",
+   "tip": "once 當連接詞是「一旦、……之後」",
+   "s": "[Once] the payment has been processed, a confirmation number will be sent to your e-mail address.",
+   "zh": "付款處理完成後，確認號碼會寄到您的電子信箱。",
+   "opts": [
+    [
+     "Once",
+     "",
+     "付款處理完才會寄出號碼，用 Once「一旦」。"
+    ],
+    [
+     "Whereas",
+     "然而",
+     "用來對比，這裡是先後順序。"
+    ],
+    [
+     "So that",
+     "以便",
+     "付款處理完不是寄出號碼的目的。"
+    ],
+    [
+     "As though",
+     "好像",
+     "付款是真的要處理，不是「彷彿」。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "once",
+    "whereas",
+    "though",
+    "payment",
+    "confirmation"
+   ]
+  },
+  {
+   "t": "連接詞",
+   "tip": "not only A but also B：不只 A，而且 B",
+   "s": "The printer on the second floor is not only faster [but also] more economical than the older model.",
+   "zh": "二樓的印表機不只比舊款快，也更省錢。",
+   "opts": [
+    [
+     "or else",
+     "否則",
+     "表示不這樣做的後果，意思不對。"
+    ],
+    [
+     "but also",
+     "",
+     "前面有 not only，要和 but also 搭配。"
+    ],
+    [
+     "as well as",
+     "以及",
+     "意思相近，但不能和 not only 搭配。"
+    ],
+    [
+     "in addition",
+     "此外",
+     "是副詞片語，不能和 not only 搭配來連接兩個形容詞。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "else",
+    "well",
+    "addition",
+    "printer",
+    "economical"
+   ]
+  },
+  {
+   "t": "連接詞",
+   "tip": "in case 表示「以防」，後面接可能發生的事",
+   "s": "Keep a copy of the signed agreement [in case] any questions arise in the future.",
+   "zh": "請保留一份簽好的合約，以防以後有問題。",
+   "opts": [
+    [
+     "whereas",
+     "然而",
+     "用來對比兩件事，這裡沒有對比。"
+    ],
+    [
+     "in case",
+     "",
+     "留一份是為了預防以後「可能」發生的問題，用 in case。"
+    ],
+    [
+     "as soon as",
+     "一……就",
+     "是現在就要留，不是等問題發生時才留。"
+    ],
+    [
+     "so that",
+     "以便",
+     "留合約不是為了讓問題發生。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "case",
+    "whereas",
+    "soon",
+    "copy",
+    "arise"
+   ]
+  },
+  {
+   "t": "連接詞",
+   "tip": "while 除了「當……時」，也能表示對比",
+   "s": "[While] the downtown store attracts mostly tourists, the suburban branch depends on local shoppers.",
+   "zh": "市中心的店主要吸引觀光客，郊區的分店則靠當地顧客。",
+   "opts": [
+    [
+     "Unless",
+     "除非",
+     "市中心的店吸引觀光客是事實，不是例外條件。"
+    ],
+    [
+     "As if",
+     "好像",
+     "後面說的是事實，不是「彷彿」。"
+    ],
+    [
+     "While",
+     "",
+     "兩家店的客人不同，用 While 表示對比。"
+    ],
+    [
+     "Despite",
+     "儘管",
+     "是介系詞，後面不能直接接子句。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "unless",
+    "despite",
+    "downtown",
+    "attract",
+    "mostly",
+    "tourist",
+    "branch",
+    "shopper"
+   ]
+  },
+  {
+   "t": "代名詞",
+   "tip": "each other 表示「互相」，所有格是 each other's",
+   "s": "The two companies have agreed to promote [each other's] products at upcoming trade shows.",
+   "zh": "這兩家公司同意在接下來的商展上互相宣傳對方的產品。",
+   "opts": [
+    [
+     "theirs",
+     "他們的（東西）",
+     "所有代名詞後面不能再接名詞。"
+    ],
+    [
+     "each other's",
+     "",
+     "兩家公司互相宣傳，後面有名詞 products，用所有格 each other's。"
+    ],
+    [
+     "one another",
+     "互相",
+     "意思相近，但不是所有格，後面不能接 products。"
+    ],
+    [
+     "themselves",
+     "他們自己",
+     "反身代名詞不能放在名詞前面表示「……的」。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "themselves",
+    "promote",
+    "upcoming"
+   ]
+  },
+  {
+   "t": "代名詞",
+   "tip": "用 one 代替「同一類中的任何一個」",
+   "s": "Neither of the printers is working properly, so we will have to borrow [one] from the marketing department.",
+   "zh": "兩台印表機都不能正常運作，所以我們得向行銷部借一台。",
+   "opts": [
+    [
+     "them",
+     "它們",
+     "them 指前面那兩台壞掉的，不能去借它們。"
+    ],
+    [
+     "it",
+     "它",
+     "it 指前面說過的那一台，但那兩台都是自己的，而且壞了。"
+    ],
+    [
+     "one",
+     "",
+     "要借的是另外任何一台印表機，用 one。"
+    ],
+    [
+     "other",
+     "另外的",
+     "other 不能單獨當單數受詞，要說 another 或 the other。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "printer",
+    "properly",
+    "borrow"
+   ]
+  },
+  {
+   "t": "代名詞",
+   "tip": "反身代名詞放在句子後面，強調「親自」",
+   "s": "Mr. Cho prefers to review every contract [himself], even when his legal team has already approved it.",
+   "zh": "Cho 先生喜歡親自檢查每份合約，就算法務團隊已經核准了。",
+   "opts": [
+    [
+     "his",
+     "他的",
+     "所有格後面要有名詞，這裡後面沒有。"
+    ],
+    [
+     "him",
+     "他",
+     "review 已經有受詞，不能再接受格。"
+    ],
+    [
+     "himself",
+     "",
+     "review 已經有受詞 every contract，空格強調「他親自」，用 himself。"
+    ],
+    [
+     "he",
+     "他",
+     "主格不能放在受詞後面。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "himself",
+    "approve"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "assess the extent of 是「評估……的程度」",
+   "s": "The store manager will [assess] the extent of the water damage before contacting the insurance company.",
+   "zh": "店長會先評估淹水損壞的程度，再聯絡保險公司。",
+   "opts": [
+    [
+     "compensate",
+     "補償",
+     "受詞是人，或說 compensate for the damage。"
+    ],
+    [
+     "persuade",
+     "說服",
+     "受詞是人，不能說服損壞程度。"
+    ],
+    [
+     "assure",
+     "向（人）保證",
+     "長得像 assess，但受詞是人，不是損壞程度。"
+    ],
+    [
+     "assess",
+     "",
+     "聯絡保險公司前，要先「評估」損壞有多嚴重。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "assess",
+    "compensate",
+    "persuade",
+    "assure",
+    "extent",
+    "insurance"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "comply with 是「遵守」；obey、observe、fulfill 直接接受詞",
+   "s": "Workers must wear protective gear at all times in order to [comply] with the site's safety regulations.",
+   "zh": "工人必須隨時穿戴防護裝備，以遵守工地的安全規定。",
+   "opts": [
+    [
+     "obey",
+     "遵守",
+     "意思相近，但直接接受詞，不加 with。"
+    ],
+    [
+     "comply",
+     "",
+     "後面有 with，「遵守規定」要說 comply with。"
+    ],
+    [
+     "fulfill",
+     "履行；達成",
+     "直接接受詞，不加 with。"
+    ],
+    [
+     "observe",
+     "遵守；觀察",
+     "意思相近，但直接接受詞，不加 with。"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "comply",
+    "obey",
+    "fulfill",
+    "observe",
+    "protective",
+    "gear",
+    "safety",
+    "regulation"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "transfer A to B：把 A 轉給 B",
+   "s": "Tickets are nonrefundable but may be [transferred] to another person at no additional charge.",
+   "zh": "票券不能退款，但可以免費轉給別人。",
+   "opts": [
+    [
+     "transferred",
+     "",
+     "票不能退，但能「轉讓」給別人，用 transferred。"
+    ],
+    [
+     "transmitted",
+     "傳送；傳染",
+     "用在訊號、資料或疾病，不說轉讓票券。"
+    ],
+    [
+     "transformed",
+     "改變；轉型",
+     "是改變樣子或性質，不是換人擁有。"
+    ],
+    [
+     "translated",
+     "翻譯",
+     "受詞是文字或語言，不是票券。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "transfer",
+    "transmit",
+    "transform",
+    "translate",
+    "ticket",
+    "additional"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "compensate for 是「彌補」，後面接缺點",
+   "s": "The hotel's convenient location more than [compensates] for the small size of its rooms.",
+   "zh": "這間飯店的位置方便，足以彌補房間小的缺點。",
+   "opts": [
+    [
+     "compensates",
+     "",
+     "用優點「彌補」缺點，說 compensate for。"
+    ],
+    [
+     "recovers",
+     "恢復",
+     "要說 recover from，意思是從壞情況恢復。"
+    ],
+    [
+     "replaces",
+     "取代",
+     "直接接受詞，不加 for，位置也不能取代房間大小。"
+    ],
+    [
+     "corrects",
+     "改正",
+     "直接接受詞，不加 for，房間也沒有變大。"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "compensate",
+    "recover",
+    "replace",
+    "correct",
+    "convenient",
+    "location"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "a reputation for 是「以……出名的好名聲」",
+   "s": "The laboratory has earned a strong [reputation] for accuracy among medical researchers.",
+   "zh": "這間實驗室以精確著稱，在醫學研究人員之間有很好的名聲。",
+   "opts": [
+    [
+     "appreciation",
+     "感謝；欣賞",
+     "earn a strong appreciation for accuracy 變成欣賞精確，不是實驗室的名聲。"
+    ],
+    [
+     "impression",
+     "印象",
+     "要說 make an impression on，不說 earn an impression for。"
+    ],
+    [
+     "reputation",
+     "",
+     "在研究人員之間「以精確出名」，用 reputation for。"
+    ],
+    [
+     "satisfaction",
+     "滿意",
+     "是感到滿意的心情，不能用 for accuracy 說明實驗室的名聲。"
+    ]
+   ],
+   "a": 2,
+   "w": [
+    "reputation",
+    "appreciation",
+    "impression",
+    "satisfaction",
+    "laboratory",
+    "medical",
+    "researcher"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "limited seating 是「座位有限」",
+   "s": "Because of its [limited] seating, the theater recommends booking tickets well in advance.",
+   "zh": "因為座位有限，劇院建議提早訂票。",
+   "opts": [
+    [
+     "minor",
+     "次要的；輕微的",
+     "說的是重要性或嚴重程度，不能形容座位數量。"
+    ],
+    [
+     "partial",
+     "部分的",
+     "是「不完整的」，不能說座位少。"
+    ],
+    [
+     "slight",
+     "輕微的",
+     "說的是程度，例如 a slight delay，不能形容座位。"
+    ],
+    [
+     "limited",
+     "",
+     "座位不多才需要提早訂票，說 limited seating。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "limit",
+    "minor",
+    "partial",
+    "slight",
+    "theater",
+    "recommend",
+    "ticket"
+   ]
+  },
+  {
+   "t": "單字",
+   "tip": "gradually 是「逐漸地」，配合一段時間的慢慢變化",
+   "s": "The company has [gradually] expanded its product line over the past decade, adding one or two items each year.",
+   "zh": "這家公司過去十年逐漸擴大產品線，每年增加一兩項。",
+   "opts": [
+    [
+     "immediately",
+     "立刻",
+     "過程長達十年，不是立刻。"
+    ],
+    [
+     "mutually",
+     "互相",
+     "要有雙方，一家公司不能「互相」擴大。"
+    ],
+    [
+     "suddenly",
+     "突然",
+     "十年慢慢增加，不是突然。"
+    ],
+    [
+     "gradually",
+     "",
+     "十年來每年只加一兩項，是「逐漸」擴大。"
+    ]
+   ],
+   "a": 3,
+   "w": [
+    "gradually",
+    "immediately",
+    "suddenly",
+    "expand",
+    "decade"
+   ]
+  }
+ ],
+ "p6": [
+  {
+   "kind": "notice",
+   "title": "游泳池重新開放",
+   "text": "To all members of Northside Fitness:\n\nWe are pleased to announce that our renovated swimming pool will [1] on Saturday, June 14. To celebrate, we are offering free swimming lessons for all age groups [2] the opening weekend. [3] You can sign up at the front desk or on our Web site.\n\nThe pool area now includes a larger changing room and a separate lane for [4]. We look forward to seeing you there.",
+   "zh": "致 Northside Fitness 全體會員：我們很高興宣布，整修後的游泳池會在 6 月 14 日星期六重新開放。為了慶祝，開幕週末期間會提供各年齡層的免費游泳課。每班名額有限，建議提早報名。您可以在櫃檯或網站上報名。泳池區現在有更大的更衣室，還有初學者專用的水道。期待在那裡見到您。",
+   "qs": [
+    {
+     "t": "單字",
+     "tip": "reopen 是「重新開放」，可以不接受詞",
+     "opts": [
+      [
+       "renew",
+       "更新；續約",
+       "要接受詞，例如 renew a membership。"
+      ],
+      [
+       "repair",
+       "修理",
+       "要接受詞，泳池不會自己修理。"
+      ],
+      [
+       "restore",
+       "修復；恢復",
+       "要接受詞，要說 will be restored。"
+      ],
+      [
+       "reopen",
+       "",
+       "整修後「重新開放」，reopen 可以直接接時間，不需要受詞。"
+      ]
+     ],
+     "a": 3,
+     "w": [
+      "reopen",
+      "renew",
+      "repair",
+      "restore"
+     ]
+    },
+    {
+     "t": "介系詞",
+     "tip": "throughout 表示「在整段時間內」",
+     "opts": [
+      [
+       "throughout",
+       "",
+       "整個開幕週末都有免費課程，用 throughout。"
+      ],
+      [
+       "toward",
+       "朝向；接近",
+       "活動是在週末期間舉行，不是接近週末。"
+      ],
+      [
+       "among",
+       "在……之中",
+       "用在一群人或東西之中，不接一段時間。"
+      ],
+      [
+       "besides",
+       "除了……還有",
+       "表示另外加上，不能表示時間。"
+      ]
+     ],
+     "a": 0,
+     "w": [
+      "throughout",
+      "toward",
+      "among",
+      "besides"
+     ]
+    },
+    {
+     "t": "選句",
+     "tip": "看下一句：說明怎麼報名，前面應該先提到報名",
+     "opts": [
+      [
+       "Swimming equipment is sold at most sports stores.",
+       "大部分的運動用品店都有賣游泳用品。",
+       "和課程、報名都沒有關係。"
+      ],
+      [
+       "The weekend was a great success.",
+       "那個週末非常成功。",
+       "活動還沒舉行，不能用過去式說很成功。"
+      ],
+      [
+       "The pool was originally built more than twenty years ago.",
+       "游泳池是二十多年前蓋的。",
+       "雖然和泳池有關，但下一句說的報名就不知道是報名什麼。"
+      ],
+      [
+       "Space in each class is limited, so early registration is recommended.",
+       "",
+       "前面說有免費課程，後面說在哪裡報名，中間提醒名額有限、要提早報名最順。"
+      ]
+     ],
+     "a": 3,
+     "w": [
+      "space",
+      "class",
+      "limit",
+      "early",
+      "registration",
+      "recommend"
+     ]
+    },
+    {
+     "t": "詞性",
+     "tip": "介系詞 for 後面接名詞",
+     "opts": [
+      [
+       "beginner",
+       "初學者（單數）",
+       "可數名詞單數前面要有 a 或 the，不能單獨使用。"
+      ],
+      [
+       "beginning",
+       "開頭；開始",
+       "是「開頭」的意思，水道是給人用的，不是給開頭用的。"
+      ],
+      [
+       "begin",
+       "開始",
+       "介系詞後面不能接動詞原形。"
+      ],
+      [
+       "beginners",
+       "",
+       "for 後面要接名詞，專用水道是給「初學者」用的。"
+      ]
+     ],
+     "a": 3,
+     "w": [
+      "beginner",
+      "begin"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "e-mail",
+   "title": "錄取通知",
+   "text": "To: Dana Whitfield\nFrom: Marcus Hale\nSubject: Assistant manager position\n\nDear Ms. Whitfield,\n\nThank you for taking the time to meet with us last Thursday. The hiring committee [1] by your experience in hotel management, and we would like to offer you the position of assistant manager at our Lakeside property.\n\n[2] Please review it carefully and return a signed copy by September 20. If you have questions about any of the terms, do not hesitate to contact [3] directly at extension 204.\n\nWe hope that you will accept this offer and look forward to [4] you to our team.\n\nMarcus Hale\nHuman Resources Director",
+   "zh": "Whitfield 女士您好：謝謝您上週四抽空和我們見面。招聘委員會對您的飯店管理經驗印象深刻，我們想請您擔任 Lakeside 飯店的副理。附上正式合約，裡面說明您的薪水和福利。請仔細看過，並在 9 月 20 日前寄回簽好的一份。如果對條款有任何問題，請直接打分機 204 和我聯絡。希望您接受這份工作，我們期待歡迎您加入團隊。人力資源總監 Marcus Hale",
+   "qs": [
+    {
+     "t": "時態語態",
+     "tip": "主詞是受影響的人時用被動：be impressed by",
+     "opts": [
+      [
+       "has impressed",
+       "已經使印象深刻",
+       "主動語態，變成委員會讓別人印象深刻。"
+      ],
+      [
+       "is impressing",
+       "正在使印象深刻",
+       "主動語態，後面也不能直接接 by。"
+      ],
+      [
+       "impressed",
+       "使印象深刻",
+       "主動語態後面要接受詞，不能接 by。"
+      ],
+      [
+       "was impressed",
+       "",
+       "委員會「被」您的經驗打動，後面有 by，用 was impressed。"
+      ]
+     ],
+     "a": 3,
+     "w": [
+      "impress"
+     ]
+    },
+    {
+     "t": "選句",
+     "tip": "看下一句的代名詞 it：前一句要有可以看、可以簽的東西",
+     "opts": [
+      [
+       "Your references will be contacted before we make a decision.",
+       "我們會先聯絡您的推薦人，再做決定。",
+       "前一句已經決定錄取了，下一句的 it 也沒有東西可以簽。"
+      ],
+      [
+       "A formal contract outlining your salary and benefits is attached.",
+       "",
+       "下一句要對方仔細看 it、寄回簽好的一份，it 指的就是合約。"
+      ],
+      [
+       "Your first day of work would be Monday, October 2.",
+       "您的第一個上班日會是 10 月 2 日星期一。",
+       "和錄取有關，但日期不能「簽好寄回一份」。"
+      ],
+      [
+       "Our Lakeside property has more than two hundred guest rooms.",
+       "我們的 Lakeside 飯店有兩百多間客房。",
+       "雖然和工作地點有關，但下一句要簽名寄回的 it 沒有合理的對象。"
+      ]
+     ],
+     "a": 1,
+     "w": [
+      "formal",
+      "contract",
+      "outline",
+      "salary",
+      "benefit",
+      "attach"
+     ]
+    },
+    {
+     "t": "代名詞",
+     "tip": "動詞後面當受詞用受格",
+     "opts": [
+      [
+       "me",
+       "",
+       "contact 後面要接受詞，寄信的人請對方聯絡「我」，用受格 me。"
+      ],
+      [
+       "mine",
+       "我的（東西）",
+       "要聯絡的是人，不是「我的東西」。"
+      ],
+      [
+       "my",
+       "我的",
+       "所有格後面要有名詞，這裡接的是副詞 directly。"
+      ],
+      [
+       "myself",
+       "我自己",
+       "主詞是省略的 you，不是 I，所以不能用 myself。"
+      ]
+     ],
+     "a": 0,
+     "w": [
+      "mine",
+      "myself"
+     ]
+    },
+    {
+     "t": "詞性",
+     "tip": "look forward to 的 to 是介系詞，後面接名詞或動名詞",
+     "opts": [
+      [
+       "welcomed",
+       "歡迎了",
+       "介系詞後面不能接過去式。"
+      ],
+      [
+       "be welcomed",
+       "被歡迎",
+       "to 後面不能接原形 be，也變成被動。"
+      ],
+      [
+       "welcome",
+       "歡迎",
+       "to 在這裡是介系詞，不能接動詞原形。"
+      ],
+      [
+       "welcoming",
+       "",
+       "look forward to 後面接動名詞，後面又有受詞 you，用 welcoming。"
+      ]
+     ],
+     "a": 3,
+     "w": [
+      "welcome"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "輕軌延伸到機場",
+   "text": "City officials have approved a plan to extend the Green Line light rail to Fairmont Airport. The project, estimated to cost $240 million, will be funded [1] by a state transportation grant. Construction is scheduled to begin next spring and will take approximately three years.\n\n[2], travelers can continue to use the express bus, which runs from Central Station to the airport every twenty minutes. [3] Residents who would like to learn more about the project are [4] to attend a public meeting on November 5 at City Hall.",
+   "zh": "市府官員通過了把輕軌綠線延伸到 Fairmont 機場的計畫。這項工程估計要花 2 億 4 千萬美元，主要由州政府的交通補助款支付。工程預定明年春天開始，大約需要三年。在這段期間，旅客可以繼續搭乘快捷巴士，每二十分鐘從中央車站開往機場。延伸路線啟用後，巴士就會停駛。想進一步了解這項計畫的居民，歡迎參加 11 月 5 日在市政廳舉行的公開說明會。",
+   "qs": [
+    {
+     "t": "詞性",
+     "tip": "被動語態和 by 之間放副詞，修飾動詞",
+     "opts": [
+      [
+       "primarily",
+       "",
+       "空格修飾 will be funded by，說明「主要由……支付」，要用副詞。"
+      ],
+      [
+       "primaries",
+       "初選",
+       "名詞放在這裡沒有文法作用，意思也不對。"
+      ],
+      [
+       "primary",
+       "主要的",
+       "形容詞不能修飾動詞 funded。"
+      ],
+      [
+       "prime",
+       "首要的",
+       "形容詞不能修飾動詞 funded。"
+      ]
+     ],
+     "a": 0,
+     "w": [
+      "primarily",
+      "primary",
+      "prime"
+     ]
+    },
+    {
+     "t": "連接詞",
+     "tip": "in the meantime 表示「在這段期間」",
+     "opts": [
+      [
+       "In the meantime",
+       "",
+       "輕軌還要三年才完工，「在這段期間」可以先搭巴士。"
+      ],
+      [
+       "On the contrary",
+       "相反地",
+       "後面沒有否定前面說的事。"
+      ],
+      [
+       "For instance",
+       "例如",
+       "繼續搭巴士不是施工時間的例子。"
+      ],
+      [
+       "In other words",
+       "換句話說",
+       "後面是新的資訊，不是換個方式說同一件事。"
+      ]
+     ],
+     "a": 0,
+     "w": [
+      "meantime",
+      "contrary",
+      "instance",
+      "word"
+     ]
+    },
+    {
+     "t": "選句",
+     "tip": "看前一句的主題：快捷巴士；the bus service 接著說它的未來",
+     "opts": [
+      [
+       "Tickets for the extended line are already on sale.",
+       "延伸路線的車票已經開始販售。",
+       "工程還沒開始，大約三年後才會完成，不可能已經賣票。"
+      ],
+      [
+       "The bus service will be discontinued when the rail extension opens.",
+       "",
+       "前一句介紹快捷巴士，接著說延伸路線啟用後巴士會停駛，主題連貫。"
+      ],
+      [
+       "Construction was completed ahead of schedule.",
+       "工程提早完工了。",
+       "工程明年春天才開始，還沒完工。"
+      ],
+      [
+       "The airport parking garage was expanded several years ago.",
+       "機場的停車場幾年前擴建過。",
+       "前一句談的是快捷巴士，停車場接不上。"
+      ]
+     ],
+     "a": 1,
+     "w": [
+      "service",
+      "discontinue",
+      "rail",
+      "extension",
+      "open"
+     ]
+    },
+    {
+     "t": "時態語態",
+     "tip": "be invited to 加動詞：受邀請去做某事",
+     "opts": [
+      [
+       "invite",
+       "邀請",
+       "are 後面不能接動詞原形。"
+      ],
+      [
+       "inviting",
+       "正在邀請",
+       "主動語態，變成居民在邀請別人，也缺少受詞。"
+      ],
+      [
+       "invited",
+       "",
+       "居民是「受邀請」來參加說明會，are 後面用過去分詞 invited。"
+      ],
+      [
+       "invites",
+       "邀請",
+       "are 後面不能接第三人稱單數動詞。"
+      ]
+     ],
+     "a": 2,
+     "w": [
+      "invite"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "information",
+   "title": "洗衣機保固說明",
+   "text": "At Brightway Appliances, we stand behind the quality of our products. All of our washing machines come with a two-year warranty that [1] parts and labor. [2], the warranty does not apply to damage caused by improper installation. For this reason, we strongly recommend having your machine installed by a licensed technician. [3]\n\nPlease keep your receipt, [4] proof of purchase is required for all warranty claims.",
+   "zh": "Brightway 家電對產品品質負責。我們所有的洗衣機都有兩年保固，包含零件和維修工錢。不過，因為安裝不當造成的損壞不在保固範圍內。因此，我們強烈建議請有執照的技師安裝。您可以在我們的網站上找到您所在地區的合格技師名單。請保留收據，因為所有保固申請都需要購買證明。",
+   "qs": [
+    {
+     "t": "單字",
+     "tip": "a warranty covers：保固「包含」某些項目",
+     "opts": [
+      [
+       "occupies",
+       "占用",
+       "受詞是空間或時間，不能說保固占用零件。"
+      ],
+      [
+       "extends",
+       "延長；延伸",
+       "可以延長保固，但保固不能「延長零件和工錢」。"
+      ],
+      [
+       "covers",
+       "",
+       "保固的範圍「包含」零件和工錢，固定說 cover。"
+      ],
+      [
+       "reaches",
+       "到達",
+       "受詞是地點或數字，不能表示保固範圍。"
+      ]
+     ],
+     "a": 2,
+     "w": [
+      "cover",
+      "occupy",
+      "extend",
+      "reach"
+     ]
+    },
+    {
+     "t": "連接詞",
+     "tip": "however 表示轉折",
+     "opts": [
+      [
+       "For example",
+       "例如",
+       "不保固的情況不是保固內容的例子。"
+      ],
+      [
+       "Therefore",
+       "因此",
+       "不保固不是有保固的結果。"
+      ],
+      [
+       "However",
+       "",
+       "前面說有保固，後面說有些情況不保固，是轉折。"
+      ],
+      [
+       "Similarly",
+       "同樣地",
+       "前後說的是相反的情況，不是相似。"
+      ]
+     ],
+     "a": 2,
+     "w": [
+      "however",
+      "example",
+      "therefore",
+      "similarly"
+     ]
+    },
+    {
+     "t": "選句",
+     "tip": "看前一句：建議請有執照的技師，接著說去哪裡找",
+     "opts": [
+      [
+       "Most customers have no trouble installing the machine themselves.",
+       "大部分的顧客自己安裝都沒有問題。",
+       "和前一句強烈建議請技師安裝矛盾。"
+      ],
+      [
+       "A list of approved technicians in your area can be found on our Web site.",
+       "",
+       "前一句建議請技師安裝，接著告訴顧客去哪裡找，最順。"
+      ],
+      [
+       "Our newest models use far less water than earlier ones.",
+       "我們最新的機型比以前省水很多。",
+       "前面談的是保固和安裝，突然談省水接不上。"
+      ],
+      [
+       "Technicians must renew their licenses every two years.",
+       "技師每兩年要更新一次執照。",
+       "這是技師自己的規定，對想安裝洗衣機的顧客沒有幫助。"
+      ]
+     ],
+     "a": 1,
+     "w": [
+      "list",
+      "approve",
+      "technician",
+      "area",
+      "site"
+     ]
+    },
+    {
+     "t": "連接詞",
+     "tip": "as 可以表示原因，等於 because",
+     "opts": [
+      [
+       "unless",
+       "除非",
+       "所有申請都需要證明，沒有例外條件。"
+      ],
+      [
+       "or",
+       "否則；或者",
+       "後面說的不是不留收據的後果。"
+      ],
+      [
+       "as",
+       "",
+       "需要購買證明，是要留收據的「原因」，用 as。"
+      ],
+      [
+       "but",
+       "但是",
+       "留收據和需要證明是因果，不是相反。"
+      ]
+     ],
+     "a": 2,
+     "w": [
+      "unless"
+     ]
+    }
+   ]
+  }
+ ]
+}
