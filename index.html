@@ -2069,7 +2069,7 @@ const cardOf = async (w, f) => { if (!DAILY.has(w)) await loadRound(f.startsWith
 /* 單字本裡只有清單內容的字，換成有搭配詞和例句的詞條：有單字卡就用單字卡，沒有就查字典（要載入那個字母，所以翻到背面才查） */
 async function fillEntry(w) {
   const old = S.book[w]?.entry; if (old?.src !== "list") return false; let e;
-  try { if (old.from) e = await cardOf(w, old.from); else { const x = await fromLocal(w.toLowerCase()); e = x && {...x, w, pos: old.pos, zh: old.zh}; } } catch {}
+  try { if (old.from) e = await cardOf(w, old.from); else { const x = await fromLocal(w.toLowerCase()); e = x && {...x, w, pos: old.pos, zh: old.zh, us: old.us, uk: old.uk}; } } catch {}
   if (!e || S.book[w]?.entry?.src !== "list") return false; S.book[w].entry = e; save("book", S.book); return true;
 }
 /* 標記；再按一次同一個就取消。標「不會」時加進單字本，改掉後，這次加的而且還沒整理過的就移出，可以復原 */

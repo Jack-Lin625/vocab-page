@@ -71,6 +71,15 @@ def gloss(d, ps):
         seen += t; out.append(('' if not i else f'（{NAME.get(p, p)}）') + '；'.join(t))
     return '；'.join(out), ps
 
+VOW = 'aeiouæɑɒɔəɛɜɝɚɪʊʌ'
+STRESSED = re.compile(f'([ˈˌ][^{VOW}ˈˌ/]*)ə(?![ʊuː])')
+def strut(s):
+    """ipa-dict 的美式音標把重音的 /ʌ/ 也寫成 /ə/（mud /ˈməd/）；/ə/ 只出現在非重音，所以重音（ˈ）和次重音（ˌ）後面的改回 /ʌ/"""
+    return STRESSED.sub(r'\1ʌ', s)
+def weak(s):
+    """音標裡重音的母音是不是 /ə/；整個音標只有一個母音又沒標重音時，也算重音"""
+    return bool(STRESSED.search(s) or re.fullmatch(f'/[^{VOW}ˈˌ]*ə[^{VOW}ː]*/', s))
+
 def build():
     ceec, ngsl, tsl, pos = lists(); fix = load(SRC / 'fix.json') if (SRC / 'fix.json').exists() else {}
     words = sorted({*ngsl, *tsl, *(w for l in ceec.values() for w in l)}, key=lambda w: (w.lower(), w))
@@ -86,7 +95,7 @@ def build():
             f, e = cards[w]; r = [w, e['pos'], e['us'], e['uk'], e['zh'], f]
         else:
             d = dic.get(w) or dic.get(w.lower()) or [w]; d = d + [''] * 4
-            d[1], d[2] = d[1].replace('ɝɝ', 'ɝər'), d[2].replace('ɒː', 'ɔː')  # 字典裡轉錯的音標
+            d[1], d[2] = strut(d[1].replace('ɝɝ', 'ɝər')), d[2].replace('ɒː', 'ɔː')  # 字典裡轉錯的音標
             zh, ps = gloss(d[3] or [], x.get('pos') or pos.get(w, [])); r = [w, ps, d[1], d[2], zh, '']
         for i, k in enumerate(('pos', 'us', 'uk', 'zh'), 1):
             if k in x: r[i] = x[k]
@@ -101,7 +110,7 @@ def build():
 
 CJK = re.compile(r'[\u3400-\u9fff]')
 def check(r):
-    """缺中文、簡體字、詞性、音標"""
+    """缺中文、簡體字、詞性、音標；the 平常就唸 /ðə/"""
     bad = []; words = {x[0] for x in r['words']}
     for x in r['words']:
         w, pos, us, uk, zh = (x + [''] * 5)[:5]
@@ -113,7 +122,8 @@ def check(r):
         for t in re.findall(r'（(.+?)）', zh):
             if t in NAME.values() and t not in [NAME[p] for p in pos.split() if p in NAME]: bad.append(f'{w}：中文標了{t}，詞性卻沒有')
         if len(zh) > 40: bad.append(f'{w}：中文太長（{zh}）')
-        if not re.fullmatch(r'/[^/]+/', us) or 'ɝɝ' in us or 'ɒː' in uk: bad.append(f'{w}：音標有誤 {us} {uk}')
+        if not re.fullmatch(r'/[^/]+/', us) or uk and not re.fullmatch(r'/[^/]+/', uk) or 'ɝɝ' in us or 'ɒː' in uk: bad.append(f'{w}：音標有誤 {us} {uk}')
+        if w != 'the' and (weak(us) or weak(uk)): bad.append(f'{w}：重音的母音不能是 /ə/，要改成 /ʌ/（{us} {uk}）')
     if len(words) != len(r['words']): bad.append('有重複的單字')
     all_ = [w for l in [*r['ceec'].values(), r['ngsl'], r['tsl']] for w in l]
     bad += [f'{w}：清單裡沒有資料' for w in set(all_) - words]
