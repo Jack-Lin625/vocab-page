@@ -27,10 +27,10 @@
 | 2 | 校園 | 申請實習 | internship、résumé、applicant、eligible、enclose、certificate、proficiency、submission、deadline、sincerely | 寫好、已盲測和修改，最後一次重測中 |
 | 3 | 職場 | 商店退貨 | merchandise、refund、warranty、cashier、coupon、replacement、defect、bargain、retailer、receipt | 寫好、已盲測和修改，最後一次重測中 |
 | 4 | 奇幻 | 飛天渡輪 | ferry、captain、cabin、depart、aisle、luggage、commuter、shortly、obtain、prohibit | 寫好、已盲測和修改，最後一次重測中 |
-| 5 | 懸疑 | 飯店 | reservation、housekeeper、suite、lobby、receptionist、complimentary、cancellation、occupancy、confidential、jewelry |  |
-| 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness |  |
-| 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace |  |
-| 8 | 奇幻 | 龍的晚餐 | ingredient、flavor、recipe、beverage、dine、cater、patron、luncheon、spacious、accommodate |  |
+| 5 | 懸疑 | 飯店 | reservation、housekeeper、suite、lobby、receptionist、complimentary、cancellation、occupancy、confidential、jewelry | 寫好、已盲測和修改，最後一次重測中 |
+| 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness | 寫好、已盲測和修改，最後一次重測中 |
+| 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace | 寫好、已盲測和修改，最後一次重測中 |
+| 8 | 奇幻 | 龍的晚餐 | ingredient、flavor、recipe、beverage、dine、cater、patron、luncheon、spacious、accommodate | 寫好、已盲測和修改，最後一次重測中 |
 | 9 | 懸疑 | 美術館 | sculpture、clue、inspect、thoroughly、exit、cabinet、fountain、logical、spite、notify |  |
 | 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity |  |
 | 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability |  |
