@@ -8,7 +8,7 @@ import {build} from "./build_sw.mjs";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell";
+const NAMES = "S, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell, MK, makeWords, makeReady, makePrompt, get Y() { return Y; }";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -45,7 +45,7 @@ const tests = {
   "版本：改過網站的檔案後，有執行 node tools/build_sw.mjs": () => {
     assert.ok(build().ok, "檔案改過，但版本號和指紋沒有更新，使用者拿不到新版。請執行 node tools/build_sw.mjs");
     const add = f => new Map([[f, Buffer.concat([fs.readFileSync(new URL(f, root)), Buffer.from(" ")])]]), {n} = build();
-    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
+    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "stories/001.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
   },
   "發音：每輪單字用第一個詞性的音": async () => {
     const {app} = open(), n = fs.readdirSync(new URL("rounds", root)).length;
@@ -631,6 +631,95 @@ const tests = {
       const back = open({}, "2026-01-11", {scripts}); await put(back, full); assert.deepEqual(back.get("toeic").stars, f.get("toeic").stars);
     }
   },
+  "填空劇情：全部答對看到好結局，一次只出現一段，不影響複習、每日一輪、評分和答對率": async () => {
+    const seed = {...sample(), "vocab.toeic": JSON.stringify({pick: "ngsl", stars: {briefcase: {s: 2, at: 1}}, done: [], words: {}, cur: null})}, p = open({...seed}, "2026-01-10", {hash: "#quiz"}); await settle();
+    const keep = {...p.store}; p.app.ACT.mode("story"); await settle(); assert.match(p.quiz(), /The Grey Briefcase/); assert.deepEqual(p.store, keep, "還沒開始就不寫入");
+    p.app.ACT.storyOpen("1"); const d = p.app.P.story.d;
+    for (const [i, x] of d.parts.entries()) {
+      const a = blank(x); assert.equal(optsIn(p).length, 4); assert.deepEqual([...optsIn(p)].sort(), [a, ...x.opts.map(o => o[0])].sort());
+      assert.equal((p.quiz().match(/<section/g) ?? []).length, i + 1, "只看得到目前這一段"); assert.ok(!p.quiz().includes(x.zh) && !p.quiz().includes(x.why), "作答前沒有中文和解說");
+      p.app.ACT.storyNext(); assert.equal(p.app.P.story.i, i, "還沒作答不能往下"); p.app.ACT.storyPick(a); p.app.ACT.storyPick(x.opts[0][0]); assert.equal(p.app.P.story.run.picks.length, i + 1, "只能答一次");
+      assert.match(p.quiz(), /答對了/); for (const o of x.opts) assert.ok(p.quiz().includes(esc(o[3])), "每個選項都有解說"); assert.ok(!p.quiz().includes(esc(x.zh)), "中文預設收起來"); p.app.ACT.storyShow("z" + i); assert.ok(p.quiz().includes(esc(x.zh))); assert.doesNotMatch(p.quiz(), /劇情走偏了/); p.app.ACT.storyNext();
+    }
+    assert.match(p.quiz(), /好結局/); assert.match(p.quiz(), /答對 10 題，共 10 題/); assert.deepEqual(p.get("story"), {cur: {}, done: {1: {n: 1, best: 10, good: true, bad: false, on: "2026-01-10"}}, mine: []});
+    for (const k in keep) assert.equal(p.store[k], keep[k], k + " 沒有變"); assert.equal(p.store["vocab.review"], keep["vocab.review"]);
+  },
+  "填空劇情：關鍵選擇填錯才有分支劇情，答錯加入常錯字，6 題是遺憾結局、7 題是好結局": async () => {
+    for (const right of [6, 7]) {
+      const p = await story({}), d = p.app.P.story.d, keys = d.parts.map((x, i) => x.turn ? i : -1).filter(i => i >= 0); assert.equal(keys.length, 3); let miss = 0;
+      const wrong = [...keys, 4, 8, 9, 0].filter((x, i, l) => l.indexOf(x) === i).slice(0, 10 - right);
+      for (const [i, x] of d.parts.entries()) { p.app.ACT.storyPick(wrong.includes(i) ? x.opts[i % 3][0] : blank(x)); if (wrong.includes(i)) { miss++; assert.match(p.quiz(), /答錯了，你選的是/); assert.equal(p.quiz().includes("劇情走偏了"), wrong.filter(w => w <= i).some(w => d.parts[w].turn)); assert.equal(p.get("miss")[x.w].n, 1); } p.app.ACT.storyNext(); }
+      assert.equal(p.app.P.story.end, right >= 7 ? "good" : "bad"); assert.equal(Object.keys(p.get("miss")).length, miss); assert.equal((p.quiz().match(/劇情走偏了/g) ?? []).length, wrong.filter(i => d.parts[i].turn).length); assert.equal(p.get("score"), null); assert.equal(p.get("review"), null); assert.equal(p.get("daily"), null);
+    }
+  },
+  "填空劇情：離開或重新整理後接著看，選項順序不變；重新開始和重玩都從頭；故事改版後從換掉的那格接著": async () => {
+    const p = await story({}), d = p.app.P.story.d; for (let i = 0; i < 3; i++) { p.app.ACT.storyPick(i === 1 ? d.parts[1].opts[2][0] : blank(d.parts[i])); p.app.ACT.storyNext(); }
+    const order = optsIn(p); p.app.render(); assert.deepEqual(optsIn(p), order); p.app.ACT.storyList(); assert.match(p.quiz(), /看到第 4 段，共 10 段/);
+    const q = await story(p.store); assert.equal(q.app.P.story.i, 3); assert.deepEqual(optsIn(q), order); assert.match(q.quiz(), /劇情走偏了/); assert.ok(q.quiz().includes(esc(d.parts[1].opts[2][0])), "記得選過的答案");
+    q.app.ACT.storyPick(blank(d.parts[3])); const r = await story(q.store); assert.equal(r.app.P.story.i, 4, "答完就重新整理，從下一段接著"); r.app.ACT.storyRestart("1"); assert.equal(r.app.P.story.i, 0); assert.deepEqual(r.get("story").cur[1].picks, []);
+    const old = await story({"vocab.story": JSON.stringify({cur: {1: {at: 5, picks: [blank(d.parts[0]), "zebra", blank(d.parts[2])]}}, done: {}, mine: []})}); assert.equal(old.app.P.story.i, 1); assert.equal(old.app.P.story.run.picks.length, 1);
+    const bad = await story({"vocab.story": '{"cur":{"1":{"at":"x"},"__proto__":3},"done":[],"mine":[{"id":"m1"},null]}'}); assert.equal(bad.app.P.story.i, 0);
+    const at = new Set(); for (let s = 0; s < 60; s++) { const x = await story({"vocab.story": JSON.stringify({cur: {1: {at: s * 1000, picks: []}}, done: {}, mine: []})}); at.add(optsIn(x).indexOf(blank(d.parts[0]))); } assert.equal(at.size, 4, "答案會出現在四個位置");
+  },
+  "填空劇情：載入失敗有說明，可以重試；沒有網路也能做自己的故事": async () => {
+    const opt = {hash: "#quiz", offline: f => f.startsWith("stories/")}, p = open({}, "2026-01-10", opt); await settle(); p.app.ACT.mode("story"); await settle(); assert.match(p.quiz(), /沒有載入成功/); assert.match(p.quiz(), /用自己的單字做故事/);
+    opt.offline = null; p.app.ACT.storyReload(); await settle(); assert.match(p.quiz(), /The Grey Briefcase/);
+  },
+  "填空劇情：點單字查意思和收藏；變化形顯示原形；字典沒有存時多益單字照樣查得到": async () => {
+    const p = await story({}); await p.app.ACT.storyLook("worked"); const box = () => p.els["#storyLook"].innerHTML; assert.match(box(), /data-act="storyKeep" data-v="work"/); assert.match(box(), /工作/); await p.app.ACT.storyKeep("work"); assert.equal(p.get("book").work.entry.w, "work"); assert.ok(p.app.isEntry(p.get("book").work.entry, "work"));
+    await p.app.ACT.storyLook("man’s"); assert.match(box(), />man</); await p.app.ACT.storyLook("Zzqqxv"); assert.match(box(), /字典沒有收錄/); await p.app.ACT.storyKeep("briefcase"); assert.ok(p.get("book").briefcase.entry.quiz, "用單字檔的詞條");
+    assert.equal(p.get("cache"), null, "不影響查過的單字"); const q = await story({}, {offline: f => f.startsWith("dict/")}); await q.app.ACT.storyLook("house"); assert.match(q.els["#storyLook"].innerHTML, /需要網路/); await q.app.ACT.storyLook("briefcase"); assert.match(q.els["#storyLook"].innerHTML, /公事包/);
+  },
+  "填空劇情：自己的單字，輸入和三種來源，prompt 包含單字、類型和格式": async () => {
+    const toeic = toeicAll().map(e => e.w), p = open({"vocab.miss": JSON.stringify({allocate: {n: 2, on: "2026-01-09", ok: []}}), "vocab.book": '{"comply":{"status":"new","at":1}}', "vocab.toeic": JSON.stringify({pick: "ngsl", stars: Object.fromEntries(toeic.slice(0, 5).map((w, i) => [w, {s: i + 1, at: 1}])), done: [], words: {}, cur: null})}, "2026-01-10", {hash: "#quiz"}); await settle(); p.app.ACT.mode("story"); await settle(); p.app.ACT.storyMake();
+    const MK = p.app.MK, n = () => p.app.makeWords(); await p.app.ACT.makeSrc("miss"); assert.deepEqual([...MK.list], ["allocate"]); await p.app.ACT.makeSrc("book"); assert.deepEqual([...MK.list], ["comply"]); await p.app.ACT.makeSrc("toeic"); assert.deepEqual([...MK.list].sort(), toeic.slice(0, 3).sort(), "只有 1～3 顆星");
+    p.app.ACT.makeWord("allocate"); p.app.ACT.makeWord("comply"); p.app.ACT.makeWord("allocate"); assert.deepEqual([...n().good], ["comply"]);
+    MK.text = "Ice Cream, lease,lease\nwarranty、refund"; assert.deepEqual([...n().good], ["ice cream", "lease", "warranty", "refund"]); assert.equal(p.app.makeReady(), false); MK.text += ",invoice"; assert.equal(p.app.makeReady(), true); MK.text = "a b c d e f g h i j k"; assert.equal(p.app.makeReady(), false); MK.text = "one two three four 五"; assert.equal(p.app.makeReady(), false);
+    MK.text = "lease warranty refund invoice résumé"; p.app.ACT.makeKind("fantasy"); const t = p.app.makePrompt(); for (const x of ["lease, warranty, refund, invoice, résumé", "奇幻", '"kind": "fantasy"', "剛好 5 段", '"turn"', '"opts"', "只回傳一個 JSON"]) assert.ok(t.includes(x), x);
+    let got = ""; p.ctx.navigator = {clipboard: {writeText: async x => { got = x; }}}; await p.app.ACT.makeCopy(); assert.equal(got, t); assert.match(p.els["#toast"].textContent, /已複製/); p.ctx.navigator = {}; await p.app.ACT.makeCopy(); assert.match(p.els["#toast"].textContent, /沒有複製成功/); assert.match(p.quiz(), /id="makePrompt"/);
+    assert.doesNotMatch(html, /sk-ant-|api\.anthropic\.com/);
+  },
+  "填空劇情：貼上的 JSON 有錯時用中文說明，不會保存": async () => {
+    const p = open({}, "2026-01-10", {hash: "#quiz"}); await settle(); p.app.ACT.mode("story"); await settle(); p.app.ACT.storyMake(); const good = JSON.stringify(mine()), broken = f => { const j = mine(); f(j); return JSON.stringify(j); };
+    const list = [["", /還沒有貼上/], ["hello", /找不到 JSON/], ["{", /不完整/], [good.slice(0, -30), /格式有誤|不完整/], [good.replace('"kind"', "kind"), /第 1 行/], ["[1]", /找不到 JSON/], ["{}", /kind 要是/], ['{"a":1}', /parts 要有/], ["{" + "x".repeat(200001) + "}", /太長/],
+      [broken(j => { j.kind = "constructor"; }), /kind 要是/], [broken(j => { j.title = "標題"; }), /title/], [broken(j => { j.parts.length = 4; }), /現在有 4 段/], [broken(j => { j.parts = {}; }), /parts 要有/], [broken(j => { j.parts[1] = null; }), /第 2 段的格式不對/], [broken(j => { j.parts[0].s = "no blank"; }), /第 1 段要剛好有一個 \[答案\]，現在有 0 個/], [broken(j => { j.parts[0].s += " [two]"; }), /現在有 2 個/], [broken(j => { j.parts[0].s = "中文 [lease]"; }), /英文內文/],
+      [broken(j => { delete j.parts[2].zh; }), /第 3 段缺少中文翻譯/], [broken(j => { j.parts[2].w = j.parts[1].w; }), /已經當過答案/], [broken(j => { j.parts[2].w = "__proto__"; }), /要是英文單字/], [broken(j => { j.parts[2].opts.pop(); }), /三個錯誤選項/], [broken(j => { j.parts[2].opts[0] = "x"; }), /三個錯誤選項/], [broken(j => { j.parts[2].opts[0][0] = j.parts[2].opts[1][0]; }), /四個選項要都不同/], [broken(j => { j.parts[2].opts[0][1] = "adv."; }), /詞性要和答案相同/], [broken(j => { j.parts[2].opts[0][3] = "no"; }), /缺少中文意思或說明/], [broken(j => { j.parts[2].opts[0][0] = "<b>x</b>"; }), /只能是英文單字/],
+      [broken(j => { delete j.parts[0].turn; }), /現在有 2 段/], [broken(j => { j.parts[4].turn = j.parts[0].turn; }), /最後一段不能有/], [broken(j => { j.parts[0].turn = "x"; }), /分支劇情/], [broken(j => { delete j.end; }), /缺少結局/], [broken(j => { j.end.bad.zh = "no"; }), /遺憾結局（end.bad）缺少中文翻譯/], [broken(j => { j.end.good.s = "a [b]"; }), /不能有方括號/]];
+    for (const [t, why] of list) { p.app.MK.json = t; p.app.ACT.storyCheck(); assert.ok(p.app.MK.bad.length, t.slice(0, 50)); assert.match(p.app.MK.bad.join("\n"), why); assert.match(p.quiz(), /沒有保存/); assert.equal(p.app.MK.json, t, "貼上的內容留著"); assert.equal(p.get("story"), null); assert.doesNotMatch(p.app.MK.bad.join(""), /undefined|\[object|null/); }
+    for (const t of [good, "這是故事：\n```json\n" + good + "\n```\n希望你喜歡", JSON.stringify(mine(), null, 2)]) { p.app.MK.json = t; p.app.ACT.storyCheck(); assert.deepEqual([...p.app.MK.bad], []); assert.equal(p.get("story").mine.length, 1, "同一篇不重複保存"); }
+    const full = open({}, "2026-01-10", {hash: "#quiz", full: k => k === "vocab.story"}); await settle(); full.app.MK.json = good; full.app.ACT.mode("story"); full.app.ACT.storyMake(); full.app.ACT.storyCheck(); assert.match(full.quiz(), /儲存空間不足，沒有保存/); assert.equal(full.app.Y.mine.length, 0);
+  },
+  "填空劇情：自己的故事可以玩、重玩、刪除；裡面的 HTML 只當文字顯示": async () => {
+    const x = '<img src=x onerror="alert(1)">', y = "<script>alert(1)</script>", j = mine(); j.title += x; j.zh += y; for (const q of j.parts) { q.s = x + q.s + y; q.zh += x; q.mean += x; q.why += y; for (const o of q.opts) { o[2] += x; o[3] += y; } if (q.turn) { q.turn.s += x; q.turn.zh += y; } } j.end.good.s += x; j.end.bad.zh += y; j.extra = x;
+    const p = open({}, "2026-01-10", {hash: "#quiz"}); await settle(); p.app.ACT.mode("story"); await settle(); p.app.ACT.storyMake(); const safe = () => { const h = p.quiz() + (p.els["#storyLook"]?.innerHTML ?? "") + (p.els["#v-wordbook"]?.innerHTML ?? ""); assert.doesNotMatch(h, /<img|<script|<[^>]*\sonerror=/i); }; p.app.MK.json = JSON.stringify(j); p.app.ACT.storyCheck(); safe();
+    const id = p.get("story").mine[0].id; assert.equal(p.get("story").mine[0].story.extra, undefined); p.app.ACT.storyList(); safe(); assert.match(p.quiz(), /自己的故事/); p.app.ACT.storyOpen(id);
+    for (const [i, q] of p.app.P.story.d.parts.entries()) { safe(); p.app.ACT.storyPick(i < 2 ? q.opts[0][0] : blank(q)); for (const k of ["z", "t"]) p.app.ACT.storyShow(k + i); safe(); p.app.ACT.storyNext(); p.app.ACT.storyShow("w" + i); safe(); } assert.equal(p.app.P.story.end, "bad", "5 題要對 4 題"); p.app.ACT.storyShow("end"); safe(); await settle();
+    const m = p.get("miss"); assert.deepEqual(Object.keys(m).sort(), ["blorptastic", "lease"]); assert.equal(m.blorptastic.entry.w, "blorptastic", "字典沒有的字留下解釋"); assert.equal(m.lease.entry, undefined); assert.ok(p.app.isEntry(m.blorptastic.entry, "blorptastic")); p.app.S.tab = "miss"; p.ctx.location.hash = "#wordbook"; p.app.render(); safe(); p.app.S.missCard = "blorptastic"; p.app.render(); safe(); p.ctx.location.hash = "#quiz";
+    p.app.ACT.storyRestart(id); assert.equal(p.app.P.story.i, 0); p.app.ACT.storyDrop(id); assert.match(p.quiz(), /不能復原/); assert.equal(p.get("story").mine.length, 1, "確認前不刪"); p.app.ACT.storyList(); p.app.ACT.storyDrop(id); p.app.ACT.storyDropYes(id); assert.deepEqual(p.get("story"), {cur: {}, done: {}, mine: []}); assert.doesNotMatch(p.quiz(), /自己的故事/);
+  },
+  "填空劇情：備份匯出再匯入相同，合併取較好的，舊備份和有問題的備份": async () => {
+    const m = {id: "mabc", at: 3, story: mine()}, mk = (cur, done, l = [m]) => ({"vocab.story": JSON.stringify({cur, done, mine: l})}), run = {at: 1, picks: ["briefcase"]}, end = (n, best, good, bad, on = "2026-01-05") => ({n, best, good, bad, on});
+    const put = async (p, t) => { await p.app.readBackup(file(t)); assert.equal(p.app.B.bad, false, p.app.B.msg); p.app.ACT.backupApply(); }, text = s => JSON.stringify(open({...sample(), ...s}).app.backupData());
+    const full = text(mk({1: run, mabc: {at: 2, picks: []}}, {2: end(2, 6, false, true)})), a = open({}); await put(a, full); assert.deepEqual(a.get("story"), JSON.parse(full).data.story); const once = {...a.store}; await put(a, full); assert.deepEqual(a.store, once, "重複匯入不變");
+    const b = open(mk({}, {1: end(1, 9, true, false), 2: end(1, 8, true, false, "2026-01-09")}, [])); await put(b, full); assert.deepEqual(b.get("story"), {cur: {mabc: {at: 2, picks: []}}, done: {1: end(1, 9, true, false), 2: end(2, 8, true, true, "2026-01-09")}, mine: [m]}, "看完的不接回舊進度");
+    const old = JSON.parse(full); delete old.data.story; const c = open(mk({1: run}, {})); await put(c, JSON.stringify(old)); assert.deepEqual(c.get("story"), {cur: {1: run}, done: {}, mine: [m]}, "舊備份不影響這裡的紀錄");
+    for (const f of [s => { s.mine[0].story.parts[0].s = "x"; }, s => { s.mine[0].id = "x<"; }, s => { s.mine.push(s.mine[0]); }, s => { s.done[2].best = 11; }, s => { s.cur[1].picks = [1]; }, s => { s.cur["<b>"] = run; }, s => { s.mine = {}; }]) { const j = JSON.parse(full); f(j.data.story); const p = open({}); await p.app.readBackup(file(JSON.stringify(j))); assert.match(p.app.B.msg, /填空劇情/); assert.deepEqual(p.store, {}); }
+  },
+  "升級：400 字版（a994bb2）評完、背到一半，升級後評分、進度、那一輪和複習都不變，備份互通": async () => {
+    const src = execFileSync("git", ["show", "a994bb2:index.html"], {cwd: root, encoding: "utf8", maxBuffer: 1e8}).replace(/\r\n/g, "\n"), scripts = compile(src, "S, ACT, T, B, RV, backupData, readBackup, dueToday, dueAll, addDays, starOf, pickToeic, get D() { return D; }, get V() { return V; }, get X() { return X; }"), all = toeicAll().map(e => e.w);
+    for (const stage of ["單字卡", "克漏字", "背完"]) {
+      const z = open({}, "2026-01-10", {scripts, hash: "#toeic"}); await settle(); for (const [i, w] of all.entries()) z.app.ACT.rate(`${i % 5 + 1}|${w}`); const o = open(z.store, "2026-01-10", {scripts}); await settle(); await toeicRound(o, w => w !== all[0]); o.setDay("2026-01-11"); await home(o); await review(o); o.app.ACT.dayStart(); const list = [...o.app.X.cur.list];
+      if (stage !== "單字卡") while (o.app.X.cur.phase === "cards") o.app.ACT.dayStep(1); else for (let i = 0; i < 3; i++) o.app.ACT.dayStep(1); if (stage === "克漏字") for (let i = 0; i < 5; i++) { o.app.ACT.dayPick(o.app.T.q.a); o.app.ACT.dayNext(); } if (stage === "背完") finish(o);
+      const text = JSON.stringify(o.app.backupData()), before = {...o.store}, p = open(o.store, "2026-01-11"); await settle(); assert.deepEqual(o.store, before, "開啟後資料完全沒變"); assert.deepEqual(all.map(p.app.starOf), all.map((_, i) => i % 5 + 1));
+      // 玩完一篇故事（錯一題），原本的資料只有常錯字多一個字
+      const g = open(o.store, "2026-01-11", {hash: "#quiz"}); await settle(); g.app.ACT.mode("story"); await settle(); g.app.ACT.storyOpen("1"); for (const [i, x] of g.app.P.story.d.parts.entries()) { g.app.ACT.storyPick(i ? blank(x) : x.opts[0][0]); g.app.ACT.storyNext(); } assert.equal(g.app.P.story.end, "good");
+      for (const k of Object.keys(before)) if (k !== "vocab.miss") assert.equal(o.store[k], before[k], k); assert.deepEqual(Object.keys(o.store).filter(k => !(k in before)), ["vocab.story"]); const miss = JSON.parse(before["vocab.miss"]); assert.deepEqual(Object.keys(g.get("miss")).sort(), [...new Set([...Object.keys(miss), "briefcase"])].sort());
+      const q = open(o.store, "2026-01-11"); await settle(); if (stage !== "背完") { assert.deepEqual([...q.app.X.cur.list], list); await home(q); finish(q); } assert.deepEqual([...q.app.X.done.map(d => [d.r, d.total])], [[1, 20], [2, 20]]); for (const [w, d] of Object.entries(JSON.parse(before["vocab.review"]))) assert.deepEqual(q.get("review")[w], d, "原本的複習不變");
+      // 舊備份匯入新版；新備份（含故事）匯入舊版
+      const put = async (x, t) => { await x.app.readBackup(file(t)); assert.equal(x.app.B.bad, false, x.app.B.msg); x.app.ACT.backupApply(); assert.equal(x.app.B.bad, false); }, r = open({}, "2026-01-11"); await put(r, text); for (const k of ["toeic", "review", "miss", "daily"]) assert.deepEqual(r.get(k), JSON.parse(before["vocab." + k] ?? JSON.stringify(r.get(k))), k);
+      const back = open({}, "2026-01-11", {scripts}); await put(back, JSON.stringify(q.app.backupData())); assert.deepEqual(back.get("toeic"), q.get("toeic")); assert.deepEqual(back.get("review"), q.get("review"));
+    }
+  },
   "多益：背完前 200 字後接著評新單字，新的一輪選到新單字並排進複習；ice cream 拼字、查單字正常": async () => {
     const all = toeicAll().map(e => e.w), words = {}, review0 = {}, done = []; for (let r = 1; r <= 10; r++) { const on = open().app.addDays("2025-06-01", r * 10); done.push({r, on, end: on, right: 20, total: 20}); for (const w of all.slice(r * 20 - 20, r * 20)) { words[w] = {r, on, ok: true}; review0[w] = {s: 4, due: null, last: "2025-12-01"}; } }
     const p = open({...rated((w, i) => i < 200 ? 1 : 0, {done, words}), "vocab.review": JSON.stringify(review0)}); await settle(); assert.match(p.today(), /先繼續評多益單字/); assert.match(p.today(), /還有 200 個字沒評/);
@@ -752,6 +841,12 @@ function sample() {
   return {"vocab.book": JSON.stringify({allocate: {status: "known", at: 1}, difficulty: {status: "new", at: 2, entry: e}}), "vocab.voice": '{"accent":"uk","rate":"slow"}', "vocab.score": '{"right":3,"total":5}',
     "vocab.daily": JSON.stringify({done: [1, 2].map(r => ({r, on: "2026-01-0" + r, right: 20, total: 20})), words, cur: null})};
 }
+/* 填空劇情 */
+const blank = p => p.s.match(/\[(.+?)\]/)[1], esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"), optsIn = p => [...p.quiz().matchAll(/data-act="storyPick" data-v="([^"]+)"/g)].map(m => m[1]);
+async function story(store, opt = {}) { const p = open(store, "2026-01-10", {hash: "#quiz", ...opt}); await settle(); p.app.ACT.mode("story"); await settle(); p.app.ACT.storyOpen("1"); return p; }
+/* 一篇 5 格的自己的故事；blorptastic 是字典裡沒有的字 */
+const mine = () => ({kind: "campus", title: "A Small Room", zh: "小房間", end: {good: {s: "She was happy.", zh: "她很開心。"}, bad: {s: "She was sad.", zh: "她很難過。"}},
+  parts: ["lease", "blorptastic", "refund", "invoice", "ladder"].map((w, i) => ({s: `She saw a [${w}] in room ${i}.`, zh: `她看到${i}。`, w, pos: "n.", mean: "意思", why: "說明", opts: ["apple", "table", "river"].map(o => [o, "n.", "中文", "不對"]), ...(i < 3 ? {turn: {s: "She fell down.", zh: "她跌倒了。"}} : {})}))});
 if (process.argv[2] === "sim") {
   for (const [name, days, wrong, real, known, mix] of [["全部答對", 60, 0], ["答錯 20%", 60, .2], ["全部答對，只用現有單字檔", 60, 0, true], ["答錯 20%，只用現有單字檔", 60, .2, true], ["交替，全部答對", 60, 0, false, 0, true], ["交替，答錯 20%", 60, .2, false, 0, true], ...[0, 8, 15].flatMap(k => [[`標記 ${k} 個，全部答對`, 60, 0, false, k], [`標記 ${k} 個，答錯 20%`, 60, .2, false, k]])]) {
     if (process.argv[3] && !name.startsWith(process.argv[3])) continue;
