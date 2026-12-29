@@ -31,10 +31,10 @@
 | 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness | 寫好、已盲測和修改，最後一次重測中 |
 | 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace | 寫好、已盲測和修改，最後一次重測中 |
 | 8 | 奇幻 | 龍的晚餐 | ingredient、flavor、recipe、beverage、dine、cater、patron、luncheon、spacious、accommodate | 寫好、已盲測和修改，最後一次重測中 |
-| 9 | 懸疑 | 美術館 | sculpture、clue、inspect、thoroughly、exit、cabinet、fountain、logical、spite、notify |  |
-| 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity |  |
-| 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability |  |
-| 12 | 奇幻 | 時間圖書館 | renew、expire、valid、precede、unreal、alike、subscription、annually、photocopy、manual |  |
+| 9 | 懸疑 | 美術館 | sculpture、clue、inspect、thoroughly、exit、cabinet、fountain、logical、spite、notify | 寫好、已盲測和修改，最後一次重測中 |
+| 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity | 寫好、已盲測和修改，最後一次重測中 |
+| 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability | 寫好、已盲測和修改，最後一次重測中 |
+| 12 | 奇幻 | 時間圖書館 | renew、expire、valid、precede、unreal、alike、subscription、annually、photocopy、manual | 寫好、已盲測和修改，最後一次重測中 |
 | 13 | 懸疑 | 公寓漏水 | tenant、leak、plumber、lease、closet、drawer、seldom、vacancy、ladder、correspondence |  |
 | 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical |  |
 | 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker |  |
