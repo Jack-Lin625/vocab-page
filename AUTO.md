@@ -39,10 +39,10 @@
 | 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical | 寫好、已盲測和修改，最後一次重測中 |
 | 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker | 寫好、已盲測和修改，最後一次重測中 |
 | 16 | 奇幻 | 裁縫店 | garment、protective、compact、affordable、showroom、oval、casual、exclusive、designate、innovative | 寫好、已盲測和修改，最後一次重測中 |
-| 17 | 懸疑 | 倉庫 | inventory、shipment、warehouse、container、dock、stack、carrier、machinery、defective、overnight |  |
-| 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment |  |
-| 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact |  |
-| 20 | 奇幻 | 鐵皮助手 | instruct、appliance、battery、mechanic、upgrade、disposal、recycle、usage、productive、technician |  |
+| 17 | 懸疑 | 倉庫 | inventory、shipment、warehouse、container、dock、stack、carrier、machinery、defective、overnight | 寫好、已盲測和修改，最後一次重測中 |
+| 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment | 寫好、已盲測和修改，最後一次重測中 |
+| 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact | 寫好、已盲測和修改，最後一次重測中 |
+| 20 | 奇幻 | 鐵皮助手 | instruct、appliance、battery、mechanic、upgrade、disposal、recycle、usage、productive、technician | 寫好、已盲測和修改，最後一次重測中 |
 | 21 | 懸疑 | 查帳 | audit、accountant、transaction、invoice、deduction、password、folder、delete、accurately、cumulative |  |
 | 22 | 校園 | 演講比賽 | presenter、projector、microphone、announcer、interrupt、duration、outstanding、congratulation、frustrate、preview |  |
 | 23 | 職場 | 報帳 | reimburse、commute、fare、transit、voucher、overdue、automate、incur、authorize、administrative |  |
