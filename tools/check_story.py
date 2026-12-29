@@ -22,7 +22,7 @@ def forms(w):
     return out
 
 def check(d, n, err, words):
-    """檢查一篇；words 是 400 個多益單字的詞性 {單字: [詞性]}。回傳這篇的答案"""
+    """檢查一篇；words 是 600 個多益單字的詞性 {單字: [詞性]}。回傳這篇的答案"""
     def text(o, name, where):
         """一段英文和它的中文翻譯；劇情分支和結局裡不能有空格"""
         if not isinstance(o, dict): err(f'{where}缺少{name}'); return ''
@@ -44,7 +44,7 @@ def check(d, n, err, words):
         if len(a) != 1 or p['s'].count('[') != 1 or p['s'].count(']') != 1: err(f'{at}要剛好有一個 [答案]'); continue
         text({'s': p['s'].replace('[', '').replace(']', ''), 'zh': p['zh']}, '內文', at)
         w, a = p['w'], a[0]; answers.append(w); base += count(p['s'])
-        if w not in words: err(f'{at}的 {w} 不在 400 個多益單字裡')
+        if w not in words: err(f'{at}的 {w} 不在 600 個多益單字裡')
         elif p['pos'] not in words[w]: err(f"{at}的詞性 {p['pos']} 和單字檔的 {'、'.join(words[w])} 不同")
         if a.lower() not in forms(w): err(f'{at}的答案 {a} 不是 {w} 的變化形')
         if p['pos'] not in POS: err(f"{at}有不認得的詞性 {p['pos']}")
