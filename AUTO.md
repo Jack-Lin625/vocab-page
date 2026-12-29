@@ -23,10 +23,10 @@
 
 | 篇 | 類型 | 情境 | 答案 | 狀態 |
 |--:|---|---|---|---|
-| 1 | 懸疑 | 機場 | briefcase、terminal、departure、identification、contradict、attendant、inquire、baggage、destination、promptly | 寫好，還沒盲測 |
-| 2 | 校園 | 申請實習 | internship、résumé、applicant、eligible、enclose、certificate、proficiency、submission、deadline、sincerely |  |
-| 3 | 職場 | 商店退貨 | merchandise、refund、warranty、cashier、coupon、replacement、defect、bargain、retailer、receipt |  |
-| 4 | 奇幻 | 飛天渡輪 | ferry、captain、cabin、depart、aisle、luggage、commuter、shortly、obtain、prohibit |  |
+| 1 | 懸疑 | 機場 | briefcase、terminal、departure、identification、contradict、attendant、inquire、baggage、destination、promptly | 寫好、已盲測和修改，最後一次重測中 |
+| 2 | 校園 | 申請實習 | internship、résumé、applicant、eligible、enclose、certificate、proficiency、submission、deadline、sincerely | 寫好、已盲測和修改，最後一次重測中 |
+| 3 | 職場 | 商店退貨 | merchandise、refund、warranty、cashier、coupon、replacement、defect、bargain、retailer、receipt | 寫好、已盲測和修改，最後一次重測中 |
+| 4 | 奇幻 | 飛天渡輪 | ferry、captain、cabin、depart、aisle、luggage、commuter、shortly、obtain、prohibit | 寫好、已盲測和修改，最後一次重測中 |
 | 5 | 懸疑 | 飯店 | reservation、housekeeper、suite、lobby、receptionist、complimentary、cancellation、occupancy、confidential、jewelry |  |
 | 6 | 校園 | 新生第一週 | orientation、enroll、semester、instructor、directory、booklet、admission、optional、assignment、fitness |  |
 | 7 | 職場 | 辦公室整修 | renovation、contractor、architect、electrical、installation、specification、inconvenience、relocate、completion、workplace |  |
