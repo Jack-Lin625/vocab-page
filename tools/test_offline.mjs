@@ -377,10 +377,12 @@ const tests = {
     const p = await b.page(site.url); await until(async () => /還沒有下載完/.test(await status(p)), "沒有下載完的說明", 30000);
     assert.doesNotMatch(await status(p), /可以離線使用/); assert.equal(await p.eval("navigator.serviceWorker.getRegistration().then(r => !!r?.active)"), false); const kept = (await cached(p)).length; assert.ok(kept >= 30, "保留已下載的 " + kept);
     site.hook = null; site.log.length = 0; await p.eval(`window.dispatchEvent(new Event("online"))`); await ready(p);
-    assert.ok(site.log.filter(f => f.startsWith("rounds/")).length <= 91 - 30, "只補還沒下載的"); await site.down(); await view(p, "today"); await p.reload(); assert.match(await p.text("#v-today"), /今天背這 20 個字/);
+    assert.ok(site.log.filter(f => f.startsWith("rounds/")).length <= 91 - 30, "只補還沒下載的"); await site.down(); await view(p, "today"); await p.reload(); await until(async () => /今天背這 20 個字/.test(await p.text("#v-today")), "離線的今日頁");
     // 瀏覽器清掉一部分檔案：不能說可以離線使用，連上網路後補回來
     await site.up(); await p.eval(`caches.open("vocab-page-files").then(async c => { for (const q of await c.keys()) if (/rounds\\/00/.test(q.url)) await c.delete(q); })`); site.hook = f => f.startsWith("rounds/") ? "drop" : null;
-    await p.reload(); await until(async () => /準備中/.test(await status(p)), "少了檔案"); site.hook = null; await p.eval(`window.dispatchEvent(new Event("online"))`); await until(async () => { await p.eval(`window.dispatchEvent(new Event("online"))`); return /可以離線使用/.test(await status(p)); }, "補回來");
+    // 單字檔在瀏覽器的快取裡還有一份（10 分鐘），不一起清掉的話，沒有網路也會馬上補回來，看不到「準備中」
+    await p.cmd("Network.clearBrowserCache"); site.log.length = 0; await p.reload(); const short = async () => { const t = await status(p), [, have, total] = t.match(/已經存好 (\d+) \/ (\d+)/) ?? []; assert.doesNotMatch(t, /可以離線使用/); return /準備中/.test(t) && +have < +total; };
+    await until(async () => await short() && site.log.some(f => f.startsWith("rounds/00")), "少了檔案"); for (let i = 0; i < 10; i++) { await sleep(200); assert.ok(await short(), "斷線時一直是準備中"); } site.hook = null; await p.eval(`window.dispatchEvent(new Event("online"))`); await until(async () => { await p.eval(`window.dispatchEvent(new Event("online"))`); return /可以離線使用/.test(await status(p)); }, "補回來");
   },
   "不支援：沒有 Service Worker 或註冊失敗，網站照常使用": async (site, b) => {
     const none = await b.page(); await none.cmd("Page.addScriptToEvaluateOnNewDocument", {source: "delete Navigator.prototype.serviceWorker"}); await none.go(site.url);
