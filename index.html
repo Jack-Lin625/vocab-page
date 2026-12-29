@@ -79,7 +79,7 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 .bank button{min-height:56px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-family:Literata,Georgia,serif;font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
 .bank button:hover{border-color:var(--brand)}.bank button:disabled{border-style:dashed;border-color:var(--line);background:var(--panel);color:var(--soft);cursor:default}
 .typing{padding-bottom:60vh} /* 打字時留出捲動的空間，手機鍵盤才不會蓋住最下面的輸入框 */
-#storyLook{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:50vh;overflow-y:auto;background:var(--bg);border-top:2px solid var(--brand);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003}
+#storyLook,#mockLook{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:50vh;overflow-y:auto;background:var(--bg);border-top:2px solid var(--brand);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003}
 /* 單字庫：不用 Tailwind，捲動時才不會一直重新產生樣式 */
 .lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lv button:nth-child(n+7){grid-column:span 3}
 .abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.lv button,.abc button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;touch-action:manipulation}.abc button:first-child{font-size:.875rem}
@@ -340,7 +340,7 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":46,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"fc6381d20dc616ea","dict/near.json":"e8c93b0fe05df591","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
+const SITE = {"n":47,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"fc6381d20dc616ea","mock/001.json":"211294f0ca90b052","mock/002.json":"7074c0123d62aca2","dict/near.json":"e8c93b0fe05df591","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -422,7 +422,26 @@ const pos = p => `<span class="pos">${esc(p)}</span>`;
 const seg = (act, cur, opts, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
 const voiceBar = () => `<div class="flex flex-wrap gap-2">${seg("accent", S.voice.accent, [["us", "美式"], ["uk", "英式"]], "發音腔調")}${seg("speed", S.voice.rate, [["normal", "正常語速"], ["slow", "慢速"]], "語速")}</div>`;
 const saveBtn = w => { const on = !!S.book[w]; return `<button type="button" class="${on ? "btn" : "btn-main"}" data-act="toggle" data-v="${esc(w)}" aria-pressed="${on}">${I.save(on)}${on ? "已收藏" : "加入單字本"}</button>`; };
-const ipa = e => { const t = S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk; return t ? `<span class="font-en text-soft text-lg">${esc(t)}</span>` : ""; };
+/* 字典的美式音標把重音的 /ʌ/ 也寫成 /ə/（例如 cut 寫成 /ˈkət/），顯示時改成 /ʌ/；字典檔和存下來的詞條都不改。
+   重音標錯位置的音標（例如 reasonableness 標在 -ness）換了會更錯，所以每個重音 /ə/ 都要對得上拼字的 u 或 o，對不上就整個字照原樣顯示 */
+const UH = /([ˈˌ][^aeiouæɑɔəɛɪʊɝɚɜʌɒyøœˈˌ/]*)ə/g;
+const UH_ODD = /[\\^@?();:\-ːɒʌɜcy]|əj|əʊ|əu|ɔi|ai|au|ei|jj|[ˈˌ][^aeiouæɑɔəɛɪʊɝˈˌ/ ]+jə|(^|[/ ,])[^aeiouæɑɔəɛɪʊɝˈˌ/ ]+ˈ|[ˈˌ][^aeiouæɑɔəɛɪʊɝ]*$/; // 其他來源的寫法和標錯的
+const UH_NEXT = {n: "n", ŋ: "n", p: "p", l: "l", t: "t", s: "[scxz]", m: "m", v: "[vf]", k: "[ckqx]", b: "b", d: "d", ɡ: "g", g: "g", f: "f|gh|ph", ʃ: "[stc]", ð: "th", θ: "th", z: "[szx]", r: "r", ʒ: "[sgz]", tʃ: "ch|t|c", dʒ: "d|g|j"};
+const UH_YES = new Set("cupboard cupboards subtle unsubtle subtler subtlest subtly subtlety subtleties what whatever whatsoever whatnot somewhat luxury huh uh truckload truckloads".split(" "));
+const UH_NO = new Set("antibaryon biloxi bosomed caroler catholicness capsicums conjurer connascent contemn cryptographical cushiony dilatorily discomposition dronish gammoning amphistomous amylolytic microscopy minisupercomputers minores moling monospermal optimally paraboloidal plimsolls premonitory profaneness protandric ribbonlike savorily stenographer stoving tandoori tie-on torous trigonia vapourous treasonous superfluous earful turbot rhamphorhynchus caesurae haute liturate flavourous dejeuner hussar wuss puss pusses lumpur abjuratory adjuratory".split(" "));
+function uh(t, w) {
+  if (!t || !w || !new RegExp(UH.source).test(t)) return t;
+  const s = w.toLowerCase(), to = t.replace(UH, "$1ʌ"); if (UH_YES.has(s)) return to;
+  if (UH_NO.has(s) || UH_ODD.test(t) || /[aeo]/.test(t.replace(/eɪ|aɪ|aʊ|oʊ|ɔɪ/g, ""))) return t;
+  let at = 0;
+  for (const m of t.matchAll(UH)) {
+    const next = t.slice(m.index + m[0].length).replace(/[ˈˌ]/g, "").match(/^(tʃ|dʒ|.)/u)?.[1], k = Object.hasOwn(UH_NEXT, next ?? "") && UH_NEXT[next]; if (!k) return t;
+    const r = new RegExp(`(?:u|wo|oo|ou|oe|o)(?=${k})`, "g"); r.lastIndex = at; const f = r.exec(s); if (!f) return t; at = f.index + 1;
+  }
+  return to;
+}
+const toIpa = e => S.voice.accent === "uk" ? e.uk || uh(e.us, e.w) : uh(e.us, e.w) || e.uk;
+const ipa = e => { const t = toIpa(e); return t ? `<span class="font-en text-soft text-lg">${esc(t)}</span>` : ""; };
 const none = t => `<p class="text-soft">${t}</p>`;
 const exList = (e, n = 9) => e.ex.length ? `<ol class="divide-y divide-line">${e.ex.slice(0, n).map(x => `<li class="flex gap-2 py-3 items-start"><div class="flex-1"><p class="font-en text-lg leading-relaxed">${hi(x[0])}</p>${x[1] ? `<p class="text-soft">${esc(x[1])}</p>` : ""}</div>${sayBtn(x[0], "朗讀例句")}</li>`).join("")}</ol>` : none("這個字沒有收錄例句。");
 const colList = e => e.col.length ? `<ul class="space-y-1.5">${e.col.map(c => `<li><span class="font-en font-semibold">${esc(c[0])}</span> <span class="text-soft">${esc(c[1])}</span></li>`).join("")}</ul>` : none("這個字沒有收錄搭配詞。");
@@ -675,7 +694,7 @@ function renderBook() {
   <div class="scene max-w-3xl mx-auto"><div class="flip min-h-88 cursor-pointer ${S.flipped ? "on" : ""}" id="card" data-act="flip">
     <div class="face rounded-2xl bg-band text-white flex flex-col items-center justify-center p-6 text-center" ${S.flipped ? "inert" : ""}>
       <p class="font-en font-bold text-5xl sm:text-6xl break-words max-w-full">${esc(e.w)}</p>
-      <p class="font-en text-lg mt-3 text-white/85">${esc(S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk)}</p>
+      <p class="font-en text-lg mt-3 text-white/85">${esc(toIpa(e))}</p>
       <button type="button" class="mt-5 size-14 rounded-full bg-white/15 hover:bg-white/25 inline-flex items-center justify-center cursor-pointer" data-say="${esc(spoken(e))}" aria-label="朗讀單字">${I.say}</button>
     </div>
     <div class="face back rounded-2xl border-2 border-line bg-bg p-6 sm:p-8" ${S.flipped ? "" : "inert"}>
@@ -695,7 +714,7 @@ function renderBook() {
 
 /* ============ 7. 練習：克漏字、拼字、聽音選字、快答、打怪 ============
  網址沿用 #quiz。結果只影響常錯字清單（克漏字另外算答對率），不改每日一輪和間隔複習的進度 */
-const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"]];
+const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"], ["mock", "模擬題"]];
 const modeBar = () => `<div class="mb-6">${seg("mode", P.mode, MODES, "練習方式").replace('"seg"', '"seg flex-wrap"')}</div>`; // 手機放不下一排，所以可以換行
 const usable = e => e.ex.filter(x => x[1] && (x[0].match(/\[(.+?)\]/) || [])[1]?.toLowerCase() === e.w); // 只考原形，避免詞形洩漏答案
 let lastQ = [];
@@ -718,6 +737,7 @@ function renderQuiz() {
   if (P.mode === "blitz") return renderBlitz();
   if (P.mode === "battle") return renderFight();
   if (P.mode === "story") return renderStory();
+  if (P.mode === "mock") return renderMock();
   if (P.mode !== "cloze") return renderSet();
   const wait = !S.quiz && S.quizSrc === "miss" && !missBad && Object.keys(M).some(pending);
   if (wait) loadMiss(); else if (!S.quiz) newQuiz();
@@ -748,7 +768,7 @@ function pick(o) {
 /* ---- 拼字和聽音選字 ----
  set：{mode, src, state:"load|ask|end|bad|none", list:[{e, opts?}], i:第幾題, pick:作答內容或 null, ok, right, skip, wrong:[{e, pick}]} */
 const SET_SIZE = 10;
-const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null};
+const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null, mock: null};
 const SETS = {
   learned: ["背過的單字", () => [D, X].flatMap(doneWords), "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
   miss: ["常錯字", () => Object.keys(M), "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。", "today", "去背今天的單字"],
@@ -1494,7 +1514,7 @@ function renderCompare() {
   ${same ? `<p>請選擇兩個不同的單字。</p>` : `
   ${p ? `<div class="mb-6"><h2 class="text-2xl sm:text-3xl font-bold leading-snug">${esc(p.sum)}</h2><p class="mt-2">${esc(p.rule)}</p><p class="mt-1 text-soft">${esc(p.same)}</p></div>` : ""}
   <table class="w-full table-fixed border border-line border-collapse">
-    <thead><tr>${[a, b].map((e, i) => `<th scope="col" class="text-left align-top px-3 py-4 bg-band text-white ${i ? "border-l border-white/30" : ""}"><button class="font-en font-bold text-lg min-[420px]:text-2xl sm:text-4xl cursor-pointer hover:underline break-words max-w-full text-left" data-word="${esc(e.w)}">${esc(e.w)}</button><div class="flex flex-wrap items-center font-normal"><button class="size-11 -ml-2.5 inline-flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer" data-say="${esc(spoken(e))}" aria-label="朗讀 ${esc(e.w)}">${I.say}</button><span class="font-en text-[15px]">${esc(S.voice.accent === "uk" ? e.uk || e.us : e.us || e.uk)}</span></div></th>`).join("")}</tr></thead>
+    <thead><tr>${[a, b].map((e, i) => `<th scope="col" class="text-left align-top px-3 py-4 bg-band text-white ${i ? "border-l border-white/30" : ""}"><button class="font-en font-bold text-lg min-[420px]:text-2xl sm:text-4xl cursor-pointer hover:underline break-words max-w-full text-left" data-word="${esc(e.w)}">${esc(e.w)}</button><div class="flex flex-wrap items-center font-normal"><button class="size-11 -ml-2.5 inline-flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer" data-say="${esc(spoken(e))}" aria-label="朗讀 ${esc(e.w)}">${I.say}</button><span class="font-en text-[15px]">${esc(toIpa(e))}</span></div></th>`).join("")}</tr></thead>
     <tbody>${row("詞性與意思", e => `${e.pos.map(pos).join(" ")}<br><b class="sm:text-lg">${esc(e.zh)}</b>`)}
     ${row("核心語意差別", e => e.core ? esc(e.core) : e.defs?.length ? `<ul class="space-y-2 font-en">${e.defs.slice(0, 3).map(d => `<li>${pos(d[1])} ${esc(d[0])}</li>`).join("")}</ul>` : "沒有資料")}
     ${row("常見搭配詞", e => e.col.length ? `<ul class="space-y-2">${e.col.map(c => `<li><span class="font-en font-semibold">${esc(c[0])}</span><br><span class="text-soft text-[15px]">${esc(c[1])}</span></li>`).join("")}</ul>` : "沒有資料")}
@@ -2155,7 +2175,7 @@ const BANK_ACT = {
 function bankType(v) { BK.q = v; pickBank(); $("#bankPick").hidden = !!v.trim(); drawBankSum(); drawBankList(); }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?, mock?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -2182,9 +2202,10 @@ const CHECK = {
   story: ["填空劇情", x => isObj(x) && storyKeys(x.cur, okCur) && storyKeys(x.done, okDone) && HARD.every(l => may(x[l], o => storyKeys(o, okDone))) && may(x.level, okLevel) && arrOf(okMine)(x.mine) && new Set(x.mine.map(m => m.id)).size === x.mine.length],
   exam: ["考試日期", x => may(x, okExam)],
   days: ["背單字的日期", x => may(x, arrOf(isDay))],
-  marks: ["單字庫標記", x => may(x, o => eachOf(o, d => [0, 1].includes(d.k) && Number.isFinite(d.at)))]
+  marks: ["單字庫標記", x => may(x, o => eachOf(o, d => [0, 1].includes(d.k) && Number.isFinite(d.at)))],
+  mock: ["模擬題", x => may(x, okMock)]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {}), ...(anyMock(loadMock()) ? {mock: loadMock()} : {})});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -2233,7 +2254,8 @@ function mergeBackup(now, inc) {
   const exam = !m.exam && !!inc.exam; if (exam) m.exam = {name: inc.exam.name, date: inc.exam.date}; // 這裡已經有設定就保留
   let marks = 0; for (const [w, d] of Object.entries(inc.marks ?? {})) { m.marks ??= {}; if (!Object.hasOwn(m.marks, w) || d.at > m.marks[w].at) { m.marks[w] = {k: d.k, at: d.at}; marks++; } } // 保留最近標記的
   if (inc.days?.length) m.days = [...new Set([...m.days ?? [], ...inc.days])].sort();
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks}};
+  const mock = mergeMock(m, inc.mock);
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks, mock}};
 }
 /* 多益的輪次是依評分選的，兩台裝置的第 1 輪可能是不同的字，所以不能只比輪次：備份的輪次裡，這裡還沒背過的字才補上，並接著這裡的編號 */
 function mergeToeic(m, inc) {
@@ -2274,7 +2296,7 @@ function writeAll(data) {
 }
 function reloadState() {
   talkStop();
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); mockLeave(); MX = loadMock(); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -2312,10 +2334,11 @@ function renderBackup() {
     ["填空劇情", d.story.old ? "檔案裡沒有這項，保留這裡的紀錄" : `檔案裡有 ${d.story.mine.length} 篇自己的故事，會新增 ${i.story.mine} 篇；看完的紀錄會新增或更新 ${i.story.done} 篇${i.story.cur ? `，並接上 ${i.story.cur} 篇看到一半的故事` : ""}`],
     ["考試日期", !d.exam ? "檔案裡沒有設定，保留這裡的" : i.exam ? `會加上${d.exam.name || "考試"}${d.exam.date ? `，${d.exam.date}` : "，沒有填日期"}` : "這裡已經有設定，保留這裡的"],
     ["單字庫標記", !d.marks ? "檔案裡沒有這項，保留這裡的" : `檔案裡標記了 ${Object.keys(d.marks).length} 個字，會新增或更新 ${i.marks} 個`],
+    ["模擬題", !d.mock ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.mock.q} 題的對錯、${i.mock.done} 回的成績${i.mock.cur ? `，並接上 ${i.mock.cur} 份做到一半的` : ""}`],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、考試日期和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、模擬題、考試日期和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -2335,6 +2358,160 @@ const installHelp = `<section class="mt-10 pt-8 border-t border-line"><h3 class=
   <h4 class="h3 mt-6">Android</h4>
   ${steps(["用 Chrome 開啟這個網站。", "按右上角的「⋮」，選「加到主畫面」或「安裝應用程式」。", "按「安裝」，再從桌面開啟「單字頁」。"])}
   <p class="mt-2 text-soft">Android 的桌面版和 Chrome 共用資料，不用搬移。如果平常用的是其他瀏覽器，要先在那裡匯出備份。</p></section>`;
+
+/* ============ 8c2. 模擬題 ============
+ 題庫在 mock/001.json 起共 MOCKS 回，格式寫在 README。題號是「回.題」，例如 1.31 是第 1 回第 31 題；選項的順序固定存在檔案裡，發布後不要改順序，不然做到一半的答案會對不上
+ vocab.mock：{cur:{哪一份:做到一半的}, done:{f回數:{n:做過幾次, best:最多答對幾題, at, picks:上次的答案}}, q:{題號:{k:1 最近一次答對 | 0 答錯, at}}}
+ 哪一份：f1 是第 1 回，t0～t6 是單一考點，p6 是 Part 6 整篇，x 是重做錯題。做到一半的：{at, qs:[題號], picks:{題號:第幾個選項}, i:第幾頁, left?:剩下的毫秒，有計時才有}
+ 完整的一回交卷才對答案，其他的選完馬上看解說。不影響複習、常錯字、評分和每日一輪 */
+const MOCKS = 2, MOCK_MS = 20 * 60000, MOCK_TYPES = ["詞性", "時態語態", "介系詞", "連接詞", "代名詞", "單字", "選句"];
+const isMid = x => isStr(x) && /^[1-9]\d*\.[1-9]\d*$/.test(x), mockKeys = (o, f) => isObj(o) && Object.entries(o).every(([k, x]) => /^(f[1-9]\d*|t[0-6]|p6|x)$/.test(k) && isObj(x) && f(x));
+const okPicks = x => isObj(x) && Object.entries(x).every(([k, n]) => isMid(k) && [0, 1, 2, 3].includes(n));
+const okSit = c => Number.isFinite(c.at) && arrOf(isMid)(c.qs) && c.qs.length > 0 && new Set(c.qs).size === c.qs.length && okPicks(c.picks) && isInt(c.i) && may(c.left, n => Number.isFinite(n) && n >= 0 && n <= MOCK_MS);
+const okSat = d => isInt(d.n) && d.n > 0 && isInt(d.best) && Number.isFinite(d.at) && okPicks(d.picks), okLast = d => [0, 1].includes(d.k) && Number.isFinite(d.at);
+const okMock = x => isObj(x) && mockKeys(x.cur, okSit) && mockKeys(x.done, okSat) && isObj(x.q) && Object.entries(x.q).every(([k, d]) => isMid(k) && isObj(d) && okLast(d));
+const loadMock = () => { const x = load("mock", null); return okMock(x) ? x : {cur: {}, done: {}, q: {}}; }, anyMock = x => [x.cur, x.done, x.q].some(o => Object.keys(o).length);
+let MX = loadMock(), MQ = null, mockBad = false, mockJob = null, mockT = 0, mockMark = 0, mockSaved = 0;
+const saveMock = () => save("mock", MX);
+const loadMocks = () => mockJob ??= (async () => {
+  try {
+    const l = await Promise.all(Array.from({length: MOCKS}, async (_, i) => { const r = await getJson(`mock/${String(i + 1).padStart(3, "0")}.json`); if (!r.data) throw Error("mock " + r.status); return r.data; }));
+    MQ = new Map(l.flatMap(d => [...d.p5.map(q => ({q})), ...d.p6.flatMap(p => p.qs.map((q, k) => ({q, p, k})))].map((x, i) => [`${d.mock}.${i + 1}`, {...x, id: `${d.mock}.${i + 1}`}]))); mockBad = false;
+  } catch { mockBad = true; } finally { mockJob = null; }
+  if (view() === "quiz" && P.mode === "mock") render();
+})();
+const mockOf = key => key[0] === "f" ? [...MQ.keys()].filter(k => k.startsWith(key.slice(1) + ".")) : key === "x" ? mockWrong()
+  : [...shuffle([...MQ.values()].filter(x => !x.p && x.q.t === MOCK_TYPES[key[1]])), ...[...MQ.values()].filter(x => x.p && (key === "p6" || x.q.t === MOCK_TYPES[key[1]]))].map(x => x.id);
+const mockWrong = () => [...MQ.keys()].filter(k => MX.q[k]?.k === 0);
+const mockName = key => key[0] === "f" ? `第 ${key.slice(1)} 回` : key === "p6" ? "Part 6 短文" : key === "x" ? "重做錯題" : MOCK_TYPES[key[1]];
+/* 同一篇短文連在一起的題目放在同一頁 */
+const mockPages = qs => { const out = []; for (const id of qs.filter(k => MQ.has(k))) { const p = MQ.get(id).p, l = out.at(-1); if (p && l && MQ.get(l[0]).p === p) l.push(id); else out.push([id]); } return out; };
+const sitNow = () => P.mode === "mock" && P.mock?.key ? MX.cur[P.mock.key] : null, isExam = key => key[0] === "f";
+const mockClock = c => { const s = Math.ceil(c.left / 1000); return `剩下 <b class="tabular-nums">${s / 60 | 0}:${String(s % 60).padStart(2, "0")}</b>`; };
+/* 只有正在看題目時才扣時間；離開、切到別的分頁或裝置睡著都不算 */
+function mockTick() {
+  const c = sitNow(), now = performance.now(), on = c?.left !== undefined && view() === "quiz" && !document.hidden && ["play", "check"].includes(P.mock.view);
+  if (on && mockMark) { c.left = Math.max(0, c.left - Math.min(now - mockMark, 2000)); if (c.left <= 0) return mockFinish(true); if (now - mockSaved > 5000) { mockSaved = now; saveMock(); } const x = $("#mockLeft"); if (x) x.innerHTML = mockClock(c); }
+  mockMark = on ? now : 0; if (!on && mockT) { clearInterval(mockT); mockT = 0; if (c) saveMock(); }
+}
+const mockRun = () => { if (sitNow()?.left === undefined || mockT) return; mockMark = performance.now(); mockT = setInterval(mockTick, 1000); };
+const mockGo = (v, id = "mockTop") => { Object.assign(P.mock, {view: v, look: null, card: "", ask: ""}); render(); window.scrollTo(0, 0); $("#" + id)?.focus({preventScroll: true}); };
+function mockStart(key, qs = mockOf(key), left) {
+  if (!qs.length) return; MX.cur[key] = {at: Date.now(), qs, picks: {}, i: 0, ...(left ? {left} : {})}; saveMock(); P.mock = {key, open: new Set()}; mockGo("play");
+}
+function mockOpen(key) { const c = MX.cur[key]; if (!c || !c.qs.some(k => MQ.has(k))) return mockStart(key); P.mock = {key, open: new Set()}; mockGo("play"); }
+function mockPick(v) {
+  const c = sitNow(), [id, n] = v.split(":"), x = MQ.get(id); if (!c || !x || !c.qs.includes(id) || P.mock.view !== "play") return;
+  const exam = isExam(P.mock.key); if (!exam && c.picks[id] !== undefined) return;
+  c.picks[id] = +n; c.at = Date.now(); if (!exam) MX.q[id] = {k: +(+n === x.q.a), at: c.at}; saveMock(); render();
+  const next = !exam && $("#mockNext"); if (next) { next.focus({preventScroll: true}); $("#mockWhy")?.scrollIntoView({block: "nearest"}); } else document.querySelector(`[data-act=mockPick][data-v="${v}"]`)?.focus({preventScroll: true});
+}
+function mockStep(d) { const c = sitNow(); if (!c) return; const n = mockPages(c.qs).length, i = c.i + +d; if (i < 0) return; if (i >= n) return isExam(P.mock.key) ? mockGo("check") : mockFinish(); c.i = i; saveMock(); mockGo("play"); }
+/* 做完：整回沒作答的算錯，練習只算作答過的 */
+function mockFinish(late = false) {
+  const {key} = P.mock, c = MX.cur[key]; if (!c) return; const exam = isExam(key), at = Date.now(), qs = c.qs.filter(k => MQ.has(k) && (exam || c.picks[k] !== undefined));
+  if (mockT) { clearInterval(mockT); mockT = 0; } mockMark = 0; delete MX.cur[key];
+  if (exam) {
+    const right = qs.filter(k => c.picks[k] === MQ.get(k).q.a).length, d = MX.done[key]; for (const k of qs) MX.q[k] = {k: +(c.picks[k] === MQ.get(k).q.a), at};
+    MX.done[key] = {n: (d?.n ?? 0) + 1, best: Math.max(d?.best ?? 0, right), at, picks: c.picks};
+  }
+  saveMock(); if (!qs.length) { P.mock = null; return render(); }
+  P.mock = {key, qs, picks: c.picks, late, used: c.left === undefined ? null : MOCK_MS - c.left, open: new Set()}; mockGo("result");
+}
+/* ---- 畫面 ---- */
+const mockBlank = (n, wide) => `<span class="inline-block ${wide ? "w-28" : "min-w-20 px-2 text-center font-sans text-base"} border-b-4 border-brand" ${wide ? `role="img" aria-label="空格"` : ""}>${wide ? "" : n}</span>`;
+const mockNo = id => id.split(".")[1];
+/* 短文：nums 是這一頁每一題的題號，沒有考的空格留白；done 的填上答案 */
+function mockText(p, ids, done) {
+  return p.text.split("\n\n").map(t => `<p class="whitespace-pre-line mt-4 first:mt-0">${esc(t).replace(/\[(\d)\]/g, (_, k) => { const id = ids.find(i => MQ.get(i).k === k - 1); return !id ? mockBlank("", true) : done(id) ? `<mark class="font-bold">${esc(p.qs[k - 1].opts[p.qs[k - 1].a][0])}</mark>` : mockBlank(`第 ${mockNo(id)} 題`); })}</p>`).join("");
+}
+const mockWhy = (x, pick) => { const {q} = x, right = q.opts[q.a][0], full = q.s?.replace(/[[\]]/g, "");
+  return `<p class="font-bold ${pick === q.a ? "text-ok" : "text-bad"}">${pick === q.a ? "答對了" : pick === undefined ? "沒有作答" : "答錯了"}${pick === q.a ? "" : `，正確答案是 <span class="font-en">${esc(right)}</span>`}</p>
+    <p class="mt-1"><b>考點：${q.t}</b>　${esc(q.tip)}</p>${q.zh ? `<div class="flex items-start gap-2 mt-2"><p class="flex-1">${esc(q.zh)}</p>${sayBtn(full, "朗讀完整句子")}</div>` : ""}
+    <ul class="mt-3 space-y-3">${q.opts.map((o, i) => [o, i]).sort((a, b) => (b[1] === q.a) - (a[1] === q.a)).map(([o, i]) => `<li class="break-words"><b class="font-en">${esc(o[0])}</b> ${esc(o[1])}${i === q.a ? ' <span class="text-ok">正確答案</span>' : i === pick ? ' <span class="text-bad">你的答案</span>' : ""}<br><span class="text-soft">${esc(o[2])}</span></li>`).join("")}</ul>
+    ${q.w.length ? `<p class="mt-4 font-bold">這題的單字</p><p class="flex flex-wrap gap-2 mt-1">${q.w.map(w => `<button class="btn font-en" data-act="mockWord" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</p>` : ""}`; };
+const mockOpts = (id, pick, shown) => `<div class="grid ${MQ.get(id).q.t === "選句" ? "" : "sm:grid-cols-2"} gap-3 mt-4">${MQ.get(id).q.opts.map((o, i) => { const a = MQ.get(id).q.a, on = i === pick;
+  const c = !shown ? on ? "border-brand bg-panel cursor-pointer" : "border-line hover:border-brand cursor-pointer" : i === a ? "border-ok bg-okbg text-ok" : on ? "border-bad bg-badbg text-bad" : "border-line text-soft";
+  return `<button class="min-h-13 px-4 py-2 rounded-xl border-2 text-left font-en text-lg break-words min-w-0 ${c}" data-act="mockPick" data-v="${id}:${i}" aria-pressed="${on}" ${shown ? "disabled" : ""}><span class="text-soft text-base mr-2">(${"ABCD"[i]})</span>${esc(o[0])}</button>`; }).join("")}</div>`;
+/* 一頁題目。shown(題號) 是要不要顯示答案和解說 */
+function mockPage(ids, picks, shown, no) {
+  const p = MQ.get(ids[0]).p, all = ids.every(shown);
+  const one = id => { const x = MQ.get(id), s = shown(id); return `${x.q.s ? `<p class="${EN}" lang="en">${esc(x.q.s).replace(/\[.+?\]/, () => s ? `<mark class="font-bold">${esc(x.q.opts[x.q.a][0])}</mark>` : mockBlank("", true))}</p>` : `<h3 class="font-bold mt-7">第 ${mockNo(id)} 題${x.q.t === "選句" ? "　選出最適合的句子" : ""}</h3>`}
+    ${mockOpts(id, picks[id], s)}${s ? `<div class="mt-4 p-4 rounded-xl border border-line" ${id === no ? 'id="mockWhy"' : ""}>${mockWhy(x, picks[id])}</div>` : ""}`; };
+  return (p ? `<div class="p-4 sm:p-6 rounded-xl border border-line font-en text-lg leading-loose break-words" lang="en">${mockText(p, ids, shown)}</div>` : "") + ids.map(one).join("") + (p && all ? `<details class="mt-5"><summary class="min-h-11 cursor-pointer text-brand underline">短文的中文翻譯</summary><p>${esc(p.zh)}</p></details>` : "");
+}
+function mockPlay(m, c) {
+  const pages = mockPages(c.qs), exam = isExam(m.key), i = c.i = Math.min(c.i, pages.length - 1), ids = pages[i], flat = pages.flat(), n = flat.length, from = flat.indexOf(ids[0]) + 1, last = i === pages.length - 1;
+  const ready = exam || ids.every(k => c.picks[k] !== undefined), at = ids.length > 1 ? `${from}～${from + ids.length - 1}` : from, left = c.left === undefined ? "" : `<p id="mockLeft" role="timer" class="mt-2">${mockClock(c)}</p>`;
+  return `<div class="max-w-3xl mx-auto"><div id="mockTop" tabindex="-1" style="outline:none" class="outline-none">${bar(`${mockName(m.key)}　題目`, at, n, "mockHome", "離開")}</div>${left}
+    <div class="mt-5">${mockPage(ids, c.picks, k => !exam && c.picks[k] !== undefined, ids.findLast(k => c.picks[k] !== undefined))}</div>
+    <div class="flex flex-wrap gap-2 mt-7">${exam || i ? `<button class="btn" data-act="mockStep" data-v="-1" ${i ? "" : "disabled"}>上一頁</button>` : ""}${ready ? `<button class="btn-main" data-act="mockStep" data-v="1" id="mockNext">${!last ? exam ? "下一頁" : "下一題" : exam ? "檢查作答" : "看結果"}</button>` : ""}
+      ${!last || !ready ? `<button class="btn" data-act="${exam ? "mockCheck" : "mockEnd"}">${exam ? "檢查作答和交卷" : "結束，看結果"}</button>` : ""}</div>
+    <p class="mt-3 text-soft text-sm">離開後作答會留著，回來可以接著做${c.left === undefined ? "" : "，離開時不計時"}。</p></div>`;
+}
+function mockCheck(m, c) {
+  const pages = mockPages(c.qs), flat = pages.flat(), miss = flat.filter(k => c.picks[k] === undefined).length;
+  return `<div class="max-w-3xl mx-auto"><h2 class="text-3xl font-bold outline-none" id="mockTop" tabindex="-1" style="outline:none">${mockName(m.key)}　檢查作答</h2>${c.left === undefined ? "" : `<p id="mockLeft" role="timer" class="mt-2">${mockClock(c)}</p>`}
+    <p class="mt-2">${miss ? `還有 ${miss} 題沒有作答，交卷後算答錯。` : "全部都作答了。"}按題號可以回去改答案。</p>
+    <div class="flex flex-wrap gap-2 mt-5">${flat.map(k => `<button class="btn !px-0 w-12 tabular-nums ${c.picks[k] === undefined ? "!border-bad !text-bad" : ""}" data-act="mockTo" data-v="${pages.findIndex(p => p.includes(k))}" aria-label="第 ${mockNo(k)} 題，${c.picks[k] === undefined ? "沒有作答" : "已作答"}">${mockNo(k)}</button>`).join("")}</div>
+    <div class="flex flex-wrap gap-2 mt-7"><button class="btn-main" data-act="mockEnd">交卷，看結果</button><button class="btn" data-act="mockTo" data-v="${c.i}">繼續作答</button></div></div>`;
+}
+function mockResult(m) {
+  const ok = k => m.picks[k] === MQ.get(k).q.a, right = m.qs.filter(ok).length, n = m.qs.length, bad = m.qs.filter(k => !ok(k)), none = m.qs.filter(k => m.picks[k] === undefined).length, s = m.used === null || m.used === undefined ? null : Math.round(m.used / 1000);
+  const rows = MOCK_TYPES.map(t => [t, m.qs.filter(k => MQ.get(k).q.t === t)]).filter(r => r[1].length);
+  return `<div class="max-w-3xl mx-auto"><h2 class="text-3xl font-bold outline-none" id="mockTop" tabindex="-1" style="outline:none">${m.late ? "時間到，" : ""}答對 ${right} 題，共 ${n} 題</h2><p class="mt-1 text-soft">${mockName(m.key)}${m.old ? "　上次的結果" : ""}${s === null ? "" : `　用了 ${s / 60 | 0} 分 ${s % 60} 秒`}${none ? `　${none} 題沒有作答` : ""}</p>
+    <h3 class="h3 mt-7">各考點的答對率</h3><table class="w-full max-w-md tabular-nums"><thead><tr class="text-left text-soft"><th class="py-1 font-normal">考點</th><th class="font-normal text-right">答對</th><th class="font-normal text-right">答對率</th></tr></thead>
+      <tbody>${rows.map(([t, l]) => `<tr class="border-t border-line"><th class="py-2 text-left">${t}</th><td class="text-right">${l.filter(ok).length} / ${l.length}</td><td class="text-right">${Math.round(l.filter(ok).length / l.length * 100)}%</td></tr>`).join("")}</tbody></table>
+    <div class="flex flex-wrap gap-2 mt-6">${bad.length ? `<button class="btn-main" data-act="mockRedo">只重做錯的 ${bad.length} 題</button>` : ""}<button class="${bad.length ? "btn" : "btn-main"}" data-act="mockHome">回模擬題</button></div>
+    <h3 class="h3 mt-8">每一題的解說</h3><ul class="divide-y divide-line border-y border-line">${mockPages(m.qs).map(ids => { const on = m.open.has(ids[0]), no = l => l.map(mockNo).join("、"), x = ids.filter(k => !ok(k)), more = !isExam(m.key) ? `第 ${ids[0].split(".")[0]} 回` : "";
+      return `<li><button class="w-full min-h-13 py-2 flex justify-between gap-3 text-left cursor-pointer" data-act="mockShow" data-v="${ids[0]}" aria-expanded="${on}"><span>${more}第 ${no(ids)} 題　<span class="text-soft">${ids.length > 1 ? esc(MQ.get(ids[0]).p.title) : MQ.get(ids[0]).q.t}</span></span><span class="shrink-0 ${x.length ? "text-bad" : "text-ok"}">${!x.length ? "答對" : ids.length > 1 ? `錯 ${x.length} 題` : "答錯"}　${on ? "收起" : "看"}</span></button>${on ? `<div class="pb-6">${mockPage(ids, m.picks, () => true)}</div>` : ""}</li>`; }).join("")}</ul></div>`;
+}
+function mockHomeView(m) {
+  const wrong = mockWrong().length, going = key => { const c = MX.cur[key]; return c && c.qs.some(k => MQ.has(k)) ? c : null; }, did = c => Object.keys(c.picks).length;
+  const time = c => c.left === undefined ? "" : `，${mockClock(c)}`, x = going("x");
+  const full = n => { const key = "f" + n, c = going(key), d = MX.done[key], all = mockOf(key).length; return `<section class="p-5 rounded-xl border-2 border-line"><h4 class="text-xl font-bold">第 ${n} 回</h4><p class="mt-1 text-soft">${all} 題。${d ? `做過 ${d.n} 次，最多答對 ${d.best} 題。` : "還沒做過。"}</p>${c ? `<p class="mt-1">做到一半：已答 ${did(c)} 題${time(c)}</p>` : ""}
+    <div class="flex flex-wrap gap-2 mt-4">${c ? `<button class="btn-main" data-act="mockOpen" data-v="${key}">接著做</button>${m.ask === key ? `<button class="btn" data-act="mockDrop" data-v="${key}">確定放棄做到一半的</button>` : `<button class="btn" data-act="mockAsk" data-v="${key}">重新開始</button>`}` : `<button class="btn-main" data-act="mockTimed" data-v="${key}">計時 20 分鐘</button><button class="btn" data-act="mockOpen" data-v="${key}">不計時</button>`}${d ? `<button class="btn" data-act="mockLast" data-v="${key}">上次的結果</button>` : ""}</div></section>`; };
+  return `<div class="max-w-3xl"><h2 class="text-3xl font-bold outline-none" id="mockTop" tabindex="-1" style="outline:none">模擬題</h2><p class="mt-3">依多益 Part 5 和 Part 6 的題型自己出的題目，共 ${MOCKS} 回。這裡只看答對幾題，不換算多益分數。</p>
+    ${wrong || x ? `<h3 class="h3 mt-8">錯題</h3><p class="mb-3">${wrong ? `最近一次答錯的有 ${wrong} 題，重做答對就會移出。` : "錯題都答對了。"}</p><div class="flex flex-wrap gap-2">${x ? `<button class="btn-main" data-act="mockOpen" data-v="x">接著重做（已答 ${did(x)} / ${x.qs.length}）</button>` : ""}${wrong ? `<button class="${x ? "btn" : "btn-main"}" data-act="mockWrong">重做全部錯題</button>` : ""}</div>` : ""}
+    <h3 class="h3 mt-8">做完一回</h3><p class="mb-3">Part 5 有 30 題，Part 6 有 4 篇 16 題。交卷後才對答案。</p><div class="grid sm:grid-cols-2 gap-4">${Array.from({length: MOCKS}, (_, i) => full(i + 1)).join("")}</div>
+    <h3 class="h3 mt-8">練單一題型</h3><p class="mb-3">每選一題就看解說，隨時可以結束。</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${["t0", "t1", "t2", "t3", "t4", "t5", "t6", "p6"].map(k => { const c = going(k); return `<button class="btn flex-col !gap-0 py-2" data-act="mockOpen" data-v="${k}"><b>${mockName(k)}</b><span class="text-soft text-sm">${c ? `接著做 ${did(c)} / ${c.qs.length}` : `${mockOf(k).length} 題`}</span></button>`; }).join("")}</div></div>`;
+}
+/* 點單字：內容來自單字庫的清單，離線也有 */
+function mockLookView(w) {
+  const e = BK.by.get(w) && listEntry(w), x = !e ? `<p><b class="font-en text-2xl">${esc(w)}</b></p><p class="mt-1">${BK.bad ? "單字資料沒有載入成功，請確認網路後再試一次。" : "載入中。"}</p>`
+    : `<p class="flex flex-wrap items-center gap-x-3"><b class="font-en text-2xl break-words">${esc(w)}</b>${ipa(e)}${sayBtn(spoken(e), "朗讀 " + esc(w))}</p><p>${e.pos.map(pos).join(" ")} ${esc(e.zh)}</p><div class="flex flex-wrap gap-2 mt-2">${keepBtn(w)}${e.from ? `<button class="btn" data-act="mockCard" data-v="${esc(w)}">看單字卡</button>` : `<button class="btn" data-word="${esc(w)}">看完整詞條</button>`}</div>`;
+  return `<div class="max-w-3xl mx-auto flex gap-3 items-start"><div class="flex-1 min-w-0" role="status">${x}</div><button class="btn shrink-0" data-act="mockLookClose">關閉</button></div>`;
+}
+const drawMockLook = () => { const box = $("#mockLook"), w = P.mock?.look; if (box) { box.hidden = !w; box.innerHTML = w ? mockLookView(w) : ""; } };
+async function mockWord(w) { P.mock.look = w; drawMockLook(); if (!BK.rows) { await loadBank(); if (P.mock?.look === w) drawMockLook(); } }
+async function mockCard(w) {
+  const m = P.mock, f = BK.by.get(w)?.[5]; if (!m || !f) return; if (!m.card) m.y = window.scrollY; Object.assign(m, {card: w, cardBad: false, look: null}); render(); window.scrollTo(0, 0); $("#mockBack")?.focus({preventScroll: true});
+  if (DAILY.has(w)) return; const e = await cardOf(w, f); if (P.mock !== m || m.card !== w) return; m.cardBad = !e; if (view() === "quiz") render();
+}
+function renderMock() {
+  const box = $("#v-quiz"), m = P.mock ??= {view: "home", open: new Set()}, c = sitNow();
+  if (!MQ) { box.innerHTML = modeBar() + (mockBad ? note(`模擬題沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="mockReload">再試一次</button>`, true) : none("正在載入模擬題。")); if (!mockBad) loadMocks(); return; }
+  if (m.card) { const e = DAILY.get(m.card); box.innerHTML = `<div class="max-w-3xl mx-auto"><button class="btn" data-act="mockCardClose" id="mockBack">回解說</button>${e ? wordCard(e) : m.cardBad ? `<p class="my-6">單字卡沒有載入成功，請確認網路後再試一次。</p><button class="btn-main" data-act="mockCard" data-v="${esc(m.card)}">再試一次</button>` : `<p class="py-6 text-soft">正在載入單字卡。</p>`}</div>`; return; }
+  if (["play", "check"].includes(m.view) && !c) { m.view = "home"; m.key = ""; }
+  box.innerHTML = (m.view === "play" ? mockPlay(m, c) : m.view === "check" ? mockCheck(m, c) : m.view === "result" ? mockResult(m) : modeBar() + mockHomeView(m)) + `<div id="mockLook" ${m.look ? "" : "hidden"}>${m.look ? mockLookView(m.look) : ""}</div>`;
+  mockRun();
+}
+const mockLeave = () => { if (mockT) { mockTick(); clearInterval(mockT); mockT = 0; } mockMark = 0; if (sitNow()) saveMock(); P.mock = null; };
+const MOCK_ACT = {mockPick, mockStep, mockOpen, mockWord, mockCard, mockReload: () => { mockBad = false; render(); }, mockTimed: key => mockStart(key, undefined, MOCK_MS),
+  mockHome: () => { mockLeave(); render(); window.scrollTo(0, 0); $("#mockTop")?.focus({preventScroll: true}); }, mockCheck: () => mockGo("check"), mockTo: i => { const c = sitNow(); if (!c) return; c.i = +i; saveMock(); mockGo("play"); }, mockEnd: () => mockFinish(),
+  mockAsk: key => { P.mock.ask = key; render(); document.querySelector("[data-act=mockDrop]")?.focus({preventScroll: true}); }, mockDrop: key => { delete MX.cur[key]; saveMock(); P.mock.ask = ""; render(); document.querySelector(`[data-act=mockTimed][data-v="${key}"]`)?.focus({preventScroll: true}); },
+  mockLast: key => { const d = MX.done[key]; if (!d) return; P.mock = {key, qs: mockOf(key), picks: d.picks, old: true, open: new Set()}; mockGo("result"); },
+  mockWrong: () => mockStart("x"), mockRedo: () => { const m = P.mock; mockStart("x", m.qs.filter(k => m.picks[k] !== MQ.get(k).q.a)); },
+  mockShow: k => { const o = P.mock.open; o.has(k) ? o.delete(k) : o.add(k); render(); document.querySelector(`[data-act=mockShow][data-v="${k}"]`)?.focus({preventScroll: true}); },
+  mockLookClose: () => { if (P.mock) P.mock.look = null; drawMockLook(); }, mockCardClose: () => { const y = P.mock.y; P.mock.card = ""; render(); window.scrollTo(0, y); }};
+/* 匯入：做到一半的，這裡沒有才接上；做過的次數和答對題數取較高的，上次的答案和每題對錯留最近的 */
+function mergeMock(m, inc) {
+  const info = {cur: 0, done: 0, q: 0}; if (!inc) return info; const x = m.mock ??= {cur: {}, done: {}, q: {}};
+  for (const [k, d] of Object.entries(inc.done)) { const a = x.done[k], b = a ? {n: Math.max(a.n, d.n), best: Math.max(a.best, d.best), at: Math.max(a.at, d.at), picks: d.at > a.at ? d.picks : a.picks} : d; if (JSON.stringify(a) !== JSON.stringify(b)) { x.done[k] = b; info.done++; } }
+  for (const [k, d] of Object.entries(inc.q)) if (!Object.hasOwn(x.q, k) || d.at > x.q[k].at) { x.q[k] = d; info.q++; }
+  for (const [k, c] of Object.entries(inc.cur)) if (!Object.hasOwn(x.cur, k) && !(x.done[k]?.at >= c.at)) { x.cur[k] = c; info.cur++; } // 之後已經做完的，不接回舊的
+  if (!anyMock(x)) delete m.mock; return info;
+}
 
 /* ============ 8d. 離線使用與更新 ============
  檔案由 sw.js 存在瀏覽器的 Cache，和學習資料（localStorage）分開。不支援或註冊失敗時，網站照常從網路載入。
@@ -2539,7 +2716,8 @@ const ACT = {
     blitzQuit(); P.fight = null; P.mode = v; P.set = null; if (v === "cloze") { S.quizSrc = "miss"; S.quiz = null; missBad = false; } else P.src = "miss";
     if (v !== "cloze") window.addEventListener("hashchange", () => { if (view() === "quiz") startSet(v, "miss"); }, {once: true});
     location.hash = "quiz"; },
-  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; P.mode = v; render(); },
+  ...MOCK_ACT,
+  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; mockLeave(); P.mode = v; render(); },
   setSrc: v => { P.src = v; P.set = null; blitzQuit(); render(); },
   blitzStart: startBlitz, blitzPick, blitzQuit: () => { blitzQuit(); render(); window.scrollTo(0, 0); },
   setStart: () => { if (P.mode === "listen" && !canSay()) return render(); return startSet(P.mode, P.src); },
@@ -2603,12 +2781,14 @@ async function setPair(i, raw) {
 }
 document.addEventListener("keydown", ev => {
   if (ev.key === "Escape" && view() === "quiz" && P.story?.look) return ACT.storyLookClose();
+  if (ev.key === "Escape" && view() === "quiz" && P.mode === "mock" && P.mock?.look) return ACT.mockLookClose();
   if (ev.target.closest("input,select,textarea") || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const v = view();
   if (v === "quiz" && P.mode === "listen" && setNow() && /^[1-4]$/.test(ev.key)) { const o = setNow().opts[ev.key - 1]; if (o) answerSet(o); }
   if (v === "quiz" && P.mode === "blitz" && P.blitz?.state === "ask" && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = P.blitz.opts[ev.key - 1]; if (o) blitzPick(o.w); }
   if (v === "quiz" && fightQ()?.opts && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = fightQ().opts[ev.key - 1]; if (o) answerFight(o); }
   if (v === "quiz" && P.mode === "story" && P.story?.view === "play" && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = storyOpts()[ev.key - 1]; if (o) storyPick(o); }
+  if (v === "quiz" && P.mock?.view === "play" && !P.mock.card && sitNow() && !ev.repeat && /^[1-4]$/.test(ev.key)) { const c = sitNow(), l = mockPages(c.qs)[c.i]; if (l.length === 1) mockPick(`${l[0]}:${ev.key - 1}`); }
   if (v === "quiz" && P.mode === "cloze" && S.quiz && /^[1-4]$/.test(ev.key)) { const o = S.quiz.opts[ev.key - 1]; if (o) pick(o); }
   if (v === "today" && (T.on || RV.on || F.on)) {
     if (T.q?.opts && /^[1-4]$/.test(ev.key)) dayPick(T.q.opts[ev.key - 1]);
@@ -2628,7 +2808,7 @@ document.addEventListener("submit", ev => {
   if (ev.target.id !== "spellForm") return;
   ev.preventDefault(); const v = $("#spellIn").value; if (v.trim()) ACT.setPick(v); else toast("請先打出單字，或按「不會，看答案」");
 });
-window.addEventListener("pagehide", talkStop); // 重新整理後，有些瀏覽器會把剩下的唸完
+window.addEventListener("pagehide", () => { talkStop(); if (mockT) { mockTick(); saveMock(); } }); // 重新整理後，有些瀏覽器會把剩下的唸完
 synth?.addEventListener?.("voiceschanged", () => { if (view() === "quiz" && P.mode === "story") drawTalk(); if (view() === "quiz" && P.mode === "listen") render(); }); // 語音清單比網頁晚載入
 $("#searchForm").addEventListener("submit", ev => { ev.preventDefault(); lookup($("#q").value); });
 $("#libChips").innerHTML = WORDS.map(e => `<button type="button" class="shrink-0 min-h-11 text-white/90 hover:text-white hover:underline underline-offset-4 cursor-pointer" data-word="${e.w}">${e.w}</button>`).join("");
@@ -2644,11 +2824,12 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.exam") E = loadExam();
   else if (ev.key === "vocab.days") W = loadDays();
   else if (ev.key === "vocab.marks") L = load("marks", {});
+  else if (ev.key === "vocab.mock") { MX = loadMock(); if (view() === "quiz" && P.mode === "mock") render(); return; }
   else if (ev.key === "vocab.toeic") { const old = JSON.stringify([X.cur, X.done]); X = loadToeic(); if (JSON.stringify([X.cur, X.done]) !== old) { T.on = RV.on = false; T.show = null; if (!F.on) T.q = null; } }
   else return;
   if (["today", "toeic", "words", "wordbook"].includes(view())) render();
 });
-document.addEventListener("visibilitychange", () => { if (document.hidden) talkStop(); else blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on && !F.on && !EX.edit) render(); if (!document.hidden) fiveTick(); }); // 隔天回來時換成新的一輪
+document.addEventListener("visibilitychange", () => { if (document.hidden) talkStop(); else blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on && !F.on && !EX.edit) render(); if (!document.hidden) fiveTick(); if (view() === "quiz" && P.mode === "mock") { mockTick(); mockRun(); } }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
 syncReview(); Y = loadStory(); E = loadExam(); W = loadDays(); count(); fillList(); route();
 window.addEventListener("load", startOffline); setTimeout(startOffline, 5000); // 等畫面出來才開始下載，不搶網路；字型網站沒有回應時 load 不會發生，所以最多等 5 秒
