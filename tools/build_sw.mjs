@@ -11,14 +11,16 @@ export const hash = (f, b) => createHash("sha256").update(f.endsWith(".png") ? b
 const siteOf = t => { const m = t.match(LINE); if (!m) throw Error("找不到 const SITE 那一行"); return JSON.parse(m[1]); };
 const put = (t, site) => t.replace(LINE, () => `const SITE = ${JSON.stringify(site)};`);
 
+const sizes = new Map(), sizeOf = f => sizes.get(f) ?? sizes.set(f, fs.readFileSync(new URL(f, root)).filter(x => x !== 13).length).get(f); // 不計 \r，Windows 和 GitHub Pages 上才會相同
 const known = new Map(), sumOf = f => known.get(f) ?? known.set(f, hash(f, fs.readFileSync(new URL(f, root)))).get(f); // 字典共 37 MB，同一次執行只算一遍
 /* 算出 index.html 和 sw.js 應有的內容。over 可以換掉部分檔案（測試用），mode 是 on 或 off，不指定就維持現狀 */
 export function build(over = new Map(), mode) {
   const read = f => over.get(f) ?? fs.readFileSync(new URL(f, root)), dir = d => fs.readdirSync(new URL(d, root)).sort().map(f => d + f), sum = l => Object.fromEntries(l.map(f => [f, over.has(f) ? hash(f, over.get(f)) : sumOf(f)]));
   const page = read("index.html").toString(), sw = read("sw.js").toString(), old = siteOf(sw), off = mode ? mode === "off" : !!old.off, flag = off ? {off} : {};
   const rounds = sum([...dir("rounds/"), ...dir("toeic/"), ...dir("stories/")]), near = sum(["dict/near.json"]), dict = sum(dir("dict/").filter(f => /\/[a-z]\.json$/.test(f)));
+  const d = Object.fromEntries(Object.keys(dict).map(f => [f.slice(5, 6), over.has(f) ? over.get(f).filter(x => x !== 13).length : sizeOf(f)])); // 每個字母的大小，下載整本字典前先顯示
   const make = n => {
-    const index = put(page, {n, ...flag, v: {...rounds, ...near, ...dict}});
+    const index = put(page, {n, ...flag, v: {...rounds, ...near, ...dict}, d});
     return {n, "index.html": index, "sw.js": put(sw, {n, ...flag, files: {"index.html": hash("index.html", Buffer.from(index)), ...sum(["manifest.webmanifest", ...dir("vendor/"), ...dir("icons/")]), ...rounds, ...near}, dict})};
   };
   const now = make(old.n), ok = now["index.html"] === page && now["sw.js"] === sw && old.n > 0;
