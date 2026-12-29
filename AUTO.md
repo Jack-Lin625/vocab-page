@@ -1,6 +1,25 @@
-狀態：完成（已經合併到 main）
+狀態：已完成，等你決定要不要合併和推送
 
-# 單字庫、考試倒數先建議多益快篩
+# 修正音標、多益 402～601 名
+
+分支：`toeic-402-601`（從 main 的 5ab23f3 開；升級測試的舊版是 word-browse 的合併 commit 0b67537）。不推送、不合併、不動 main。檢查表不 commit。
+
+開始時間：2026-12-29 20:57
+
+- [x] 0. 確認 bdb99a1 已經合併並推送到 origin/main，開分支
+- [x] 1. 音標：改 `tools/build_lists.py` 和 `fix.json`，加檢查，抽 50 字核對
+- [x] 2. 字表 `tsl_top400.csv` 改名 `tsl_top600.csv`，加上第 402～601 名
+- [x] 3. `toeic/021.json`～`030.json`（每檔寫完、`check_round.py` 通過就 commit）
+- [x] 4. 每題兩個獨立測試者盲測，改寫後重測
+- [x] 5. 接上快篩、每日一輪、考試倒數、單字庫、離線
+- [x] 6. 升級測試（0b67537）、examDrop 的測試時機
+- [x] 7. 版本號、五個檢查、375 px、README.md、FEATURES.md
+
+五個檢查：`build_sw.mjs check`、`check_round.py`、`check_story.py`、`build_lists.py check`、`test_app.mjs`，另外 `test_offline.mjs` 單獨執行。
+
+決定、盲測和測試結果寫在 FEATURES.md 最上面。
+
+# 上一次的紀錄（單字庫、考試倒數先建議多益快篩）
 
 分支：`word-browse`（從 main 的 165b9d2 開，165b9d2 也是升級測試的舊版）。已經做完，合併到 main（0b67537）。檢查表不 commit。
 
