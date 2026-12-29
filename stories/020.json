@@ -1,6 +1,6 @@
 {"story": 20, "kind": "fantasy", "title": "Tilly's Tin Helper", "zh": "蒂莉的鐵皮助手", "scene": "鐵皮助手", "parts": [
- {"s": "Tilly was a car [mechanic] in a town of machines. \"I'm no technician,\" she always said. \"I just fix cars and flying bicycles.\"",
-  "zh": "蒂莉是機器小鎮上的修車技工。「我不是什麼技術人員，」她總是說，「我只會修車和會飛的腳踏車。」",
+ {"s": "Tilly was a car [mechanic] in a town of machines. She had no special training, but in her small garage, she could fix any car or flying bicycle.",
+  "zh": "蒂莉是機器小鎮上的修車技工。她沒有受過特別訓練，但在她的小車庫裡，任何汽車或會飛的腳踏車她都修得好。",
   "w": "mechanic", "pos": "n.", "mean": "技工；機械工", "why": "修理汽車和機器的人是技工。",
   "opts": [["poet", "n.", "詩人", "詩人寫詩，不修車。"], ["farmer", "n.", "農夫", "農夫種田，不修車。"], ["judge", "n.", "法官", "法官不修車。"]]},
  {"s": "One night, she heard a noise at the [disposal] yard. People threw things away there, and nothing was used again.",
@@ -42,5 +42,5 @@
   "zh": "蒂莉到了發光機旁，看了上面的數字。「用電量太高了，」她說，「鎮上用的電是去年的兩倍。這臺機器需要一顆新的心臟。」",
   "w": "usage", "pos": "n.", "mean": "使用（量）", "why": "鎮上用的電是去年兩倍，說的是用電量。",
   "opts": [["smell", "n.", "氣味", "用電多少和氣味無關。"], ["color", "n.", "顏色", "用電多少和顏色無關。"], ["birthday", "n.", "生日", "用電多少和生日無關。"]]}],
- "end": {"good": {"s": "\"Put my old battery in the sun,\" said Bolt. \"It's made of star metal, and sunshine fills it.\" The next day, every light in town came on. Now a sign on Tilly's door says, \"Tilly and Bolt.\"", "zh": "「把我的舊電池放在太陽下，」波特說，「它是用星星金屬做的，陽光能把它充滿。」隔天，鎮上所有的燈都亮了。現在蒂莉門上的牌子寫著：「蒂莉與波特」。"},
-  "bad": {"s": "\"Take my new battery,\" said Bolt, and he sat down beside the machine. The lights came on, but Bolt did not move again. Every night, Tilly works on a new battery for her friend.", "zh": "「用我的新電池吧，」波特說完，就在機器旁坐下。燈亮了，波特卻不再動了。每天晚上，蒂莉都在為她的朋友做新的電池。"}}}
+ "end": {"good": {"s": "\"Put my old battery in the sun,\" said Bolt. \"It's star metal, and sunshine fills it.\" The next day, every light in town came on. Now Tilly's sign says, \"Tilly and Bolt.\"", "zh": "「把我的舊電池放在太陽下，」波特說，「它是用星星金屬做的，陽光能把它充滿。」隔天，鎮上所有的燈都亮了。現在蒂莉的招牌寫著：「蒂莉與波特」。"},
+  "bad": {"s": "\"Take my new battery,\" said Bolt, and he sat beside the machine. The lights came on, but Bolt never moved again. Every night, Tilly works on a new battery for her friend.", "zh": "「用我的新電池吧，」波特說完，就在機器旁坐下。燈亮了，波特卻不再動了。每天晚上，蒂莉都在為她的朋友做新的電池。"}}}

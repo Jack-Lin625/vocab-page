@@ -1,8 +1,8 @@
 {"story": 10, "kind": "campus", "title": "Ask the Cat", "zh": "請問貓咪", "scene": "校刊", "parts": [
- {"s": "Every Friday, Kay and her friends sent out a school [newsletter]. Its name was made from two words, \"news\" and \"letter.\"",
-  "zh": "每個星期五，凱和朋友們會發送一份學校通訊。這個英文字由 news（新聞）和 letter（信）兩個字組成。",
-  "w": "newsletter", "pos": "n.", "mean": "通訊；電子報", "why": "news（新聞）加上 letter（信）就是 newsletter，指定期發送的通訊。",
-  "opts": [["uniform", "n.", "制服", "制服不是由 news 和 letter 組成的字，也不會每週發送。"], ["blanket", "n.", "毯子", "毯子不是由 news 和 letter 組成的字，也不會每週發送。"], ["medicine", "n.", "藥", "藥裡沒有新聞和笑話。"]]},
+ {"s": "Every Friday, Kay and her friends sent out a school [newsletter]. It read like a friendly letter, with four pages of campus news, photos, and jokes.",
+  "zh": "每個星期五，凱和朋友們會發送一份學校通訊。它讀起來像一封親切的信，有四頁校園新聞、照片和笑話。",
+  "w": "newsletter", "pos": "n.", "mean": "通訊；電子報", "why": "每週發送、裡面有校園新聞和照片的刊物是通訊。",
+  "opts": [["uniform", "n.", "制服", "制服沒有四頁新聞和笑話。"], ["blanket", "n.", "毯子", "毯子沒有四頁新聞和笑話。"], ["medicine", "n.", "藥", "藥裡沒有新聞和笑話。"]]},
  {"s": "At first, only her mother read it. Now it had nine hundred [subscribers], who all got it by email each week.",
   "zh": "起初只有她媽媽會看。現在它有九百名訂閱者，每週都會用電子郵件收到。",
   "w": "subscriber", "pos": "n.", "mean": "訂閱者", "why": "每週固定用電子郵件收到通訊的人就是訂閱者。",

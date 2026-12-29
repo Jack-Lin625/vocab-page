@@ -6,6 +6,7 @@
 - [x] 2. 紀錄分開記，備份和升級
 - [x] 3. 盲測單字庫，改寫 33 句
 - [x] 4. 測試
+- [x] 5. 合併到 main
 
 ## 替你做的決定
 
@@ -31,7 +32,19 @@
 | 3 | 6、10、11、20、21、22，60 格 | 5 | 6 格，都只有一個合理答案 |
 | 4 | 20、21、22，30 格 | 0 | 5 格，都只有一個合理答案 |
 
-單字庫共 960 次作答、四選一 78 次，沒有一次和答案不符。最後一次測到的每一格都沒有「中」以上的第二答案，只剩一些「弱」的（文法通、意思明顯較差）。
+四輪共單字庫 960 次作答、四選一 78 次，沒有一次和答案不符。第 4 輪結束時，每一格都沒有「中」以上的第二答案，只剩一些「弱」的（文法通、意思明顯較差）。
+
+之後 10-1、20-1、22-4 換成你寫的句子，再測這 3 格和 20-9。四選一都只有一個合理答案。單字庫裡 22-4 和 20-9 通過，另外兩格留下已接受的第二答案：
+
+| 篇-格 | 答案 | 說得通的第二答案 | 為什麼說得通 |
+|---|---|---|---|
+| 10-1 | newsletter | bulletin（中） | school bulletin 也可以是定期發送的校園刊物 |
+| 20-1 | mechanic | technician（中） | car technician 是真的職稱，也會修車 |
+
+- 小改了三次，每次都還有人判「中」，所以句子維持你的原文。
+- 你決定接受，不再盲測。兩格的第二答案都不到「強」，八次作答也沒有人選錯。通過盲測的舊句子，一句拆解了 newsletter，一句提早露出 20-9 的答案 technician。
+- 在單字庫選 bulletin 或 technician 會算答錯。簡單和拼字不受影響。
+- 換句子後第 20、22 篇超過 350 字，所以刪了這兩篇結局裡的幾個字，劇情不變。
 
 改寫的 33 句：
 
@@ -47,7 +60,7 @@
 | 7-5 | Rosa put a sign by the front door: "We are sorry for the [inconvenience]. It will be noisy here, and there is no hot water." | Rosa put a sign by the front door: "If the work causes you any [inconvenience], we are sorry. It will be noisy here, and there is no hot water." |
 | 7-7 | Bo read the plans carefully. "The [specification] says that each wall is 10 centimeters thick," he said. "But this wall is 90!" | Bo read the plans. "Here is the [specification] for the walls," he said. "It says 10 centimeters thick. But this wall is 90!" |
 | 7-9 | Behind the wall stood the old bank's safe! Nobody could open it. All work stopped, and the [installation] of the new lights had to wait. | Behind the wall stood the old bank's safe! Nobody could open it. All work stopped. The new lights were still in the store, and their [installation] had to wait. |
-| 10-1 | Every Friday, Kay and her friends sent out a school [newsletter]: four pages of campus news, photos, and jokes. | Every Friday, Kay and her friends sent out a school [newsletter]. Its name was made from two words, "news" and "letter." |
+| 10-1 | Every Friday, Kay and her friends sent out a school [newsletter]: four pages of campus news, photos, and jokes. | Every Friday, Kay and her friends sent out a school [newsletter]. It read like a friendly letter, with four pages of campus news, photos, and jokes. |
 | 10-4 | One day, a student named Ravi brought Kay a story. "The school cafeteria throws away good food every night," he said. Kay wanted to [publish] it so that everyone could read it. | One day, a student named Ravi brought Kay a story. "The school cafeteria throws away good food every night," he said. Kay wanted to [publish] it on page one next Friday, in front of nine hundred readers. |
 | 11-6 | She also sent Dr. Chen an [itinerary] with his flight times, his hotel, and the plan for each day. | She also planned Dr. Chen's [itinerary]: fly in on May 4, sleep at the Park Hotel, speak on May 5 at ten. |
 | 13-3 | In the morning, she called Mr. Bond, the owner of the building. "There is a [vacancy] above you," he said. "Nobody has lived in that apartment since May." | In the morning, she called Mr. Bond, the owner of the building. "But there is a [vacancy] above you," he said. "I'm looking for someone to rent that apartment. Nobody has lived there since May." |
@@ -57,14 +70,14 @@
 | 17-1 | Sam had a night job in a big [warehouse] near the sea. Thousands of boxes waited there for trucks or ships. | Sam had a night job in a [warehouse] near the sea. Thousands of boxes waited on its shelves for trucks or ships. |
 | 17-7 | "Did you lose a box with an engine?" Rose asked. "Oh, no!" said the man. "That was part of another [shipment]. It should be on a train to Green Hill Hospital now." | "Did you lose a box with an engine?" Rose asked. "Oh, no!" said the man. "We made another [shipment] today to Green Hill Hospital. It should be on the train!" |
 | 19-7 | They could not agree. "Think about our most [loyal] customers," Lena said. "They have come to us every day for twenty years. They will leave if we change it." | They could not agree. "Think about our most [loyal] customers," Lena said. "They don't spend much, but they have come every day for twenty years. They will leave if we change it." |
-| 20-1 | Tilly was a [mechanic] in a town of machines. She fixed cars, clocks, and even flying bicycles in her small garage. | Tilly was a car [mechanic] in a town of machines. "I'm no technician," she always said. "I just fix cars and flying bicycles." |
+| 20-1 | Tilly was a [mechanic] in a town of machines. She fixed cars, clocks, and even flying bicycles in her small garage. | Tilly was a car [mechanic] in a town of machines. She had no special training, but in her small garage, she could fix any car or flying bicycle. |
 | 20-2 | One night, she heard a noise outside, at the town's [disposal] yard, where people threw away old and broken things. | One night, she heard a noise at the [disposal] yard. People threw things away there, and nothing was used again. |
 | 20-3 | There sat a small tin man with one arm. "Please don't throw me away," he said. "[Recycle] me! Turn me into something new, like a cup or a lamp." | There sat a small tin man with one arm. "Please don't throw me away," he said. "[Recycle] me! Melt me and make a cup or a lamp." |
 | 20-9 | The mayor's [technician], a man with special training in big machines, came to the garage. "The town's light machine has stopped," he said. "I can't fix it." | The mayor's [technician] came to Tilly's garage. "I'm no mechanic," he said. "I only run the town's light machine. It has stopped, and I can't fix it." |
 | 21-3 | Wren opened the computer. Every [transaction] was there: each time the company bought or sold something, there was a new line. | Wren opened the computer and saw a list. Each line was one [transaction]. It had happened between Pine Toys and another company: one bought, and the other sold. |
 | 21-6 | Then she saw the [cumulative] total for the year. Month after month, the wrong amounts had been added together: 48,000 dollars were missing! | The year's total was [cumulative]: each month was added to the months before it. The wrong amounts had grown: 48,000 dollars were missing! |
 | 21-10 | The files showed everything. Each month, there was a [deduction] of fifty dollars from every worker's pay "for coffee." But the coffee was free! | The files showed everything. Each month, every worker's pay was smaller because of a [deduction]: minus fifty dollars "for coffee." But the coffee was free! |
-| 22-4 | On the big day, a man with a deep voice called out the names. He was the [announcer]. "Next, from Room 12, Lin Wu!" he said. | On the big day, a man sat by the stage. He was not giving a talk. He was the [announcer], so he only announced the names. "Next, Lin Wu!" he said. |
+| 22-4 | On the big day, a man with a deep voice called out the names. He was the [announcer]. "Next, from Room 12, Lin Wu!" he said. | On the big day, a man with a deep voice sat by the stage. He was not giving a talk. He was the [announcer], and he called out each name. "Next, Lin Wu!" he said. |
 | 22-5 | Lin walked to the [microphone] and said hello. Her voice came out loud and clear, even in the last row. | Lin spoke into the [microphone] and said hello. Her voice came out loud and clear, even in the last row. |
 | 22-7 | Then a phone rang and [interrupted] her in the middle of a sentence. She stopped, and she forgot what came next. | Then a loud phone [interrupted] her talk in the middle of a sentence. She stopped, and she forgot what came next. |
 | 22-8 | She was [frustrated]. She had worked so hard, but everything was going wrong. She wanted to run off the stage. | She felt [frustrated]. She had worked so hard, but everything was going wrong. She wanted to run off the stage. |
@@ -73,7 +86,7 @@
 
 ## 測試結果
 
-改完故事和版本號（29）之後，四個檢查同時完整跑一次：
+改完故事和版本號之後，四個檢查同時完整跑一次；合併到 main 後、推送前再跑一次，結果相同：
 
 - `check_round.py`：111 個檔案都通過。
 - `check_story.py`：24 篇、240 個答案都通過。

@@ -12,9 +12,9 @@
   "w": "preview", "pos": "n.", "mean": "預演；預先觀看", "why": "正式比賽前先讓朋友看，就是預演。",
   "opts": [["headache", "n.", "頭痛", "她讓朋友看演講，不是讓他們頭痛。"], ["haircut", "n.", "剪髮", "她讓朋友看演講，不是幫他們剪髮。"], ["bill", "n.", "帳單", "她讓朋友看演講，不是給他們帳單。"]],
   "turn": {"s": "Lin spoke for nine minutes, and one friend fell asleep in his soup. She cut the talk down to three minutes before bed.", "zh": "林講了九分鐘，有個朋友還趴在湯裡睡著了。她在睡前把演講縮短成三分鐘。"}},
- {"s": "On the big day, a man sat by the stage. He was not giving a talk. He was the [announcer], so he only announced the names. \"Next, Lin Wu!\" he said.",
-  "zh": "比賽當天，一名男子坐在舞臺旁邊。他不上臺演講。他是司儀（announcer），所以只負責宣布（announce）名字。「下一位，吳林！」他說。",
-  "w": "announcer", "pos": "n.", "mean": "播報員；司儀", "why": "只負責喊出參賽者名字的人是司儀。",
+ {"s": "On the big day, a man with a deep voice sat by the stage. He was not giving a talk. He was the [announcer], and he called out each name. \"Next, Lin Wu!\" he said.",
+  "zh": "比賽當天，一名聲音低沉的男子坐在舞臺旁邊。他不上臺演講。他是司儀，負責喊出每個人的名字。「下一位，吳林！」他說。",
+  "w": "announcer", "pos": "n.", "mean": "播報員；司儀", "why": "不上臺演講，負責喊出參賽者名字的人是司儀。",
   "opts": [["gardener", "n.", "園丁", "喊名字的人不是園丁。"], ["barber", "n.", "理髮師", "喊名字的人不是理髮師。"], ["thief", "n.", "小偷", "喊名字的人不是小偷。"]]},
  {"s": "Lin spoke into the [microphone] and said hello. Her voice came out loud and clear, even in the last row.",
   "zh": "林對著麥克風說話，向大家問好。她的聲音又大又清楚，連最後一排都聽得到。",
@@ -43,4 +43,4 @@
   "w": "congratulation", "pos": "n.", "mean": "恭喜（常用複數）", "why": "表現很好，老師握手說的是恭喜。",
   "opts": [["Apologies", "n.", "道歉", "老師在稱讚她，不是道歉。"], ["Complaints", "n.", "抱怨", "老師在稱讚她，不是抱怨。"], ["Directions", "n.", "指示；方向", "老師在稱讚她，不是指路。"]]}],
  "end": {"good": {"s": "Lin won first prize, a trip to London. She sent her grandmother a photo of the gold cup. The answer came quickly: \"Lovely, dear. Are you eating enough tomatoes?\"", "zh": "林得到第一名，獎品是倫敦之旅。她把金盃的照片傳給奶奶。回覆很快就來了：「真棒，親愛的。妳番茄有吃夠嗎？」"},
-  "bad": {"s": "But Lin had been so excited that she had not heard the bell. She had spoken for four minutes, so she could not win. That night, her grandmother called. \"I don't care about prizes,\" she said. \"Tell me the whole talk.\"", "zh": "但是林太興奮了，沒有聽到鈴聲。她講了四分鐘，所以不能得獎。那天晚上，奶奶打電話來。「我不在乎得不得獎，」她說，「把整場演講講給我聽吧。」"}}}
+  "bad": {"s": "But Lin had been so excited that she missed the bell. She had spoken for four minutes, so she could not win. Later, her grandmother called. \"I don't care about prizes,\" she said. \"Tell me the whole talk.\"", "zh": "但是林太興奮了，沒有聽到鈴聲。她講了四分鐘，所以不能得獎。後來，奶奶打電話來。「我不在乎得不得獎，」她說，「把整場演講講給我聽吧。」"}}}

@@ -2,7 +2,7 @@
 
 # 填空劇情三種難度
 
-分支：`story-hard`（從 main 的 f843aa2 開）。不推送、不動 main。檢查表不 commit。
+分支：`story-hard`（從 main 的 f843aa2 開）。完成後用 `--no-ff` 合併到 main。檢查表不 commit。
 
 - [x] 1. 確認 main 和 origin/main 都是 f843aa2，開分支
 - [x] 2. 三種難度的畫面、分開的紀錄、備份和升級測試
@@ -10,6 +10,8 @@
 - [x] 4. 改寫 33 句，重測三輪，直到沒有第二答案
 - [x] 5. 版本號、離線存檔、README.md、FEATURES.md
 - [x] 6. 四個檢查
+- [x] 7. 10-1、20-1、22-4 換成使用者寫的句子；10-1 和 20-1 的第二答案已接受，理由寫在 FEATURES.md
+- [x] 8. 合併到 main，檢查通過後推送
 
 決定、盲測表和測試結果寫在 FEATURES.md 最上面。
 
