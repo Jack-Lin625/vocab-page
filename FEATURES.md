@@ -1,3 +1,89 @@
+# 填空劇情三種難度
+
+分支 `story-hard`，從 main 的 f843aa2 開始。
+
+- [x] 1. 三種難度：簡單、單字庫、拼字
+- [x] 2. 紀錄分開記，備份和升級
+- [x] 3. 盲測單字庫，改寫 33 句
+- [x] 4. 測試
+
+## 替你做的決定
+
+- 改句子時不動答案和選項的單字，看到一半的故事升級後不會斷掉。
+- 單字庫顯示填進空格的樣子（例如 frustrated），句首的大寫改成小寫，整篇的順序固定。
+- 「已使用」是已經填好的格子的答案。選錯的字還沒用掉，後面仍可以選。
+- 單字庫選錯時，只說那個字要填在後面的空格，不先透露它的中文。
+- 拼字打成原形時提示再試一次，不算錯。打成其他變化形或拼錯算答錯。按「不會，看答案」也算答錯。é 可以打成 e。
+- 英文標題裡有還沒作答的答案時先遮住（第 1 篇 briefcase、第 4 篇 ferry）。中文標題在單字庫和拼字要看完才顯示，但故事清單照樣有中文標題。
+- 作答前仍可以點內文的其他英文單字查中文。
+- 每篇同時只保留一個進行中的進度。重新開始用目前選的難度，看完後重玩用同一種難度。
+- 好結局的門檻三種難度相同。
+- 拼字在手機上不會自動跳出鍵盤，用滑鼠的裝置會自動把游標放進輸入框。數字鍵選答案只用在簡單。
+
+## 盲測
+
+每題由兩個沒看過答案的子代理作答，一個和我同模型，一個較小的模型。他們先從 10 個字裡選，再逐一判斷其他 9 個字說不說得通（強、中、弱）。只要有一人說「中」以上就改寫，再換新的子代理重測整篇。改過的格子也重測四選一。
+
+| 回合 | 單字庫 | 有第二答案的格 | 改過的格重測四選一 |
+|---|---|--:|---|
+| 1 | 24 篇、240 格 | 28 | － |
+| 2 | 改過的 15 篇、150 格 | 6 | 28 格，都只有一個合理答案 |
+| 3 | 6、10、11、20、21、22，60 格 | 5 | 6 格，都只有一個合理答案 |
+| 4 | 20、21、22，30 格 | 0 | 5 格，都只有一個合理答案 |
+
+單字庫共 960 次作答、四選一 78 次，沒有一次和答案不符。最後一次測到的每一格都沒有「中」以上的第二答案，只剩一些「弱」的（文法通、意思明顯較差）。
+
+改寫的 33 句：
+
+| 篇-格 | 原本 | 改成 |
+|---|---|---|
+| 2-7 | All papers had to arrive by Friday. It was already Thursday night, and Leo did not want to miss the [deadline]. | The newspaper took papers only until Friday at noon. It was already Thursday night, and Leo had to hurry to meet the [deadline]. |
+| 2-9 | On Friday morning, he carried his envelope to the newspaper. "Yours is the last [submission]," said the woman at the desk. "Forty students have already sent us their papers." | On Friday morning, he carried his envelope to the newspaper. The woman at the desk looked inside. "One résumé, one letter, one test score," she said. "Your [submission] is complete. We already have forty others." |
+| 5-2 | At ten o'clock, a man in a long coat came in. "I have a [reservation] for tonight," he said. "I called this afternoon. The name is Cole." | At ten o'clock, a man in a long coat came in. "I made a [reservation] this afternoon," he said. "You're keeping a room for me. I'm Cole." |
+| 6-2 | Each new student got a small [booklet]. It had twenty pages, with a map and the bus times inside. | Each new student got a [booklet] of twenty pages, with a map and the bus times, but no names or phone numbers. |
+| 6-4 | Ana wanted to learn painting, but that class was full. Only the [fitness] class had space: running, jumping, and lifting heavy things at six in the morning. | Ana wanted to learn painting, but that class was full. Only a class in [fitness] had space: running, jumping, and lifting heavy things at six in the morning. |
+| 6-6 | Nobody told her where the class was, so she opened the school [directory], a long list of teachers, classrooms, and phone numbers. | Her little book did not say where the class was, so she opened the school [directory]. It listed every teacher's name, room, and phone number. |
+| 7-3 | Mr. Ito, the [architect], drew plans for every new room and showed them to the workers. | Mr. Ito, the [architect], only drew the plans for the new rooms. Other people would build them. |
+| 7-5 | Rosa put a sign by the front door: "We are sorry for the [inconvenience]. It will be noisy here, and there is no hot water." | Rosa put a sign by the front door: "If the work causes you any [inconvenience], we are sorry. It will be noisy here, and there is no hot water." |
+| 7-7 | Bo read the plans carefully. "The [specification] says that each wall is 10 centimeters thick," he said. "But this wall is 90!" | Bo read the plans. "Here is the [specification] for the walls," he said. "It says 10 centimeters thick. But this wall is 90!" |
+| 7-9 | Behind the wall stood the old bank's safe! Nobody could open it. All work stopped, and the [installation] of the new lights had to wait. | Behind the wall stood the old bank's safe! Nobody could open it. All work stopped. The new lights were still in the store, and their [installation] had to wait. |
+| 10-1 | Every Friday, Kay and her friends sent out a school [newsletter]: four pages of campus news, photos, and jokes. | Every Friday, Kay and her friends sent out a school [newsletter]. Its name was made from two words, "news" and "letter." |
+| 10-4 | One day, a student named Ravi brought Kay a story. "The school cafeteria throws away good food every night," he said. Kay wanted to [publish] it so that everyone could read it. | One day, a student named Ravi brought Kay a story. "The school cafeteria throws away good food every night," he said. Kay wanted to [publish] it on page one next Friday, in front of nine hundred readers. |
+| 11-6 | She also sent Dr. Chen an [itinerary] with his flight times, his hotel, and the plan for each day. | She also planned Dr. Chen's [itinerary]: fly in on May 4, sleep at the Park Hotel, speak on May 5 at ten. |
+| 13-3 | In the morning, she called Mr. Bond, the owner of the building. "There is a [vacancy] above you," he said. "Nobody has lived in that apartment since May." | In the morning, she called Mr. Bond, the owner of the building. "But there is a [vacancy] above you," he said. "I'm looking for someone to rent that apartment. Nobody has lived there since May." |
+| 15-7 | Eva, the new [trainee], had been there only two weeks and was still learning the job. But her note was the best: "Let us help you!" | Eva's name card said "[trainee]." After two weeks, she was still learning the job. But her note was the best: "Let us help you!" |
+| 15-10 | Hugo opened the envelope with his December [paycheck] and read the number twice. It was more than he had ever earned in one month. | Hugo opened the envelope with his December [paycheck]. With the bonus, it was more than he had ever earned in one month. He read the number twice. |
+| 16-8 | "It looks so [casual]," said Bree, "like something to wear at home on Sunday." "Good," said Otto. "Then no thief will want it." | "It looks too [casual] for a party," said Bree, "like something to wear at home." "Good," said Otto. "Then no thief will want it." |
+| 17-1 | Sam had a night job in a big [warehouse] near the sea. Thousands of boxes waited there for trucks or ships. | Sam had a night job in a [warehouse] near the sea. Thousands of boxes waited on its shelves for trucks or ships. |
+| 17-7 | "Did you lose a box with an engine?" Rose asked. "Oh, no!" said the man. "That was part of another [shipment]. It should be on a train to Green Hill Hospital now." | "Did you lose a box with an engine?" Rose asked. "Oh, no!" said the man. "We made another [shipment] today to Green Hill Hospital. It should be on the train!" |
+| 19-7 | They could not agree. "Think about our most [loyal] customers," Lena said. "They have come to us every day for twenty years. They will leave if we change it." | They could not agree. "Think about our most [loyal] customers," Lena said. "They don't spend much, but they have come every day for twenty years. They will leave if we change it." |
+| 20-1 | Tilly was a [mechanic] in a town of machines. She fixed cars, clocks, and even flying bicycles in her small garage. | Tilly was a car [mechanic] in a town of machines. "I'm no technician," she always said. "I just fix cars and flying bicycles." |
+| 20-2 | One night, she heard a noise outside, at the town's [disposal] yard, where people threw away old and broken things. | One night, she heard a noise at the [disposal] yard. People threw things away there, and nothing was used again. |
+| 20-3 | There sat a small tin man with one arm. "Please don't throw me away," he said. "[Recycle] me! Turn me into something new, like a cup or a lamp." | There sat a small tin man with one arm. "Please don't throw me away," he said. "[Recycle] me! Melt me and make a cup or a lamp." |
+| 20-9 | The mayor's [technician], a man with special training in big machines, came to the garage. "The town's light machine has stopped," he said. "I can't fix it." | The mayor's [technician] came to Tilly's garage. "I'm no mechanic," he said. "I only run the town's light machine. It has stopped, and I can't fix it." |
+| 21-3 | Wren opened the computer. Every [transaction] was there: each time the company bought or sold something, there was a new line. | Wren opened the computer and saw a list. Each line was one [transaction]. It had happened between Pine Toys and another company: one bought, and the other sold. |
+| 21-6 | Then she saw the [cumulative] total for the year. Month after month, the wrong amounts had been added together: 48,000 dollars were missing! | The year's total was [cumulative]: each month was added to the months before it. The wrong amounts had grown: 48,000 dollars were missing! |
+| 21-10 | The files showed everything. Each month, there was a [deduction] of fifty dollars from every worker's pay "for coffee." But the coffee was free! | The files showed everything. Each month, every worker's pay was smaller because of a [deduction]: minus fifty dollars "for coffee." But the coffee was free! |
+| 22-4 | On the big day, a man with a deep voice called out the names. He was the [announcer]. "Next, from Room 12, Lin Wu!" he said. | On the big day, a man sat by the stage. He was not giving a talk. He was the [announcer], so he only announced the names. "Next, Lin Wu!" he said. |
+| 22-5 | Lin walked to the [microphone] and said hello. Her voice came out loud and clear, even in the last row. | Lin spoke into the [microphone] and said hello. Her voice came out loud and clear, even in the last row. |
+| 22-7 | Then a phone rang and [interrupted] her in the middle of a sentence. She stopped, and she forgot what came next. | Then a loud phone [interrupted] her talk in the middle of a sentence. She stopped, and she forgot what came next. |
+| 22-8 | She was [frustrated]. She had worked so hard, but everything was going wrong. She wanted to run off the stage. | She felt [frustrated]. She had worked so hard, but everything was going wrong. She wanted to run off the stage. |
+| 22-10 | Everyone stood up. "[Congratulations]!" said her teacher, and she shook Lin's hand. "You were great up there!" | Everyone stood up. "[Congratulations] on a great talk!" said her teacher, and she shook Lin's hand. "You were wonderful!" |
+| 24-2 | The work was [worldwide]. In one night, he went to Brazil, Kenya, Japan, and forty other countries. | His work was [worldwide], and no country was left out. In one night, he went to Brazil, Kenya, Japan, and forty other countries. |
+
+## 測試結果
+
+改完故事和版本號（29）之後，四個檢查同時完整跑一次：
+
+- `check_round.py`：111 個檔案都通過。
+- `check_story.py`：24 篇、240 個答案都通過。
+- `test_app.mjs`：97 項都通過，新增 6 項，包括從 f843aa2 升級後故事進度、評分、每日一輪和複習都不變。
+- `test_offline.mjs`：21 項都通過，新增 3 項：離線用單字庫和拼字看完 24 篇（375 px 沒有跑版）、手機鍵盤不擋輸入框、從 f843aa2 看到一半時升級。
+- 新的離線升級測試寫好後，第一次和其他測試一起跑時逾時一次。原因和下一節記的相同：測試問舊版 Service Worker 問得太密。改成每秒問一次，期限和檢查內容沒有變；之後完整跑一次通過。
+- 手機鍵盤是在電腦瀏覽器裡縮小畫面模擬的。沒有測到：真的手機和鍵盤、Safari、真正的 GitHub Pages。
+
+---
+
 # 填空劇情
 
 分支 `story-mode`，從 main 的 a994bb2 開始。
