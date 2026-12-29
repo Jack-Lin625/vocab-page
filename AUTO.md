@@ -35,10 +35,10 @@
 | 10 | 校園 | 校刊 | publish、rewrite、omit、underline、newsletter、bulletin、skim、subscriber、media、popularity | 寫好、已盲測和修改，最後一次重測中 |
 | 11 | 職場 | 研討會 | seminar、attendee、itinerary、confirmation、postpone、coordinate、brochure、overview、banquet、availability | 寫好、已盲測和修改，最後一次重測中 |
 | 12 | 奇幻 | 時間圖書館 | renew、expire、valid、precede、unreal、alike、subscription、annually、photocopy、manual | 寫好、已盲測和修改，最後一次重測中 |
-| 13 | 懸疑 | 公寓漏水 | tenant、leak、plumber、lease、closet、drawer、seldom、vacancy、ladder、correspondence |  |
-| 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical |  |
-| 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker |  |
-| 16 | 奇幻 | 裁縫店 | garment、protective、compact、affordable、showroom、oval、casual、exclusive、designate、innovative |  |
+| 13 | 懸疑 | 公寓漏水 | tenant、leak、plumber、lease、closet、drawer、seldom、vacancy、ladder、correspondence | 寫好、已盲測和修改，最後一次重測中 |
+| 14 | 校園 | 問卷調查 | questionnaire、respondent、graph、incomplete、prediction、infer、realistic、aspect、commonly、illogical | 寫好、已盲測和修改，最後一次重測中 |
+| 15 | 職場 | 新主管 | trainee、supervise、overtime、productivity、feedback、delegate、paycheck、bonus、efficiently、coworker | 寫好、已盲測和修改，最後一次重測中 |
+| 16 | 奇幻 | 裁縫店 | garment、protective、compact、affordable、showroom、oval、casual、exclusive、designate、innovative | 寫好、已盲測和修改，最後一次重測中 |
 | 17 | 懸疑 | 倉庫 | inventory、shipment、warehouse、container、dock、stack、carrier、machinery、defective、overnight |  |
 | 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment |  |
 | 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact |  |
