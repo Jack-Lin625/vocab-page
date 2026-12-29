@@ -13,6 +13,7 @@
 - **這個字我會了**：單字卡上可以標記已經會的字，克漏字照考；第一次就答對，複習直接從隔 7 天開始，答錯就當作不會
 - **間隔複習**：完成一輪後隔 1、3、7、14 天複習，每個字的兩題克漏字輪流考，答對進下一階段，答錯回到隔 1 天；每天最多 30 字，逾期最久的優先，到期的字全部複習完才開新的一輪（超過 30 字而順延的也要先複習完，背到一半的那輪可以接著背）
 - **查單字**：約 18 萬筆單字與片語，含音標、中文、例句、搭配詞、詞性家族與字根（冷門字的資料較少）
+- **單字庫**：高中英文 1～6 級、NGSL 和 TSL 共 6,685 個字，可以選字表和字母、搜尋、隨機抽 20 或 50 字，只看英文或只看中文。每個字可以標「會」或「不會」，不會的加進單字本；標記不影響複習、評分和每日一輪
 - **單字本**：收藏、翻卡、標記已熟記或待複習
 - **常錯字**（單字本頁）：每日一輪、複習和練習答錯的字自動累計，依錯誤次數排序；在不同的 3 天答對就移出，中間答錯重新計算
 - **練習**：克漏字（四選一，作答後顯示中文解析）、拼字（看中文打單字）、聽音選字（聽發音四選一）。拼字和聽力可選背過的單字、常錯字或單字本，每次 10 題；結果只影響常錯字，不改變複習進度
@@ -21,7 +22,7 @@
 - **填空劇情**（練習頁）：讀英文短篇故事，把單字填回空格，一次一段。每篇有 3 格關鍵選擇，填錯會多出一小段劇情；答對七成以上是好結局。開始前可選四種難度：**簡單**（四選一）、**單字庫**（從整篇的 10 個答案裡選）、**拼字**（只給第一個字母和字數）、**聽力**（先不顯示英文，聽完再四選一，聽不出來可以看文字），最好成績分開記。每段、錯誤分支和結局都可以朗讀，用裝置的英文語音，可選美式或英式、正常或慢速；作答前唸到空格只會停頓。點英文單字可以查意思和收藏，離開後可以接著看。答錯的字如果已經背過，會回到複習的第一階段，隔天複習，一天最多一次；結局會列出明天要複習的字
 - **用自己的單字做故事**：選 5～10 個單字，複製 prompt 貼給 Claude，再把回傳的 JSON 貼回來，檢查通過就能保存、重玩和刪除。網站不連 AI，也沒有 API key
 - **易混淆字**：並排比較任兩個字
-- **備份與還原**（頁尾連結）：把收藏、進度、複習紀錄、常錯字、遊戲紀錄、填空劇情、考試日期和設定匯出成 JSON；匯入時先顯示摘要，確認後才合併，不刪除現有收藏
+- **備份與還原**（頁尾連結）：把收藏、進度、複習紀錄、常錯字、遊戲紀錄、填空劇情、單字庫的標記、考試日期和設定匯出成 JSON；匯入時先顯示摘要，確認後才合併，不刪除現有收藏
 - **離線使用**：開啟網站一次，等「備份與還原」頁顯示「可以離線使用」，之後沒有網路也能背單字、複習、練習和玩遊戲；字典只存查過的字母，也可以在同一頁下載整本（約 38 MB），斷線後能接著下載，也能刪除
 - **加到手機桌面**：從桌面全螢幕開啟，安裝步驟寫在「備份與還原」頁
 
@@ -47,7 +48,7 @@ Settings → Pages → Source 選 **Deploy from a branch** → `main`、`/ (root
 node tools/build_sw.mjs
 ```
 
-然後把 `index.html` 和 `sw.js` 跟其他改動一起 commit。`index.html`、`rounds/`、`toeic/`、`stories/`、`dict/`、`vendor/`、`icons/`、`manifest.webmanifest` 任何一個改過都要執行；沒有改動時不會變。執行 `build_near.mjs` 時會自動做這一步。
+然後把 `index.html` 和 `sw.js` 跟其他改動一起 commit。`index.html`、`rounds/`、`toeic/`、`stories/`、`lists/`、`dict/`、`vendor/`、`icons/`、`manifest.webmanifest` 任何一個改過都要執行；沒有改動時不會變。執行 `build_near.mjs` 時會自動做這一步。
 
 忘記執行的話，`node tools/test_app.mjs` 的「版本」測試會失敗。推送出去就會有問題：已經存好的使用者看不到新內容，第一次來的使用者會載入不到改過的那一輪。補執行一次再推送就會恢復。
 
@@ -93,6 +94,9 @@ node tools/build_sw.mjs on
 | `ngsl_1001_2809.csv` | NGSL 第 1001–2809 名的排名和單字，供出題與檢查使用 |
 | `toeic/001.json` 起 | 多益單字，一輪一檔，格式和 `rounds/` 相同，每個字都有 `quiz` 和 `quiz2`。檔案只決定官方排名的順序，每輪背哪些字由快篩的星數決定；檔案數寫在 `index.html` 的 `TOEIC_FILES` |
 | `stories/001.json` 起 | 填空劇情，一篇一檔；檔案數寫在 `index.html` 的 `STORY_FILES` |
+| `lists/words.json` | 單字庫每個字的詞性、音標、中文和單字卡的檔案 |
+| `lists/ceec.json`、`ngsl.json`、`tsl.json` | 各字表有哪些字；三份字表的授權不同，所以分開存 |
+| `tools/lists/` | 產生單字庫用的官方字表（單字、詞性、級別或排名）和人工修正 `fix.json` |
 | `tsl_top400.csv` | 從 TSL 選出的 400 個字和官方排名，供出題與檢查使用 |
 | `tools/` | 重新產生字典、檢查單字檔和測試的程式 |
 | `sw.js` | 離線使用：存好網站的檔案，檢查有沒有新版 |
@@ -109,6 +113,8 @@ node tools/build_sw.mjs on
 | `vocab.review` | 每個字的複習階段和下次日期，NGSL 和多益共用；`slip` 是填空劇情答錯而回到第一階段的日期（選填） |
 | `vocab.exam` | 考試倒數：`{name: 名稱, date: 日期}`，可以是空字串；刪除後沒有這一項 |
 | `vocab.days` | 有背單字的日期 `["2026-01-10"]`：每日一輪、複習和 5 分鐘練習有作答的那幾天，用來算這週背了幾天和最近的速度 |
+| `vocab.marks` | 單字庫的標記：`{單字: {k: 1 會或 0 不會, at: 標記時間}}`，沒標記的字沒有這一筆 |
+| `vocab.bank` | 單字庫上次選的字表、字母和顯示方式，不放進備份 |
 | `vocab.miss` | 常錯字：`{單字: {n: 錯幾次, on: 上次答錯日, ok: [之後答對的日期]}}` |
 | `vocab.game` | 遊戲紀錄：`{blitz: {best: 最高分, combo: 最高連對}, fight: {win: 打倒幾隻一般怪, combo: 最高連對, boss: {第幾隻魔王: 打倒幾次}}}` |
 | `vocab.story` | 填空劇情：`{cur: {故事: {at: 開始時間, picks: [每格選的字]}}, done: {故事: {n: 看完幾次, best: 最多答對幾題, good, bad: 看過這種結局沒有, on: 日期}}, mine: [{id, at, story}]}`。故事是內建的編號，或自己的故事的 `id`。`done` 是「簡單」的紀錄；`bank`（單字庫）、`spell`（拼字）和 `listen`（聽力）格式和 `done` 相同。`level` 是上次選的難度，`cur` 裡的 `level` 是那次進度的難度，沒有就是簡單；聽力的 `cur` 還有 `seen`，是看過文字的格子（從 0 算）。這些都是選填 |
@@ -142,6 +148,7 @@ node tools/build_sw.mjs on
 
 ```bash
 python3 tools/check_round.py
+python3 tools/build_lists.py       # 單字庫標出新的單字卡
 node tools/build_near.mjs
 ```
 
@@ -204,6 +211,17 @@ python3 tools/build_dict.py
 node tools/build_near.mjs
 ```
 
+## 重新產生單字庫的清單
+
+```bash
+python3 tools/build_lists.py
+python3 tools/build_lists.py check          # 檢查缺中文、簡體字、詞性和音標
+python3 tools/build_lists.py sample 50 1    # 每張字表抽 50 字來核對，最後的數字換掉就會換一批
+node tools/build_sw.mjs
+```
+
+內容優先用單字卡，其次用字典。要改中文、詞性或音標，改 `tools/lists/fix.json`，不要直接改 `lists/`。
+
 ## 考前字數怎麼估計
 
 `index.html` 的 `forecast` 從今天的複習紀錄開始，一天一天算到考試前一天，規則和實際使用相同：每天最多複習 30 字，到期的字全部複習完才開新的一輪，一天最多一輪。考前 7 天不開新的一輪，背到一半的那輪算今天背完。
@@ -223,10 +241,15 @@ node tools/build_near.mjs
 | [ECDICT](https://github.com/skywind3000/ECDICT) | 中文解釋、詞頻、考試標籤、字根 | MIT |
 | [WordNet 3.0](https://wordnet.princeton.edu/) | 英文解釋、相似詞、相反詞、詞性家族 | WordNet License |
 | [ipa-dict](https://github.com/open-dict-data/ipa-dict) | 音標 | MIT |
-| [New General Service List (NGSL)](https://www.newgeneralservicelist.com) | 每日一輪的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [TOEIC Service List (TSL) 1.2](https://www.newgeneralservicelist.com/toeic-service-list) | 多益單字的選字與排名 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [New General Service List (NGSL)](https://www.newgeneralservicelist.com) | 每日一輪的選字與排名、單字庫 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [高中英文參考詞彙表（111 學年度起適用）](https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309) | 單字庫高中 1～6 級的單字、詞性和級別 | 著作權屬財團法人大學入學考試中心基金會，僅供非營利使用，見下方 |
+| [TOEIC Service List (TSL) 1.2](https://www.newgeneralservicelist.com/toeic-service-list) | 多益單字的選字與排名、單字庫 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Tatoeba](https://tatoeba.org/) | 中英例句 | CC BY 2.0 FR |
 | [Tailwind CSS](https://tailwindcss.com/) | 網頁樣式 | MIT |
+
+高中字表的完整出處：財團法人大學入學考試中心基金會《高中英文參考詞彙表－111 學年度起適用－》（109 年 7 月），<https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309>。文件規定：著作權屬該基金會所有，僅供非營利目的使用，轉載要註明出處；作為營利目的使用，要事前取得基金會書面同意授權。所以**這個網站如果要放廣告、收費或用於其他營利用途，要先取得同意，或拿掉 `lists/ceec.json`、`tools/lists/ceec.csv` 和單字庫的高中字表**。本專案有改動：只取單字、詞性和級別，一條有好幾個字的拆開，沒有收附錄；中文和音標不是大考中心提供的。
+
+單字庫的 `lists/ngsl.json`、`lists/tsl.json` 是 NGSL 1.2 和 TSL 1.2 的全部單字，改動是合併只有寫法不同的字，同樣以 CC BY-SA 4.0 授權。
 
 中文內容由簡體自動轉為繁體，例句經過篩選並標出目標單字。
 

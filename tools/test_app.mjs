@@ -8,7 +8,7 @@ import {build} from "./build_sw.mjs";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "S, storySlip, F, fiveLeft, fiveTick, weekDays, markReview, get E() { return E; }, get W() { return W; }, EX, paceNow, freshWords, forecast, todayPlan, studyDays, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell, MK, makeWords, makeReady, makePrompt, TALK, talkCut, talkList, talkNote, sentencesOf, get Y() { return Y; }";
+const NAMES = "S, storySlip, F, fiveLeft, fiveTick, weekDays, markReview, get E() { return E; }, get W() { return W; }, EX, paceNow, freshWords, forecast, todayPlan, studyDays, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell, MK, makeWords, makeReady, makePrompt, TALK, talkCut, talkList, talkNote, sentencesOf, get Y() { return Y; }, get L() { return L; }, BK, BANKS, bankFind, bankRange, bankHit, rowOf, setMark, listEntry, bankType, loadBank, fillEntry";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -45,7 +45,7 @@ const tests = {
   "版本：改過網站的檔案後，有執行 node tools/build_sw.mjs": () => {
     assert.ok(build().ok, "檔案改過，但版本號和指紋沒有更新，使用者拿不到新版。請執行 node tools/build_sw.mjs");
     const add = f => new Map([[f, Buffer.concat([fs.readFileSync(new URL(f, root)), Buffer.from(" ")])]]), {n} = build();
-    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "stories/001.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
+    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "stories/001.json", "lists/words.json", "lists/tsl.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
   },
   "發音：每輪單字用第一個詞性的音": async () => {
     const {app} = open(), n = fs.readdirSync(new URL("rounds", root)).length;
@@ -323,9 +323,9 @@ const tests = {
     const older = structuredClone(j); delete older.data.miss; const d = open({"vocab.miss": JSON.stringify(mine)}); await d.app.readBackup(file(JSON.stringify(older))); assert.equal(d.app.B.bad, false, d.app.B.msg); d.app.ACT.backupApply(); assert.deepEqual(d.get("miss"), mine, "舊備份不會清掉清單"); assert.equal(d.app.D.done.length, 2);
     for (const f of [m => { m.warm.n = 0; }, m => { m.warm.on = "x"; }, m => { m.warm.ok = null; }, m => { m.warm.ok = ["2026-01-01", "2026-01-01"]; }, m => { m.warm.entry = {}; }]) { const k = structuredClone(j); f(k.data.miss); await d.app.readBackup(file(JSON.stringify(k))); assert.equal(d.app.B.bad, true); }
   },
-  "練習：舊的 #quiz 網址能用，預設是克漏字，導覽列沒有增加": () => {
+  "練習：舊的 #quiz 網址能用，預設是克漏字，導覽列只有 6 個連結": () => {
     const p = open({}, "2026-01-10", {hash: "#quiz"}); assert.match(p.quiz(), /克漏字<\/button>[\s\S]*拼字<\/button>[\s\S]*聽音選字<\/button>/); assert.match(p.quiz(), /全部字庫/); assert.ok(p.app.S.quiz); p.app.ACT.pick(p.app.S.quiz.w); assert.equal(p.get("score").right, 1);
-    const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0]; assert.equal(nav.match(/<a /g).length, 5); assert.match(nav, /href="#quiz"[^>]*>練習</);
+    const nav = html.match(/<nav[\s\S]*?<\/nav>/)[0]; assert.equal(nav.match(/<a /g).length, 6); assert.match(nav, /href="#quiz"[^>]*>練習</);
   },
   "拼字：10 題，忽略大小寫和前後空白，結束列出答錯的字，不改複習進度": async () => {
     const st = old([1, 2], () => "2026-01-01"), p = open(st, "2026-01-10", {hash: "#quiz"}), before = [st["vocab.daily"], st["vocab.review"]]; p.app.ACT.mode("spell"); assert.match(p.quiz(), /共 40 個字/);
@@ -905,10 +905,71 @@ const tests = {
   },
   "考試倒數：背不完時先建議多益 1～3 顆星，再來 NGSL；背得完也會說": async () => {
     const see = async (store, date) => { const p = open({...store, "vocab.exam": JSON.stringify({name: "", date})}); await settle(); return p; };
-    let p = await see(rated((w, i) => i < 300 ? i % 5 + 1 : 0), "2026-02-10"); assert.deepEqual({...p.app.freshWords()}, {cur: 0, ngsl: 1809, toeic: 180, unrated: 100}); assert.match(p.today(), /考前背不完：<\/b>還有 1989 個字沒背/); assert.match(p.today(), /建議先背多益 1～3 顆星的 180 個字，再背 NGSL/); assert.match(p.today(), /還有 100 個多益單字沒評分/);
+    let p = await see(rated((w, i) => i < 300 ? i % 5 + 1 : 0), "2026-02-10"); assert.deepEqual({...p.app.freshWords()}, {cur: 0, ngsl: 1809, toeic: 180, unrated: 100}); assert.match(p.today(), /考前背不完：<\/b>還有 1989 個字沒背/); assert.match(p.today(), /建議先做<a class="underline text-brand" href="#toeic">多益單字快篩<\/a>，再背多益 1～3 顆星的 180 個字，再背 NGSL。/); assert.match(p.today(), /還有 100 個多益單字沒評分/);
     p = await see(rated((w, i) => 1), "2026-01-20"); assert.match(p.today(), /建議先背多益 1～3 顆星的 400 個字，再背 NGSL。時間大約只夠背其中 \d+ 個/); p = await see(rated(() => 5), "2026-02-10"); assert.match(p.today(), /建議先背 NGSL/);
     p = await see({...old(Array.from({length: 90}, (_, i) => i + 1), () => "2025-01-01"), ...rated(() => 5)}, "2026-12-01"); assert.equal(p.app.freshWords().ngsl, 9); p.app.V; const f = p.app.forecast(300, {study: 1, round: 1, wrong: 0}); assert.equal(f.words, 9);
     assert.equal(fs.readdirSync(new URL("rounds", root)).reduce((n, _, i) => n + roundWords(i + 1).length, 0), 1809);
+  },
+  "考試倒數：多益還沒評分時先建議快篩，再建議背 NGSL；評完就不再建議，考前 7 天不建議": async () => {
+    const see = async (store, date) => { const p = open({...store, "vocab.exam": JSON.stringify({name: "", date})}); await settle(); return p.today().match(/<section id="exam"[\s\S]*?<\/section>/)[0].replace(/<[^>]+>/g, ""); };
+    let t = await see({}, "2026-02-10"); assert.match(t, /今天的建議：做多益單字快篩（還有 400 個字沒評分），再背新的一輪（20 個字）/); assert.match(t, /建議先做多益單字快篩，再背 NGSL。/); assert.ok(t.indexOf("快篩") < t.indexOf("NGSL"));
+    t = await see({}, "2029-01-01"); assert.match(t, /建議先做多益單字快篩，再背 NGSL。/, "背得完也先建議快篩"); assert.doesNotMatch(t, /考前背不完/);
+    t = await see(rated((w, i) => i < 20 ? 5 : 0), "2026-02-10"); assert.match(t, /今天的建議：做多益單字快篩（還有 380 個字沒評分）/);
+    t = await see(rated(() => 5), "2026-02-10"); assert.doesNotMatch(t, /快篩/); assert.match(t, /建議先背 NGSL/); t = await see(rated(() => 1), "2026-02-10"); assert.doesNotMatch(t, /快篩/);
+    t = await see({}, "2026-01-17"); assert.doesNotMatch(t, /建議先做/);
+  },
+  "單字庫：字表的字數、去掉重複、每個字都有詞性和中文，有單字卡的都找得到": async () => {
+    const read = f => JSON.parse(fs.readFileSync(new URL(`lists/${f}.json`, root), "utf8")), rows = read("words"), ceec = read("ceec"), all = new Set(rows.map(r => r[0])), lists = [...Object.values(ceec), read("ngsl"), read("tsl")];
+    assert.equal(rows.length, 6685); assert.equal(all.size, rows.length); assert.deepEqual(lists.map(l => l.length), [1024, 1034, 1014, 1022, 1007, 1024, 2809, 1250]); assert.deepEqual(new Set(lists.flat()), all); for (const l of lists) assert.equal(new Set(l).size, l.length);
+    const {p} = await bank(); for (const [w, pos, us, , zh, card] of rows) { assert.ok(pos && /^\/.+\/$/.test(us) && /[\u4e00-\u9fff]/.test(zh), w); assert.ok(p.app.isEntry(p.app.listEntry(w), w), w); if (card) assert.ok(JSON.parse(fs.readFileSync(new URL(card + ".json", root), "utf8")).words.some(e => e.w === w), w); }
+    assert.ok(fs.statSync(new URL("lists/words.json", root)).size < 600000, "清單檔要小");
+  },
+  "單字庫：選字表、字母、標記和隨機抽字，選擇會記住；只載入清單檔": async () => {
+    const {p, asked} = await bank(), {BK, ACT} = p.app, ceec = JSON.parse(fs.readFileSync(new URL("lists/ceec.json", root), "utf8")), ngsl = JSON.parse(fs.readFileSync(new URL("lists/ngsl.json", root), "utf8")), a = w => w[0].toLowerCase();
+    assert.ok(!asked.some(f => f.startsWith("dict/")), "看清單不下載字典"); assert.deepEqual([...BK.list].sort(), ceec[1].filter(w => a(w) === "a").sort());
+    ACT.bankOn("ngsl"); ACT.bankAbc(""); assert.deepEqual([...BK.list].sort(), [...new Set([...ceec[1], ...ngsl])].sort(), "兩張字表都有的字只算一次"); ACT.bankAbc("c"); assert.ok(BK.list.length && BK.list.every(w => a(w) === "c"));
+    const range = new Set(BK.list); for (const n of [20, 50]) { ACT.bankDraw(String(n)); assert.equal(BK.list.length, n); assert.equal(new Set(BK.list).size, n); assert.ok(BK.list.every(w => range.has(w))); } const first = [...BK.list].join(); ACT.bankDraw("50"); assert.notEqual([...BK.list].join(), first, "再抽一次會換字");
+    ACT.bankAll(); const [x, y] = BK.list; ACT.bankNo(x); ACT.bankYes(y); assert.equal(BK.list[0], x, "標記後清單不會移動"); ACT.bankMark("no"); assert.deepEqual([...BK.list], [x]); ACT.bankDraw("20"); assert.deepEqual([...BK.list], [x], "不夠 20 個就全部"); ACT.bankMark("yes"); assert.deepEqual([...BK.list], [y]); ACT.bankMark("none"); assert.ok(!BK.list.includes(x) && BK.list.length === range.size - 2); ACT.bankMark("no"); ACT.bankOn("ngsl"); ACT.bankOn("1"); assert.equal(BK.list.length, 0); assert.match(p.els["#bankList"].innerHTML, /請先選字表/); ACT.bankNos(); assert.deepEqual([...BK.list], [x]);
+    ACT.bankShow("en"); const q = open({...p.store}, "2026-01-10", {hash: "#words"}); assert.equal(q.app.BK.show, "en"); assert.equal(q.app.BK.on.length, 8); assert.equal(q.app.BK.to, "z"); for (const bad of ['{"on":["9"]}', '{"on":["1"],"from":"z","to":"a","show":"en"}', "3", "{"]) assert.equal(open({"vocab.bank": bad}).app.BK.show, "both");
+  },
+  "單字庫：搜尋英文、中文和其他寫法，跨所有字表，HTML 只當文字": async () => {
+    const {p} = await bank(), {BK, bankType, bankFind} = p.app; bankType("Abandon"); assert.equal(BK.list[0], "abandon"); assert.match(p.app.rowOf("abandon"), /高中 \d 級/); assert.ok(bankFind("放棄").includes("abandon")); assert.ok(bankFind("resume").length); for (const r of BK.rows.filter(r => r[6])) for (const a of r[6].split(" / ")) assert.ok(bankFind(a).includes(r[0]), a);
+    bankType("<img src=x>"); assert.equal(BK.list.length, 0); assert.match(p.els["#bankList"].innerHTML, /找不到這個字/); p.app.render(); assert.ok(!p.els["#v-words"].innerHTML.includes("<img")); bankType(""); assert.ok(BK.list.length > 20);
+  },
+  "單字庫：只看英文、只看中文，點一下顯示另一邊；發音跟著顯示；有單字卡的標出來": async () => {
+    const {p} = await bank(), {BK, ACT, rowOf} = p.app, w = "ability", row = BK.by.get(w); assert.ok(rowOf(w).includes(row[4]) && rowOf(w).includes(`data-say="${w}"`));
+    ACT.bankShow("en"); assert.ok(!rowOf(w).includes(row[4]) && rowOf(w).includes(`data-say="${w}"`)); ACT.bankFlip(w); assert.ok(rowOf(w).includes(row[4])); ACT.bankFlip(w); assert.ok(!rowOf(w).includes(row[4]));
+    ACT.bankShow("zh"); const html = rowOf(w); assert.ok(html.includes(row[4]) && !html.includes("data-say") && !html.replace(/data-(v|w)="[^"]*"/g, "").includes(w), "還沒點之前看不到也聽不到答案"); ACT.bankFlip(w); assert.ok(rowOf(w).includes(`data-say="${w}"`));
+    const card = BK.rows.find(r => r[5]), none = BK.rows.find(r => !r[5]); assert.match(rowOf(card[0]), /單字卡<\/button>/); assert.doesNotMatch(rowOf(none[0]), /單字卡/);
+    for (const kind of ["rounds/", "toeic/"]) { const r = BK.rows.find(r => r[5]?.startsWith(kind)); await ACT.bankCard(r[0]); assert.ok(p.els["#bankCard"].innerHTML.includes("常見搭配詞"), r[0]); assert.equal(p.els["#bankMain"].hidden, true); ACT.bankBack(); assert.equal(p.els["#bankMain"].hidden, false); }
+  },
+  "單字庫：單字卡離線載入失敗可以再試；清單載入失敗也可以再試": async () => {
+    let off = false; const {p} = await bank({}, {offline: () => off}); off = true; const w = p.app.BK.rows.find(r => r[5] === "rounds/050")[0]; await p.app.ACT.bankCard(w); assert.match(p.els["#bankCard"].innerHTML, /沒有載入成功/); off = false; await p.app.ACT.bankCard(w); assert.match(p.els["#bankCard"].innerHTML, /常見搭配詞/);
+    let no = true; const q = open({}, "2026-01-10", {hash: "#words", offline: f => no && f.startsWith("lists/")}); await until(() => q.app.BK.bad); assert.match(q.els["#v-words"].innerHTML, /單字庫沒有載入成功/); no = false; q.app.ACT.bankReload(); await until(() => q.app.BK.rows); assert.equal(q.app.BK.rows.length, 6685); assert.equal([...q.app.BK.tags.values()].reduce((n, s) => n + s.size, 0), 10184);
+  },
+  "單字庫：標記不改變複習、評分和每日一輪；不會的加進單字本，改掉後移出，原本收藏的不動": async () => {
+    const start = {...old([1, 2], () => "2026-01-05"), ...rated((w, i) => i % 5 + 1), "vocab.book": '{"abandon":{"status":"known","at":5}}', "vocab.score": '{"right":3,"total":5}', "vocab.miss": '{"zebra":{"n":1,"on":"2026-01-05","ok":[]}}'}, {p} = await bank(start), {ACT, BK} = p.app, same = ["daily", "review", "toeic", "score", "miss", "game", "story", "days"].map(k => "vocab." + k), before = same.map(k => p.store[k]);
+    const r1 = roundWords(1)[0].w, plain = BK.rows.find(r => !r[5])[0]; assert.ok(BK.by.has(r1)); assert.ok(BK.by.has("abandon"));
+    for (const w of [r1, plain, "abandon"]) ACT.bankNo(w); await settle(); await settle(); assert.deepEqual(Object.values(p.get("marks")).map(m => m.k), [0, 0, 0]); assert.equal(p.get("book")[r1].status, "new"); assert.equal(p.get("book")[plain].status, "new"); assert.deepEqual(p.get("book").abandon, {status: "known", at: 5}, "原本就收藏的不動");
+    ACT.bankYes(r1); assert.ok(!(r1 in p.get("book"))); assert.equal(p.get("marks")[r1].k, 1); p.wait(1000); ACT.bankNo("abandon"); assert.ok(!("abandon" in p.get("marks")), "再按一次取消"); assert.deepEqual(p.get("book").abandon, {status: "known", at: 5});
+    p.app.S.book[plain].status = "review"; ACT.bankYes(plain); assert.equal(p.app.S.book[plain]?.status, "review", "整理過的不移出"); assert.ok(plain in p.get("book")); for (const w of BK.rows.slice(100, 160).map(r => r[0])) { ACT.bankNo(w); ACT.bankYes(w); } assert.deepEqual(same.map(k => p.store[k]), before);
+    p.app.setMark("沒有這個字", 0); assert.ok(!("沒有這個字" in p.get("marks")));
+  },
+  "單字庫：同一個字在不同字表裡標記共用，換分頁也同步": async () => {
+    const {p} = await bank(), {BK, ACT} = p.app, w = BK.rows.find(([w]) => BK.tags.get(w).has("1") && BK.tags.get(w).has("ngsl") && w.length > 3)[0]; ACT.bankNo(w); ACT.bankMark("no"); for (const k of ["1", "ngsl"]) { BK.on = [k]; ACT.bankAbc(w[0].toLowerCase()); assert.deepEqual([...BK.list], [w], k); }
+    assert.equal(Object.keys(p.get("marks")).length, 1); p.store["vocab.marks"] = JSON.stringify({[w]: {k: 1, at: 9}}); p.on.storage.forEach(f => f({key: "vocab.marks"})); assert.match(p.app.rowOf(w), /data-act="bankYes"[^>]*aria-pressed="true"/);
+  },
+  "單字庫：加進單字本的字，有單字卡的補上例句，沒有的翻到背面才查字典": async () => {
+    const {p, asked} = await bank(), {BK, ACT} = p.app, card = BK.rows.find(r => r[5] === "rounds/040")[0], none = "ability"; assert.ok(!BK.by.get(none)[5]); ACT.bankNo(card); ACT.bankNo(none); await until(() => p.get("book")[card].entry.ex.length > 0); assert.equal(p.get("book")[none].entry.src, "list"); assert.ok(!asked.some(f => f.startsWith("dict/a")));
+    const zh = BK.by.get(none)[4]; assert.equal(await p.app.fillEntry(none), true); const e = p.get("book")[none].entry; assert.notEqual(e.src, "list"); assert.equal(e.zh, zh); assert.ok(p.app.isEntry(e, none)); assert.ok(asked.some(f => f.startsWith("dict/a")));
+    const r = await (async () => { ACT.bankNo("absent"); return p.app.getEntry("absent"); })(); assert.notEqual(r.entry.src, "list", "查單字時用完整的內容");
+  },
+  "單字庫：標記可以匯出匯入，合併時保留最近標記的；舊備份、有問題的備份、舊版網頁": async () => {
+    const put = async (p, t) => { await p.app.readBackup(file(t)); assert.equal(p.app.B.bad, false, p.app.B.msg); p.app.ACT.backupApply(); assert.equal(p.app.B.bad, false); }, {p: a} = await bank(sample()); a.app.ACT.bankNo("ability"); a.app.ACT.bankYes("able"); await settle(); const text = JSON.stringify(a.app.backupData()), b = open({}); await put(b, text); assert.deepEqual(b.get("marks"), a.get("marks")); assert.deepEqual(b.get("book"), a.get("book")); assert.equal(b.app.L.able.k, 1); const before = {...b.store}; await put(b, text); assert.deepEqual(b.store, before, "重複匯入不變");
+    const at = a.get("marks").able.at, c = open({"vocab.marks": JSON.stringify({able: {k: 0, at: at + 5}, ability: {k: 1, at: 1}, about: {k: 1, at: 2}})}); await put(c, text); assert.deepEqual(c.get("marks"), {able: {k: 0, at: at + 5}, ability: a.get("marks").ability, about: {k: 1, at: 2}});
+    const was = JSON.parse(text); delete was.data.marks; const d = open({"vocab.marks": '{"able":{"k":1,"at":3}}'}); await put(d, JSON.stringify(was)); assert.deepEqual(d.get("marks"), {able: {k: 1, at: 3}}, "舊備份不會清掉標記"); const e = open({}); await put(e, JSON.stringify(was)); assert.ok(!("vocab.marks" in e.store)); assert.ok(!("marks" in open({}).app.backupData().data));
+    for (const m of [[], {able: {k: 2, at: 1}}, {able: {k: 1}}, {able: 1}, {"": {k: 1, at: 1}}]) { const j = JSON.parse(text); j.data.marks = m; await b.app.readBackup(file(JSON.stringify(j))); assert.equal(b.app.B.bad, true); assert.deepEqual(b.store, before); }
+    const o = open({}, "2026-01-10", {scripts: compile(liveOf("165b9d2"), "ACT, B, readBackup")}); await o.app.readBackup(file(text)); assert.equal(o.app.B.bad, false, "舊版網頁也能匯入新的備份"); o.app.ACT.backupApply(); assert.deepEqual(o.get("book"), a.get("book"));
   },
   "考試倒數：估計和實際模擬 60 天相同，每天不超過 30 字，積壓也相近": async () => {
     for (const [wrong, seeds, near] of [[0, [1], 0], [.2, [1, 2, 3], .12]]) {
@@ -1087,6 +1148,9 @@ async function review(p, right = () => true) {
   }
   await settle(); return i;
 }
+/* 打開單字庫；asked 是要過的檔案 */
+const until = async f => { for (let i = 0; i < 500; i++) { if (f()) return; await settle(); } throw Error("等不到"); };
+const bank = async (store = {}, opt = {}) => { const asked = [], p = open(store, "2026-01-10", {hash: "#words", ...opt, offline: f => { asked.push(f); return opt.offline?.(f); }}); await until(() => p.app.BK.rows); await settle(); return {p, asked}; };
 const file = text => ({name: "b.json", size: text.length, text: async () => text});
 /* 一份有收藏、兩輪進度、設定的資料 */
 function sample() {

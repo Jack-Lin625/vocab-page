@@ -74,12 +74,21 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 .wd{cursor:pointer;border-radius:3px}.wd:hover{background:var(--panel);text-decoration:underline;text-underline-offset:4px}
 .story{overflow-wrap:anywhere} /* 貼進來的故事可能有很長的字串 */
 .turn{border-left:4px solid var(--bad);padding-left:1rem}
-/* 單字庫：大小寫在這裡，樣式還沒產生前也不會跑版 */
+/* 填空劇情的「單字庫」難度：大小寫在這裡，樣式還沒產生前也不會跑版 */
 .bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:1.5rem}@media(min-width:640px){.bank{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bank button{min-height:56px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-family:Literata,Georgia,serif;font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
 .bank button:hover{border-color:var(--brand)}.bank button:disabled{border-style:dashed;border-color:var(--line);background:var(--panel);color:var(--soft);cursor:default}
 .typing{padding-bottom:60vh} /* 打字時留出捲動的空間，手機鍵盤才不會蓋住最下面的輸入框 */
 #storyLook{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:50vh;overflow-y:auto;background:var(--bg);border-top:2px solid var(--brand);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003}
+/* 單字庫：不用 Tailwind，捲動時才不會一直重新產生樣式 */
+.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lv button:nth-child(n+7){grid-column:span 3}
+.abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.lv button,.abc button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;touch-action:manipulation}.abc button:first-child{font-size:.875rem}
+.lv button:hover,.abc button:hover{border-color:var(--brand)}.lv button[aria-pressed=true],.abc button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:700}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:77px;padding:8px 0;border-bottom:1px solid var(--line)}.wl-h{margin:1.25rem 0 0;padding-bottom:4px;border-bottom:2px solid var(--line);font:700 1.5rem Literata,Georgia,serif}
+.wl-t{display:block;width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere}.wl-t>span{display:block}button.wl-t{cursor:pointer}.wl-w b{font:700 1.125rem Literata,Georgia,serif}.wl-s{color:var(--soft);font-size:.9rem}
+.wl-c{min-height:44px;color:var(--brand);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.wl-b{display:flex;align-items:center;gap:6px}.wl-x{width:44px}
+.mk{min-width:44px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}.mk:hover{border-color:var(--brand)}
+.mk.yes[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.mk.no[aria-pressed=true]{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:700}
 /* 翻卡 */
 .scene{perspective:1400px}
 .flip{display:grid;transform-style:preserve-3d;transition:transform .45s}
@@ -94,12 +103,13 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 <header class="bg-band text-white">
   <div class="wrap pt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
     <h1 class="text-xl font-bold">單字頁</h1>
-    <nav aria-label="主要功能" class="flex justify-between sm:justify-start sm:gap-1 w-full sm:w-auto text-sm sm:text-[15px] text-center whitespace-nowrap">
-      <a href="#today" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">今日</a>
-      <a href="#lookup" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">查單字</a>
-      <a href="#wordbook" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">單字本 <span id="bookCount"></span></a>
-      <a href="#quiz" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">練習</a>
-      <a href="#compare" class="px-1 min-[360px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">易混淆字</a>
+    <nav aria-label="主要功能" class="flex justify-between sm:justify-start sm:gap-1 w-full sm:w-auto text-[13px] min-[360px]:text-sm sm:text-[15px] text-center whitespace-nowrap">
+      <a href="#today" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">今日</a>
+      <a href="#lookup" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">查單字</a>
+      <a href="#words" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">單字庫</a>
+      <a href="#wordbook" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">單字本 <span id="bookCount"></span></a>
+      <a href="#quiz" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">練習</a>
+      <a href="#compare" class="px-0.5 min-[360px]:px-1 min-[420px]:px-2 sm:px-4 py-2.5 rounded-lg hover:bg-white/15">易混淆字</a>
     </nav>
   </div>
   <div class="wrap pt-6 pb-7" id="searchBand" hidden>
@@ -118,6 +128,7 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
   <section id="v-today"></section>
   <section id="v-toeic" hidden></section>
   <section id="v-lookup" hidden aria-live="polite"></section>
+  <section id="v-words" hidden></section>
   <section id="v-wordbook" hidden></section>
   <section id="v-quiz" hidden></section>
   <section id="v-compare" hidden></section>
@@ -329,7 +340,7 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":41,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","dict/near.json":"69950f7038aa576a","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
+const SITE = {"n":44,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"7bfa873519336979","dict/near.json":"69950f7038aa576a","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -447,13 +458,14 @@ async function suggest(w) {
   w = fold(w); try { return (await shard(w[0])).rows.filter(r => r[12] && near(w, r[0])).sort((a, b) => a[12] - b[12]).slice(0, 5).map(r => r[0]); } catch { return []; }
 }
 /* 取得詞條：內建精選 → 單字本與查過的 → 離線字典 → 多益單字（字典沒收 résumé、fax 等寫法）→ 去掉重音符號再查 → 線上 */
+const thin = e => ["dict", "list"].includes(e.src); // 內容不完整，有更好的來源就換掉
 async function getEntry(w) {
-  const e = entryOf(w); if (e && e.src !== "dict") return {entry: e};
+  const e = entryOf(w); if (e && !thin(e)) return {entry: e};
   let r = {};
   try { r.entry = await fromLocal(w); } catch { r.offline = true; }
   if (!r.entry && !e) { r.entry = await toeicEntry(w); if (!r.entry && fold(w) !== w) return getEntry(fold(w)); }
   if (!r.entry) r = e ? {entry: e} : {...r, ...window.navigator?.onLine === false ? {} : await fetchOnline(w)};
-  if (r.entry) remember(r.entry);
+  if (r.entry && r.entry.src !== "list") { remember(r.entry); if (S.book[w]?.entry?.src === "list") { S.book[w].entry = r.entry; save("book", S.book); } }
   return r;
 }
 function remember(e) {
@@ -470,7 +482,7 @@ async function lookup(raw) {
   if (!/^[a-z][a-z' -]{0,40}$/.test(fold(w))) return toast("請輸入英文單字");
   const my = ++ticket; $("#q").value = w;
   let e = entryOf(w);
-  if (!e || e.src === "dict") {
+  if (!e || thin(e)) {
     $("#v-lookup").innerHTML = `<div class="py-10"><p class="font-en text-5xl font-bold break-words">${esc(w)}</p><p class="mt-4 text-soft" id="loading">查詢中。第一次查某個字母開頭的字，需要先載入那一份字典。</p></div>`;
     if (view() !== "lookup") location.hash = "lookup";
     const r = await getEntry(w);
@@ -619,7 +631,7 @@ function renderLookup() {
 /* ============ 6. 單字本與翻卡 ============ */
 function toggle(w) {
   if (S.book[w]) delete S.book[w];
-  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: DAILY.get(w) || entryOf(w) || infoOf(w)})};
+  else S.book[w] = {status: "new", at: Date.now(), ...(BUILTIN.has(w) ? {} : {entry: DAILY.get(w) || entryOf(w) || infoOf(w) || listEntry(w)})};
   S.order = null; save("book", S.book); count();
 }
 const count = () => { const n = Object.keys(S.book).length; $("#bookCount").textContent = n || ""; };
@@ -1903,11 +1915,15 @@ function forecast(left, p, f = freshWords()) {
   return {words, rounds, rest};
 }
 /* 今天的建議份量 */
+const SCREEN = `<a class="underline text-brand" href="#toeic">多益單字快篩</a>`;
 function todayPlan(left) {
   const n = dueToday().length, more = dueAll().length - n, d = active(), c = d?.cur, f = freshWords(), out = [];
   if (n) out.push(`複習 ${n} 字`);
   if (c) out.push(c.phase === "quiz" ? `把背到一半的那輪背完（還剩 ${c.queue.length} 題）` : `把背到一半的那輪背完（${f.cur} 個字）`);
-  else if (left > EXAM_REST && !doneToday() && !more && f.toeic + f.ngsl) out.push(`背新的一輪（${Math.min(ROUND_SIZE, f.toeic || f.ngsl)} 個字）`);
+  else if (left > EXAM_REST) {
+    if (f.unrated && !f.toeic) out.push(`做${SCREEN}（還有 ${f.unrated} 個字沒評分）`); // 還不知道多益要背哪些字，先評分再決定
+    if (!doneToday() && !more && f.toeic + f.ngsl) out.push(`背新的一輪（${Math.min(ROUND_SIZE, f.toeic || f.ngsl)} 個字）`);
+  }
   return out.length ? out.join("，再") + (more ? `。還有 ${more} 字順延到之後，今天先不背新的` : "") : more ? `今天的 ${DAY_MAX} 字複習完了，另外 ${more} 字順延到明天` : "今天的份量已經完成";
 }
 function examPanel() {
@@ -1928,7 +1944,8 @@ function examPanel() {
   return box(`<h2 class="text-3xl font-bold">距離${name}還有 <span class="tabular-nums">${left}</span> 天</h2><p class="text-soft">${day}</p>
     <p class="mt-3"><b>今天的建議：</b>${todayPlan(left)}。</p>${left <= EXAM_REST ? `<p class="mt-1">考前 ${EXAM_REST} 天建議只複習，不開新的一輪。想背的話還是可以開始。</p>` : ""}
     <p class="mt-3">${r.words ? `照目前的速度，考前大約還能背 <b class="text-2xl tabular-nums">${r.words}</b> 個新的字，加上背過的 ${have} 個，共 ${have + r.words} 個字。` : left <= EXAM_REST ? `你已經背過 ${have} 個字，考前把這些字複習好。` : `照目前的速度，考前不會背到新的字。你已經背過 ${have} 個字。`}</p>
-    ${!all ? "" : short <= 0 ? `<p class="mt-1">還沒背的 ${all} 個字，考前背得完。</p>` : `<p class="mt-1"><b>考前背不完：</b>還有 ${all} 個字沒背，大約會剩 ${short} 個。</p>${left > EXAM_REST && first.length ? `<p class="mt-1">建議先背${f.toeic ? "" : " "}${first.join("，再背 ")}。${some}</p>` : ""}`}
+    ${!all ? "" : short <= 0 ? `<p class="mt-1">還沒背的 ${all} 個字，考前背得完。</p>` : `<p class="mt-1"><b>考前背不完：</b>還有 ${all} 個字沒背，大約會剩 ${short} 個。</p>`}
+    ${left > EXAM_REST && (f.unrated || short > 0 && first.length) ? `<p class="mt-1">建議先${[f.unrated && `做${SCREEN}`, ...first.map(x => `背${x === "NGSL" ? " " : ""}${x}`)].filter(Boolean).join("，再")}。${some}</p>` : ""}
     ${f.unrated ? `<p class="mt-1 text-soft">還有 ${f.unrated} 個多益單字沒評分，沒有算在裡面。${left > EXAM_REST ? `先評分，1～${STAR_LEARN} 顆星的才會排進每日一輪。` : ""}</p>` : ""}<p class="mt-1 text-soft text-sm">${how}</p>${tools}`);
 }
 function examSave() {
@@ -2013,8 +2030,132 @@ function renderFive() {
   box.innerHTML = q.five === "review" ? quizView(q, top, "", next, x.due ? `答對了，${GAP[x.s]} 天後再複習` : "答對了，這個字的複習全部完成", "答錯了，明天再複習一次") : quizView(q, top, "", next, "答對了", "答錯了");
 }
 
+/* ============ 8b4. 單字庫 ============
+ 清單檔由 tools/build_lists.py 產生，第一次打開才載入：lists/words.json 每筆 [單字, 詞性, 美式音標, 英式音標, 中文, 單字卡的檔案, 其他寫法]，
+ lists/ceec.json {級別:[單字]}、ngsl.json、tsl.json [單字]。同一個字只有一筆，所以在每張字表裡的標記都相同
+ vocab.marks：{單字:{k:1 會 | 0 不會, at:標記時間}}，沒有標記就沒有這一筆。不影響複習、評分和每日一輪；標「不會」會加進單字本
+ vocab.bank：上次選的範圍和顯示方式 {on:[字表], from, to, show}，不放進備份
+ BK：on 選了哪些字表；from、to 字母範圍；mark "all | none 沒標記 | yes | no"；list 是選好範圍時的名單，標記後不會變，免得畫面移動按錯；
+ draw 抽了幾個字，0 是整個範圍；open 是點開看另一面的字；h 是每一段的高度；card 正在看的單字卡；y 是回清單時的捲動位置 */
+const BANKS = [...[1, 2, 3, 4, 5, 6].map(n => [String(n), `高中 ${n} 級`]), ["ngsl", "NGSL"], ["tsl", "TSL"]], ABC = [..."abcdefghijklmnopqrstuvwxyz"], LOT = 20;
+const BK = {rows: null, by: new Map(), tags: new Map(), bad: false, on: ["1"], from: "a", to: "a", show: "both", mark: "all", q: "", list: [], draw: 0, open: new Set(), lots: [], h: [], card: "", y: 0, edit: true};
+let L = load("marks", {}), bankJob = null, bankEye = null;
+{ const x = load("bank", null); // 上次的選擇；內容不對就用預設值
+  if (x && Array.isArray(x.on) && x.on.every(v => BANKS.some(b => b[0] === v)) && ABC.includes(x.from) && ABC.includes(x.to) && x.from <= x.to && ["both", "en", "zh"].includes(x.show)) Object.assign(BK, {on: x.on, from: x.from, to: x.to, show: x.show, edit: !x.on.length}); }
+const keepBank = () => save("bank", {on: BK.on, from: BK.from, to: BK.to, show: BK.show});
+const markOf = w => Object.hasOwn(L, w) ? L[w].k ? "yes" : "no" : "none", abcOf = w => fold(w)[0].toLowerCase();
+const loadBank = () => bankJob ??= (async () => {
+  try {
+    const [rows, ceec, ngsl, tsl] = await Promise.all(["words", "ceec", "ngsl", "tsl"].map(async f => { const r = await getJson(`lists/${f}.json`); if (!r.data) throw Error("lists " + r.status); return r.data; }));
+    for (const [k, l] of [...Object.entries(ceec), ["ngsl", ngsl], ["tsl", tsl]]) for (const w of l) BK.tags.has(w) ? BK.tags.get(w).add(k) : BK.tags.set(w, new Set([k]));
+    BK.by = new Map(rows.map(r => [r[0], r])); BK.rows = rows; BK.bad = false; pickBank();
+  } catch { BK.bad = true; BK.tags.clear(); connect(); } finally { bankJob = null; }
+})();
+/* 選好的字表和字母裡有哪些字；標記的篩選另外算 */
+const bankRange = () => BK.rows.filter(([w]) => { const a = abcOf(w); return a >= BK.from && a <= BK.to && BK.on.some(k => BK.tags.get(w).has(k)); }).map(r => r[0]);
+const bankHit = () => bankRange().filter(w => BK.mark === "all" || markOf(w) === BK.mark);
+/* 搜尋整個單字庫：英文（不分大小寫和重音符號）或中文；開頭相同的在前面 */
+function bankFind(q) {
+  const en = fold(norm(q)), zh = q.trim(), first = [], more = [];
+  for (const [w, , , , t, , alt] of BK.rows) { const x = fold(w).toLowerCase(); if (x.startsWith(en) || alt && alt.toLowerCase().split(" / ").some(a => a.startsWith(en))) first.push(w); else if (x.includes(en) || t.includes(zh)) more.push(w); }
+  return [...first, ...more];
+}
+function pickBank(n = 0) { BK.draw = n; BK.list = BK.q.trim() ? bankFind(BK.q) : n ? shuffle(bankHit()).slice(0, n) : bankHit(); BK.open.clear(); BK.h = []; BK.y = 0; }
+const bankName = () => { const hs = BK.on.filter(k => k < "7").sort(), run = hs.length > 2 && hs.at(-1) - hs[0] === hs.length - 1 ? `${hs[0]}～${hs.at(-1)}` : hs.join("、");
+  return `${[hs.length && `高中 ${run} 級`, BK.on.includes("ngsl") && "NGSL", BK.on.includes("tsl") && "TSL"].filter(Boolean).join("、")}，${BK.from === BK.to ? BK.from.toUpperCase() : `${BK.from.toUpperCase()}～${BK.to.toUpperCase()}`}`; };
+/* 還沒載入完整詞條時，用清單的內容當詞條，格式和其他詞條相同；from 是單字卡的檔案 */
+const listEntry = w => { const r = BK.by.get(w); return r && {w, src: "list", pos: r[1].split(" "), us: r[2], uk: r[3] || "", zh: r[4], core: "", syn: [], ant: [], col: [], ex: [], fam: [], root: [], tip: "", ...(r[5] ? {from: r[5]} : {})}; };
+const cardOf = async (w, f) => { if (!DAILY.has(w)) await loadRound(f.startsWith("toeic") ? "toeic" : +f.slice(-3)); const n = f.startsWith("toeic") ? "toeic" : +f.slice(-3); if (ROUNDS[n]?.error) delete ROUNDS[n]; return DAILY.get(w); };
+/* 單字本裡只有清單內容的字，換成有搭配詞和例句的詞條：有單字卡就用單字卡，沒有就查字典（要載入那個字母，所以翻到背面才查） */
+async function fillEntry(w) {
+  const old = S.book[w]?.entry; if (old?.src !== "list") return false; let e;
+  try { if (old.from) e = await cardOf(w, old.from); else { const x = await fromLocal(w.toLowerCase()); e = x && {...x, w, pos: old.pos, zh: old.zh}; } } catch {}
+  if (!e || S.book[w]?.entry?.src !== "list") return false; S.book[w].entry = e; save("book", S.book); return true;
+}
+/* 標記；再按一次同一個就取消。標「不會」時加進單字本，改掉後，這次加的而且還沒整理過的就移出，可以復原 */
+function setMark(w, k) {
+  if (!BK.by.has(w)) return; const old = Object.hasOwn(L, w) ? L[w] : null, at = Date.now(); let gone = null;
+  if (old?.k === k) delete L[w]; else L[w] = {k, at};
+  save("marks", L);
+  if (markOf(w) === "no") { if (!S.book[w]) { toggle(w); S.book[w].at = at; save("book", S.book); } if (BK.by.get(w)[5]) fillEntry(w); }
+  else if (old?.k === 0 && S.book[w]?.at === old.at && S.book[w].status === "new") { gone = S.book[w]; toggle(w); }
+  bankRow(w, k ? "bankYes" : "bankNo"); drawBankSum(); if (gone) toastUndo(w, gone);
+}
+const rowOf = w => {
+  const [, ps, us, uk, zh, card, alt] = BK.by.get(w), open = BK.open.has(w), en = BK.show !== "zh" || open, tr = BK.show !== "en" || open, m = markOf(w), v = esc(w), both = BK.show === "both", tag = both ? "div" : "button";
+  return `<li class="wl" data-w="${v}"><div><${tag} class="wl-t" ${both ? "" : `type="button" data-act="bankFlip" data-v="${v}" aria-expanded="${open}"`}>${en ? `<span class="wl-w"><b lang="en">${v}</b> <span class="wl-s">${esc(S.voice.accent === "uk" ? uk || us : us)}</span></span>${alt ? `<span class="wl-s">也寫成 ${esc(alt)}</span>` : ""}` : `<span class="wl-s">點一下看英文</span>`}
+    ${tr ? `<span><span class="wl-s">${ps}</span> ${esc(zh)}</span>` : `<span class="wl-s">點一下看中文</span>`}${BK.q.trim() ? `<span class="wl-s">${BANKS.filter(b => BK.tags.get(w).has(b[0])).map(b => b[1]).join("、")}</span>` : ""}</${tag}>${card ? `<button type="button" class="wl-c" data-act="bankCard" data-v="${v}" ${en ? `aria-label="看 ${v} 的單字卡"` : ""}>單字卡</button>` : ""}</div>
+    <div class="wl-b">${en ? sayBtn(w, "朗讀 " + v) : `<span class="wl-x"></span>`}<button type="button" class="mk yes" data-act="bankYes" data-v="${v}" aria-pressed="${m === "yes"}" ${en ? `aria-label="${v} 標記為會"` : ""}>會</button><button type="button" class="mk no" data-act="bankNo" data-v="${v}" aria-pressed="${m === "no"}" ${en ? `aria-label="${v} 標記為不會"` : ""}>不會</button></div></li>`;
+};
+function bankRow(w, focus) { // 只重畫這一列，並把焦點放回同一個按鈕
+  const x = document.querySelector(`[data-w="${CSS.escape(w)}"]`); if (!x) return; x.outerHTML = rowOf(w);
+  document.querySelector(`[data-w="${CSS.escape(w)}"] [data-act=${focus}]`)?.focus({preventScroll: true});
+}
+/* 清單可能有幾千個字：每 20 個字一段，捲到附近才放進畫面，離開後拿掉，但保留高度 */
+const fillLot = x => { if (!x.dataset.on) { x.dataset.on = "1"; x.innerHTML = BK.lots[x.dataset.lot].map(rowOf).join(""); x.style.minHeight = ""; } };
+const dropLot = x => { if (!x.dataset.on || !x.offsetHeight || x.contains(document.activeElement)) return; const h = BK.h[x.dataset.lot] = x.offsetHeight; delete x.dataset.on; x.style.minHeight = h + "px"; x.innerHTML = ""; };
+function drawBankList() {
+  const box = $("#bankList"); if (!box) return; const group = !BK.q.trim() && !BK.draw; BK.lots = []; let html = "", last = "";
+  for (let i = 0; i < BK.list.length;) {
+    const a = abcOf(BK.list[i]), lot = []; while (lot.length < LOT && i < BK.list.length && (!group || abcOf(BK.list[i]) === a)) lot.push(BK.list[i++]);
+    if (group && a !== last) html += `<h3 class="wl-h">${(last = a).toUpperCase()}</h3>`;
+    html += `<ul data-lot="${BK.lots.length}" style="min-height:${BK.h[BK.lots.length] ?? lot.length * 77}px"></ul>`; BK.lots.push(lot);
+  }
+  const none = !BK.on.length ? "請先選字表。" : BK.q.trim() ? "找不到這個字。可以到「查單字」查整本字典。" : BK.mark === "no" ? "這個範圍沒有標記「不會」的字。" : "這個範圍沒有符合的字。";
+  bankEye?.disconnect(); box.innerHTML = html || `<p class="py-6">${none}</p>`;
+  const all = [...box.querySelectorAll?.("[data-lot]") ?? []]; all.slice(0, 1).forEach(fillLot);
+  if (!window.IntersectionObserver) return all.forEach(fillLot);
+  bankEye = new IntersectionObserver(l => l.forEach(x => x.isIntersecting ? fillLot(x.target) : dropLot(x.target)), {rootMargin: "1500px 0px"}); all.forEach(x => bankEye.observe(x));
+}
+/* 清單上面的說明和按鈕，標記後數字會變 */
+function drawBankSum() {
+  const box = $("#bankSum"); if (!box || !BK.rows) return; const q = BK.q.trim(), l = q || BK.draw ? BK.list : bankRange(), n = m => l.filter(w => markOf(w) === m).length, hit = bankHit().length, rest = BK.rows.filter(r => markOf(r[0]) === "no").length;
+  box.innerHTML = `<h3 class="text-xl font-bold" id="bankTop" tabindex="-1" style="outline:none;scroll-margin-top:1rem">${q ? `搜尋整個單字庫：${BK.list.length} 個字` : BK.draw ? `隨機抽的 ${BK.list.length} 個字` : BK.on.length ? `${bankName()}：${l.length} 個字` : "還沒選字表"}</h3>
+    ${l.length ? `<p class="text-soft">會 ${n("yes")}，不會 ${n("no")}，沒標記 ${n("none")}${!q && !BK.draw && BK.mark !== "all" ? `。目前只看${{none: "沒標記", yes: "會", no: "不會"}[BK.mark]}的字` : ""}</p>` : ""}
+    ${!q && BK.draw ? `<p class="text-soft">範圍：${bankName()}</p>` : ""}${!q && !BK.draw && BK.mark === "no" && rest > hit ? `<p class="mt-1">整個單字庫有 ${rest} 個不會的字。<button class="underline text-brand cursor-pointer min-h-11" data-act="bankNos">全部列出</button></p>` : ""}
+    ${q ? "" : `<div class="flex flex-wrap gap-2 mt-3">${[20, 50].map(x => `<button class="btn" data-act="bankDraw" data-v="${x}" ${hit ? "" : "disabled"}>${BK.draw === x ? "重新抽" : "隨機抽"} ${x} 字</button>`).join("")}${BK.draw ? `<button class="btn" data-act="bankAll">回整個範圍</button>` : ""}</div>`}`;
+}
+function drawBankCard() {
+  const box = $("#bankCard"), main = $("#bankMain"); if (!box) return; main.hidden = !!BK.card; box.hidden = !BK.card; if (!BK.card) { box.innerHTML = ""; return; }
+  const w = BK.card, e = DAILY.get(w), back = `<button class="btn" data-act="bankBack" id="bankBack">回清單</button>`;
+  box.innerHTML = `<div class="max-w-3xl mx-auto">${back}${e ? wordCard(e) : BK.cardBad ? `<p class="my-6">單字卡沒有載入成功，請確認網路後再試一次。</p><button class="btn-main" data-act="bankCard" data-v="${esc(w)}">再試一次</button>` : `<p class="py-6 text-soft">正在載入單字卡。</p>`}</div>`;
+}
+function renderBank() {
+  const box = $("#v-words"), title = `<h2 class="text-3xl font-bold leading-tight">單字庫</h2>`;
+  if (BK.bad) { box.innerHTML = title + `<div class="max-w-xl py-6"><p class="mb-6">單字庫沒有載入成功，請確認網路後再試一次。標記不會受影響。</p><button class="btn-main" data-act="bankReload">再試一次</button></div>`; return; }
+  if (!BK.rows) { box.innerHTML = title + `<p class="py-6 text-soft">正在載入單字庫。</p>`; loadBank().then(() => view() === "words" && renderBank()); return; }
+  const on = (act, v, t, is, label) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${is}" ${label ? `aria-label="${label}"` : ""}>${t}</button>`, abc = (id, cur, t) => `<label class="flex items-center gap-2">${t}<select id="${id}" class="min-h-11 px-3 rounded-lg border border-line bg-bg font-en">${ABC.map(a => `<option value="${a}" ${a === cur ? "selected" : ""}>${a.toUpperCase()}</option>`).join("")}</select></label>`, all = BK.from === "a" && BK.to === "z";
+  box.innerHTML = `<div id="bankCard" hidden></div><div id="bankMain" class="max-w-4xl">${title}<p class="mt-2">高中英文 1～6 級、NGSL 和 TSL，去掉重複共 ${BK.rows.length.toLocaleString()} 個字。標「不會」的字會加進單字本；標記不影響複習、評分和每日一輪。</p>
+    <input id="bankFind" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜尋單字庫" placeholder="搜尋英文或中文" value="${esc(BK.q)}" class="mt-4 w-full min-h-12 px-4 rounded-lg border border-line bg-bg text-lg">
+    <div id="bankPick" ${BK.q.trim() ? "hidden" : ""}>${BK.edit ? `<div class="mt-4 p-4 rounded-xl border-2 border-line"><h3 class="h3">字表（可以選好幾個）</h3><p class="wl-s mb-1">1～6 級是高中英文</p><div class="lv" role="group" aria-label="字表">${BANKS.map(([k, t]) => on("bankOn", k, k < "7" ? k + " 級" : t, BK.on.includes(k), t)).join("")}</div>
+      <h3 class="h3 mt-4">字母</h3><div class="abc" role="group" aria-label="字母">${on("bankAbc", "", "全部", all)}${ABC.map(a => on("bankAbc", a, a.toUpperCase(), !all && a >= BK.from && a <= BK.to)).join("")}</div><div class="flex flex-wrap items-center gap-3 mt-3">${abc("bankFrom", BK.from, "從")}${abc("bankTo", BK.to, "到")}</div>
+      <button class="btn mt-4" data-act="bankEdit" data-v="">收起範圍</button></div>` : `<button class="btn mt-4" data-act="bankEdit" data-v="1">改字表和字母</button>`}
+      <h3 class="h3 mt-4">標記</h3>${seg("bankMark", BK.mark, [["all", "全部"], ["none", "沒標記"], ["yes", "會"], ["no", "不會"]], "依標記篩選")}</div>
+    <h3 class="h3 mt-4">顯示</h3><div class="flex flex-wrap gap-2">${seg("bankShow", BK.show, [["both", "都看"], ["en", "只看英文"], ["zh", "只看中文"]], "顯示方式")}${voiceBar()}</div>
+    <div id="bankSum" class="mt-6" role="status"></div><div id="bankList" class="mt-4"></div>
+    <p class="mt-8 text-soft text-sm">字表來源：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，僅供非營利目的使用；NGSL 1.2 和 TSL 1.2（Browne、Culligan、Phillips，CC BY-SA 4.0）。中文和音標整理自 ECDICT、ipa-dict（MIT）和本站的單字卡。</p></div>`;
+  drawBankSum(); drawBankList(); drawBankCard();
+}
+/* 改範圍：重新選字，畫面停在原地，焦點放回同一個按鈕 */
+function bankSet(x, act, v) { Object.assign(BK, x); pickBank(); keepBank(); renderBank(); document.querySelector(act[0] === "#" ? act : `#v-words [data-act=${act}][data-v="${v}"]`)?.focus({preventScroll: true}); }
+const bankTop = () => { $("#bankTop")?.scrollIntoView(); $("#bankTop")?.focus({preventScroll: true}); };
+const BANK_ACT = {
+  bankOn: v => bankSet({on: BK.on.includes(v) ? BK.on.filter(k => k !== v) : BANKS.map(b => b[0]).filter(k => k === v || BK.on.includes(k))}, "bankOn", v),
+  bankAbc: v => bankSet(v ? {from: v, to: v} : {from: "a", to: "z"}, "bankAbc", v), bankMark: v => bankSet({mark: v}, "bankMark", v),
+  bankNos: () => { bankSet({on: BANKS.map(b => b[0]), from: "a", to: "z"}, "bankMark", "no"); bankTop(); },
+  bankShow: v => { BK.show = v; BK.open.clear(); BK.h = []; keepBank(); renderBank(); document.querySelector(`[data-act=bankShow][data-v="${v}"]`)?.focus({preventScroll: true}); },
+  bankEdit: v => { BK.edit = !!v; renderBank(); document.querySelector("[data-act=bankEdit]")?.focus({preventScroll: true}); },
+  bankDraw: n => { pickBank(+n); drawBankSum(); drawBankList(); bankTop(); }, bankAll: () => { pickBank(); drawBankSum(); drawBankList(); bankTop(); },
+  bankFlip: w => { if (!BK.open.delete(w)) BK.open.add(w); bankRow(w, "bankFlip"); }, bankYes: w => setMark(w, 1), bankNo: w => setMark(w, 0),
+  bankCard: async w => { const f = BK.by.get(w)?.[5]; if (!f) return; if (!BK.card) BK.y = window.scrollY; BK.card = w; BK.cardBad = false; drawBankCard(); window.scrollTo(0, 0); $("#bankBack")?.focus({preventScroll: true}); if (DAILY.has(w)) return; const e = await cardOf(w, f); BK.cardBad = !e; if (BK.card === w && view() === "words") drawBankCard(); },
+  bankBack: () => { const w = BK.card; BK.card = ""; drawBankCard(); window.scrollTo(0, BK.y); document.querySelector(`[data-w="${CSS.escape(w)}"] [data-act=bankCard]`)?.focus({preventScroll: true}); },
+  bankReload: () => { BK.bad = false; renderBank(); }
+};
+/* 打字搜尋時只重畫清單，輸入框留在原地 */
+function bankType(v) { BK.q = v; pickBank(); $("#bankPick").hidden = !!v.trim(); drawBankSum(); drawBankList(); }
+
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -2040,9 +2181,10 @@ const CHECK = {
     && (x.cur === null || arrOf(w => isStr(w) && isWord(w))(x.cur.list) && x.cur.list.length > 0 && x.cur.list.length <= ROUND_SIZE && new Set(x.cur.list).size === x.cur.list.length && x.cur.queue.every(w => x.cur.list.includes(w)))],
   story: ["填空劇情", x => isObj(x) && storyKeys(x.cur, okCur) && storyKeys(x.done, okDone) && HARD.every(l => may(x[l], o => storyKeys(o, okDone))) && may(x.level, okLevel) && arrOf(okMine)(x.mine) && new Set(x.mine.map(m => m.id)).size === x.mine.length],
   exam: ["考試日期", x => may(x, okExam)],
-  days: ["背單字的日期", x => may(x, arrOf(isDay))]
+  days: ["背單字的日期", x => may(x, arrOf(isDay))],
+  marks: ["單字庫標記", x => may(x, o => eachOf(o, d => [0, 1].includes(d.k) && Number.isFinite(d.at)))]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {})});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -2089,8 +2231,9 @@ function mergeBackup(now, inc) {
   const voice = m.voice.accent !== inc.voice.accent || m.voice.rate !== inc.voice.rate, score = inc.score.total > m.score.total;
   m.voice = {...m.voice, ...inc.voice}; if (score) m.score = inc.score; // 相加會重複計算，所以取作答較多的一份
   const exam = !m.exam && !!inc.exam; if (exam) m.exam = {name: inc.exam.name, date: inc.exam.date}; // 這裡已經有設定就保留
+  let marks = 0; for (const [w, d] of Object.entries(inc.marks ?? {})) { m.marks ??= {}; if (!Object.hasOwn(m.marks, w) || d.at > m.marks[w].at) { m.marks[w] = {k: d.k, at: d.at}; marks++; } } // 保留最近標記的
   if (inc.days?.length) m.days = [...new Set([...m.days ?? [], ...inc.days])].sort();
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam}};
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks}};
 }
 /* 多益的輪次是依評分選的，兩台裝置的第 1 輪可能是不同的字，所以不能只比輪次：備份的輪次裡，這裡還沒背過的字才補上，並接著這裡的編號 */
 function mergeToeic(m, inc) {
@@ -2131,7 +2274,7 @@ function writeAll(data) {
 }
 function reloadState() {
   talkStop();
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -2168,10 +2311,11 @@ function renderBackup() {
     ["遊戲紀錄", i.game ? "有比這裡更高的紀錄，會更新" : "保留這裡的紀錄"],
     ["填空劇情", d.story.old ? "檔案裡沒有這項，保留這裡的紀錄" : `檔案裡有 ${d.story.mine.length} 篇自己的故事，會新增 ${i.story.mine} 篇；看完的紀錄會新增或更新 ${i.story.done} 篇${i.story.cur ? `，並接上 ${i.story.cur} 篇看到一半的故事` : ""}`],
     ["考試日期", !d.exam ? "檔案裡沒有設定，保留這裡的" : i.exam ? `會加上${d.exam.name || "考試"}${d.exam.date ? `，${d.exam.date}` : "，沒有填日期"}` : "這裡已經有設定，保留這裡的"],
+    ["單字庫標記", !d.marks ? "檔案裡沒有這項，保留這裡的" : `檔案裡標記了 ${Object.keys(d.marks).length} 個字，會新增或更新 ${i.marks} 個`],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、考試日期和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、考試日期和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -2340,7 +2484,7 @@ const drawDict = () => { if (view() !== "backup" || B.file) return; const x = $(
 function drawDictBar() { const x = view() === "backup" && $("#dictBar"); if (!x) return; const all = sizeOf(DICT), n = Math.min(all, sizeOf(K.have ?? []) + K.got); x.value = n; $("#dictPct").textContent = `${Math.floor(n / all * 100)}%（${Math.round(n / 1e6)} / ${mb(all)}）`; }
 
 /* ============ 9. 切換頁面與事件 ============ */
-const VIEWS = {today: renderToday, toeic: renderToeic, lookup: renderLookup, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
+const VIEWS = {today: renderToday, toeic: renderToeic, lookup: renderLookup, words: renderBank, wordbook: renderBook, quiz: renderQuiz, compare: renderCompare, backup: renderBackup};
 const view = () => VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "today";
 const render = () => VIEWS[view()]();
 function route() {
@@ -2348,7 +2492,7 @@ function route() {
   for (const k in VIEWS) $("#v-" + k).hidden = k !== v;
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (v === "toeic" ? "today" : v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#searchBand").hidden = v !== "lookup"; $("header").classList.toggle("pb-4", v !== "lookup");
-  talkStop(); synth?.cancel(); Q.list = null; // 重新進入快篩時，從還沒評的字接著評
+  BK.card = ""; talkStop(); synth?.cancel(); Q.list = null; // 重新進入快篩時，從還沒評的字接著評
   if (!(v === "lookup" && $("#loading"))) render(); window.scrollTo(0, 0);
   drawUpdate(); if (v === "backup" && O.reg) { checkOffline(); if (K.state !== "load") dictCheck(); }
 }
@@ -2370,6 +2514,7 @@ document.addEventListener("input", async ev => { // 打兩個字母以上就依�
 function setVoice(k, v) { const on = TALK.on && TALK.key; talkStop(); if (k === "accent") TALK.near = false; S.voice[k] = v; save("voice", S.voice); render(); if (P.story?.view === "play" && view() === "quiz") document.querySelector(`[data-act=${k === "rate" ? "speed" : k}][data-v="${v}"]`)?.focus({preventScroll: true}); if (on) talk(on); }
 
 const ACT = {
+  ...BANK_ACT,
   accent: v => setVoice("accent", v), speed: v => setVoice("rate", v), // rate 是快篩的評分
   toggle: v => { toggle(v); render(); },
   retry: v => lookup(v), enrich,
@@ -2377,7 +2522,7 @@ const ACT = {
   filter: v => { S.filter = v; S.card = 0; S.flipped = false; render(); },
   flip: () => { // 只切換 class，保留翻轉動畫
     S.flipped = !S.flipped; const c = $("#card"); c.classList.toggle("on", S.flipped);
-    c.children[0].inert = S.flipped; c.children[1].inert = !S.flipped; },
+    c.children[0].inert = S.flipped; c.children[1].inert = !S.flipped; const w = deck()[S.card]; if (S.flipped && S.book[w]?.entry?.src === "list") fillEntry(w).then(ok => ok && view() === "wordbook" && render()); }, // 從單字庫加進來的字，翻到背面才載入例句
   step: v => { const n = deck().length; S.card = (S.card + +v + n) % n; S.flipped = false; render(); },
   goto: v => { S.card = +v; S.flipped = false; render(); $("#card").scrollIntoView({block: "center"}); },
   shuffle: () => { S.order = shuffle(Object.keys(S.book)); S.card = 0; S.flipped = false; render(); },
@@ -2446,10 +2591,10 @@ document.addEventListener("click", ev => {
   const wd = ev.target.closest("[data-word]"); if (wd) return lookup(wd.dataset.word);
   const a = ev.target.closest("[data-act]"); if (a) { ACT[a.dataset.act]?.(a.dataset.v); if (a.dataset.act !== "update") drawUpdate(); }
 });
-document.addEventListener("input", ev => { if (ev.target.id === "makeWords") { MK.text = ev.target.value; drawMake(); } else if (ev.target.id === "examName") EX.name = ev.target.value; else if (ev.target.id === "examDate") EX.date = ev.target.value; else if (ev.target.id === "storyJson") MK.json = ev.target.value; else if (ev.target.id === "storyIn" && P.story) { P.story.typed = ev.target.value; P.story.again = false; const n = $("#storyAgain"); if (n) n.hidden = true; } });
+document.addEventListener("input", ev => { if (ev.target.id === "bankFind") bankType(ev.target.value); else if (ev.target.id === "makeWords") { MK.text = ev.target.value; drawMake(); } else if (ev.target.id === "examName") EX.name = ev.target.value; else if (ev.target.id === "examDate") EX.date = ev.target.value; else if (ev.target.id === "storyJson") MK.json = ev.target.value; else if (ev.target.id === "storyIn" && P.story) { P.story.typed = ev.target.value; P.story.again = false; const n = $("#storyAgain"); if (n) n.hidden = true; } });
 document.addEventListener("focusin", ev => { if (ev.target.id !== "storyIn") return; if (P.story?.look) ACT.storyLookClose(); keepInView(); }); // 查單字的面板會蓋住輸入框，所以先關掉
 window.visualViewport?.addEventListener("resize", keepInView); // 鍵盤打開或收起
-document.addEventListener("change", ev => { if (ev.target.id === "backupFile") { if (ev.target.files[0]) readBackup(ev.target.files[0]); return; } if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
+document.addEventListener("change", ev => { if (ev.target.id === "backupFile") { if (ev.target.files[0]) readBackup(ev.target.files[0]); return; } if (["bankFrom", "bankTo"].includes(ev.target.id)) { const l = [$("#bankFrom").value, $("#bankTo").value].sort(); return bankSet({from: l[0], to: l[1]}, "#" + ev.target.id); } if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
 async function setPair(i, raw) {
   const w = norm(raw); if (!w) return render();
   const r = /^[a-z][a-z' -]{0,40}$/.test(fold(w)) ? await getEntry(w) : {};
@@ -2498,9 +2643,10 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.story") { talkStop(); Y = loadStory(); if (P.story?.view !== "make") P.story = null; if (view() === "quiz" && P.mode === "story") render(); return; }
   else if (ev.key === "vocab.exam") E = loadExam();
   else if (ev.key === "vocab.days") W = loadDays();
+  else if (ev.key === "vocab.marks") L = load("marks", {});
   else if (ev.key === "vocab.toeic") { const old = JSON.stringify([X.cur, X.done]); X = loadToeic(); if (JSON.stringify([X.cur, X.done]) !== old) { T.on = RV.on = false; T.show = null; if (!F.on) T.q = null; } }
   else return;
-  if (["today", "toeic", "wordbook"].includes(view())) render();
+  if (["today", "toeic", "words", "wordbook"].includes(view())) render();
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden) talkStop(); else blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on && !F.on && !EX.edit) render(); if (!document.hidden) fiveTick(); }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
