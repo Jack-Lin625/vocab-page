@@ -43,10 +43,10 @@
 | 18 | 校園 | 義賣活動 | donation、flyer、organizer、decorate、generous、refreshment、recipient、venue、indoor、accomplishment | 寫好、已盲測和修改，最後一次重測中 |
 | 19 | 職場 | 公司合併 | merger、franchise、profitable、headquarter、broker、finalize、loyal、memorandum、shortage、impact | 寫好、已盲測和修改，最後一次重測中 |
 | 20 | 奇幻 | 鐵皮助手 | instruct、appliance、battery、mechanic、upgrade、disposal、recycle、usage、productive、technician | 寫好、已盲測和修改，最後一次重測中 |
-| 21 | 懸疑 | 查帳 | audit、accountant、transaction、invoice、deduction、password、folder、delete、accurately、cumulative |  |
-| 22 | 校園 | 演講比賽 | presenter、projector、microphone、announcer、interrupt、duration、outstanding、congratulation、frustrate、preview |  |
-| 23 | 職場 | 報帳 | reimburse、commute、fare、transit、voucher、overdue、automate、incur、authorize、administrative |  |
-| 24 | 奇幻 | 月亮郵局 | courier、packet、stationery、distribution、urgent、worldwide、behalf、signature、verify、anniversary |  |
+| 21 | 懸疑 | 查帳 | audit、accountant、transaction、invoice、deduction、password、folder、delete、accurately、cumulative | 寫好、已盲測和修改，最後一次重測中 |
+| 22 | 校園 | 演講比賽 | presenter、projector、microphone、announcer、interrupt、duration、outstanding、congratulation、frustrate、preview | 寫好、已盲測和修改，最後一次重測中 |
+| 23 | 職場 | 報帳 | reimburse、commute、fare、transit、voucher、overdue、automate、incur、authorize、administrative | 寫好、已盲測和修改，最後一次重測中 |
+| 24 | 奇幻 | 月亮郵局 | courier、packet、stationery、distribution、urgent、worldwide、behalf、signature、verify、anniversary | 寫好、已盲測和修改，最後一次重測中 |
 
 ## 替你做的決定
 
