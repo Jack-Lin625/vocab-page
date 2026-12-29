@@ -74,6 +74,11 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 .wd{cursor:pointer;border-radius:3px}.wd:hover{background:var(--panel);text-decoration:underline;text-underline-offset:4px}
 .story{overflow-wrap:anywhere} /* 貼進來的故事可能有很長的字串 */
 .turn{border-left:4px solid var(--bad);padding-left:1rem}
+/* 單字庫：大小寫在這裡，樣式還沒產生前也不會跑版 */
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:1.5rem}@media(min-width:640px){.bank{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bank button{min-height:56px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-family:Literata,Georgia,serif;font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
+.bank button:hover{border-color:var(--brand)}.bank button:disabled{border-style:dashed;border-color:var(--line);background:var(--panel);color:var(--soft);cursor:default}
+.typing{padding-bottom:60vh} /* 打字時留出捲動的空間，手機鍵盤才不會蓋住最下面的輸入框 */
 #storyLook{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:50vh;overflow-y:auto;background:var(--bg);border-top:2px solid var(--brand);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003}
 /* 翻卡 */
 .scene{perspective:1400px}
@@ -324,7 +329,7 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":25,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","stories/001.json":"0a066a8302d7bb48","stories/002.json":"f69c9cbf2148c9d9","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"16e4ad87a3a88cd5","stories/006.json":"73174fd8a074d0cc","stories/007.json":"be2e81f9f38bdcd7","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"404b74454d943920","stories/011.json":"8048b460a6fba351","stories/012.json":"8f00740110b1f29b","stories/013.json":"50d4cf587a35d40b","stories/014.json":"5b23960d03106ccf","stories/015.json":"ab311b320a8b2ae7","stories/016.json":"6629f9c107234e72","stories/017.json":"6afa3869d27d4a2c","stories/018.json":"8bc56d368f020fa5","stories/019.json":"ef2ba2d1e41ade9b","stories/020.json":"fbf3776af03ed77b","stories/021.json":"7fca65211595a99d","stories/022.json":"e1be24f9b92d67e3","stories/023.json":"580b94516c53917b","stories/024.json":"288bce0aceefaa0c","dict/near.json":"69950f7038aa576a","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"}};
+const SITE = {"n":27,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","stories/001.json":"0a066a8302d7bb48","stories/002.json":"f69c9cbf2148c9d9","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"16e4ad87a3a88cd5","stories/006.json":"73174fd8a074d0cc","stories/007.json":"be2e81f9f38bdcd7","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"404b74454d943920","stories/011.json":"8048b460a6fba351","stories/012.json":"8f00740110b1f29b","stories/013.json":"50d4cf587a35d40b","stories/014.json":"5b23960d03106ccf","stories/015.json":"ab311b320a8b2ae7","stories/016.json":"6629f9c107234e72","stories/017.json":"6afa3869d27d4a2c","stories/018.json":"8bc56d368f020fa5","stories/019.json":"ef2ba2d1e41ade9b","stories/020.json":"fbf3776af03ed77b","stories/021.json":"7fca65211595a99d","stories/022.json":"e1be24f9b92d67e3","stories/023.json":"580b94516c53917b","stories/024.json":"288bce0aceefaa0c","dict/near.json":"69950f7038aa576a","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1061,23 +1066,31 @@ function renderFight() {
 /* ============ 7c. 填空劇情 ============
  內建故事在 stories/001.json 起共 STORY_FILES 檔，格式寫在 README。每段一格，turn 是關鍵選擇填錯時多出來的一小段劇情，end 是兩種結局。
  紀錄存在 vocab.story：
-   cur   {故事:{at:開始時間, picks:[每格選的字]}}，看到一半的故事；故事是編號，或自己的故事的 id
-   done  {故事:{n:看完幾次, best:最多答對幾題, good、bad:看過這種結局沒有, on:上次看完的日期}}
+   cur   {故事:{at:開始時間, picks:[每格的作答], level?:"bank|spell"}}，看到一半的故事，沒有 level 的是簡單；故事是編號，或自己的故事的 id
+   done  {故事:{n:看完幾次, best:最多答對幾題, good、bad:看過這種結局沒有, on:上次看完的日期}}，簡單的紀錄
+   bank、spell  單字庫和拼字的紀錄，格式和 done 相同，有紀錄才有這一項
+   level 上次選的難度，沒選過就沒有這一項，算簡單
    mine  [{id:"m…", at:保存時間, story:內容}]，用自己的單字做的故事
  答錯記進常錯字，不碰 vocab.daily、vocab.toeic、vocab.review 和答對率 */
 const STORY_FILES = 24, STORY_MINE = 100, STORY_PASS = .7; // STORY_PASS：答對幾成是好結局，10 題要對 7 題
 const KINDS = {mystery: "懸疑", campus: "校園", office: "職場", fantasy: "奇幻"};
+/* 三種難度：[名稱, 說明] */
+const LEVELS = {easy: ["簡單", "每個空格有四個選項，選一個。"], bank: ["單字庫", "列出整篇的答案單字，每格選一個填進去，用過的字會標出來。"], spell: ["拼字", "只給第一個字母和字母數，自己打出單字。"]}, HARD = ["bank", "spell"];
 const noStory = () => ({cur: {}, done: {}, mine: []});
 const storyKeys = (o, f) => isObj(o) && Object.entries(o).every(([k, x]) => /^(\d{1,3}|m[a-z0-9]{1,20})$/.test(k) && isObj(x) && f(x));
 /* 每一筆分開檢查，壞掉的那筆略過，其他的留著 */
-const okCur = c => Number.isFinite(c.at) && arrOf(isStr)(c.picks) && c.picks.length <= 10, okDone = d => isInt(d.n) && d.n > 0 && isInt(d.best) && d.best <= 10 && typeof d.good === "boolean" && typeof d.bad === "boolean" && isDay(d.on);
+const okCur = c => Number.isFinite(c.at) && arrOf(isStr)(c.picks) && c.picks.length <= 10 && may(c.level, l => HARD.includes(l)), okLevel = l => isStr(l) && Object.hasOwn(LEVELS, l), okDone = d => isInt(d.n) && d.n > 0 && isInt(d.best) && d.best <= 10 && typeof d.good === "boolean" && typeof d.bad === "boolean" && isDay(d.on);
 const okMine = m => isObj(m) && isStr(m.id) && /^m[a-z0-9]{1,20}$/.test(m.id) && Number.isFinite(m.at) && !storyErrors(m.story).length;
 function loadStory() {
   const y = load("story", {}), keep = (o, f) => Object.fromEntries(Object.entries(isObj(o) ? o : {}).filter(([k, x]) => storyKeys({[k]: x}, f)));
-  return {cur: keep(y.cur, okCur), done: keep(y.done, okDone), mine: Array.isArray(y.mine) ? y.mine.filter(okMine) : []};
+  const out = {cur: keep(y.cur, okCur), done: keep(y.done, okDone), mine: Array.isArray(y.mine) ? y.mine.filter(okMine) : []};
+  for (const l of HARD) { const x = keep(y[l], okDone); if (Object.keys(x).length) out[l] = x; }
+  if (okLevel(y.level)) out.level = y.level; return out;
 }
 let Y = noStory(), STORIES = null; // STORIES：{list:[內建故事]} 或 {error:true}
 const saveStory = () => save("story", Y);
+const levelNow = () => Y.level ?? "easy", levelOf = run => run.level ?? "easy", endsOf = (y, l) => l === "easy" ? y.done : y[l] ??= {}; // endsOf：這種難度看完的紀錄
+const endOf = (y, l, id) => { const x = l === "easy" ? y.done : y[l]; return x && Object.hasOwn(x, id) ? x[id] : null; };
 const storyOf = id => id[0] === "m" ? Y.mine.find(m => m.id === id)?.story : STORIES?.list?.find(d => String(d.story) === id);
 async function loadStories() {
   try {
@@ -1087,25 +1100,51 @@ async function loadStories() {
 }
 const blankOf = p => p.s.match(/\[(.+?)\]/)[1];
 /* 選項的順序由開始時間決定：同一次玩的時候不變，重玩會換 */
-function orderOf(p, seed) {
+function orderBy(list, seed, f = x => x) {
   const h = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619); x ^= x >>> 15; x = Math.imul(x, 2246822507); return (x ^ x >>> 13) >>> 0; };
-  return [blankOf(p), ...p.opts.map(o => o[0])].map(o => [h(seed + o), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  return list.map(o => [h(seed + f(o)), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 }
+const orderOf = (p, seed) => orderBy([blankOf(p), ...p.opts.map(o => o[0])], seed);
 const storyNow = () => P.story?.view === "play" && !P.story.end ? P.story.d.parts[P.story.i] : null;
-const storyOpts = () => { const p = storyNow(), s = P.story; return p && s.run.picks.length === s.i ? orderOf(p, `${s.run.at}|${s.i}|`) : []; };
+const storyAsk = l => { const p = storyNow(), s = P.story; return p && s.run.picks.length === s.i && levelOf(s.run) === l ? p : null; }; // 這種難度正在等作答的那一格
+const storyOpts = () => { const p = storyAsk("easy"), s = P.story; return p ? orderOf(p, `${s.run.at}|${s.i}|`) : []; };
+/* 答案顯示在單字庫和提示裡的寫法：句首的大寫改成小寫，不洩漏它在句子的開頭 */
+const plainOf = p => { const a = blankOf(p); return /(^|[.!?…]["'”’)]*\s+["'“‘(]*|(^|\s)["“‘(]+)$/.test(p.s.split("[")[0]) ? a[0].toLowerCase() + a.slice(1) : a; };
+/* 單字庫：整篇的答案，順序由開始時間決定，整篇都不變。已經填好的那幾格的答案算用過 */
+const storyBank = s => orderBy(s.d.parts.map((p, i) => ({a: blankOf(p), t: plainOf(p), used: i < s.run.picks.length})), `${s.run.at}|bank|`, x => x.a);
 const storyRight = s => s.d.parts.filter((p, i) => s.run.picks[i] === blankOf(p)).length;
-/* 打開故事：有看到一半的就接著，fresh 是重新開始 */
-function storyOpen(id, fresh) {
+/* 這一格可能的作答；拼字可以打任何字，所以不檢查 */
+const canPick = (d, p, l, o) => !!p && (l === "spell" || (l === "bank" ? d.parts.map(blankOf) : [blankOf(p), ...p.opts.map(x => x[0])]).includes(o));
+/* 打開故事：有看到一半的就接著，用當時的難度；fresh 是重新開始，用 level 的難度 */
+function storyOpen(id, fresh, level = levelNow()) {
   const d = storyOf(id); if (!d) return ACT.storyList();
   let run = fresh !== true && Object.hasOwn(Y.cur, id) ? Y.cur[id] : null;
-  if (run) { const bad = run.picks.findIndex((o, i) => !d.parts[i] || ![blankOf(d.parts[i]), ...d.parts[i].opts.map(x => x[0])].includes(o)); if (bad >= 0) run.picks.length = bad; } // 故事改版後，從換掉的那一格接著
-  else { run = Y.cur[id] = {at: Date.now(), picks: []}; saveStory(); }
-  P.story = {view: "play", id, d, run, i: Math.min(run.picks.length, d.parts.length - 1), end: false, open: new Set(), look: null};
-  render(); $("#storyNow")?.scrollIntoView({block: "start"}); $("#storyNow")?.focus({preventScroll: true});
+  if (run) { const bad = run.picks.findIndex((o, i) => !canPick(d, d.parts[i], levelOf(run), o)); if (bad >= 0) run.picks.length = bad; } // 故事改版後，從換掉的那一格接著
+  else { run = Y.cur[id] = {at: Date.now(), picks: [], ...(level === "easy" ? {} : {level})}; saveStory(); }
+  P.story = {view: "play", id, d, run, i: Math.min(run.picks.length, d.parts.length - 1), end: false, open: new Set(), look: null, typed: "", again: false}; // typed、again：拼字打到一半的內容，和「變化形不對」的提示
+  render(); storyTop();
 }
-function storyPick(o) {
-  const s = P.story, p = storyNow(); if (!storyOpts().includes(o)) return;
-  const ok = o === blankOf(p), w = norm(p.w); s.run.picks.push(o); s.look = null; Y.cur[s.id] = s.run; saveStory(); markMiss({w}, ok);
+/* 新的一段從頭開始看。用滑鼠的裝置直接把游標放進輸入框；手機不自動打開鍵盤，免得擋住要讀的內容 */
+function storyTop() {
+  $("#storyNow")?.scrollIntoView({block: "start"}); $("#storyNow")?.focus({preventScroll: true});
+  if (storyAsk("spell") && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) $("#storyIn")?.focus({preventScroll: true});
+}
+function storyPick(o) { if (storyOpts().includes(o) || storyAsk("bank") && storyBank(P.story).some(x => !x.used && x.a === o)) storyAnswer(o); }
+/* 拼字：打成原形、但空格要用變化形時，提示再試一次，不算作答。空字串是「不會，看答案」 */
+function storySpell(v) {
+  const s = P.story, p = storyAsk("spell"); if (!p) return; const a = blankOf(p); v = v.trim().slice(0, 80);
+  if (v && !sameSpell(v, a) && sameSpell(v, p.w)) { s.typed = v; s.again = true; const n = $("#storyAgain"); if (n) { n.hidden = false; n.textContent = ""; n.textContent = AGAIN; } $("#storyIn")?.select?.(); return keepInView(); }
+  s.typed = ""; s.again = false; storyAnswer(sameSpell(v, a) ? a : v);
+}
+const AGAIN = "單字對了，但這裡要用變化形，例如複數、過去式或 -ing。請再試一次，這次不算答錯。";
+/* 手機鍵盤打開後，把輸入框和送出按鈕捲到鍵盤上面。visualViewport 是扣掉鍵盤後看得到的範圍 */
+function keepInView() {
+  const x = $("#storyIn"), v = window.visualViewport; if (!x || document.activeElement !== x || !v) return;
+  const box = $("#storyForm").getBoundingClientRect(), top = $("#storyHint").getBoundingClientRect().top, low = v.offsetTop + v.height - 8;
+  if (box.bottom > low) window.scrollBy(0, Math.min(box.bottom - low, top - v.offsetTop - 8)); else if (top < v.offsetTop) window.scrollBy(0, top - v.offsetTop - 8);
+}
+function storyAnswer(o) {
+  const s = P.story, p = storyNow(), ok = o === blankOf(p), w = norm(p.w); s.run.picks.push(o); s.look = null; Y.cur[s.id] = s.run; saveStory(); markMiss({w}, ok);
   if (!ok && s.id[0] === "m") ensure([w]).then(() => { if (!infoOf(w) && Object.hasOwn(M, w)) { M[w].entry = storyEntry(p); save("miss", M); } }); // 字典也沒有的字，把故事裡的解釋一起存
   render(); const b = $("#storyGo"); b?.focus({preventScroll: true}); b?.scrollIntoView({block: "nearest"});
 }
@@ -1114,10 +1153,10 @@ function storyNext() {
   s.look = null; synth?.cancel();
   if (s.i + 1 < s.d.parts.length) s.i++;
   else {
-    const n = storyRight(s), good = n >= Math.ceil(s.d.parts.length * STORY_PASS), a = Object.hasOwn(Y.done, s.id) ? Y.done[s.id] : {n: 0, best: 0, good: false, bad: false};
-    s.end = good ? "good" : "bad"; Y.done[s.id] = {n: a.n + 1, best: Math.max(a.best, n), good: a.good || good, bad: a.bad || !good, on: today()}; delete Y.cur[s.id]; saveStory();
+    const n = storyRight(s), good = n >= Math.ceil(s.d.parts.length * STORY_PASS), l = levelOf(s.run), a = endOf(Y, l, s.id) ?? {n: 0, best: 0, good: false, bad: false};
+    s.end = good ? "good" : "bad"; endsOf(Y, l)[s.id] = {n: a.n + 1, best: Math.max(a.best, n), good: a.good || good, bad: a.bad || !good, on: today()}; delete Y.cur[s.id]; saveStory();
   }
-  render(); $("#storyNow")?.scrollIntoView({block: "start"}); $("#storyNow")?.focus({preventScroll: true});
+  render(); storyTop();
 }
 /* 字典查不到時，用故事附的解釋做一份簡單的詞條 */
 const storyEntry = p => ({w: norm(p.w), src: "ai", pos: [p.pos], us: "", uk: "", zh: p.mean, core: "", syn: [], ant: [], col: [], ex: [], fam: [], root: [], tip: ""});
@@ -1146,20 +1185,31 @@ const textOf = (s, done) => {
 };
 const more = (k, t, html) => { const on = P.story.open.has(k); return `<button class="underline text-brand cursor-pointer min-h-11 mr-4" data-act="storyShow" data-v="${k}" aria-expanded="${on}">${on ? "收起" : "看"}${t}</button>` + (on ? `\n${html}` : ""); };
 const EN = "font-en text-xl sm:text-2xl leading-loose break-words";
+const bankView = s => `<div class="bank" role="group" aria-label="單字庫">${storyBank(s).map(x => `<button type="button" data-act="storyPick" data-v="${esc(x.a)}" ${x.used ? "disabled" : ""}>${x.used ? `<s>${esc(x.t)}</s> <span class="font-sans text-sm">已使用</span>` : esc(x.t)}</button>`).join("")}</div>`;
+const spellBox = (s, a) => `<form id="storyForm" class="mt-5"><div id="storyHint"><p>${letters(a)} 個字母，第一個字母是 <b class="font-en text-xl">${esc(a[0])}</b></p><p class="font-en text-2xl mt-1 break-words" aria-hidden="true">${esc(blanks(a))}</p></div>
+      <input id="storyIn" type="text" maxlength="80" value="${esc(s.typed)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" lang="en" aria-label="輸入空格的英文單字" class="mt-3 w-full min-h-14 px-5 rounded-lg border-2 border-line bg-bg font-en text-2xl">
+      <p id="storyAgain" role="status" class="mt-2 font-bold text-brand" ${s.again ? "" : "hidden"}>${s.again ? AGAIN : ""}</p>
+      <div class="flex flex-wrap gap-2 mt-3"><button class="btn-main">送出</button><button type="button" class="btn" data-act="storyGiveUp">不會，看答案</button></div></form>`;
 function partView(s, i) {
-  const p = s.d.parts[i], o = s.run.picks[i], done = o !== undefined, a = blankOf(p), ok = o === a, now = i === s.i && !s.end;
-  const why = `<ul class="mt-1 space-y-2">${[[a, p.pos, p.mean, p.why], ...p.opts].map(x => `<li class="break-words"><b class="font-en">${esc(x[0])}</b> ${pos(x[1])} ${esc(x[2])}${x[0] === a ? ' <span class="text-ok">正確答案</span>' : x[0] === o ? ' <span class="text-bad">你的答案</span>' : ""}<br><span class="text-soft">${esc(x[3])}</span></li>`).join("")}</ul>`;
-  const head = done ? `<p class="${ok ? "text-ok" : "text-bad"} font-bold">${ok ? "答對了" : `答錯了，你選的是 <span class="font-en">${esc(o)}</span>`}</p>` : "";
+  const p = s.d.parts[i], o = s.run.picks[i], done = o !== undefined, a = blankOf(p), ok = o === a, now = i === s.i && !s.end, l = levelOf(s.run);
+  // 單字庫選錯的字是後面的答案，這裡不能先講它的意思；拼字剛好打成某個選項時，附上那個選項的說明
+  const rows = l === "easy" ? p.opts : l === "spell" ? p.opts.filter(x => sameSpell(o ?? "", x[0])) : [], note = l === "bank" && done && !ok ? `<p class="mt-2 text-soft">你選的 <b class="font-en">${esc(shown(s, o))}</b> 要填在後面的空格。</p>` : "";
+  const why = `<ul class="mt-1 space-y-2">${[[a, p.pos, p.mean, p.why], ...rows].map(x => `<li class="break-words"><b class="font-en">${esc(x[0])}</b> ${pos(x[1])} ${esc(x[2])}${x[0] === a ? ' <span class="text-ok">正確答案</span>' : x[0] === o || l === "spell" ? ' <span class="text-bad">你的答案</span>' : ""}<br><span class="text-soft">${esc(x[3])}</span></li>`).join("")}</ul>${note}`;
+  const head = done ? `<p class="${ok ? "text-ok" : "text-bad"} font-bold break-words">${ok ? "答對了" : o ? `答錯了，你${l === "spell" ? "打" : "選"}的是 <span class="font-en">${esc(shown(s, o))}</span>` : `正確答案是 <span class="font-en">${esc(plainOf(p))}</span>`}</p>` : "";
   return `<section class="py-4" ${now ? 'id="storyNow" tabindex="-1" style="outline:none;scroll-margin-top:1rem"' : ""}><p class="${EN}" lang="en">${textOf(p.s, done)}</p>
-    ${!done ? `<div class="grid sm:grid-cols-2 gap-3 mt-6">${storyOpts().map((x, n) => `<button class="min-h-15 px-5 py-2 rounded-xl border-2 text-left font-en text-xl break-words border-line hover:border-brand cursor-pointer" data-act="storyPick" data-v="${esc(x)}"><span class="text-soft text-base mr-3">${n + 1}</span>${esc(x)}</button>`).join("")}</div>`
+    ${!done && l !== "easy" ? l === "bank" ? bankView(s) : spellBox(s, plainOf(p)) : !done ? `<div class="grid sm:grid-cols-2 gap-3 mt-6">${storyOpts().map((x, n) => `<button class="min-h-15 px-5 py-2 rounded-xl border-2 text-left font-en text-xl break-words border-line hover:border-brand cursor-pointer" data-act="storyPick" data-v="${esc(x)}"><span class="text-soft text-base mr-3">${n + 1}</span>${esc(x)}</button>`).join("")}</div>`
     : `<div class="mt-2" ${now ? 'role="status"' : ""}>${head}${more("z" + i, "中文", `<p class="mb-2">${esc(p.zh)}</p>`)}${now ? `<div class="mt-2">${why}<div class="mt-3">${keepBtn(norm(p.w))}</div></div>` : more("w" + i, "解說", why)}</div>
       ${p.turn && !ok ? `<div class="turn mt-5"><p class="text-bad font-bold">劇情走偏了</p><p class="${EN}" lang="en">${wordsOf(p.turn.s)}</p>${more("t" + i, "中文", `<p>${esc(p.turn.zh)}</p>`)}</div>` : ""}
       ${now ? `<button class="btn-main mt-6" data-act="storyNext" id="storyGo">${i + 1 < s.d.parts.length ? "繼續" : "看結局"}</button>` : ""}`}</section>`;
 }
+const shown = (s, o) => { const p = levelOf(s.run) === "bank" && s.d.parts.find(p => blankOf(p) === o); return p ? plainOf(p) : o; };
+/* 單字庫和拼字：標題裡還沒答到的答案先遮住 */
+const titleOf = s => levelOf(s.run) === "easy" ? s.d.title : s.d.parts.slice(s.run.picks.length).reduce((t, p) => [p.w, blankOf(p)].reduce((t, w) => t.replace(new RegExp(`(?<!\\p{L})${w.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")}(?!\\p{L})`, "giu"), "＿＿＿"), t), s.d.title);
 function playView(s) {
   const n = s.d.parts.length, e = s.end && s.d.end[s.end], r = storyRight(s), need = Math.ceil(n * STORY_PASS), wrong = s.d.parts.filter((p, i) => s.run.picks[i] !== blankOf(p));
-  return `<div class="story max-w-3xl mx-auto">${bar("段落", s.i + 1, n, "storyList", "離開")}
-    <h2 class="font-en text-3xl font-bold mt-5 break-words" lang="en">${esc(s.d.title)}</h2><p class="text-soft break-words">${esc(s.d.zh)}</p>
+  const l = levelOf(s.run); // 單字庫和拼字的中文標題看完才顯示，因為有些標題就是答案的意思
+  return `<div class="story max-w-3xl mx-auto ${storyAsk("spell") ? "typing" : ""}">${bar("段落", s.i + 1, n, "storyList", "離開")}
+    <h2 class="font-en text-3xl font-bold mt-5 break-words" lang="en">${esc(titleOf(s))}</h2>${l === "easy" || s.end ? `<p class="text-soft break-words">${esc(s.d.zh)}</p>` : ""}${l === "easy" ? "" : `<p class="text-soft">難度：${LEVELS[l][0]}</p>`}
     ${s.d.parts.slice(0, s.i + 1).map((_, i) => partView(s, i)).join("")}
     ${e ? `<section id="storyNow" tabindex="-1" style="outline:none;scroll-margin-top:1rem" class="mt-4 p-5 rounded-xl border-2 ${s.end === "good" ? "border-ok" : "border-line"}"><h3 class="h3">${s.end === "good" ? "好結局" : "遺憾結局"}</h3><p class="${EN}" lang="en">${wordsOf(e.s)}</p>${more("end", "中文", `<p>${esc(e.zh)}</p>`)}</section>
       <div class="mt-6" role="status"><p class="text-2xl font-bold">答對 ${r} 題，共 ${n} 題</p><p class="mt-1">${s.end === "good" ? `答對不到 ${need} 題會看到另一種結局。` : `答對 ${need} 題以上會看到另一種結局。`}</p>
@@ -1168,12 +1218,13 @@ function playView(s) {
   <div id="storyLook" ${s.look ? "" : "hidden"}>${s.look ? lookView(s.look) : ""}</div>`;
 }
 /* ---- 故事清單 ---- */
+const levelBar = () => { const l = levelNow(); return `<h3 class="h3 mt-6">難度</h3>${seg("storyLevel", l, Object.entries(LEVELS).map(([k, x]) => [k, x[0]]), "難度")}<p class="mt-2 text-soft">${LEVELS[l][1]}</p>`; };
 function storyRow(id, d) {
-  const c = Object.hasOwn(Y.cur, id) && Y.cur[id], x = Object.hasOwn(Y.done, id) && Y.done[id], own = id[0] === "m", drop = P.story?.drop === id;
+  const c = Object.hasOwn(Y.cur, id) && Y.cur[id], all = Object.keys(LEVELS).map(l => [l, endOf(Y, l, id)]).filter(e => e[1]), x = endOf(Y, levelNow(), id), sees = k => all.some(e => e[1][k]), own = id[0] === "m", drop = P.story?.drop === id;
   return `<li class="py-3 sm:flex items-center gap-4"><div class="flex-1"><b class="font-en text-lg break-words" lang="en">${esc(d.title)}</b><br><span class="text-soft break-words">${esc(d.zh)}${d.scene ? `　${esc(d.scene)}` : ""}${own ? `　${KINDS[d.kind]}` : ""}</span>
-    ${c ? `<br><span class="text-sm">看到第 ${Math.min(c.picks.length + 1, d.parts.length)} 段，共 ${d.parts.length} 段</span>` : x ? `<br><span class="text-sm">最多答對 ${x.best} 題，共 ${d.parts.length} 題，看過 ${x.good + x.bad} 種結局</span>` : ""}</div>
+    ${c ? `<br><span class="text-sm">看到第 ${Math.min(c.picks.length + 1, d.parts.length)} 段，共 ${d.parts.length} 段${levelOf(c) === "easy" ? "" : `，難度：${LEVELS[levelOf(c)][0]}`}</span>` : ""}${all.length ? `<br><span class="text-sm">最多答對：${all.map(([l, e]) => `${LEVELS[l][0]} ${e.best} 題`).join("、")}，共 ${d.parts.length} 題，看過 ${sees("good") + sees("bad")} 種結局</span>` : ""}</div>
     ${drop ? `<div class="flex flex-wrap items-center gap-2 mt-2 sm:mt-0"><span>刪除後不能復原。</span><button class="btn" data-act="storyDropYes" data-v="${id}">確定刪除</button><button class="btn" data-act="storyList" id="dropNo">取消</button></div>`
-    : `<div class="flex flex-wrap gap-2 mt-2 sm:mt-0"><button class="${c ? "btn-main" : "btn"}" data-act="storyOpen" data-v="${id}">${c ? "接著看" : x ? "重玩" : "開始"}</button>${c ? `<button class="btn" data-act="storyRestart" data-v="${id}">重新開始</button>` : ""}${own ? `<button class="btn" data-act="storyDrop" data-v="${id}">刪除</button>` : ""}</div>`}</li>`;
+    : `<div class="flex flex-wrap gap-2 mt-2 sm:mt-0"><button class="${c ? "btn-main" : "btn"}" data-act="storyOpen" data-v="${id}">${c ? "接著看" : x ? "重玩" : "開始"}</button>${c ? `<button class="btn" data-act="storyRestart" data-v="${id}">重新開始${levelOf(c) === levelNow() ? "" : `（${LEVELS[levelNow()][0]}）`}</button>` : ""}${own ? `<button class="btn" data-act="storyDrop" data-v="${id}">刪除</button>` : ""}</div>`}</li>`;
 }
 function renderStory() {
   const box = $("#v-quiz"), s = P.story;
@@ -1182,7 +1233,7 @@ function renderStory() {
   if (!STORIES) { box.innerHTML = modeBar() + none("正在載入故事。"); Promise.all([loadStories(), ROUNDS.toeic ? 0 : loadToeicWords()]).then(() => { if (view() === "quiz" && P.mode === "story") render(); }); return; } // 答案都是多益單字，先載入詞條，離線也能收藏
   box.innerHTML = modeBar() + `<div class="story max-w-3xl"><h2 class="text-3xl font-bold">填空劇情</h2>
     <p class="mt-3">讀英文故事，把單字填回空格。有些空格填錯，劇情會走偏；答對的題數決定結局。答錯的字會加進常錯字，不影響複習的進度。</p>
-    <button class="btn mt-5" data-act="storyMake">用自己的單字做故事</button>
+    ${levelBar()}<button class="btn mt-5" data-act="storyMake">用自己的單字做故事</button>
     ${Y.mine.length ? `<h3 class="h3 mt-8">自己的故事</h3><ul class="divide-y divide-line border-y border-line">${Y.mine.map(m => storyRow(m.id, m.story)).join("")}</ul>` : ""}
     ${STORIES.error ? note(`內建故事沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="storyReload">再試一次</button>`, true)
     : Object.entries(KINDS).map(([k, t]) => [t, STORIES.list.filter(d => d.kind === k)]).filter(x => x[1].length).map(([t, l]) => `<h3 class="h3 mt-8">${t}</h3><ul class="divide-y divide-line border-y border-line">${l.map(d => storyRow(String(d.story), d)).join("")}</ul>`).join("")}</div>`;
@@ -1318,7 +1369,7 @@ function makeView() {
     <h3 class="h3 mt-8">4. 貼回 Claude 回傳的內容</h3>${area("storyJson", "貼上 JSON", MK.json, 6)}
     <button class="btn-main mt-3" data-act="storyCheck">檢查並保存</button>
     <div id="makeResult" tabindex="-1" role="status" style="outline:none">${MK.bad.length ? `<div class="mt-5 px-4 py-3 rounded-lg bg-badbg text-bad"><p class="font-bold">沒有保存，有 ${MK.bad.length} 個地方要改</p><ul class="list-disc pl-5 mt-1">${MK.bad.slice(0, 12).map(x => `<li class="break-words">${esc(x)}</li>`).join("")}</ul>${MK.bad.length > 12 ? `<p>其他 ${MK.bad.length - 12} 個沒有列出來。</p>` : ""}<p class="mt-2">可以把這些問題貼給 Claude，請它修正後重新輸出。</p></div>`
-      : m ? `<div class="mt-5 px-4 py-3 rounded-lg bg-okbg"><p class="font-bold text-ok">已經保存</p><p class="font-en text-lg break-words" lang="en">${esc(m.story.title)}</p>${left.length ? `<p>故事裡沒有用到：<span class="font-en">${left.map(esc).join("、")}</span></p>` : ""}<button class="btn-main mt-3" data-act="storyOpen" data-v="${m.id}">開始看</button></div>` : ""}</div></div>`;
+      : m ? `<div class="mt-5 px-4 py-3 rounded-lg bg-okbg"><p class="font-bold text-ok">已經保存</p><p class="font-en text-lg break-words" lang="en">${esc(m.story.title)}</p>${left.length ? `<p>故事裡沒有用到：<span class="font-en">${left.map(esc).join("、")}</span></p>` : ""}${levelBar()}<button class="btn-main mt-3" data-act="storyOpen" data-v="${m.id}">開始看</button></div>` : ""}</div></div>`;
 }
 
 /* ============ 8. 易混淆字比較 ============ */
@@ -1720,7 +1771,7 @@ const CHECK = {
   game: ["遊戲紀錄", x => isObj(x) && isObj(x.blitz) && isInt(x.blitz.best) && isInt(x.blitz.combo) && may(x.fight, f => isObj(f) && isInt(f.win) && isInt(f.combo) && isObj(f.boss) && Object.entries(f.boss).every(([k, n]) => /^\d+$/.test(k) && isInt(n)))],
   toeic: ["多益單字", x => isObj(x) && ["ngsl", "toeic"].includes(x.pick) && eachOf(x.stars, d => [1, 2, 3, 4, 5].includes(d.s) && Number.isFinite(d.at)) && CHECK.daily[1](x)
     && (x.cur === null || arrOf(w => isStr(w) && isWord(w))(x.cur.list) && x.cur.list.length > 0 && x.cur.list.length <= ROUND_SIZE && new Set(x.cur.list).size === x.cur.list.length && x.cur.queue.every(w => x.cur.list.includes(w)))],
-  story: ["填空劇情", x => isObj(x) && storyKeys(x.cur, okCur) && storyKeys(x.done, okDone) && arrOf(okMine)(x.mine) && new Set(x.mine.map(m => m.id)).size === x.mine.length]
+  story: ["填空劇情", x => isObj(x) && storyKeys(x.cur, okCur) && storyKeys(x.done, okDone) && HARD.every(l => may(x[l], o => storyKeys(o, okDone))) && may(x.level, okLevel) && arrOf(okMine)(x.mine) && new Set(x.mine.map(m => m.id)).size === x.mine.length]
 };
 const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory()});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
@@ -1784,13 +1835,18 @@ function mergeToeic(m, inc) {
   if (inc.cur && !t.cur && !m.daily.cur && inc.cur.list.every(w => !Object.hasOwn(t.words, w))) { const r = nextNo(t); t.cur = {...inc.cur, r}; for (const w of of(inc.cur.r)) t.words[w] = {...inc.words[w], r}; info.cur = true; }
   return info;
 }
-/* 填空劇情：這裡沒有的故事和進度才補上；看過的結局兩邊合計，次數和答對題數取較高的 */
+/* 填空劇情：這裡沒有的故事和進度才補上；三種難度分開合併，看過的結局兩邊合計，次數和答對題數取較高的。上次選的難度，檔案裡有才改 */
 function mergeStory(m, inc) {
   const y = m.story = {...noStory(), ...m.story}, info = {mine: 0, done: 0, cur: 0}; if (!inc || inc.old) return info;
   for (const x of inc.mine) if (!y.mine.some(a => a.id === x.id) && y.mine.length < STORY_MINE) { y.mine.push(x); info.mine++; }
   const has = id => id[0] !== "m" || y.mine.some(a => a.id === id);
-  for (const [id, d] of Object.entries(inc.done)) { if (!has(id)) continue; const a = Object.hasOwn(y.done, id) ? y.done[id] : null, b = a ? {n: Math.max(a.n, d.n), best: Math.max(a.best, d.best), good: a.good || d.good, bad: a.bad || d.bad, on: a.on > d.on ? a.on : d.on} : d; if (JSON.stringify(a) !== JSON.stringify(b)) { y.done[id] = b; info.done++; } }
-  for (const [id, c] of Object.entries(inc.cur)) if (has(id) && !Object.hasOwn(y.cur, id) && !Object.hasOwn(y.done, id)) { y.cur[id] = c; info.cur++; } // 這裡已經看完的，不接回備份裡的舊進度
+  const seen = new Set();
+  for (const l of Object.keys(LEVELS)) for (const [id, d] of Object.entries((l === "easy" ? inc.done : inc[l]) ?? {})) {
+    if (!has(id)) continue; const a = endOf(y, l, id), b = a ? {n: Math.max(a.n, d.n), best: Math.max(a.best, d.best), good: a.good || d.good, bad: a.bad || d.bad, on: a.on > d.on ? a.on : d.on} : d;
+    if (JSON.stringify(a) !== JSON.stringify(b)) { endsOf(y, l)[id] = b; seen.add(id); }
+  }
+  info.done = seen.size; if (inc.level) y.level = inc.level;
+  for (const [id, c] of Object.entries(inc.cur)) if (has(id) && !Object.hasOwn(y.cur, id) && !endOf(y, levelOf(c), id)) { y.cur[id] = c; info.cur++; } // 這種難度在這裡已經看完的，不接回備份裡的舊進度
   return info;
 }
 const maxGame = (a, b) => { const top = (x = {}, y = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(k => [k, Math.max(x[k] ?? 0, y[k] ?? 0)])), p = a.fight ?? {}, q = b.fight ?? {};
@@ -1994,10 +2050,11 @@ const ACT = {
   fightStart: v => startFight(+v || 0), fightNext, fightQuit: () => { synth?.cancel(); P.fight = null; render(); window.scrollTo(0, 0); },
   setPlay: v => playSet(v === "slow" || undefined),
   setQuit: () => { synth?.cancel(); P.set = null; render(); window.scrollTo(0, 0); },
-  storyOpen, storyRestart: id => storyOpen(id, true), storyPick, storyNext, storyLook, storyLookClose: () => { P.story.look = null; drawLook(); }, storyKeep, storyCheck,
+  storyOpen, storyRestart: id => storyOpen(id, true, P.story?.view === "play" ? levelOf(P.story.run) : undefined), storyGiveUp: () => storySpell(""), storySpell, // 看完再重玩用同一種難度；從清單重新開始用選好的難度
+  storyLevel: v => { if (!okLevel(v)) return; Y.level = v; saveStory(); render(); document.querySelector(`[data-act=storyLevel][data-v="${v}"]`)?.focus({preventScroll: true}); }, storyPick, storyNext, storyLook, storyLookClose: () => { P.story.look = null; drawLook(); }, storyKeep, storyCheck,
   storyList: () => { P.story = null; render(); window.scrollTo(0, 0); }, storyReload: () => { STORIES = null; render(); },
   storyShow: k => { const o = P.story.open; if (!o.delete(k)) o.add(k); render(); document.querySelector(`[data-act=storyShow][data-v="${k}"]`)?.focus({preventScroll: true}); },
-  storyDrop: id => { P.story = {view: "list", drop: id}; render(); $("#dropNo")?.focus({preventScroll: true}); }, storyDropYes: id => { Y.mine = Y.mine.filter(m => m.id !== id); delete Y.cur[id]; delete Y.done[id]; saveStory(); P.story = null; render(); toast("已刪除這篇故事"); },
+  storyDrop: id => { P.story = {view: "list", drop: id}; render(); $("#dropNo")?.focus({preventScroll: true}); }, storyDropYes: id => { Y.mine = Y.mine.filter(m => m.id !== id); delete Y.cur[id]; delete Y.done[id]; for (const l of HARD) if (Y[l]) { delete Y[l][id]; if (!Object.keys(Y[l]).length) delete Y[l]; } saveStory(); P.story = null; render(); toast("已刪除這篇故事"); },
   storyMake: () => { P.story = {view: "make"}; render(); window.scrollTo(0, 0); }, makeSrc, makeMore: () => { MK.list = shuffle(MK.list); render(); }, makeWord, makeKind: v => { MK.kind = v; render(); }, makeCopy,
   pick, next: () => { newQuiz(); render(); window.scrollTo(0, 0); },
   resetScore: () => { S.score = {right: 0, total: 0}; save("score", S.score); render(); },
@@ -2033,7 +2090,9 @@ document.addEventListener("click", ev => {
   const wd = ev.target.closest("[data-word]"); if (wd) return lookup(wd.dataset.word);
   const a = ev.target.closest("[data-act]"); if (a) { ACT[a.dataset.act]?.(a.dataset.v); if (a.dataset.act !== "update") drawUpdate(); }
 });
-document.addEventListener("input", ev => { if (ev.target.id === "makeWords") { MK.text = ev.target.value; drawMake(); } else if (ev.target.id === "storyJson") MK.json = ev.target.value; });
+document.addEventListener("input", ev => { if (ev.target.id === "makeWords") { MK.text = ev.target.value; drawMake(); } else if (ev.target.id === "storyJson") MK.json = ev.target.value; else if (ev.target.id === "storyIn" && P.story) { P.story.typed = ev.target.value; P.story.again = false; const n = $("#storyAgain"); if (n) n.hidden = true; } });
+document.addEventListener("focusin", ev => { if (ev.target.id !== "storyIn") return; if (P.story?.look) ACT.storyLookClose(); keepInView(); }); // 查單字的面板會蓋住輸入框，所以先關掉
+window.visualViewport?.addEventListener("resize", keepInView); // 鍵盤打開或收起
 document.addEventListener("change", ev => { if (ev.target.id === "backupFile") { if (ev.target.files[0]) readBackup(ev.target.files[0]); return; } if (ev.target.dataset.i) setPair(+ev.target.dataset.i, ev.target.value); });
 async function setPair(i, raw) {
   const w = norm(raw); if (!w) return render();
@@ -2063,6 +2122,7 @@ document.addEventListener("keydown", ev => {
   }
 });
 document.addEventListener("submit", ev => {
+  if (ev.target.id === "storyForm") { ev.preventDefault(); const v = $("#storyIn").value; if (v.trim()) storySpell(v); else toast("請先打出單字，或按「不會，看答案」"); return; }
   if (ev.target.id !== "spellForm") return;
   ev.preventDefault(); const v = $("#spellIn").value; if (v.trim()) ACT.setPick(v); else toast("請先打出單字，或按「不會，看答案」");
 });

@@ -175,6 +175,59 @@ const tests = {
     await type("storyJson", JSON.stringify(j)); await p.click("[data-act=storyCheck]"); assert.match(await p.text("#makeResult"), /已經保存/); await wide("保存"); await p.click("#makeResult [data-act=storyOpen]"); await playStory(p, j, [1, 4, 5, 6], wide); await p.eval(`document.querySelector('.wd[data-v="${long}"]').click()`); await wide("查單字"); await p.click("[data-act=storyList]"); await wide("清單"); await p.reload(); await p.click("[data-act=mode][data-v=story]"); await until(() => p.eval(`!!document.querySelector("[data-act=storyDrop]")`), "保存後還在");
     assert.equal(await p.eval(`document.querySelectorAll("#v-quiz img, #v-quiz script").length`), 0); assert.equal(await p.eval("window.hacked"), undefined, "HTML 沒有執行"); await p.click("[data-act=storyDrop]"); await p.click("[data-act=storyDropYes]"); assert.deepEqual((await get(p, "story")).mine, []); assert.deepEqual(errors(p), []);
   },
+  "三種難度：離線用單字庫和拼字看完全部內建故事，途中關掉再開，375 px 沒有跑版": async (site, b) => {
+    const first = await b.page(site.url, {width: 375, height: 812}); await ready(first); await site.down(); await first.close(); const list = storyFiles();
+    await Promise.all(["bank", "spell"].map(async level => { // 各用一個分頁和自己的紀錄，所以兩種難度分開開瀏覽器設定檔會太慢，改成分開檢查
+      const own = level === "bank" ? b : await browser(), s2 = level === "bank" ? site : await serve(); let q = await own.page(s2.url + "#quiz", {width: 375, height: 812});
+      try {
+        if (level === "spell") { await ready(q); await s2.down(); await view(q, "quiz"); }
+        const open = async () => { await q.click("[data-act=mode][data-v=story]"); await until(() => q.eval(`!!document.querySelector("[data-act=storyOpen]")`), "故事清單"); await sleep(300); }, wide = async what => assert.equal(await q.eval("document.documentElement.scrollWidth - innerWidth"), 0, `${level} ${what} 左右捲動`);
+        await open(); await q.click(`[data-act=storyLevel][data-v=${level}]`); await wide("清單");
+        for (const d of list) {
+          await q.click(`[data-act=storyOpen][data-v="${d.story}"]`);
+          for (const [i, x] of d.parts.entries()) {
+            const a = blankIn(x), no = i % 3 === 0; await wide(`第 ${d.story} 篇第 ${i + 1} 段`); const t = await q.text("#v-quiz"); assert.ok(!t.includes(x.zh) && !t.includes(x.why), "作答前沒有中文");
+            if (level === "bank") { assert.equal(await q.eval(`document.querySelectorAll(".bank button").length`), 10); assert.equal(await q.eval(`document.querySelectorAll(".bank button:disabled").length`), i); assert.ok(await q.eval(`[...document.querySelectorAll(".bank button")].every(b => b.offsetHeight >= 44 && b.scrollWidth <= b.clientWidth)`), "按鈕放得下單字"); await q.click(`.bank button[data-v="${no ? blankIn(d.parts[i + 1] ?? x) : a}"]`); }
+            else await q.eval(`{ const n = document.querySelector("#storyIn"); n.value = ${JSON.stringify(no ? "incomprehensibilities" : a.toUpperCase())}; n.dispatchEvent(new Event("input", {bubbles: true})); document.querySelector("#storyForm").requestSubmit(); }`);
+            const now = await q.text("#storyNow"); assert.match(now, no && (level === "spell" || i < 9) ? /答錯了/ : /答對了/); assert.ok(now.includes(x.why)); await wide(`第 ${d.story} 篇第 ${i + 1} 段的解說`); await q.click("#storyGo");
+            if (d.story === 2 && i === 4) { const keep = await store(q); await q.close(); q = await own.page(s2.url + "#quiz", {width: 375, height: 812}); assert.deepEqual(await store(q), keep); await open(); assert.match(await q.text("#v-quiz"), /看到第 6 段，共 10 段，難度：/); await q.click(`[data-act=storyOpen][data-v="2"]`); }
+          }
+          assert.match(await q.text("#v-quiz"), level === "bank" ? /好結局/ : /遺憾結局/); await wide("結局"); await q.click("[data-act=storyList]");
+        }
+        await wide("看完的清單"); const y = await get(q, "story"); assert.equal(Object.keys(y[level]).length, list.length); assert.deepEqual(y.done, {}); assert.equal(y.level, level); assert.ok(Object.values(y[level]).every(e => e.best === (level === "bank" ? 7 : 6))); assert.equal(await get(q, "review"), null); assert.equal(await get(q, "daily"), null); assert.deepEqual(errors(q), []);
+      } finally { if (level === "spell") { await own.close(); await s2.down().catch(() => {}); } }
+    }));
+  },
+  "三種難度：拼字的輸入框不會被手機鍵盤擋住，提示再試一次時內容和焦點都在": async (site, b) => {
+    // 模擬兩種鍵盤：iPhone 和新版 Android 只縮小看得到的範圍（visualViewport），舊版 Android 會縮小整個視窗
+    for (const [w, h, kb] of [[375, 812, 336], [375, 667, 291], [360, 640, 280]]) for (const kind of ["overlay", "resize"]) {
+      const p = await b.page(); if (kind === "overlay") await p.cmd("Page.addScriptToEvaluateOnNewDocument", {source: `{ const v = new EventTarget(); Object.assign(v, {height: ${h}, width: ${w}, offsetTop: 0, offsetLeft: 0, scale: 1}); Object.defineProperty(window, "visualViewport", {value: v}); }`});
+      await p.size(w, h); await p.go(site.url + "#quiz"); await seed(p, {"vocab.story": '{"cur":{},"done":{},"mine":[],"level":"spell"}'}); await p.reload(); await p.click("[data-act=mode][data-v=story]"); await until(() => p.eval(`!!document.querySelector("[data-act=storyOpen]")`), "清單"); await sleep(300); await p.click(`[data-act=storyOpen][data-v="1"]`);
+      const seen = h - kb, tap = async () => { // 點輸入框，鍵盤打開
+          await p.eval(`document.querySelector("#storyIn").scrollIntoView({block: "nearest"})`); const r = await p.eval(`(() => { const r = document.querySelector("#storyIn").getBoundingClientRect(); return {x: r.x + 40, y: r.y + r.height / 2}; })()`); for (const type of ["mousePressed", "mouseReleased"]) await p.cmd("Input.dispatchMouseEvent", {type, ...r, button: "left", clickCount: 1});
+          assert.equal(await p.eval("document.activeElement.id"), "storyIn"); if (kind === "overlay") await p.eval(`{ visualViewport.height = ${seen}; visualViewport.dispatchEvent(new Event("resize")); }`); else await p.size(w, seen); await sleep(150); },
+        close = async () => { if (kind === "overlay") await p.eval(`{ visualViewport.height = ${h}; visualViewport.dispatchEvent(new Event("resize")); }`); else await p.size(w, h); },
+        clear = async what => { const r = await p.eval(`(() => { const a = document.querySelector("#storyHint").getBoundingClientRect(), f = document.querySelector("#storyForm").getBoundingClientRect(); return [a.top, f.bottom]; })()`); assert.ok(r[0] >= 0 && r[1] <= seen, `${w}×${h} ${kind} ${what}：${r}，鍵盤上方 ${seen}`); assert.equal(await p.eval("document.documentElement.scrollWidth - innerWidth"), 0); };
+      for (const [i, x] of storyFiles()[0].parts.entries()) {
+        assert.notEqual(await p.eval("document.activeElement.id") === "storyIn" && kind, "resize-auto"); await tap(); await clear(`第 ${i + 1} 格`); const a = blankIn(x);
+        if (a !== x.w) { await p.cmd("Input.insertText", {text: x.w}); await p.cmd("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r"}); await until(async () => /請再試一次/.test(await p.text("#storyAgain")), "提示"); await sleep(100); assert.equal(await p.eval("document.activeElement.id"), "storyIn", "鍵盤不會收起"); assert.equal(await p.eval(`document.querySelector("#storyIn").value`), x.w); await clear("提示後"); }
+        await p.cmd("Input.insertText", {text: a}); await p.cmd("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r"}); await until(async () => /答對了/.test(await p.text("#storyNow")), "答對"); await close(); await p.click("#storyGo");
+      }
+      assert.match(await p.text("#v-quiz"), /答對 10 題/); assert.deepEqual(errors(p), []); await p.close();
+    }
+  },
+  "升級：三種難度之前（f843aa2）看到一半時升級，故事進度、評分、那一輪和複習都不變，離線用新的難度": async (site, b) => {
+    const cwd = new URL("../", import.meta.url), old = f => execFileSync("git", ["show", "f843aa2:" + f], {cwd, maxBuffer: 1e8}), all = toeicWords().map(e => e.w), files = storyFiles().map(d => `stories/${String(d.story).padStart(3, "0")}.json`), was = files.map(f => JSON.parse(old(f)));
+    site.over = new Map(["index.html", "sw.js", ...files].map(f => [f, old(f)])); const p = await b.page(site.url, {width: 375, height: 812}), done = past(), r = JSON.parse(done["vocab.review"]); for (const w in r) r[w].due = iso(3);
+    await seed(p, {...done, "vocab.review": JSON.stringify(r), "vocab.toeic": JSON.stringify({pick: "toeic", stars: Object.fromEntries(all.map((w, i) => [w, {s: i % 5 + 1, at: 1}])), done: [], words: {}, cur: null})}); await p.reload(); await ready(p); await view(p, "today"); await until(() => p.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始"); for (let i = 0; i < 3; i++) await p.click("#dayGo");
+    await view(p, "quiz"); await p.click("[data-act=mode][data-v=story]"); await until(() => p.eval(`!!document.querySelector("[data-act=storyOpen]")`), "故事清單"); assert.equal(await p.eval(`!!document.querySelector("[data-act=storyLevel]")`), false, "舊版沒有難度"); await playStory(p, was[0], [0]); await p.click("[data-act=storyList]");
+    await p.click(`[data-act=storyOpen][data-v="10"]`); for (const x of was[9].parts.slice(0, 5)) { await p.click(`[data-act=storyPick][data-v="${blankIn(x)}"]`); await p.click("#storyGo"); } const before = await store(p); // 第 10 篇有改過句子
+    site.over = new Map(); await p.reload(); await swapped(p, build().n, "換成新版"); await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變");
+    await site.down(); await p.close(); const q = await b.page(site.url + "#quiz", {width: 375, height: 812}); await q.click("[data-act=mode][data-v=story]"); await until(() => q.eval(`!!document.querySelector("[data-act=storyLevel]")`), "難度"); let t = await q.text("#v-quiz"); assert.match(t, /看到第 6 段，共 10 段/); assert.match(t, /最多答對：簡單 9 題，共 10 題/);
+    await q.click("[data-act=storyLevel][data-v=bank]"); await q.click(`[data-act=storyOpen][data-v="10"]`); assert.equal(await q.eval(`document.querySelectorAll("[data-act=storyPick]").length`), 4, "接著看還是簡單"); assert.match(await q.text("#v-quiz"), /6 \/ 10/); await q.click("[data-act=storyList]");
+    await q.click(`[data-act=storyOpen][data-v="1"]`); for (const x of storyFiles()[0].parts) { await q.click(`.bank [data-v="${blankIn(x)}"]`); await q.click("#storyGo"); } const y = await get(q, "story"), y0 = JSON.parse(before["vocab.story"]); assert.deepEqual([y.cur, y.done], [y0.cur, y0.done]); assert.equal(y.bank[1].best, 10);
+    const now = await store(q); for (const k in before) if (!["vocab.story", "vocab.miss"].includes(k)) assert.equal(now[k], before[k], k); await view(q, "today"); assert.match(await q.text("#v-today"), /第 3 張單字卡/); await site.up(); await q.reload(); await ready(q); assert.deepEqual(await store(q), now); assert.deepEqual(errors(q), []);
+  },
   "離線：查有存和沒存的字典都不會卡住，外部結果和沒查過的字典不存": async (site, b) => {
     const p = await b.page(site.url + "#lookup"); const look = async (q, w) => { await q.eval(`location.hash = "lookup"; document.querySelector("#q").value = ${JSON.stringify(w)}; document.querySelector("#searchForm").requestSubmit()`); };
     await look(p, "zebra"); await until(async () => /斑馬/.test(await p.text("#v-lookup")), "zebra"); await ready(p);
