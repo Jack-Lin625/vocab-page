@@ -1,4 +1,4 @@
-狀態：全部完成。使用者開的工作階段正在合併上線，排程不要動任何東西
+狀態：全部完成。`mock-more` 已合併到 main 並上線，等使用者用 iPhone 測試
 
 # 12/30 晚上：合併 mock-more 並上線
 
@@ -6,9 +6,9 @@
 
 - 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。小的版面問題只記錄、不改。
 - 不刪 `mock-more`，等使用者用 iPhone 測完再說。
-- [ ] 1. 合併到 main（不 squash），重跑 `test_app.mjs`，再單獨跑 `test_offline.mjs`
-- [ ] 2. 推送，確認線上是版本 61
-- [ ] 3. 檢查線上：全新的設定檔、有舊進度的設定檔、舊備份匯入、Console
+- [x] 1. 合併到 main（240e766，不 squash），`test_app.mjs` 145 項、`test_offline.mjs` 單獨執行 36 項都通過
+- [x] 2. 21:20 推送，線上是版本 61，內容和 commit 相同
+- [x] 3. 線上檢查都通過（結果和 iPhone 測試清單寫在 `FEATURES.md`）
 
 # 12/30 的工作
 
