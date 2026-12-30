@@ -1246,6 +1246,10 @@ const tests = {
     // 做到一半換到沒有語音的裝置
     const q = await earing(p.store, "2026-01-10", {voices: []}); q.app.ACT.earOpen("p1.2"); q.ctx.speechSynthesis.getVoices = () => [v("zh", "zh-TW")]; q.app.ACT.earPlay(); assert.match(q.els["#earPanel"].innerHTML, /沒有英文語音/); assert.equal(q.app.TALK.on, false);
   },
+  "多益聽力：語音沒有開始就立刻結束，當作播放失敗，不會無聲跳過題目；只是沒通知開始的，照常作答": async () => {
+    for (const key of ["f1", "p1.3"]) { const p = await earing(), {ACT, TALK} = p.app; ACT.earOpen(key); ACT.earPlay(); p.uttered.at(-1).onend({}); assert.equal(TALK.on, false); assert.match(p.els["#earPanel"].innerHTML, /播放失敗，沒有唸完[\s\S]*不算答錯/); assert.match(p.els["#earPanel"].innerHTML, /重播這一/); assert.equal(p.get("listen").cur[key].i, 0); assert.deepEqual(p.get("listen").cur[key].picks, {}); assert.equal(p.said.length, 1); ACT.earPlay(); assert.equal(TALK.on, true); p.uttered.at(-1).onstart({}); p.uttered.at(-1).onend({}); assert.equal(TALK.on, true, "重播後正常"); }
+    const p = await earing(), {ACT, TALK} = p.app; ACT.earOpen("p1.2"); ACT.earPlay(); p.wait(p.said[0].length * 10 + 40); p.uttered.at(-1).onend({}); assert.equal(TALK.on, true); ACT.earPick("1.1:0"); assert.equal(p.get("listen").cur["p1.2"].picks["1.1"], 0);
+  },
   "多益聽力：備份匯出再匯入、兩台合併、舊備份、有問題的備份、版本 61 互通；載入失敗可以再試；另一個分頁跟著更新": async () => {
     const plain = x => JSON.parse(JSON.stringify(x)), p = await earing(), {ACT} = p.app; assert.ok(!("listen" in p.app.backupData().data), "沒做過就不寫進備份"); ACT.earOpen("p1.2"); ACT.earPlay(); p.uttered.at(-1).onstart({}); ACT.earPick("1.1:0"); ACT.earHome(); ACT.earOpen("f1"); ACT.earPlay(); p.uttered.at(-1).onstart({}); ACT.earPick("1.1:1"); ACT.earHome(); const text = JSON.stringify(p.app.backupData()), d = p.get("listen"); assert.deepEqual(JSON.parse(text).data.listen, d);
     const q = open({}, "2026-01-10", {hash: "#backup"}); await q.app.readBackup(file(text)); assert.match(q.els["#v-backup"].innerHTML, /多益聽力[\s\S]*會新增或更新 1 題的對錯、0 份成績，並接上 2 份做到一半的/); q.app.ACT.backupApply(); assert.deepEqual(q.get("listen"), d); assert.equal(q.get("read"), null);
