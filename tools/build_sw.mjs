@@ -1,5 +1,5 @@
 // 發布新版前執行：node tools/build_sw.mjs。更新 index.html 和 sw.js 裡的 SITE（版本號和每個檔案的指紋），使用者才會拿到新版。
-// 改了 index.html、sw.js、rounds/、toeic/、stories/、lists/、mock/、dict/、vendor/、icons/ 或 manifest.webmanifest 都要執行；沒有改動時不會更新版本號。
+// 改了 index.html、sw.js、rounds/、toeic/、stories/、lists/、mock/、read/、dict/、vendor/、icons/ 或 manifest.webmanifest 都要執行；沒有改動時不會更新版本號。
 // 停用離線功能：node tools/build_sw.mjs off；重新啟用：node tools/build_sw.mjs on；只檢查：node tools/build_sw.mjs check
 import fs from "node:fs";
 import {createHash} from "node:crypto";
@@ -17,7 +17,7 @@ const known = new Map(), sumOf = f => known.get(f) ?? known.set(f, hash(f, fs.re
 export function build(over = new Map(), mode) {
   const read = f => over.get(f) ?? fs.readFileSync(new URL(f, root)), dir = d => fs.readdirSync(new URL(d, root)).sort().map(f => d + f), sum = l => Object.fromEntries(l.map(f => [f, over.has(f) ? hash(f, over.get(f)) : sumOf(f)]));
   const page = read("index.html").toString(), sw = read("sw.js").toString(), old = siteOf(sw), off = mode ? mode === "off" : !!old.off, flag = off ? {off} : {};
-  const rounds = sum([...dir("rounds/"), ...dir("toeic/"), ...dir("stories/"), ...dir("lists/"), ...dir("mock/")]), near = sum(["dict/near.json"]), dict = sum(dir("dict/").filter(f => /\/[a-z]\.json$/.test(f)));
+  const rounds = sum([...dir("rounds/"), ...dir("toeic/"), ...dir("stories/"), ...dir("lists/"), ...dir("mock/"), ...dir("read/")]), near = sum(["dict/near.json"]), dict = sum(dir("dict/").filter(f => /\/[a-z]\.json$/.test(f)));
   const d = Object.fromEntries(Object.keys(dict).map(f => [f.slice(5, 6), over.has(f) ? over.get(f).filter(x => x !== 13).length : sizeOf(f)])); // 每個字母的大小，下載整本字典前先顯示
   const make = n => {
     const index = put(page, {n, ...flag, v: {...rounds, ...near, ...dict}, d});

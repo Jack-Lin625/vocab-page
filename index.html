@@ -80,6 +80,12 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 .bank button:hover{border-color:var(--brand)}.bank button:disabled{border-style:dashed;border-color:var(--line);background:var(--panel);color:var(--soft);cursor:default}
 .typing{padding-bottom:60vh} /* 打字時留出捲動的空間，手機鍵盤才不會蓋住最下面的輸入框 */
 #storyLook,#mockLook{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:50vh;overflow-y:auto;background:var(--bg);border-top:2px solid var(--brand);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003}
+/* Part 7：手機上切換文章和題目，按鈕固定在最上面；1024 px 以上左右並排 */
+.rd{margin-top:.5rem}.rd-tabs{position:sticky;top:0;z-index:10;display:flex;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:1rem}
+.rd-tabs button{flex:1;min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation;white-space:nowrap}.rd-tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:700}
+.rd[data-tab=q] .rd-doc,.rd[data-tab=doc] .rd-q{display:none}.rd mark:focus{outline:3px solid var(--brand);outline-offset:2px}.rd-no{margin:0 .35em;color:var(--soft);font:400 .8rem "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;white-space:nowrap}
+@media(min-width:1024px){.rd-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}.rd[data-tab] .rd-doc,.rd[data-tab] .rd-q{display:block}.rd-doc{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
+.rd-tabs{position:static}.rd-tabs button{flex:0 1 8rem}.rd-tabs [data-v=q],.rd:not([data-many]) .rd-tabs{display:none}.rd-tabs button[data-doc]{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:700}}
 /* 單字庫：不用 Tailwind，捲動時才不會一直重新產生樣式 */
 .lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lv button:nth-child(n+7){grid-column:span 3}
 .abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.lv button,.abc button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;touch-action:manipulation}.abc button:first-child{font-size:.875rem}
@@ -340,7 +346,7 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":55,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","toeic/031.json":"51a54b1ad5ccc9b9","toeic/032.json":"c07ce4c7bf0fb309","toeic/033.json":"1a2021559ca92198","toeic/034.json":"534c8a40818eff32","toeic/035.json":"4c17c01464556fd8","toeic/036.json":"2c0171baec880e3b","toeic/037.json":"10a2cbdf758ec5a7","toeic/038.json":"bd79246db6fa8219","toeic/039.json":"693ba62efe4f87db","toeic/040.json":"af57138f1966429d","toeic/041.json":"b1b0ff858643f00f","toeic/042.json":"b587790339f3d498","toeic/043.json":"bfe306fdb3fedbd1","toeic/044.json":"262c69ffab47c416","toeic/045.json":"a76d66cda9d36328","toeic/046.json":"7f130e7886606b01","toeic/047.json":"a1d1f00cb0664126","toeic/048.json":"89ffdf94bb4ae049","toeic/049.json":"bf2561e6e9052733","toeic/050.json":"8d5f33754c804179","toeic/051.json":"b66c252d5b08f02c","toeic/052.json":"5e3c4c8708e764cc","toeic/053.json":"41683cba70c9c052","toeic/054.json":"58e445539b7b8d5f","toeic/055.json":"62f91511c93efba5","toeic/056.json":"c5d2c3e915ed2258","toeic/057.json":"cfda00af85190d90","toeic/058.json":"14bff0bfcbcb46c7","toeic/059.json":"633995d118a612e5","toeic/060.json":"4c88a08e7955bbdc","toeic/061.json":"24c791fc42638141","toeic/062.json":"7c4aa8e35cea4b61","toeic/063.json":"8736370a8599f211","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"12019f453ea5cd43","mock/001.json":"211294f0ca90b052","mock/002.json":"7074c0123d62aca2","dict/near.json":"336957d11c874141","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
+const SITE = {"n":61,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","toeic/031.json":"51a54b1ad5ccc9b9","toeic/032.json":"c07ce4c7bf0fb309","toeic/033.json":"1a2021559ca92198","toeic/034.json":"534c8a40818eff32","toeic/035.json":"4c17c01464556fd8","toeic/036.json":"2c0171baec880e3b","toeic/037.json":"10a2cbdf758ec5a7","toeic/038.json":"bd79246db6fa8219","toeic/039.json":"693ba62efe4f87db","toeic/040.json":"af57138f1966429d","toeic/041.json":"b1b0ff858643f00f","toeic/042.json":"b587790339f3d498","toeic/043.json":"bfe306fdb3fedbd1","toeic/044.json":"262c69ffab47c416","toeic/045.json":"a76d66cda9d36328","toeic/046.json":"7f130e7886606b01","toeic/047.json":"a1d1f00cb0664126","toeic/048.json":"89ffdf94bb4ae049","toeic/049.json":"bf2561e6e9052733","toeic/050.json":"8d5f33754c804179","toeic/051.json":"b66c252d5b08f02c","toeic/052.json":"5e3c4c8708e764cc","toeic/053.json":"41683cba70c9c052","toeic/054.json":"58e445539b7b8d5f","toeic/055.json":"62f91511c93efba5","toeic/056.json":"c5d2c3e915ed2258","toeic/057.json":"cfda00af85190d90","toeic/058.json":"14bff0bfcbcb46c7","toeic/059.json":"633995d118a612e5","toeic/060.json":"4c88a08e7955bbdc","toeic/061.json":"24c791fc42638141","toeic/062.json":"7c4aa8e35cea4b61","toeic/063.json":"8736370a8599f211","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"12019f453ea5cd43","mock/001.json":"211294f0ca90b052","mock/002.json":"7074c0123d62aca2","mock/003.json":"6358af09cea72325","mock/004.json":"157111dd480a53bc","mock/005.json":"06d3785a567f1a8f","mock/006.json":"76099dfaa19992fc","read/001.json":"a9329957b9dc3756","dict/near.json":"336957d11c874141","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -714,7 +720,7 @@ function renderBook() {
 
 /* ============ 7. 練習：克漏字、拼字、聽音選字、快答、打怪 ============
  網址沿用 #quiz。結果只影響常錯字清單（克漏字另外算答對率），不改每日一輪和間隔複習的進度 */
-const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"], ["mock", "模擬題"]];
+const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"], ["mock", "模擬題"], ["read", "閱讀"]];
 const modeBar = () => `<div class="mb-6">${seg("mode", P.mode, MODES, "練習方式").replace('"seg"', '"seg flex-wrap"')}</div>`; // 手機放不下一排，所以可以換行
 const usable = e => e.ex.filter(x => x[1] && (x[0].match(/\[(.+?)\]/) || [])[1]?.toLowerCase() === e.w); // 只考原形，避免詞形洩漏答案
 let lastQ = [];
@@ -738,6 +744,7 @@ function renderQuiz() {
   if (P.mode === "battle") return renderFight();
   if (P.mode === "story") return renderStory();
   if (P.mode === "mock") return renderMock();
+  if (P.mode === "read") return renderRead();
   if (P.mode !== "cloze") return renderSet();
   const wait = !S.quiz && S.quizSrc === "miss" && !missBad && Object.keys(M).some(pending);
   if (wait) loadMiss(); else if (!S.quiz) newQuiz();
@@ -768,7 +775,7 @@ function pick(o) {
 /* ---- 拼字和聽音選字 ----
  set：{mode, src, state:"load|ask|end|bad|none", list:[{e, opts?}], i:第幾題, pick:作答內容或 null, ok, right, skip, wrong:[{e, pick}]} */
 const SET_SIZE = 10;
-const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null, mock: null};
+const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null, mock: null, read: null};
 const SETS = {
   learned: ["背過的單字", () => [D, X].flatMap(doneWords), "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
   miss: ["常錯字", () => Object.keys(M), "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。", "today", "去背今天的單字"],
@@ -2175,7 +2182,7 @@ const BANK_ACT = {
 function bankType(v) { BK.q = v; pickBank(); $("#bankPick").hidden = !!v.trim(); drawBankSum(); drawBankList(); }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?, mock?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?, mock?, read?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -2203,9 +2210,10 @@ const CHECK = {
   exam: ["考試日期", x => may(x, okExam)],
   days: ["背單字的日期", x => may(x, arrOf(isDay))],
   marks: ["單字庫標記", x => may(x, o => eachOf(o, d => [0, 1].includes(d.k) && Number.isFinite(d.at)))],
-  mock: ["模擬題", x => may(x, okMock)]
+  mock: ["模擬題", x => may(x, okMock)],
+  read: ["閱讀題", x => may(x, okRead)]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {}), ...(anyMock(loadMock()) ? {mock: loadMock()} : {})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {}), ...(anyMock(loadMock()) ? {mock: loadMock()} : {}), ...(anyMock(loadRead()) ? {read: loadRead()} : {})});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -2254,8 +2262,8 @@ function mergeBackup(now, inc) {
   const exam = !m.exam && !!inc.exam; if (exam) m.exam = {name: inc.exam.name, date: inc.exam.date}; // 這裡已經有設定就保留
   let marks = 0; for (const [w, d] of Object.entries(inc.marks ?? {})) { m.marks ??= {}; if (!Object.hasOwn(m.marks, w) || d.at > m.marks[w].at) { m.marks[w] = {k: d.k, at: d.at}; marks++; } } // 保留最近標記的
   if (inc.days?.length) m.days = [...new Set([...m.days ?? [], ...inc.days])].sort();
-  const mock = mergeMock(m, inc.mock);
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks, mock}};
+  const mock = mergeMock(m, inc.mock), read = mergeMock(m, inc.read, "read");
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks, mock, read}};
 }
 /* 多益的輪次是依評分選的，兩台裝置的第 1 輪可能是不同的字，所以不能只比輪次：備份的輪次裡，這裡還沒背過的字才補上，並接著這裡的編號 */
 function mergeToeic(m, inc) {
@@ -2296,7 +2304,7 @@ function writeAll(data) {
 }
 function reloadState() {
   talkStop();
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); mockLeave(); MX = loadMock(); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); mockLeave(); MX = loadMock(); readLeave(); RX = loadRead(); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -2335,10 +2343,11 @@ function renderBackup() {
     ["考試日期", !d.exam ? "檔案裡沒有設定，保留這裡的" : i.exam ? `會加上${d.exam.name || "考試"}${d.exam.date ? `，${d.exam.date}` : "，沒有填日期"}` : "這裡已經有設定，保留這裡的"],
     ["單字庫標記", !d.marks ? "檔案裡沒有這項，保留這裡的" : `檔案裡標記了 ${Object.keys(d.marks).length} 個字，會新增或更新 ${i.marks} 個`],
     ["模擬題", !d.mock ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.mock.q} 題的對錯、${i.mock.done} 回的成績${i.mock.cur ? `，並接上 ${i.mock.cur} 份做到一半的` : ""}`],
+    ["Part 7 閱讀", !d.read ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.read.q} 題的對錯、${i.read.done} 份成績${i.read.cur ? `，並接上 ${i.read.cur} 份做到一半的` : ""}`],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、模擬題、考試日期和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、模擬題、Part 7 閱讀、考試日期和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -2364,7 +2373,7 @@ const installHelp = `<section class="mt-10 pt-8 border-t border-line"><h3 class=
  vocab.mock：{cur:{哪一份:做到一半的}, done:{f回數:{n:做過幾次, best:最多答對幾題, at, picks:上次的答案}}, q:{題號:{k:1 最近一次答對 | 0 答錯, at}}}
  哪一份：f1 是第 1 回，t0～t6 是單一考點，p6 是 Part 6 整篇，x 是重做錯題。做到一半的：{at, qs:[題號], picks:{題號:第幾個選項}, i:第幾頁, left?:剩下的毫秒，有計時才有}
  完整的一回交卷才對答案，其他的選完馬上看解說。不影響複習、常錯字、評分和每日一輪 */
-const MOCKS = 2, MOCK_MS = 20 * 60000, MOCK_TYPES = ["詞性", "時態語態", "介系詞", "連接詞", "代名詞", "單字", "選句"];
+const MOCKS = 6, MOCK_MS = 20 * 60000, MOCK_TYPES = ["詞性", "時態語態", "介系詞", "連接詞", "代名詞", "單字", "選句"];
 const isMid = x => isStr(x) && /^[1-9]\d*\.[1-9]\d*$/.test(x), mockKeys = (o, f) => isObj(o) && Object.entries(o).every(([k, x]) => /^(f[1-9]\d*|t[0-6]|p6|x)$/.test(k) && isObj(x) && f(x));
 const okPicks = x => isObj(x) && Object.entries(x).every(([k, n]) => isMid(k) && [0, 1, 2, 3].includes(n));
 const okSit = c => Number.isFinite(c.at) && arrOf(isMid)(c.qs) && c.qs.length > 0 && new Set(c.qs).size === c.qs.length && okPicks(c.picks) && isInt(c.i) && may(c.left, n => Number.isFinite(n) && n >= 0 && n <= MOCK_MS);
@@ -2505,13 +2514,153 @@ const MOCK_ACT = {mockPick, mockStep, mockOpen, mockWord, mockCard, mockReload: 
   mockShow: k => { const o = P.mock.open; o.has(k) ? o.delete(k) : o.add(k); render(); document.querySelector(`[data-act=mockShow][data-v="${k}"]`)?.focus({preventScroll: true}); },
   mockLookClose: () => { if (P.mock) P.mock.look = null; drawMockLook(); }, mockCardClose: () => { const y = P.mock.y; P.mock.card = ""; render(); window.scrollTo(0, y); }};
 /* 匯入：做到一半的，這裡沒有才接上；做過的次數和答對題數取較高的，上次的答案和每題對錯留最近的 */
-function mergeMock(m, inc) {
-  const info = {cur: 0, done: 0, q: 0}; if (!inc) return info; const x = m.mock ??= {cur: {}, done: {}, q: {}};
+function mergeMock(m, inc, key = "mock") {
+  const info = {cur: 0, done: 0, q: 0}; if (!inc) return info; const x = m[key] ??= {cur: {}, done: {}, q: {}};
   for (const [k, d] of Object.entries(inc.done)) { const a = x.done[k], b = a ? {n: Math.max(a.n, d.n), best: Math.max(a.best, d.best), at: Math.max(a.at, d.at), picks: d.at > a.at ? d.picks : a.picks} : d; if (JSON.stringify(a) !== JSON.stringify(b)) { x.done[k] = b; info.done++; } }
   for (const [k, d] of Object.entries(inc.q)) if (!Object.hasOwn(x.q, k) || d.at > x.q[k].at) { x.q[k] = d; info.q++; }
   for (const [k, c] of Object.entries(inc.cur)) if (!Object.hasOwn(x.cur, k) && !(x.done[k]?.at >= c.at)) { x.cur[k] = c; info.cur++; } // 之後已經做完的，不接回舊的
-  if (!anyMock(x)) delete m.mock; return info;
+  if (!anyMock(x)) delete m[key]; return info;
 }
+
+/* ============ 8c3. Part 7 閱讀 ============
+ 題庫在 read/001.json 起共 READS 回，格式寫在 README。題號是「回.題」，組號是「回.組」；選項的順序固定存在檔案裡，發布後不要改順序
+ vocab.read：和 vocab.mock 的格式相同，分開存。哪一份：f1 是第 1 回，s1.3 是第 1 回第 3 組，x 是重做錯題；done 的 f 和 s 都有
+ 一份做完才對答案。手機上文章和題目用上面的按鈕切換，兩邊各自記得捲到哪裡；寬的螢幕左右並排 */
+const READS = 1, READ_MS = 55 * 60000, READ_TYPES = ["主旨", "細節", "推論", "字義", "句子插入", "跨篇對照"], READ_KIND = {single: "單篇", double: "雙篇", triple: "三篇"};
+const readKeys = (o, f) => isObj(o) && Object.entries(o).every(([k, x]) => /^(f[1-9]\d*|s[1-9]\d*\.[1-9]\d*|x)$/.test(k) && isObj(x) && f(x));
+const okReadSit = c => okSit({...c, left: undefined}) && may(c.left, n => Number.isFinite(n) && n >= 0 && n <= READ_MS);
+const okRead = x => isObj(x) && readKeys(x.cur, okReadSit) && readKeys(x.done, okSat) && isObj(x.q) && Object.entries(x.q).every(([k, d]) => isMid(k) && isObj(d) && okLast(d));
+const loadRead = () => { const x = load("read", null); return okRead(x) ? x : {cur: {}, done: {}, q: {}}; };
+let RX = loadRead(), RQ = null, readBad = false, readJob = null, readT = 0, readMark = 0, readSaved = 0;
+const saveRead = () => save("read", RX);
+const loadReads = () => readJob ??= (async () => {
+  try {
+    const l = await Promise.all(Array.from({length: READS}, async (_, i) => { const r = await getJson(`read/${String(i + 1).padStart(3, "0")}.json`); if (!r.data) throw Error("read " + r.status); return r.data; }));
+    RQ = new Map(l.flatMap(d => d.sets.flatMap((s, i) => s.qs.map(q => ({q, s, sid: `${d.read}.${i + 1}`}))).map((x, i) => [`${d.read}.${i + 1}`, {...x, id: `${d.read}.${i + 1}`}]))); readBad = false;
+  } catch { readBad = true; } finally { readJob = null; }
+  if (view() === "quiz" && P.mode === "read") render();
+})();
+const readWrong = () => [...RQ.keys()].filter(k => RX.q[k]?.k === 0);
+const readOf = key => key === "x" ? readWrong() : key[0] === "s" ? [...RQ.values()].filter(x => x.sid === key.slice(1)).map(x => x.id) : [...RQ.keys()].filter(k => k.startsWith(key.slice(1) + "."));
+const readSet = sid => `第 ${sid.split(".")[1]} 組`, readName = key => key === "x" ? "重做錯題" : key[0] === "s" ? readSet(key.slice(1)) : `第 ${key.slice(1)} 回`;
+const readPages = qs => { const out = []; for (const id of qs.filter(k => RQ.has(k))) { const l = out.at(-1); if (l && RQ.get(l[0]).sid === RQ.get(id).sid) l.push(id); else out.push([id]); } return out; };
+const readNow = () => P.mode === "read" && P.read?.key ? RX.cur[P.read.key] : null, readOk = (id, picks) => picks[id] === RQ.get(id).q.a;
+/* 扣時間的規則和模擬題相同：只有正在看題目時才扣 */
+function readTick() {
+  const c = readNow(), now = performance.now(), on = c?.left !== undefined && view() === "quiz" && !document.hidden && ["play", "check"].includes(P.read.view);
+  if (on && readMark) { c.left = Math.max(0, c.left - Math.min(now - readMark, 2000)); if (c.left <= 0) return readFinish(true); if (now - readSaved > 5000) { readSaved = now; saveRead(); } const x = $("#readLeft"); if (x) x.innerHTML = mockClock(c); }
+  readMark = on ? now : 0; if (!on && readT) { clearInterval(readT); readT = 0; if (c) saveRead(); }
+}
+const readRun = () => { if (readNow()?.left === undefined || readT) return; readMark = performance.now(); readT = setInterval(readTick, 1000); };
+const readGo = (v, tab = "0") => { Object.assign(P.read, {view: v, tab, doc: tab === "q" ? 0 : +tab, y: {}, ask: ""}); render(); window.scrollTo(0, 0); $("#readTop")?.focus({preventScroll: true}); };
+function readStart(key, qs = readOf(key), left) { if (!qs.length) return; RX.cur[key] = {at: Date.now(), qs, picks: {}, i: 0, ...(left ? {left} : {})}; saveRead(); P.read = {key}; readGo("play"); }
+function readOpen(key) { const c = RX.cur[key]; if (!c || !c.qs.some(k => RQ.has(k))) return readStart(key); P.read = {key}; readGo("play"); }
+/* 重畫時，寬螢幕左邊的文章留在原來的位置 */
+const readDraw = () => { const y = $("#readDoc")?.scrollTop; render(); const d = $("#readDoc"); if (d && y) d.scrollTop = y; };
+function readPick(v) {
+  const c = readNow(), [id, n] = v.split(":"); if (!c || !RQ.has(id) || !c.qs.includes(id) || P.read.view !== "play") return;
+  c.picks[id] = +n; c.at = Date.now(); saveRead(); readDraw(); document.querySelector(`[data-act=readPick][data-v="${v}"]`)?.focus({preventScroll: true});
+}
+function readStep(d) { const m = P.read, c = readNow(), n = c ? readPages(c.qs).length : 0, i = m.view === "look" ? m.i + +d : c ? c.i + +d : -1; if (i < 0) return;
+  if (m.view === "look") { if (i < readPages(m.qs).length) { m.i = i; readGo("look", "q"); } return; }
+  if (i >= n) return m.key[0] === "f" ? readGo("check") : readFinish(); c.i = i; saveRead(); readGo("play"); }
+/* 切換文章和題目：記住剛才捲到哪裡，第一次看就從開頭看 */
+function readTab(v) {
+  const m = P.read; if (!m) return; const wide = window.innerWidth >= 1024; if (!wide) m.y[m.tab] = window.scrollY; m.tab = v; if (v !== "q") m.doc = +v; render();
+  if (!wide) window.scrollTo(0, m.y[v] ?? Math.min(window.scrollY, $("#readBox")?.offsetTop ?? 0)); document.querySelector(`[data-act=readTab][data-v="${v}"]`)?.focus({preventScroll: true});
+}
+/* 解說裡的「看原文」：換到那一篇，捲到標出來的句子 */
+function readFind(v) { const [d, ev] = v.split("|"); readTab(d); const x = document.querySelector(`[data-ev~="${ev}"]`); x?.scrollIntoView({block: "center"}); x?.focus({preventScroll: true}); }
+/* 做完：一回和一組沒作答的算錯，重做錯題只算作答過的 */
+function readFinish(late = false) {
+  const {key} = P.read, c = RX.cur[key]; if (!c) return; const all = key !== "x", at = Date.now(), qs = c.qs.filter(k => RQ.has(k) && (all || c.picks[k] !== undefined));
+  if (readT) { clearInterval(readT); readT = 0; } readMark = 0; delete RX.cur[key]; for (const k of qs) RX.q[k] = {k: +readOk(k, c.picks), at};
+  if (all) { const d = RX.done[key]; RX.done[key] = {n: (d?.n ?? 0) + 1, best: Math.max(d?.best ?? 0, qs.filter(k => readOk(k, c.picks)).length), at, picks: c.picks}; }
+  saveRead(); if (!qs.length) { P.read = null; return render(); }
+  P.read = {key, qs, picks: c.picks, late, used: c.left === undefined ? null : READ_MS - c.left, i: 0}; key[0] === "s" ? readGo("look", "q") : readGo("result");
+}
+/* ---- 畫面 ---- */
+/* 一篇文章。marks 是要標出來的句子 [句子, 題號, 第幾句]，同一句可以是好幾題的答案 */
+function readText(d, marks) {
+  const by = new Map(); for (const [s, id, j] of marks) by.set(s, [...by.get(s) ?? [], [id, j]]);
+  const plain = t => esc(t).replace(/\[(\d)\]/g, "<b>[$1]</b>");
+  return d.text.split("\n\n").map(t => { const hits = [...by].map(([s, l]) => [t.indexOf(s), s, l]).filter(h => h[0] >= 0).sort((a, b) => a[0] - b[0]); let at = 0, out = "";
+    for (const [i, s, l] of hits) { if (i < at) continue; const no = [...new Set(l.map(x => mockNo(x[0])))].join("、"); out += plain(t.slice(at, i)) + `<mark tabindex="-1" data-ev="${l.map(x => x.join("-")).join(" ")}">${plain(s)}</mark><span class="rd-no" lang="zh-Hant">第 ${no} 題</span>`; at = i + s.length; }
+    return `<p class="whitespace-pre-line mt-4 first:mt-0">${out + plain(t.slice(at))}</p>`; }).join("");
+}
+const readWhy = (x, pick) => { const {q, s} = x, n = s.docs.length;
+  return `<div class="mt-4 p-4 rounded-xl border border-line"><p class="font-bold ${pick === q.a ? "text-ok" : "text-bad"}">${pick === q.a ? "答對了" : `${pick === undefined ? "沒有作答" : "答錯了"}，正確答案是 (${"ABCD"[q.a]})`}</p><p class="mt-1"><b>題型：${q.t}</b>　${esc(q.zh)}</p>
+    <p class="mt-3 font-bold">答案在文章的這${q.at.length > 1 ? "幾" : "一"}句</p><ul class="mt-1 space-y-2">${q.at.map(([d, t], j) => `<li class="pl-3 border-l-4 border-brand break-words"><span class="font-en" lang="en">${esc(t)}</span><br><button class="underline text-brand min-h-11 cursor-pointer" data-act="readFind" data-v="${d}|${x.id}-${j}">${n > 1 ? `到第 ${d + 1} 篇看這句` : "到文章看這句"}</button></li>`).join("")}</ul>
+    <ul class="mt-3 space-y-3">${q.opts.map((o, i) => [o, i]).sort((a, b) => (b[1] === q.a) - (a[1] === q.a)).map(([o, i]) => `<li class="break-words"><b class="font-en">(${"ABCD"[i]}) ${esc(o[0])}</b>${i === q.a ? ' <span class="text-ok">正確答案</span>' : i === pick ? ' <span class="text-bad">你的答案</span>' : ""}<br><span class="text-soft">${esc(o[1])}</span></li>`).join("")}</ul></div>`; };
+const readQ = (id, pick, shown) => { const x = RQ.get(id); return `<section class="mt-8 first:mt-0" id="rq-${id.replace(".", "-")}"><h3 class="font-bold">第 ${mockNo(id)} 題</h3><p class="mt-1 font-en text-lg break-words" lang="en">${esc(x.q.q)}</p>
+  <div class="grid gap-3 mt-3">${x.q.opts.map((o, i) => { const on = i === pick, c = !shown ? on ? "border-brand bg-panel cursor-pointer" : "border-line hover:border-brand cursor-pointer" : i === x.q.a ? "border-ok bg-okbg text-ok" : on ? "border-bad bg-badbg text-bad" : "border-line text-soft";
+    return `<button class="min-h-13 px-4 py-2 rounded-xl border-2 text-left font-en text-lg break-words min-w-0 ${c}" data-act="readPick" data-v="${id}:${i}" aria-pressed="${on}" ${shown ? "disabled" : ""}><span class="text-soft text-base mr-2">(${"ABCD"[i]})</span>${esc(o[0])}</button>`; }).join("")}</div>${shown ? readWhy(x, pick) : ""}</section>`; };
+/* 一組：文章和題目 */
+function readBox(m, ids, picks, shown) {
+  const {docs} = RQ.get(ids[0]).s, n = docs.length, doc = Math.min(m.doc ?? 0, n - 1), did = ids.filter(k => picks[k] !== undefined).length, tab = m.tab === "q" ? "q" : String(doc);
+  const marks = shown ? ids.flatMap(id => RQ.get(id).q.at.map(([d, t], j) => [d, t, id, j])) : [];
+  const btn = (v, t) => `<button type="button" data-act="readTab" data-v="${v}" aria-pressed="${v === "q" ? tab === "q" : doc === +v && tab !== "q"}" ${doc === +v ? "data-doc" : ""}>${t}</button>`;
+  return `<div id="readBox" class="rd" data-tab="${tab === "q" ? "q" : "doc"}" ${n > 1 ? "data-many" : ""}><div class="rd-tabs" role="group" aria-label="切換文章和題目">${docs.map((_, i) => btn(i, n > 1 ? `第 ${i + 1} 篇` : "文章")).join("")}${btn("q", shown ? "解說" : `題目 <span class="tabular-nums">${did}/${ids.length}</span>`)}</div>
+    <div class="rd-body"><div class="rd-doc" id="readDoc"><article class="p-4 sm:p-6 rounded-xl border border-line font-en text-lg leading-relaxed break-words" lang="en"><p class="text-soft text-base font-sans">${n > 1 ? `第 ${doc + 1} 篇，共 ${n} 篇　` : ""}${esc(docs[doc].type)}</p>${readText(docs[doc], marks.filter(x => x[0] === doc).map(x => x.slice(1)))}</article>${shown ? `<details class="mt-3"><summary class="min-h-11 cursor-pointer text-brand underline">這篇的中文翻譯</summary><p class="whitespace-pre-line">${esc(docs[doc].zh)}</p></details>` : ""}</div>
+    <div class="rd-q">${ids.map(id => readQ(id, picks[id], shown)).join("")}</div></div></div>`;
+}
+function readPlay(m, c) {
+  const pages = readPages(c.qs), full = m.key[0] === "f", i = c.i = Math.min(c.i, pages.length - 1), ids = pages[i], flat = pages.flat(), from = flat.indexOf(ids[0]) + 1, last = i === pages.length - 1, miss = flat.filter(k => c.picks[k] === undefined).length;
+  return `<div class="max-w-3xl lg:max-w-none mx-auto"><div id="readTop" tabindex="-1" style="outline:none">${bar(`${readName(m.key)}　題目`, ids.length > 1 ? `${from}～${from + ids.length - 1}` : from, flat.length, "readHome", "離開")}</div>${c.left === undefined ? "" : `<p id="readLeft" role="timer" class="mt-2">${mockClock(c)}</p>`}
+    ${readBox(m, ids, c.picks, false)}
+    <div class="flex flex-wrap gap-2 mt-7">${pages.length > 1 ? `<button class="btn" data-act="readStep" data-v="-1" ${i ? "" : "disabled"}>上一組</button>` : ""}<button class="btn-main" data-act="readStep" data-v="1" id="readNext">${!last ? "下一組" : full ? "檢查作答" : "對答案"}</button>${full && !last ? `<button class="btn" data-act="readCheck">檢查作答和交卷</button>` : ""}</div>
+    ${last && !full && miss ? `<p class="mt-3">還有 ${miss} 題沒有作答。</p>` : ""}<p class="mt-3 text-soft text-sm">離開後作答會留著，回來可以接著做${c.left === undefined ? "" : "，離開時不計時"}。</p></div>`;
+}
+function readCheck(m, c) {
+  const pages = readPages(c.qs), miss = pages.flat().filter(k => c.picks[k] === undefined).length;
+  return `<div class="max-w-3xl mx-auto"><h2 class="text-3xl font-bold" id="readTop" tabindex="-1" style="outline:none">${readName(m.key)}　檢查作答</h2>${c.left === undefined ? "" : `<p id="readLeft" role="timer" class="mt-2">${mockClock(c)}</p>`}
+    <p class="mt-2">${miss ? `還有 ${miss} 題沒有作答，交卷後算答錯。` : "全部都作答了。"}按題號可以回去改答案。</p>
+    <div class="flex flex-wrap gap-2 mt-5">${pages.flatMap((p, i) => p.map(k => `<button class="btn !px-0 w-12 tabular-nums ${c.picks[k] === undefined ? "!border-bad !text-bad" : ""}" data-act="readTo" data-v="${i}|${k}" aria-label="第 ${mockNo(k)} 題，${c.picks[k] === undefined ? "沒有作答" : "已作答"}">${mockNo(k)}</button>`)).join("")}</div>
+    <div class="flex flex-wrap gap-2 mt-7"><button class="btn-main" data-act="readEnd">交卷，看結果</button><button class="btn" data-act="readTo" data-v="${c.i}">繼續作答</button></div></div>`;
+}
+const readScore = m => { const right = m.qs.filter(k => readOk(k, m.picks)).length, none = m.qs.filter(k => m.picks[k] === undefined).length, s = m.used == null ? null : Math.round(m.used / 1000);
+  return `<h2 class="text-3xl font-bold" id="readTop" tabindex="-1" style="outline:none">${m.late ? "時間到，" : ""}答對 ${right} 題，共 ${m.qs.length} 題</h2><p class="mt-1 text-soft">${readName(m.key)}${m.old ? "　上次的結果" : ""}${s === null ? "" : `　用了 ${s / 60 | 0} 分 ${s % 60} 秒`}${none ? `　${none} 題沒有作答` : ""}</p>`; };
+function readResult(m) {
+  const bad = m.qs.filter(k => !readOk(k, m.picks)), rows = READ_TYPES.map(t => [t, m.qs.filter(k => RQ.get(k).q.t === t)]).filter(r => r[1].length), right = l => l.filter(k => readOk(k, m.picks)).length;
+  return `<div class="max-w-3xl mx-auto">${readScore(m)}
+    <h3 class="h3 mt-7">各題型的答對率</h3><table class="w-full max-w-md tabular-nums"><thead><tr class="text-left text-soft"><th class="py-1 font-normal">題型</th><th class="font-normal text-right">答對</th><th class="font-normal text-right">答對率</th></tr></thead>
+      <tbody>${rows.map(([t, l]) => `<tr class="border-t border-line"><th class="py-2 text-left">${t}</th><td class="text-right">${right(l)} / ${l.length}</td><td class="text-right">${Math.round(right(l) / l.length * 100)}%</td></tr>`).join("")}</tbody></table>
+    <div class="flex flex-wrap gap-2 mt-6">${bad.length ? `<button class="btn-main" data-act="readRedo">只重做錯的 ${bad.length} 題</button>` : ""}<button class="${bad.length ? "btn" : "btn-main"}" data-act="readHome">回閱讀</button></div>
+    <h3 class="h3 mt-8">每一組的解說</h3><ul class="divide-y divide-line border-y border-line">${readPages(m.qs).map((ids, i) => { const {s, sid} = RQ.get(ids[0]), x = ids.length - right(ids);
+      return `<li><button class="w-full min-h-13 py-2 flex justify-between gap-3 text-left cursor-pointer" data-act="readLook" data-v="${i}"><span>${readSet(sid)}　<span class="text-soft">${esc(s.title)}</span></span><span class="shrink-0 ${x ? "text-bad" : "text-ok"}">${x ? `錯 ${x} 題` : "全對"}　看</span></button></li>`; }).join("")}</ul></div>`;
+}
+/* 看一組的解說。單獨練一組時，直接從這裡看結果 */
+function readLook(m) {
+  const pages = readPages(m.qs), i = m.i, one = m.key[0] === "s", {s, sid} = RQ.get(pages[i][0]), bad = m.qs.filter(k => !readOk(k, m.picks));
+  return `<div class="max-w-3xl lg:max-w-none mx-auto">${one ? readScore(m) : `<button class="btn mb-4" data-act="readBack">回結果</button><h2 class="text-2xl font-bold" id="readTop" tabindex="-1" style="outline:none">${readSet(sid)}　${esc(s.title)}</h2>`}
+    ${readBox(m, pages[i], m.picks, true)}
+    <div class="flex flex-wrap gap-2 mt-7">${one ? `${bad.length ? `<button class="btn-main" data-act="readRedo">只重做錯的 ${bad.length} 題</button>` : ""}<button class="${bad.length ? "btn" : "btn-main"}" data-act="readHome">回閱讀</button>` : `<button class="btn" data-act="readStep" data-v="-1" ${i ? "" : "disabled"}>上一組</button><button class="btn-main" data-act="readStep" data-v="1" ${i < pages.length - 1 ? "" : "disabled"}>下一組</button>`}</div></div>`;
+}
+function readHomeView(m) {
+  const wrong = readWrong().length, going = key => { const c = RX.cur[key]; return c && c.qs.some(k => RQ.has(k)) ? c : null; }, did = c => Object.keys(c.picks).length, x = going("x");
+  const full = n => { const key = "f" + n, c = going(key), d = RX.done[key]; return `<section class="p-5 rounded-xl border-2 border-line"><h4 class="text-xl font-bold">第 ${n} 回</h4><p class="mt-1 text-soft">${readOf(key).length} 題。${d ? `做過 ${d.n} 次，最多答對 ${d.best} 題。` : "還沒做過。"}</p>${c ? `<p class="mt-1">做到一半：已答 ${did(c)} 題${c.left === undefined ? "" : `，${mockClock(c)}`}</p>` : ""}
+    <div class="flex flex-wrap gap-2 mt-4">${c ? `<button class="btn-main" data-act="readOpen" data-v="${key}">接著做</button>${m.ask === key ? `<button class="btn" data-act="readDrop" data-v="${key}">確定放棄做到一半的</button>` : `<button class="btn" data-act="readAsk" data-v="${key}">重新開始</button>`}` : `<button class="btn-main" data-act="readTimed" data-v="${key}">計時 55 分鐘</button><button class="btn" data-act="readOpen" data-v="${key}">不計時</button>`}${d ? `<button class="btn" data-act="readLast" data-v="${key}">上次的結果</button>` : ""}</div></section>`; };
+  const sets = [...new Set([...RQ.values()].map(x => x.sid))].map(sid => { const key = "s" + sid, qs = readOf(key), {s} = RQ.get(qs[0]), c = going(key), d = RX.done[key];
+    return `<button class="btn flex-col !gap-0 py-2" data-act="readOpen" data-v="${key}"><b>${readSet(sid)}　${READ_KIND[s.kind]}</b><span class="text-soft text-sm">${c ? `接著做 ${did(c)} / ${qs.length}` : d ? `最多答對 ${d.best} / ${qs.length}` : `${qs.length} 題`}</span></button>`; });
+  return `<div class="max-w-3xl"><h2 class="text-3xl font-bold" id="readTop" tabindex="-1" style="outline:none">Part 7 閱讀</h2><p class="mt-3">依多益 Part 7 的題型自己出的題目。這裡只看答對幾題，不換算多益分數。</p>
+    ${wrong || x ? `<h3 class="h3 mt-8">錯題</h3><p class="mb-3">${wrong ? `最近一次答錯的有 ${wrong} 題，重做答對就會移出。` : "錯題都答對了。"}</p><div class="flex flex-wrap gap-2">${x ? `<button class="btn-main" data-act="readOpen" data-v="x">接著重做（已答 ${did(x)} / ${x.qs.length}）</button>` : ""}${wrong ? `<button class="${x ? "btn" : "btn-main"}" data-act="readAgain">重做全部錯題</button>` : ""}</div>` : ""}
+    <h3 class="h3 mt-8">做完一回</h3><p class="mb-3">單篇 10 組、雙篇 2 組、三篇 3 組。交卷後才對答案。</p><div class="grid sm:grid-cols-2 gap-4">${Array.from({length: READS}, (_, i) => full(i + 1)).join("")}</div>
+    <h3 class="h3 mt-8">單獨練一組</h3><p class="mb-3">不計時，做完一組就看解說。</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${sets.join("")}</div></div>`;
+}
+function renderRead() {
+  const box = $("#v-quiz"), m = P.read ??= {view: "home"}, c = readNow();
+  if (!RQ) { box.innerHTML = modeBar() + (readBad ? note(`閱讀題沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="readReload">再試一次</button>`, true) : none("正在載入閱讀題。")); if (!readBad) loadReads(); return; }
+  if (["play", "check"].includes(m.view) && !c) { m.view = "home"; m.key = ""; }
+  box.innerHTML = m.view === "play" ? readPlay(m, c) : m.view === "check" ? readCheck(m, c) : m.view === "result" ? readResult(m) : m.view === "look" ? readLook(m) : modeBar() + readHomeView(m);
+  readRun();
+}
+const readLeave = () => { if (readT) { readTick(); clearInterval(readT); readT = 0; } readMark = 0; if (readNow()) saveRead(); P.read = null; };
+const READ_ACT = {readPick, readStep, readOpen, readTab, readFind, readReload: () => { readBad = false; render(); }, readTimed: key => readStart(key, undefined, READ_MS), readCheck: () => readGo("check"), readEnd: () => readFinish(),
+  readHome: () => { readLeave(); render(); window.scrollTo(0, 0); $("#readTop")?.focus({preventScroll: true}); },
+  readTo: v => { const c = readNow(), [i, id] = v.split("|"); if (!c) return; c.i = +i; saveRead(); readGo("play", id ? "q" : "0"); if (id) $("#rq-" + id.replace(".", "-"))?.scrollIntoView({block: "center"}); },
+  readAsk: key => { P.read.ask = key; render(); document.querySelector("[data-act=readDrop]")?.focus({preventScroll: true}); }, readDrop: key => { delete RX.cur[key]; saveRead(); P.read.ask = ""; render(); document.querySelector(`[data-act=readTimed][data-v="${key}"]`)?.focus({preventScroll: true}); },
+  readLast: key => { const d = RX.done[key]; if (!d) return; P.read = {key, qs: readOf(key), picks: d.picks, old: true, i: 0}; readGo("result"); }, readLook: i => { P.read.i = +i; readGo("look", "q"); }, readBack: () => readGo("result"),
+  readAgain: () => readStart("x"), readRedo: () => { const m = P.read; readStart("x", m.qs.filter(k => !readOk(k, m.picks))); }};
 
 /* ============ 8d. 離線使用與更新 ============
  檔案由 sw.js 存在瀏覽器的 Cache，和學習資料（localStorage）分開。不支援或註冊失敗時，網站照常從網路載入。
@@ -2716,8 +2865,8 @@ const ACT = {
     blitzQuit(); P.fight = null; P.mode = v; P.set = null; if (v === "cloze") { S.quizSrc = "miss"; S.quiz = null; missBad = false; } else P.src = "miss";
     if (v !== "cloze") window.addEventListener("hashchange", () => { if (view() === "quiz") startSet(v, "miss"); }, {once: true});
     location.hash = "quiz"; },
-  ...MOCK_ACT,
-  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; mockLeave(); P.mode = v; render(); },
+  ...MOCK_ACT, ...READ_ACT,
+  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; mockLeave(); readLeave(); P.mode = v; render(); },
   setSrc: v => { P.src = v; P.set = null; blitzQuit(); render(); },
   blitzStart: startBlitz, blitzPick, blitzQuit: () => { blitzQuit(); render(); window.scrollTo(0, 0); },
   setStart: () => { if (P.mode === "listen" && !canSay()) return render(); return startSet(P.mode, P.src); },
@@ -2808,7 +2957,7 @@ document.addEventListener("submit", ev => {
   if (ev.target.id !== "spellForm") return;
   ev.preventDefault(); const v = $("#spellIn").value; if (v.trim()) ACT.setPick(v); else toast("請先打出單字，或按「不會，看答案」");
 });
-window.addEventListener("pagehide", () => { talkStop(); if (mockT) { mockTick(); saveMock(); } }); // 重新整理後，有些瀏覽器會把剩下的唸完
+window.addEventListener("pagehide", () => { talkStop(); if (mockT) { mockTick(); saveMock(); } if (readT) { readTick(); saveRead(); } }); // 重新整理後，有些瀏覽器會把剩下的唸完
 synth?.addEventListener?.("voiceschanged", () => { if (view() === "quiz" && P.mode === "story") drawTalk(); if (view() === "quiz" && P.mode === "listen") render(); }); // 語音清單比網頁晚載入
 $("#searchForm").addEventListener("submit", ev => { ev.preventDefault(); lookup($("#q").value); });
 $("#libChips").innerHTML = WORDS.map(e => `<button type="button" class="shrink-0 min-h-11 text-white/90 hover:text-white hover:underline underline-offset-4 cursor-pointer" data-word="${e.w}">${e.w}</button>`).join("");
@@ -2825,11 +2974,12 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.days") W = loadDays();
   else if (ev.key === "vocab.marks") L = load("marks", {});
   else if (ev.key === "vocab.mock") { MX = loadMock(); if (view() === "quiz" && P.mode === "mock") render(); return; }
+  else if (ev.key === "vocab.read") { RX = loadRead(); if (view() === "quiz" && P.mode === "read") render(); return; }
   else if (ev.key === "vocab.toeic") { const old = JSON.stringify([X.cur, X.done]); X = loadToeic(); if (JSON.stringify([X.cur, X.done]) !== old) { T.on = RV.on = false; T.show = null; if (!F.on) T.q = null; } }
   else return;
   if (["today", "toeic", "words", "wordbook"].includes(view())) render();
 });
-document.addEventListener("visibilitychange", () => { if (document.hidden) talkStop(); else blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on && !F.on && !EX.edit) render(); if (!document.hidden) fiveTick(); if (view() === "quiz" && P.mode === "mock") { mockTick(); mockRun(); } }); // 隔天回來時換成新的一輪
+document.addEventListener("visibilitychange", () => { if (document.hidden) talkStop(); else blitzTick(); if (!document.hidden && view() === "today" && !T.on && !RV.on && !F.on && !EX.edit) render(); if (!document.hidden) fiveTick(); if (view() === "quiz" && P.mode === "mock") { mockTick(); mockRun(); } if (view() === "quiz" && P.mode === "read") { readTick(); readRun(); } }); // 隔天回來時換成新的一輪
 if (!entryOf(S.word)) S.word = "allocate";
 syncReview(); Y = loadStory(); E = loadExam(); W = loadDays(); count(); fillList(); route();
 window.addEventListener("load", startOffline); setTimeout(startOffline, 5000); // 等畫面出來才開始下載，不搶網路；字型網站沒有回應時 load 不會發生，所以最多等 5 秒
