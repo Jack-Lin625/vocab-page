@@ -8,7 +8,7 @@ import {build} from "./build_sw.mjs";
 const root = new URL("../", import.meta.url);
 const html = fs.readFileSync(new URL("index.html", root), "utf8").replace(/\r\n/g, "\n");
 const scripts = h => [...h.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const NAMES = "BUILTIN, uh, toIpa, get MX() { return MX; }, get MQ() { return MQ; }, mockPages, mockTick, mockClock, MOCK_MS, S, storySlip, F, fiveLeft, fiveTick, weekDays, markReview, get E() { return E; }, get W() { return W; }, EX, paceNow, freshWords, forecast, todayPlan, studyDays, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell, MK, makeWords, makeReady, makePrompt, TALK, talkCut, talkList, talkNote, sentencesOf, get Y() { return Y; }, get L() { return L; }, BK, BANKS, bankFind, bankRange, bankHit, rowOf, setMark, listEntry, bankType, loadBank, fillEntry";
+const NAMES = "BUILTIN, get RX() { return RX; }, get RQ() { return RQ; }, readPages, readTick, uh, toIpa, get MX() { return MX; }, get MQ() { return MQ; }, mockPages, mockTick, mockClock, MOCK_MS, S, storySlip, F, fiveLeft, fiveTick, weekDays, markReview, get E() { return E; }, get W() { return W; }, EX, paceNow, freshWords, forecast, todayPlan, studyDays, ACT, spoken, DAILY, loadRound, B, isEntry, parseBackup, mergeBackup, backupData, readBackup, fromLocal, T, RV, ROUNDS, markMiss, missWords, infoOf, P, FIGHT, BOSSES, bossOpen, blitzOpts, alike, meaning, loadNear, SETS, get G() { return G; }, sameSound, soundsOf, listenOpts, startSet, addDays, dueAll, dueToday, reviewed, statsData, roundNo, render, get D() { return D; }, get V() { return V; }, get M() { return M; }, get X() { return X; }, Q, STAR, starOf, pickToeic, lookup, getEntry, sameSpell, MK, makeWords, makeReady, makePrompt, TALK, talkCut, talkList, talkNote, sentencesOf, get Y() { return Y; }, get L() { return L; }, BK, BANKS, bankFind, bankRange, bankHit, rowOf, setMark, listEntry, bankType, loadBank, fillEntry";
 const files = {}; // 同一個單字檔只讀一次
 export const roundWords = n => structuredClone(files[n] ??= JSON.parse(fs.readFileSync(new URL(`rounds/${String(n).padStart(3, "0")}.json`, root), "utf8")).words);
 
@@ -45,7 +45,7 @@ const tests = {
   "版本：改過網站的檔案後，有執行 node tools/build_sw.mjs": () => {
     assert.ok(build().ok, "檔案改過，但版本號和指紋沒有更新，使用者拿不到新版。請執行 node tools/build_sw.mjs");
     const add = f => new Map([[f, Buffer.concat([fs.readFileSync(new URL(f, root)), Buffer.from(" ")])]]), {n} = build();
-    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "stories/001.json", "mock/001.json", "lists/words.json", "lists/tsl.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
+    for (const f of ["index.html", "sw.js", "rounds/001.json", "toeic/001.json", "stories/001.json", "mock/001.json", "read/001.json", "lists/words.json", "lists/tsl.json", "dict/near.json", "dict/x.json", "manifest.webmanifest", "icons/icon-192.png", "vendor/tailwindcss-browser-4.1.13.js"]) { const r = build(add(f)); assert.equal(r.ok, f === "sw.js", f); if (f !== "sw.js") assert.equal(r.n, n + 1, f); }
   },
   "發音：每輪單字用第一個詞性的音": async () => {
     const {app} = open(), n = fs.readdirSync(new URL("rounds", root)).length;
@@ -1140,12 +1140,66 @@ const tests = {
     q.app.ACT.mode("mock"); q.ctx.location.hash = "#quiz"; q.on.hashchange.forEach(f => f()); await until(() => q.app.MQ); q.app.ACT.mockOpen("t1"); q.app.ACT.mockPick(q.app.MX.cur.t1.qs[0] + ":1"); const {["vocab.mock"]: m, ...rest} = q.store; assert.ok(m); assert.deepEqual(rest, before, "做模擬題不影響其他紀錄");
     const n = open({}, "2026-01-10", {hash: "#backup"}); await n.app.readBackup(file(text)); n.app.ACT.backupApply(); assert.deepEqual(n.get("toeic").stars, JSON.parse(before["vocab.toeic"]).stars); assert.equal(n.store["vocab.mock"], undefined);
   },
+  "閱讀：單獨練一組，做完前可以改、不洩漏答案；解說標出答案在文章的哪一句；重做錯題": async () => {
+    const store = {}, p = await reading(store), {ACT} = p.app, sets = readSets()[0].sets; assert.match(p.quiz(), /第 1 回[\s\S]*54 題。還沒做過/); assert.match(p.quiz(), /不換算多益分數/); let no = 0;
+    for (const [i, s] of sets.entries()) {
+      const key = `s1.${i + 1}`, ids = s.qs.map(() => `1.${++no}`); ACT.readOpen(key); assert.deepEqual([...p.app.RX.cur[key].qs], ids);
+      for (const [d, x] of s.docs.entries()) { ACT.readTab(String(d)); for (const t of x.text.split("\n\n")) assert.ok(p.quiz().includes(esc(t).replace(/\[(\d)\]/g, "<b>[$1]</b>")), t); } ACT.readTab("q");
+      for (const [k, id] of ids.entries()) { const q = s.qs[k], bad = (q.a + 1) % 4; ACT.readPick(`${id}:${bad}`); if (k) ACT.readPick(`${id}:${q.a}`); assert.equal(p.get("read").cur[key].picks[id], k ? q.a : bad, "對答案前可以改"); }
+      assert.doesNotMatch(p.quiz(), /答對了|答錯了|正確答案|<mark|中文翻譯|題型：/); for (const x of [...s.docs, ...s.qs]) assert.ok(!p.quiz().includes(esc(x.zh)));
+      ACT.readStep("1"); assert.match(p.quiz(), new RegExp(`答對 ${ids.length - 1} 題，共 ${ids.length} 題`)); assert.match(p.quiz(), /你的答案/); assert.equal(p.get("read").done[key].best, ids.length - 1);
+      for (const [k, q] of s.qs.entries()) { assert.ok(p.quiz().includes(esc(q.zh))); for (const o of q.opts) for (const t of o) assert.ok(p.quiz().includes(esc(t)), t);
+        for (const [j, [d, t]] of q.at.entries()) { ACT.readFind(`${d}|${ids[k]}-${j}`); const m = [...p.quiz().matchAll(/<mark tabindex="-1" data-ev="([^"]+)">(.*?)<\/mark><span class="rd-no" lang="zh-Hant">第 (.*?) 題/g)].find(m => m[1].split(" ").includes(`${ids[k]}-${j}`)); assert.ok(m, t); assert.equal(m[2].replace(/<b>|<\/b>/g, ""), esc(t)); assert.ok(m[3].split("、").includes(ids[k].split(".")[1])); assert.ok(p.quiz().includes(esc(s.docs[d].zh).slice(0, 40))); } }
+      ACT.readHome();
+    }
+    assert.equal(no, 54); assert.match(p.quiz(), /最近一次答錯的有 15 題/); ACT.readAgain(); const x = p.get("read").cur.x.qs; assert.equal(x.length, 15); for (const id of x.slice(0, 5)) ACT.readPick(`${id}:${p.app.RQ.get(id).q.a}`), ACT.readStep("1");
+    const q = await reading(store, "2026-01-11"); assert.match(q.quiz(), /接著重做（已答 5 \/ 15）/); q.app.ACT.readOpen("x"); q.app.ACT.readEnd(); assert.match(q.quiz(), /答對 5 題，共 5 題/); assert.equal(Object.values(q.get("read").q).filter(x => !x.k).length, 10); assert.deepEqual(Object.keys(store), ["vocab.read"], "不影響其他紀錄");
+  },
+  "閱讀：整回計時 55 分鐘，離開不計時、回來接著做，交卷有各題型的答對率；時間到自動交卷": async () => {
+    const store = {}, p = await reading(store), {ACT} = p.app, a = id => p.app.RQ.get(id).q.a, step = (p, ms) => { for (; ms > 0; ms -= 1000) { p.wait(1000); p.app.readTick(); } };
+    ACT.readTimed("f1"); assert.match(p.quiz(), /剩下 <b[^>]*>55:00/); assert.equal(p.app.readPages(p.get("read").cur.f1.qs).length, 15); step(p, 61000); assert.match(p.els["#readLeft"].innerHTML, /5[34]:\d\d/); ACT.readPick(`1.1:${a("1.1")}`); ACT.readStep("1"); ACT.readPick(`1.3:${a("1.3")}`);
+    const left = p.get("read").cur.f1.left; p.ctx.location.hash = "#today"; p.on.hashchange.forEach(f => f()); step(p, 300000); p.on.pagehide.forEach(f => f()); assert.ok(left - p.get("read").cur.f1.left <= 1000, "離開不計時");
+    const q = await reading(store, "2026-01-12"); assert.match(q.quiz(), /做到一半：已答 2 題/); q.app.ACT.readOpen("f1"); assert.match(q.quiz(), /3～4 \/ 54/); q.ctx.document.hidden = true; step(q, 60000); q.ctx.document.hidden = false; assert.ok(left - q.app.RX.cur.f1.left <= 3000, "頁面隱藏不計時");
+    for (const x of [...q.app.RQ.values()].slice(0, 50)) if (!["1.2", "1.10"].includes(x.id)) { const i = q.app.readPages(q.app.RX.cur.f1.qs).findIndex(l => l.includes(x.id)); q.app.ACT.readTo(`${i}|${x.id}`); q.app.ACT.readPick(`${x.id}:${a(x.id)}`); }
+    q.app.ACT.readCheck(); assert.match(q.quiz(), /還有 6 題沒有作答/); q.app.ACT.readEnd(); assert.match(q.quiz(), /答對 48 題，共 54 題/); assert.match(q.quiz(), /6 題沒有作答/);
+    const sum = [...q.quiz().matchAll(/text-right">(\d+) \/ (\d+)<\/td><td class="text-right">(\d+)%/g)].map(m => m.slice(1).map(Number)); assert.equal(sum.length, 6); assert.deepEqual([0, 1].map(k => sum.reduce((s, x) => s + x[k], 0)), [48, 54]);
+    const m = q.get("read"); assert.equal(m.cur.f1, undefined); assert.deepEqual([m.done.f1.n, m.done.f1.best], [1, 48]); q.app.ACT.readLook("5"); assert.match(q.quiz(), /<mark/); q.app.ACT.readStep("1"); q.app.ACT.readBack(); q.app.ACT.readRedo(); assert.equal(q.get("read").cur.x.qs.length, 6);
+    q.app.ACT.readHome(); q.app.ACT.readLast("f1"); assert.match(q.quiz(), /上次的結果/); q.app.ACT.readHome(); q.app.ACT.readTimed("f1"); q.app.ACT.readHome(); q.app.ACT.readAsk("f1"); assert.match(q.quiz(), /確定放棄做到一半的/); assert.ok(q.get("read").cur.f1); q.app.ACT.readDrop("f1"); assert.equal(q.get("read").cur.f1, undefined);
+    q.app.ACT.readTimed("f1"); for (let i = 0; i < 3301 && q.app.RX.cur.f1; i++) { q.wait(1000); q.app.readTick(); } assert.match(q.quiz(), /時間到，答對 0 題，共 54 題/); assert.match(q.quiz(), /用了 55 分 0 秒/); assert.deepEqual([q.get("read").done.f1.n, q.get("read").done.f1.best], [2, 48]);
+  },
+  "閱讀：備份匯出再匯入、兩台合併、舊備份、有問題的備份、舊版網頁；載入失敗可以再試；另一個分頁跟著更新": async () => {
+    const plain = x => JSON.parse(JSON.stringify(x)), p = await reading(), {ACT} = p.app; assert.ok(!("read" in p.app.backupData().data), "沒做過就不寫進備份"); ACT.readOpen("s1.3"); ACT.readStep("1"); ACT.readHome(); ACT.readTimed("f1"); ACT.readPick("1.1:0"); ACT.readHome(); const text = JSON.stringify(p.app.backupData()), d = p.get("read"); assert.deepEqual(JSON.parse(text).data.read, d);
+    const q = open({}, "2026-01-10", {hash: "#backup"}); await q.app.readBackup(file(text)); assert.match(q.els["#v-backup"].innerHTML, /會新增或更新 2 題的對錯、1 份成績，並接上 1 份做到一半的/); q.app.ACT.backupApply(); assert.deepEqual(q.get("read"), d); assert.equal(q.get("mock"), null);
+    const {parseBackup, mergeBackup} = open().app, bare = parseBackup(text); delete bare.data.read; assert.deepEqual(plain(mergeBackup(plain(q.app.backupData().data), bare.data).data.read), d, "舊備份沒有這項，保留這裡的");
+    const mine = {cur: {}, done: {"s1.3": {n: 3, best: 2, at: 1, picks: {"1.5": 1}}}, q: {"1.5": {k: 1, at: 9e15}, "1.6": {k: 1, at: 1}}}, k = mergeBackup({...plain(open().app.backupData().data), read: mine}, parseBackup(text).data).data.read; assert.deepEqual([k.done["s1.3"].n, k.done["s1.3"].best, k.q["1.5"].k, k.q["1.6"].k], [3, 2, 1, 0]);
+    for (const bad of [[], {cur: {}, done: {}}, {...d, cur: {f1: {}}}, {...d, cur: {t0: d.cur.f1}}, {...d, cur: {f1: {...d.cur.f1, left: 55 * 60000 + 1}}}, {...d, cur: {f1: {...d.cur.f1, picks: {"1.1": 4}}}}, {...d, q: {"1.1": {k: 2, at: 1}}}]) { const j = JSON.parse(text); j.data.read = bad; assert.throws(() => parseBackup(JSON.stringify(j)), /閱讀題/); }
+    const old = open({}, "2026-01-10", {hash: "#backup", scripts: compile(liveOf("5ae240a"), "B, ACT, readBackup")}); await old.app.readBackup(file(text)); assert.equal(old.app.B.bad, false); old.app.ACT.backupApply(); assert.ok(!old.app.B.bad, "舊版網頁可以匯入新備份");
+    const broken = await reading({"vocab.read": "{\"cur\":1}"}); assert.match(broken.quiz(), /還沒做過/);
+    let off = true; const n = open({}, "2026-01-10", {hash: "#quiz", offline: f => off && f.startsWith("read/")}); n.app.ACT.mode("read"); await until(() => /閱讀題沒有載入成功/.test(n.quiz())); off = false; n.app.ACT.readReload(); await until(() => /單獨練一組/.test(n.quiz()));
+    n.app.ACT.readOpen("f1"); n.store["vocab.read"] = JSON.stringify({cur: {}, done: {f1: {n: 1, best: 40, at: 5, picks: {}}}, q: {}}); n.on.storage.forEach(f => f({key: "vocab.read"})); assert.match(n.quiz(), /做過 1 次，最多答對 40 題/);
+  },
+  "升級：多益 1250 名版（5ae240a）評分、標記、複習、背到一半、模擬題紀錄和做到一半的，升級後全部不變、接著做，備份互通": async () => {
+    const cwd = root, show = f => execFileSync("git", ["show", "5ae240a:" + f], {cwd, encoding: "utf8", maxBuffer: 1e8}).replace(/\r\n/g, "\n"); for (const f of ["mock/001.json", "mock/002.json"]) assert.equal(fs.readFileSync(new URL(f, root), "utf8").replace(/\r\n/g, "\n"), show(f), "第 1、2 回沒有改");
+    const all = toeicAll().map(e => e.w), scripts = compile(liveOf("5ae240a"), "S, ACT, T, B, backupData, readBackup, get MQ() { return MQ; }, get MX() { return MX; }, get X() { return X; }"), base = {...rated((w, i) => i % 5 + 1), "vocab.marks": JSON.stringify({ability: {k: 1, at: 5}, able: {k: 0, at: 6}}), "vocab.exam": '{"name":"多益","date":"2026-03-01"}', "vocab.score": '{"right":3,"total":5}'};
+    const o = open(base, "2026-01-10", {scripts, hash: "#quiz"}); await settle(); o.app.ACT.mode("mock"); await until(() => o.app.MQ); const {ACT} = o.app; ACT.mockOpen("f1"); ACT.mockPick("1.1:0"); ACT.mockEnd(); ACT.mockHome(); ACT.mockTimed("f2"); for (let i = 1; i <= 9; i++) { ACT.mockPick(`2.${i}:${i % 4}`); ACT.mockStep("1"); } ACT.mockHome(); ACT.mockOpen("t3"); ACT.mockPick(o.app.MX.cur.t3.qs[0] + ":2"); ACT.mockStep("1"); ACT.mockHome(); ACT.mockOpen("p6"); ACT.mockPick(o.app.MX.cur.p6.qs[0] + ":1"); ACT.mockHome(); ACT.mockWrong(); ACT.mockHome();
+    o.ctx.location.hash = "#today"; o.on.hashchange.forEach(f => f()); ACT.course("toeic"); await settle(); ACT.dayStart(); for (let i = 0; i < 3; i++) ACT.dayStep(1); const before = {...o.store}, text = JSON.stringify(o.app.backupData()), was = o.get("mock"); assert.equal(Object.keys(was.cur).length, 4);
+    const p = open(o.store, "2026-01-10"); await settle(); for (const v of ["words", "toeic", "wordbook", "quiz", "backup", "today"]) { p.ctx.location.hash = "#" + v; p.on.hashchange.forEach(f => f()); await settle(); } p.ctx.location.hash = "#quiz"; p.on.hashchange.forEach(f => f()); for (const [m, re] of [["mock", /練單一題型/], ["read", /單獨練一組/]]) { p.app.ACT.mode(m); await until(() => re.test(p.quiz())); } assert.deepEqual({...p.store}, before, "升級、每一頁和兩種練習都打開過，資料完全沒變");
+    assert.deepEqual(JSON.parse(JSON.stringify(p.app.backupData().data)), JSON.parse(text).data); assert.equal(p.app.X.cur.card, 3); assert.deepEqual(all.map(p.app.starOf), all.map((_, i) => i % 5 + 1));
+    // 四份做到一半的都從原來的地方接著做
+    p.app.ACT.mode("mock"); for (const key of ["f2", "t3", "p6", "x"]) { p.app.ACT.mockOpen(key); const c = p.get("mock").cur[key]; assert.deepEqual([c.qs, c.picks, c.i], [was.cur[key].qs, was.cur[key].picks, was.cur[key].i], key); p.app.ACT.mockHome(); } p.app.ACT.mockOpen("f2"); assert.match(p.quiz(), /10 \/ 46/); p.app.ACT.mockPick("2.10:1"); p.app.ACT.mockEnd(); assert.match(p.quiz(), /共 46 題/); assert.deepEqual(p.get("mock").done.f1, was.done.f1); p.app.ACT.mockHome(); p.app.ACT.mockLast("f1"); assert.match(p.quiz(), /上次的結果/);
+    p.app.ACT.mode("read"); p.app.ACT.readOpen("s1.1"); p.app.ACT.readStep("1"); for (const k in before) if (k !== "vocab.mock") assert.equal(p.store[k], before[k], k);
+    const n = open({}, "2026-01-10"); await n.app.readBackup(file(text)); n.app.ACT.backupApply(); for (const k of ["toeic", "marks", "exam", "mock"]) assert.deepEqual(n.get(k), JSON.parse(before["vocab." + k]), k); assert.equal(n.store["vocab.read"], undefined);
+    const back = open({}, "2026-01-10", {scripts}); await back.app.readBackup(file(JSON.stringify(p.app.backupData()))); assert.equal(back.app.B.bad, false, back.app.B.msg); back.app.ACT.backupApply(); for (const k of ["toeic", "marks", "exam", "mock"]) assert.deepEqual(back.get(k), p.get(k), "新備份匯入舊版 " + k);
+  },
   "字典大小：index.html 寫的大小和檔案相同": () => {
     const d = JSON.parse(html.match(/^const SITE = (.*);$/m)[1]).d; assert.equal(Object.keys(d).length, 26); for (const c in d) assert.equal(d[c], fs.readFileSync(new URL(`dict/${c}.json`, root)).filter(x => x !== 13).length, c);
   },
   "複習：跨月、跨年、閏年的日期": () => { const {addDays} = open().app; assert.deepEqual([addDays("2026-12-31", 1), addDays("2028-02-28", 1), addDays("2026-02-28", 14)], ["2027-01-01", "2028-02-29", "2026-03-14"]); },
 };
 const mockSets = () => fs.readdirSync(new URL("mock", root)).sort().map(f => JSON.parse(fs.readFileSync(new URL("mock/" + f, root), "utf8")));
+const readSets = () => fs.readdirSync(new URL("read", root)).sort().map(f => JSON.parse(fs.readFileSync(new URL("read/" + f, root), "utf8")));
+/* 打開 Part 7 閱讀，等題庫載入 */
+const reading = async (store = {}, day = "2026-01-10") => { const p = open(store, day, {hash: "#quiz"}); p.app.ACT.mode("read"); await until(() => p.app.RQ && /單獨練一組/.test(p.quiz())); return p; };
 /* 打開模擬題，等題庫載入 */
 const mock = async (store = {}, day = "2026-01-10") => { const p = open(store, day, {hash: "#quiz"}); p.app.ACT.mode("mock"); await until(() => p.app.MQ && /練單一題型/.test(p.quiz())); return p; };
 /* 打開打怪；boss 為 null 時停在選怪物的畫面 */
