@@ -872,8 +872,8 @@
     ],
     [
      "W",
-     "All right. If we end up using those, please put a note on the slide saying they're estimates. I don't want to mislead the board.",
-     "好。如果最後用的是那些數字，請在投影片上註明是估計值。我不想誤導董事會。"
+     "All right. If we end up using those, please put a note on the slide saying the numbers may change. I don't want to mislead the board.",
+     "好。如果最後用的是那些數字，請在投影片上註明數字可能會變動。我不想誤導董事會。"
     ]
    ],
    "qs": [
@@ -955,8 +955,8 @@
        "提到會計系統，但沒有說有錯誤。"
       ],
       [
-       "Indicate that some numbers are not final",
-       "女子請他註明那些數字是估計值。"
+       "Indicate that some figures are not final",
+       "女子請他在投影片上註明數字可能會變動。"
       ],
       [
        "Make the text easier to read",
@@ -967,7 +967,7 @@
      "at": [
       [
        4,
-       "If we end up using those, please put a note on the slide saying they're estimates."
+       "If we end up using those, please put a note on the slide saying the numbers may change."
       ]
      ]
     }
