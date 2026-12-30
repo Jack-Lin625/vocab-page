@@ -56,7 +56,7 @@
    "zh": "新的濃縮咖啡機什麼時候安裝？",
    "opts": [
     [
-     "In the break room on five.",
+     "In the fifth-floor break room.",
      "在五樓的休息室。",
      "回答的是地點，題目問的是時間。"
     ],
@@ -258,9 +258,9 @@
      "close 是「近」，和 closed 發音相近，回答的是位置。"
     ],
     [
-     "Three trucks and a van.",
-     "三輛卡車和一輛廂型車。",
-     "只是和卸貨有關，沒有說明原因。"
+     "I'll unload the dishwasher later.",
+     "我等一下再把洗碗機裡的東西拿出來。",
+     "unload 和 loading 發音相近，但在講洗碗機。"
     ]
    ],
    "a": 0
@@ -325,9 +325,9 @@
      "service 和 serving 發音相近，但在講一個人的工作。"
     ],
     [
-     "The soup was a bit salty.",
-     "湯有點鹹。",
-     "只是和午餐有關，沒有說還有沒有供應。"
+     "A table for four, please.",
+     "請給我四人座的位子。",
+     "只是和用餐有關，像在餐廳帶位時說的話。"
     ],
     [
      "If you hurry, you can still get something.",
@@ -344,9 +344,9 @@
    "zh": "報告要印出來，還是電子檔就可以？",
    "opts": [
     [
-     "The printer's on the second floor.",
-     "印表機在二樓。",
-     "printer 和 printed 發音相近，回答的是位置。"
+     "The painter's coming tomorrow.",
+     "油漆工明天會來。",
+     "painter 和 printed 發音相近，但在講油漆工。"
     ],
     [
      "Yes, I reported it to security.",
@@ -795,7 +795,7 @@
        "沒有提到材料不夠。"
       ],
       [
-       "He cannot work any faster.",
+       "He is already working as much as he can.",
        "每一件都是手工做的，而且產能已經滿了。"
       ],
       [
@@ -943,8 +943,8 @@
     },
     {
      "t": "細節",
-     "q": "What might the man be asked to do to a slide?",
-     "zh": "男子可能需要對投影片做什麼？",
+     "q": "What does the woman ask the man to do if necessary?",
+     "zh": "必要的時候，女子請男子做什麼？",
      "opts": [
       [
        "Remove the name of a branch",
@@ -1224,8 +1224,8 @@
        "維修人員到星期五都排滿了。"
       ],
       [
-       "Reduce the price of a repair",
-       "修理本來就在保固內不用錢，不是降價。"
+       "Extend a warranty",
+       "機器還在保固期內，但沒有說要延長。"
       ],
       [
        "Give a tour of a showroom",
@@ -1999,7 +1999,7 @@
        "沒有提到商展會取消。"
       ],
       [
-       "A Web site needs to be updated.",
+       "A Web site is taking too long to load.",
        "網站沒有問題，錯的是海報上的網址。"
       ],
       [
@@ -3298,8 +3298,8 @@
        "鞋類區旁邊多了兩台收銀機。"
       ],
       [
-       "Prices will be shown on a screen.",
-       "掃描後系統會顯示價格，但沒有說這是今年的改變。"
+       "Customers can buy only one item each.",
+       "沒有提到購買限制。"
       ]
      ],
      "a": 2,
@@ -3316,8 +3316,8 @@
      "zh": "說話者說「看看外面已經有多少人了」，意思是什麼？",
      "opts": [
       [
-       "The doors should be opened early.",
-       "開門時間是九點，她沒有說要提早。"
+       "The listeners may go home early today.",
+       "她請大家就定位，沒有說可以提早下班。"
       ],
       [
        "More employees need to be hired.",
