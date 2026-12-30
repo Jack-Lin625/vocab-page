@@ -10,10 +10,16 @@ import {once} from "node:events";
 const root = new URL("../", import.meta.url);
 const TYPE = {html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", json: "application/json; charset=utf-8", webmanifest: "application/manifest+json", png: "image/png", svg: "image/svg+xml"};
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* 時間到的時候再檢查最後一次：電腦很忙時，測試程式自己會停住好幾秒，狀態早就到了，不能沒看就當作失敗。
+   每次檢查前都先讓出一下，停住的期間瀏覽器傳來的通知才收得到 */
 export async function until(f, what, ms = 20000) {
-  const end = Date.now() + ms; let last;
-  while (Date.now() < end) { try { last = await f(); if (last) return last; } catch (e) { last = e; } await sleep(50); }
-  throw Error(`等不到：${what}（最後是 ${last}）`);
+  const end = Date.now() + ms; let last, gap = 0, t = Date.now(), late = false;
+  for (;;) {
+    try { last = await f(); if (last) return last; } catch (e) { last = e; }
+    if (late) break;
+    late = Date.now() >= end; await sleep(50); gap = Math.max(gap, Date.now() - t); t = Date.now();
+  }
+  throw Error(`等不到：${what}（最後是 ${last}，兩次檢查最久隔 ${gap} 毫秒）`);
 }
 
 /* 網站放在 /vocab-page/ 底下，和 GitHub Pages 一樣有 10 分鐘的快取。
@@ -69,7 +75,7 @@ export async function browser({outside = false, dir: keep} = {}) {
     p.go = async u => { const n = p.loads; await cmd("Page.navigate", {url: u}); await until(() => p.loads > n, "載入 " + u); };
     p.reload = async () => { const n = p.loads; await cmd("Page.reload"); await until(() => p.loads > n, "重新整理"); };
     p.text = (sel = "body") => p.eval(`document.querySelector(${JSON.stringify(sel)})?.innerText ?? ""`);
-    p.click = sel => p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || e.disabled || !e.getClientRects().length) throw Error("按不到 " + ${JSON.stringify(sel)}); e.click(); })()`);
+    p.click = sel => until(() => p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || e.disabled || !e.getClientRects().length) return false; e.click(); return true; })()`), "按 " + sel); // 按鈕出現、可以按時才按
     p.shot = async (file, full = false) => { const {data} = await cmd("Page.captureScreenshot", {format: "png", captureBeyondViewport: full}); fs.writeFileSync(file, Buffer.from(data, "base64")); };
     p.close = () => send("Target.closeTarget", {targetId});
     if (url) await p.go(url);

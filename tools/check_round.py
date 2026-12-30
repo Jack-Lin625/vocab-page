@@ -55,18 +55,18 @@ for f in {p.resolve() for p in [*every, *files]}:  # 只檢查一個檔案時，
         for x in e.get('ex') or []: cards.setdefault(plain(x[0]), f"{label(f)} {e.get('w', '?')}")
 csv = root.parent / 'ngsl_1001_2809.csv'
 ngsl = dict(l.split(',') for l in csv.read_text(encoding='utf-8-sig').split()) if csv.exists() else {}
-tcsv = root.parent / 'tsl_top600.csv'
+tcsv = root.parent / 'tsl_top1250.csv'
 tsl = dict(l.split(',') for l in tcsv.read_text(encoding='utf-8-sig').splitlines()) if tcsv.exists() else {}
 LAST = -(-len(ngsl) // 20); REST = len(ngsl) - 20 * (LAST - 1)  # 字表最後一輪可以不滿 20 字，其他輪一律 20 字
 for f in files:
     data = json.loads(f.read_text(encoding='utf-8'))
     words, is_toeic, name = data['words'], f.parent.name == 'toeic', label(f)
     if data['round'] != int(f.stem): bad.append(f'{name}: round 和檔名不一致')
-    need = REST if ngsl and data['round'] == LAST and not is_toeic else 20
+    need = min(20, len(tsl) - 20 * (data['round'] - 1)) if is_toeic and tsl else REST if ngsl and data['round'] == LAST and not is_toeic else 20
     if len(words) != need: bad.append(f'{name}: 有 {len(words)} 個字，應為 {need}')
     if is_toeic:  # 多益單字要照官方排名，每個字都要有兩題
         want = list(tsl.items())[20 * (data['round'] - 1):20 * data['round']]
-        if [(str(e.get('rank')), e.get('w')) for e in words] != want: bad.append(f'{name}: 單字或順序和 tsl_top600.csv 不一致')
+        if [(str(e.get('rank')), e.get('w')) for e in words] != want: bad.append(f'{name}: 單字或順序和 tsl_top1250.csv 不一致')
     for e in words:
         w = e.get('w', '?')
         err = lambda m: bad.append(f'{name} {w}: {m}')
