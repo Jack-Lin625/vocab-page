@@ -1078,7 +1078,7 @@ const tests = {
   "模擬題：題庫和站內單字、單字題的答案優先是站內的字": () => {
     const list = new Map(JSON.parse(fs.readFileSync(new URL("lists/words.json", root), "utf8")).map(r => [r[0], r])); let n = 0;
     for (const d of mockSets()) for (const q of [...d.p5, ...d.p6.flatMap(p => p.qs)]) { n++; assert.ok(q.w.every(w => list.has(w))); if (q.t === "單字") assert.ok(q.w.length && list.has(q.w[0]), q.opts[q.a][0]); }
-    assert.equal(n, 92);
+    assert.equal(n, 46 * +html.match(/^const MOCKS = (\d+)/m)[1], "回數和檔案數相同");
   },
   "模擬題：整回計時，交卷前不洩漏答案，離開後接著做，結果有各考點答對率，可以只重做錯題": async () => {
     const store = {}, p = await mock(store), {ACT} = p.app, a = id => p.app.MQ.get(id).q.a; assert.match(p.quiz(), /第 1 回[\s\S]*46 題。還沒做過/); assert.match(p.quiz(), /不換算多益分數/);
@@ -1112,11 +1112,11 @@ const tests = {
       }
       assert.match(p.quiz(), new RegExp(`共 ${c.qs.length} 題`)); ACT.mockHome();
     }
-    assert.equal(n, 92); ACT.mockOpen("t0"); ACT.mockEnd(); assert.match(p.quiz(), /練單一題型/, "沒有作答就結束，回到首頁"); ACT.mockOpen("t0"); const id = p.app.MX.cur.t0.qs[0]; ACT.mockPick(id + ":0"); const w = p.app.MQ.get(id).q.w.find(w => p.app.MQ && toeicAll().concat(...Array.from({length: 90}, (_, i) => roundWords(i + 1))).some(e => e.w === w));
+    assert.equal(n, 46 * mockSets().length); ACT.mockOpen("t0"); ACT.mockEnd(); assert.match(p.quiz(), /練單一題型/, "沒有作答就結束，回到首頁"); ACT.mockOpen("t0"); const id = p.app.MX.cur.t0.qs[0]; ACT.mockPick(id + ":0"); const w = p.app.MQ.get(id).q.w.find(w => p.app.MQ && toeicAll().concat(...Array.from({length: 90}, (_, i) => roundWords(i + 1))).some(e => e.w === w));
     await ACT.mockWord(w); await until(() => /看單字卡/.test(p.els["#mockLook"].innerHTML)); await ACT.storyKeep(w); assert.ok(p.get("book")[w]); assert.match(p.quiz(), /已收藏/); await ACT.mockCard(w); assert.match(p.quiz(), /常見搭配詞/); ACT.mockCardClose(); assert.match(p.quiz(), /這題的單字/); ACT.mockEnd(); assert.match(p.quiz(), /共 1 題/);
   },
   "模擬題：短文整篇練習，還沒作答的空格不顯示答案；鍵盤 1～4 作答": async () => {
-    const p = await mock(), {ACT} = p.app; ACT.mockOpen("p6"); assert.match(p.quiz(), /1～4 \/ 32/); const ids = p.app.mockPages(p.app.MX.cur.p6.qs)[0]; ACT.mockPick(`${ids[0]}:0`); assert.equal((p.quiz().match(/<mark/g) ?? []).length, 1); assert.doesNotMatch(p.quiz(), /短文的中文翻譯/); for (const id of ids.slice(1)) ACT.mockPick(id + ":0"); assert.match(p.quiz(), /短文的中文翻譯/);
+    const p = await mock(), {ACT} = p.app; ACT.mockOpen("p6"); assert.ok(p.quiz().includes(`1～4 / ${16 * mockSets().length}`)); const ids = p.app.mockPages(p.app.MX.cur.p6.qs)[0]; ACT.mockPick(`${ids[0]}:0`); assert.equal((p.quiz().match(/<mark/g) ?? []).length, 1); assert.doesNotMatch(p.quiz(), /短文的中文翻譯/); for (const id of ids.slice(1)) ACT.mockPick(id + ":0"); assert.match(p.quiz(), /短文的中文翻譯/);
     ACT.mockHome(); ACT.mockOpen("t5"); const key = k => p.on.keydown.forEach(f => f({key: k, target: {closest: () => null}, preventDefault() {}})); key("3"); assert.equal(p.app.MX.cur.t5.picks[p.app.MX.cur.t5.qs[0]], 2);
   },
   "模擬題：備份匯出再匯入、兩台合併、舊備份、有問題的備份、舊版網頁": async () => {

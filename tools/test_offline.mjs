@@ -10,6 +10,7 @@ import {build} from "./build_sw.mjs";
 
 const raw = f => fs.readFileSync(new URL("../" + f, import.meta.url)), roundOf = n => JSON.parse(raw(`rounds/${String(n).padStart(3, "0")}.json`)).words;
 const iso = n => { const d = new Date(Date.now() + n * 864e5), p = x => String(x).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const mockFiles = fs.readdirSync(new URL("../mock/", import.meta.url)).length; // 模擬題有幾回
 const toeicFiles = fs.readdirSync(new URL("../toeic/", import.meta.url)).length, toeicWords = () => fs.readdirSync(new URL("../toeic/", import.meta.url)).sort().flatMap(f => JSON.parse(raw("toeic/" + f)).words);
 /* 在畫面上評 20 個字、選多益、背完一輪；第 1 個字評 5 顆星，第 21 個字補上 */
 async function toeicOnScreen(p) {
@@ -328,12 +329,12 @@ const tests = {
         for (const e of ${JSON.stringify(list)}) { see('<div class="max-w-3xl mx-auto">' + wordCard(e) + '</div>', e.w + " 單字卡"); for (const k of ["quiz", "quiz2"]) for (const pick of [null, answerOf(e[k]), e[k].opts[0][0]]) see(quizView({...newQ(e, {}, e[k]), pick}, "", "", "下一題", "答對了", "答錯了"), e.w + " " + k + " " + pick); } return {n, bad}; })()`); assert.deepEqual(r, {n: list.length * 7, bad: []}, w + " px"); }
     assert.deepEqual(errors(p), []);
   },
-  "模擬題：92 題作答前、答對、答錯和解說，320～375 px 都沒有跑版": async (site, b) => {
+  "模擬題：每一題作答前、答對、答錯和解說，320～375 px 都沒有跑版": async (site, b) => {
     const src = raw("index.html").toString().replace(/\r\n/g, "\n"), end = "\n}\n</script>\n</body>"; assert.ok(src.includes(end)); site.over = new Map([["index.html", Buffer.from(src.replace(end, () => "\nwindow.probe = {mockPage, mockPages, loadMocks, get MQ() { return MQ; }};" + end))]]);
     const p = await b.page(site.url, {width: 375, height: 812}); await until(() => p.eval(`document.querySelector("#v-today").innerText.length > 50`), "今日"); await p.eval("probe.loadMocks()");
     for (const w of [375, 320]) { await p.size(w, 812); await sleep(100);
       const r = await p.eval(`(() => { const {mockPage, mockPages, MQ} = probe, box = document.querySelector("#v-today"), bad = []; let n = 0;
-        for (const ids of mockPages([...MQ.keys()])) for (const d of [null, 0, 1, 2, 3]) { const picks = d === null ? {} : Object.fromEntries(ids.map(k => [k, (MQ.get(k).q.a + d) % 4])); box.innerHTML = mockPage(ids, picks, () => d !== null); box.querySelectorAll("details").forEach(x => x.open = true); n++; if (document.documentElement.scrollWidth > innerWidth) bad.push(ids[0] + " " + d); } return {n, bad}; })()`); assert.deepEqual(r, {n: 68 * 5, bad: []}, w + " px"); }
+        for (const ids of mockPages([...MQ.keys()])) for (const d of [null, 0, 1, 2, 3]) { const picks = d === null ? {} : Object.fromEntries(ids.map(k => [k, (MQ.get(k).q.a + d) % 4])); box.innerHTML = mockPage(ids, picks, () => d !== null); box.querySelectorAll("details").forEach(x => x.open = true); n++; if (document.documentElement.scrollWidth > innerWidth) bad.push(ids[0] + " " + d); } return {n, bad}; })()`); assert.deepEqual(r, {n: 34 * mockFiles * 5, bad: []}, w + " px"); }
     assert.deepEqual(errors(p), []);
   },
   "升級：模擬題之前（b8850a3）背到一半時升級，資料完全不變；離線做完一回、重開接著做、重做錯題、看單字卡、匯出匯入，320～375 px 沒有跑版": async (site, b) => {
@@ -341,7 +342,7 @@ const tests = {
     site.over = new Map(["index.html", "sw.js", "dict/near.json", "lists/words.json", "lists/ceec.json", "lists/ngsl.json", "lists/tsl.json"].map(f => [f, old(f)])); site.hook = f => f.startsWith("mock/") ? 404 : null;
     const p = await b.page(site.url, {width: 375, height: 812}); await seed(p, {...past(), "vocab.marks": '{"ability":{"k":1,"at":5}}', "vocab.score": '{"right":3,"total":5}', "vocab.exam": `{"name":"多益","date":"${iso(40)}"}`, "vocab.toeic": JSON.stringify({pick: "toeic", stars: Object.fromEntries(all.map((w, i) => [w, {s: i % 5 + 1, at: 1}])), done: [], words: {}, cur: null}), "vocab.review": past()["vocab.review"].replaceAll(iso(0), iso(3))});
     await p.reload(); await ready(p); await view(p, "today"); await until(() => p.eval(`!!document.querySelector("#dayGo:not([disabled])")`), "可以開始"); for (let i = 0; i < 3; i++) await p.click("#dayGo"); await sleep(300); const before = await store(p); assert.equal(JSON.parse(before["vocab.toeic"]).cur.card, 2);
-    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await swapped(p, build().n, "換成新版"); await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); assert.equal((await cached(p)).filter(u => /mock\/\d+\.json/.test(u)).length, 2); assert.equal((await cached(p)).filter(u => /dict\/[a-z]\.json/.test(u)).length, 0, "沒有下載字典"); await site.down(); await p.close();
+    site.over = new Map(); site.hook = null; await p.reload(); await ready(p); await swapped(p, build().n, "換成新版"); await ready(p); assert.deepEqual(await store(p), before, "升級後 localStorage 完全沒變"); assert.equal((await cached(p)).filter(u => /mock\/\d+\.json/.test(u)).length, mockFiles); assert.equal((await cached(p)).filter(u => /dict\/[a-z]\.json/.test(u)).length, 0, "沒有下載字典"); await site.down(); await p.close();
     let q = await b.page(site.url, {width: 375, height: 812}); const wide = async what => { for (const w of [320, 375]) { await q.size(w, 812); await wideOk(q, `${w} px ${what}`); } }, open = async () => { await view(q, "quiz"); await q.click("[data-act=mode][data-v=mock]"); await until(() => q.eval(`!!document.querySelector("[data-act=mockOpen][data-v=t0]")`), "模擬題"); };
     await until(async () => /第 3 張單字卡/.test(await q.text("#v-today")), "接著背"); await open(); await wide("首頁"); await q.click("[data-act=mockTimed][data-v=f1]"); await wide("第一題"); await until(async () => /剩下 19:5\d/.test(await q.text("#mockLeft")), "倒數"); const pick = async (id, wrong) => q.click(`[data-act=mockPick][data-v="${id}:${(a(id) + (wrong ? 1 : 0)) % 4}"]`);
     for (let i = 1; i <= 10; i++) { await pick("1." + i, i <= 2); assert.doesNotMatch(await q.text("#v-quiz"), /考點|正確答案/); await q.click("#mockNext"); } const half = (await get(q, "mock")).cur.f1; assert.equal(Object.keys(half.picks).length, 10); await q.close();
