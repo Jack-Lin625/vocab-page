@@ -1,4 +1,4 @@
-狀態：正在合併 `toeic-listening` 並上線
+狀態：`toeic-listening` 已合併到 main 並上線（版本 64），等使用者用 iPhone 測試
 
 # 12/31：合併 toeic-listening 並上線
 
@@ -6,9 +6,9 @@
 
 - 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
 - `toeic-listening` 和 `mock-more` 分支先留著。
-- [ ] 1. 合併，全部測試通過
-- [ ] 2. 推送，等線上更新
-- [ ] 3. 線上檢查
+- [x] 1. 合併到 main（39f9b57，不 squash），`test_app.mjs` 152 項、`test_offline.mjs` 單獨執行 38 項都通過
+- [x] 2. 12/31 09:50 推送，線上是版本 64，內容和 commit 相同
+- [x] 3. 線上檢查都通過，結果寫在 `FEATURES.md`
 
 # 12/31：多益聽力練習（Part 2～4）
 
