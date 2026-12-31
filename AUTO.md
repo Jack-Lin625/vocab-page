@@ -1,4 +1,4 @@
-狀態：`weak-plan` 進行中，還沒合併，也沒有推送
+狀態：`weak-plan` 做完了，還沒合併，也沒有推送，等使用者決定
 
 # 12/31：弱點分析和今天練什麼
 
@@ -6,9 +6,9 @@
 
 - [x] 1. 程式：弱點分析（練習頁）、今天練什麼（今日頁）、`vocab.plan`、備份。都在 `index.html` 的「8c5」那一節
 - [x] 2. 挑題規則、14 天模擬、答對率核對、升級和備份的測試（`test_app.mjs`）
-- [ ] 3. 真的瀏覽器：離線、升級、320～1280 px、Console（`test_offline.mjs`）、WebKit
-- [ ] 4. 全部舊測試，`test_offline.mjs` 單獨執行
-- [ ] 5. README.md、FEATURES.md
+- [x] 3. 真的瀏覽器：離線、升級、320～1280 px、Console（`test_offline.mjs`）、WebKit
+- [x] 4. 全部舊測試，`test_offline.mjs` 單獨執行（162 項和 40 項都通過）
+- [x] 5. README.md、FEATURES.md
 
 決定和測試結果寫在 `FEATURES.md` 最上面。
 
