@@ -5,7 +5,7 @@
 分支 `weak-plan`，從 main 的 1161fab 開（線上是版本 64，也是升級測試的舊版）。不合併、不推送、不動 main。每完成一項就更新這裡並 commit，中斷後從第一個沒打勾的項目接著做。做完就停，等使用者決定要不要合併。
 
 - [x] 1. 程式：弱點分析（練習頁）、今天練什麼（今日頁）、`vocab.plan`、備份。都在 `index.html` 的「8c5」那一節
-- [ ] 2. 挑題規則、14 天模擬、答對率核對、升級和備份的測試（`test_app.mjs`）
+- [x] 2. 挑題規則、14 天模擬、答對率核對、升級和備份的測試（`test_app.mjs`）
 - [ ] 3. 真的瀏覽器：離線、升級、320～1280 px、Console（`test_offline.mjs`）、WebKit
 - [ ] 4. 全部舊測試，`test_offline.mjs` 單獨執行
 - [ ] 5. README.md、FEATURES.md
