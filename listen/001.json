@@ -1,0 +1,3459 @@
+{
+ "listen": 1,
+ "p2": [
+  {
+   "t": "Wh 問句",
+   "who": "M",
+   "q": "Where can I get my parking permit renewed?",
+   "zh": "我可以在哪裡換新的停車證？",
+   "opts": [
+    [
+     "You can do that online now.",
+     "現在可以在網路上辦。",
+     "問地點，回答「在網路上辦」，直接說明去哪裡換證。"
+    ],
+    [
+     "Until the end of June.",
+     "到六月底。",
+     "回答的是期限，要問 how long 或 until when 才對。"
+    ],
+    [
+     "Yes, the park is lovely this time of year.",
+     "對，這個季節公園很美。",
+     "Where 問句不能用 Yes 回答；park 只是和 parking 發音相近。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "Yes/No 問句",
+   "who": "W",
+   "q": "Has the projector in Room B been repaired yet?",
+   "zh": "B 室的投影機修好了嗎？",
+   "opts": [
+    [
+     "The project is due on Friday.",
+     "專案星期五要交。",
+     "project 和 projector 發音相近，但在講專案的期限。"
+    ],
+    [
+     "I used it this morning without any trouble.",
+     "我今天早上用過，沒有問題。",
+     "間接回答：早上用起來沒問題，表示已經修好了。"
+    ],
+    [
+     "A pair of black ones, please.",
+     "請給我一雙黑色的。",
+     "a pair 和 repaired 發音相近，內容像在買東西。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "Wh 問句",
+   "who": "M",
+   "q": "When is the new espresso machine being installed?",
+   "zh": "新的濃縮咖啡機什麼時候安裝？",
+   "opts": [
+    [
+     "In the fifth-floor break room.",
+     "在五樓的休息室。",
+     "回答的是地點，題目問的是時間。"
+    ],
+    [
+     "An extra shot, please.",
+     "請多加一份濃縮。",
+     "只是和 espresso 有關的點餐用語。"
+    ],
+    [
+     "The technician just called to postpone.",
+     "技術人員剛打來說要延期。",
+     "間接回答：安裝延期了，表示目前還不知道時間。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "請求與建議",
+   "who": "W",
+   "q": "Could you cover my shift on Saturday?",
+   "zh": "星期六你可以幫我代班嗎？",
+   "opts": [
+    [
+     "My sister's getting married that day.",
+     "我妹妹那天結婚。",
+     "間接回答：那天有婚禮，所以沒辦法代班。"
+    ],
+    [
+     "The cover needs to be a brighter color.",
+     "封面的顏色要再亮一點。",
+     "重複 cover，但這裡的意思是封面。"
+    ],
+    [
+     "The gear shift is a little stiff.",
+     "排檔桿有點卡。",
+     "重複 shift，但這裡是指排檔桿。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "附加與否定問句",
+   "who": "M",
+   "q": "Didn't Mr. Okafor sign the lease yesterday?",
+   "zh": "Okafor 先生昨天不是簽了租約嗎？",
+   "opts": [
+    [
+     "At least forty, I think.",
+     "我想至少四十個。",
+     "least 和 lease 發音相近，回答的是數量。"
+    ],
+    [
+     "The sign is too small to read.",
+     "那個告示太小，看不清楚。",
+     "重複 sign，但這裡是名詞「告示」。"
+    ],
+    [
+     "He wanted his lawyer to look at it first.",
+     "他想先請律師看過。",
+     "間接回答：要先給律師看，表示還沒有簽。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "Wh 問句",
+   "who": "W",
+   "q": "How did the client react to the revised proposal?",
+   "zh": "客戶對修改後的提案有什麼反應？",
+   "opts": [
+    [
+     "Twenty-four pages, including the charts.",
+     "二十四頁，包含圖表。",
+     "回答的是提案的頁數，不是客戶的反應。"
+    ],
+    [
+     "She's been acting in plays for years.",
+     "她演舞台劇很多年了。",
+     "acting 和 react 發音相近，但在講演戲。"
+    ],
+    [
+     "We'll find out this afternoon.",
+     "今天下午就會知道。",
+     "間接回答：下午才會知道，表示客戶還沒有回應。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "選擇問句",
+   "who": "M",
+   "q": "Should we take a taxi to the airport or catch the train?",
+   "zh": "我們要搭計程車還是搭火車去機場？",
+   "opts": [
+    [
+     "Traffic's awful at this hour.",
+     "這個時間塞車很嚴重。",
+     "間接回答：塞車很嚴重，表示應該搭火車。"
+    ],
+    [
+     "Two suitcases and a carry-on.",
+     "兩個行李箱和一個登機包。",
+     "只是和機場有關，沒有回答要搭什麼。"
+    ],
+    [
+     "Yes, I did the training last week.",
+     "對，我上週受過訓了。",
+     "二選一的問題不能用 Yes 回答；training 和 train 發音相近。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "Wh 問句",
+   "who": "W",
+   "q": "Who approved these overtime hours?",
+   "zh": "這些加班時數是誰核准的？",
+   "opts": [
+    [
+     "From nine to five thirty.",
+     "從九點到五點半。",
+     "回答的是時間，題目問的是誰。"
+    ],
+    [
+     "The watch was a retirement gift.",
+     "這支錶是退休禮物。",
+     "watch 只是和時間有關，沒有回答問題。"
+    ],
+    [
+     "Is there a problem with them?",
+     "時數有什麼問題嗎？",
+     "用問句回應：先問清楚為什麼要查，是很自然的反應。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "直述句",
+   "who": "M",
+   "q": "I can't seem to open the file you sent me.",
+   "zh": "你傳給我的檔案我好像打不開。",
+   "opts": [
+    [
+     "It closes at six on weekdays.",
+     "平日六點關門。",
+     "closes 和 open 意思相反，但在講營業時間。"
+    ],
+    [
+     "Which version of the software are you using?",
+     "你用的是哪一版的軟體？",
+     "反問軟體版本，是在幫對方找出打不開的原因。"
+    ],
+    [
+     "The filing cabinet by the window.",
+     "窗戶旁邊的檔案櫃。",
+     "filing 和 file 發音相近，但在講櫃子的位置。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "Yes/No 問句",
+   "who": "W",
+   "q": "Do we have enough brochures for the trade fair?",
+   "zh": "商展用的手冊夠嗎？",
+   "opts": [
+    [
+     "The fare went up in March.",
+     "票價三月漲了。",
+     "fare 和 fair 同音，但在講票價。"
+    ],
+    [
+     "I just ordered another box.",
+     "我剛又訂了一箱。",
+     "間接回答：已經加訂一箱，數量不用擔心。"
+    ],
+    [
+     "Yes, that seems fair to me.",
+     "對，我覺得那樣很公平。",
+     "fair 在這裡是「公平」，不是展覽，而且沒有回答數量夠不夠。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "Wh 問句",
+   "who": "M",
+   "q": "Why has the loading dock been closed off?",
+   "zh": "卸貨區為什麼封起來了？",
+   "opts": [
+    [
+     "The pavement is being resurfaced.",
+     "路面正在重新鋪設。",
+     "直接說明原因：正在鋪路面，所以封起來。"
+    ],
+    [
+     "It's quite close to the station.",
+     "離車站很近。",
+     "close 是「近」，和 closed 發音相近，回答的是位置。"
+    ],
+    [
+     "I'll unload the dishwasher later.",
+     "我等一下再把洗碗機裡的東西拿出來。",
+     "unload 和 loading 發音相近，但在講洗碗機。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "附加與否定問句",
+   "who": "W",
+   "q": "You've worked with this supplier before, haven't you?",
+   "zh": "你以前和這家供應商合作過，對吧？",
+   "opts": [
+    [
+     "That was my predecessor.",
+     "那是我的前任。",
+     "間接回答：合作過的是前任，不是我。"
+    ],
+    [
+     "There are more supplies in the closet.",
+     "櫃子裡還有備品。",
+     "supplies 和 supplier 發音相近，但在講備品放在哪裡。"
+    ],
+    [
+     "Yes, I walk there every day.",
+     "對，我每天走路去。",
+     "walk 和 work 發音相近，但在講走路。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "請求與建議",
+   "who": "M",
+   "q": "Why don't we invite the whole sales team to the demonstration?",
+   "zh": "我們要不要邀請整個業務團隊來看示範？",
+   "opts": [
+    [
+     "Because it wasn't on sale.",
+     "因為它沒有特價。",
+     "Why don't we 是提議，不是問原因；sale 只是重複的字。"
+    ],
+    [
+     "The room only holds fifteen.",
+     "那個房間只能坐十五個人。",
+     "間接回答：位子不夠，表示沒辦法邀請全部的人。"
+    ],
+    [
+     "They sold more than last quarter.",
+     "他們賣得比上一季多。",
+     "sold 和 sales 有關，但沒有回應提議。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "Yes/No 問句",
+   "who": "W",
+   "q": "Is the cafeteria still serving lunch?",
+   "zh": "員工餐廳還有供應午餐嗎？",
+   "opts": [
+    [
+     "She's been with the service desk since May.",
+     "她從五月起在服務台工作。",
+     "service 和 serving 發音相近，但在講一個人的工作。"
+    ],
+    [
+     "A table for four, please.",
+     "請給我四人座的位子。",
+     "只是和用餐有關，像在餐廳帶位時說的話。"
+    ],
+    [
+     "If you hurry, you can still get something.",
+     "動作快一點的話，還吃得到東西。",
+     "間接回答：趕快去還有，表示快要結束了。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "選擇問句",
+   "who": "M",
+   "q": "Do you want the report printed, or is a digital copy fine?",
+   "zh": "報告要印出來，還是電子檔就可以？",
+   "opts": [
+    [
+     "The painter's coming tomorrow.",
+     "油漆工明天會來。",
+     "painter 和 printed 發音相近，但在講油漆工。"
+    ],
+    [
+     "Yes, I reported it to security.",
+     "對，我向保全通報了。",
+     "二選一的問題不能用 Yes 回答；reported 在這裡是「通報」。"
+    ],
+    [
+     "Just e-mail it to me.",
+     "用電子郵件寄給我就好。",
+     "用電子郵件寄，就是選電子檔。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "Wh 問句",
+   "who": "W",
+   "q": "What did the inspector say about our kitchen?",
+   "zh": "檢查員對我們的廚房有什麼意見？",
+   "opts": [
+    [
+     "Yes, I expect so.",
+     "對，我想會的。",
+     "What 問句不能用 Yes 回答；expect 和 inspector 發音相近。"
+    ],
+    [
+     "We need to replace one smoke detector.",
+     "我們要換掉一個煙霧偵測器。",
+     "直接說出檢查員要求改善的地方。"
+    ],
+    [
+     "The chicken is our best seller.",
+     "雞肉是我們賣得最好的。",
+     "chicken 和 kitchen 發音相近，但在講菜色。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "附加與否定問句",
+   "who": "M",
+   "q": "The fitness center isn't open on holidays, is it?",
+   "zh": "健身房假日沒有開，對吧？",
+   "opts": [
+    [
+     "It is, but just until noon.",
+     "有開，但只到中午。",
+     "附加問句照事實回答：It is 表示有開。"
+    ],
+    [
+     "I spent mine at the coast.",
+     "我的假期是在海邊過的。",
+     "在講自己怎麼過假期，沒有回答有沒有開。"
+    ],
+    [
+     "These shoes don't fit me.",
+     "這雙鞋我穿不下。",
+     "fit 和 fitness 發音相近，但在講鞋子的尺寸。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "Wh 問句",
+   "who": "W",
+   "q": "Which of these fabric samples do you prefer for the lobby chairs?",
+   "zh": "大廳的椅子，這幾種布料樣品你喜歡哪一種？",
+   "opts": [
+    [
+     "The chairperson is out of town.",
+     "主席出差了。",
+     "chairperson 和 chairs 發音相近，但在講人。"
+    ],
+    [
+     "Whichever hides stains the best.",
+     "最能遮住污漬的那種。",
+     "沒有指定哪一塊，而是說出選擇的標準，也能回答 which。"
+    ],
+    [
+     "No, I haven't seated anyone yet.",
+     "沒有，我還沒帶任何人入座。",
+     "Which 問句不能用 No 回答；seated 只是和椅子有關。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "請求與建議",
+   "who": "M",
+   "q": "Would you mind turning down the air conditioning?",
+   "zh": "可以把冷氣調弱一點嗎？",
+   "opts": [
+    [
+     "Yes, the conditions were excellent.",
+     "對，條件非常好。",
+     "conditions 和 conditioning 發音相近，但在講條件或狀況。"
+    ],
+    [
+     "Not at all. I was getting cold, too.",
+     "當然可以，我也開始覺得冷了。",
+     "Would you mind 的回答用 Not at all，表示不介意、願意幫忙。"
+    ],
+    [
+     "He turned down the offer.",
+     "他拒絕了那個提議。",
+     "turn down 在這裡是「拒絕」。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "Wh 問句",
+   "who": "W",
+   "q": "Who's leading the orientation for the summer interns?",
+   "zh": "暑期實習生的新人說明會由誰主持？",
+   "opts": [
+    [
+     "Didn't you see Marta's e-mail?",
+     "你沒看到 Marta 的電子郵件嗎？",
+     "間接回答：答案寫在 Marta 的信裡，請對方去看。"
+    ],
+    [
+     "Turn left at the intersection.",
+     "在路口左轉。",
+     "intersection 和 interns 發音相近，但在指路。"
+    ],
+    [
+     "About a dozen of them.",
+     "大約十二個。",
+     "回答的是人數，題目問的是誰。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "選擇問句",
+   "who": "M",
+   "q": "Is the workshop on negotiation this Thursday or next?",
+   "zh": "談判工作坊是這週四還是下週四？",
+   "opts": [
+    [
+     "It's been moved to the fall.",
+     "已經改到秋天了。",
+     "兩個都不是：工作坊延到秋天。"
+    ],
+    [
+     "The shop opens at ten.",
+     "那家店十點開門。",
+     "shop 和 workshop 發音相近，但在講商店。"
+    ],
+    [
+     "Six participants and an instructor.",
+     "六位學員和一位講師。",
+     "回答的是有哪些人，題目問的是日期。"
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "t": "直述句",
+   "who": "W",
+   "q": "The lobby looks so much brighter than it used to.",
+   "zh": "大廳看起來比以前亮好多。",
+   "opts": [
+    [
+     "I'm not used to the early hours.",
+     "我還不習慣這麼早。",
+     "used to 在這裡是「習慣」，和題目的「以前」意思不同。"
+    ],
+    [
+     "He's the brightest student in the class.",
+     "他是班上最聰明的學生。",
+     "brightest 在這裡是「聰明」，不是「明亮」。"
+    ],
+    [
+     "They finally replaced the old light fixtures.",
+     "他們終於把舊的燈具換掉了。",
+     "說明變亮的原因，是自然的回應。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "Wh 問句",
+   "who": "M",
+   "q": "How long will the elevator be out of service?",
+   "zh": "電梯會停用多久？",
+   "opts": [
+    [
+     "Up to the eighth floor.",
+     "到八樓。",
+     "回答的是樓層，題目問的是多久。"
+    ],
+    [
+     "There's a notice posted beside it.",
+     "旁邊有貼公告。",
+     "間接回答：時間寫在公告上，請對方自己看。"
+    ],
+    [
+     "The customer service desk.",
+     "顧客服務台。",
+     "只是重複 service，沒有回答多久。"
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "t": "附加與否定問句",
+   "who": "W",
+   "q": "Aren't you going to the awards dinner tonight?",
+   "zh": "你今晚不去頒獎晚宴嗎？",
+   "opts": [
+    [
+     "The reward was five hundred dollars.",
+     "賞金是五百美元。",
+     "reward 和 award 發音相近，但在講賞金。"
+    ],
+    [
+     "The grilled salmon, please.",
+     "請給我烤鮭魚。",
+     "只是和晚餐有關，像在點餐。"
+    ],
+    [
+     "I have an early flight tomorrow.",
+     "我明天要搭很早的班機。",
+     "間接回答：明天要早起搭飛機，所以不去。"
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "t": "Yes/No 問句",
+   "who": "M",
+   "q": "Can you see whether the Hendricks order has shipped?",
+   "zh": "你可以看一下 Hendricks 的訂單出貨了嗎？",
+   "opts": [
+    [
+     "The tracking page shows it left last night.",
+     "追蹤頁面顯示昨晚已經寄出。",
+     "查到的結果是昨晚寄出，表示已經出貨。"
+    ],
+    [
+     "In alphabetical order.",
+     "照字母順序。",
+     "order 在這裡是「順序」，不是訂單。"
+    ],
+    [
+     "It's a ten-hour trip by ship.",
+     "搭船要十個小時。",
+     "ship 在這裡是「船」，和出貨無關。"
+    ]
+   ],
+   "a": 0
+  }
+ ],
+ "p3": [
+  {
+   "title": "研討會人數增加",
+   "lines": [
+    [
+     "W",
+     "Hi, this is Dana Whitfield from Corliss Medical. We've reserved your ballroom for our conference on the twelfth. I'm calling because registration has gone far better than we expected, and we'll now have closer to three hundred people.",
+     "您好，我是 Corliss Medical 的 Dana Whitfield。我們訂了十二號的宴會廳辦研討會。我打來是因為報名狀況比預期好很多，現在會有將近三百人。"
+    ],
+    [
+     "M",
+     "Congratulations! Let me see. The ballroom holds up to three fifty, so space won't be a problem. The parking garage will be, though. It's closed for repairs that week.",
+     "恭喜！我看一下。宴會廳最多可以容納三百五十人，所以空間沒問題。不過停車場會有問題，那一週要關閉整修。"
+    ],
+    [
+     "W",
+     "Oh, that is a concern. Most of our attendees are driving in.",
+     "喔，那就麻煩了。我們大部分的與會者都會開車來。"
+    ],
+    [
+     "M",
+     "What some groups have done is use the lot at the stadium. It's only ten minutes away, and I could arrange a shuttle bus for you. I'd just need to know your start and end times.",
+     "有些團體會改用體育場的停車場。只要十分鐘，我可以幫您安排接駁車。我只需要知道開始和結束的時間。"
+    ],
+    [
+     "W",
+     "That would work. I'll e-mail you the schedule this afternoon.",
+     "這樣可以。我今天下午把時程表寄給您。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "Why is the woman calling?",
+     "zh": "女子為什麼打電話？",
+     "opts": [
+      [
+       "To request a discount on a room",
+       "沒有提到折扣。"
+      ],
+      [
+       "To report a change in attendance",
+       "她說報名人數比預期多很多，也就是出席人數有變動。"
+      ],
+      [
+       "To move an event to another date",
+       "日期還是十二號，沒有要改。"
+      ],
+      [
+       "To ask about catering options",
+       "沒有提到餐點。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "I'm calling because registration has gone far better than we expected, and we'll now have closer to three hundred people."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What problem does the man mention?",
+     "zh": "男子提到什麼問題？",
+     "opts": [
+      [
+       "A ballroom is too small.",
+       "宴會廳可以容納三百五十人，空間足夠。"
+      ],
+      [
+       "A shuttle bus has broken down.",
+       "接駁車是他提出的解決方法，沒有故障。"
+      ],
+      [
+       "A parking facility will be unavailable.",
+       "停車場那一週要整修，不能用。"
+      ],
+      [
+       "A stadium will be closed.",
+       "關閉的是停車場；體育場的停車場可以用。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "The parking garage will be, though. It's closed for repairs that week."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman say she will send?",
+     "zh": "女子說她會寄什麼？",
+     "opts": [
+      [
+       "A schedule",
+       "她說下午會把時程表寄過去。"
+      ],
+      [
+       "A guest list",
+       "只提到人數，沒有說要寄名單。"
+      ],
+      [
+       "A deposit",
+       "沒有提到訂金。"
+      ],
+      [
+       "A map of the area",
+       "提到體育場的位置，但沒有說要寄地圖。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       4,
+       "I'll e-mail you the schedule this afternoon."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "禮品店的陶碗",
+   "lines": [
+    [
+     "M",
+     "Priya, have you looked at last month's numbers for the gift shop? The ceramic bowls by that local artist are almost sold out again.",
+     "Priya，你看過禮品店上個月的數字了嗎？那位本地藝術家的陶碗又快賣完了。"
+    ],
+    [
+     "W",
+     "I saw. We can't keep them on the shelves. I called the artist about increasing our order, but he makes every piece by hand, and he's already working at full capacity.",
+     "我看到了，一上架就賣掉。我打給那位藝術家想增加訂量，但他每一件都是手工做的，產能已經滿了。"
+    ],
+    [
+     "M",
+     "That's a shame. Could we stock something similar from another potter in the meantime?",
+     "真可惜。這段時間可以進其他陶藝家的類似作品嗎？"
+    ],
+    [
+     "W",
+     "Possibly. Actually, there's a craft fair at the Riverside Center this weekend. Why don't we go together and see what's there?",
+     "也許可以。對了，這個週末 Riverside Center 有手工藝市集。我們一起去看看有什麼，好不好？"
+    ],
+    [
+     "M",
+     "I'm supposed to be training the new cashier on Saturday, but I'm free on Sunday.",
+     "星期六我要訓練新的收銀員，不過星期日有空。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What does the man say about the ceramic bowls?",
+     "zh": "關於陶碗，男子說了什麼？",
+     "opts": [
+      [
+       "They are selling quickly.",
+       "他說又快賣完了，表示賣得很快。"
+      ],
+      [
+       "They were damaged in shipping.",
+       "沒有提到運送損壞。"
+      ],
+      [
+       "They are priced too high.",
+       "沒有提到價格。"
+      ],
+      [
+       "They were moved to a new shelf.",
+       "女子說的 keep them on the shelves 是指很快就賣掉，不是換位置。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "The ceramic bowls by that local artist are almost sold out again."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why is the artist unable to fill a larger order?",
+     "zh": "藝術家為什麼沒辦法接更多訂單？",
+     "opts": [
+      [
+       "He has run out of materials.",
+       "沒有提到材料不夠。"
+      ],
+      [
+       "He is already working as much as he can.",
+       "每一件都是手工做的，而且產能已經滿了。"
+      ],
+      [
+       "He is moving to another city.",
+       "沒有提到搬家。"
+      ],
+      [
+       "He signed a contract with another shop.",
+       "提到的是向其他陶藝家進貨，不是他和別家店簽約。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "he makes every piece by hand, and he's already working at full capacity."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman suggest doing?",
+     "zh": "女子建議做什麼？",
+     "opts": [
+      [
+       "Training a new cashier",
+       "這是男子星期六原本要做的事，不是女子的建議。"
+      ],
+      [
+       "Attending a craft fair",
+       "她提議週末一起去手工藝市集。"
+      ],
+      [
+       "Raising some prices",
+       "沒有提到漲價。"
+      ],
+      [
+       "Holding a sale on Sunday",
+       "星期日是男子有空的日子，沒有說要辦特賣。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       3,
+       "Why don't we go together and see what's there?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "董事會簡報的數字",
+   "lines": [
+    [
+     "W",
+     "Marcus, do you have a minute? I'm putting together the slides for tomorrow's presentation to the board, and I still don't have the figures from the Denver branch.",
+     "Marcus，你有空嗎？我在做明天要給董事會看的簡報，但還沒拿到丹佛分公司的數字。"
+    ],
+    [
+     "M",
+     "Really? I spoke with them on Monday, and they promised to send everything by noon today.",
+     "真的嗎？我星期一和他們談過，他們答應今天中午前會全部寄來。"
+    ],
+    [
+     "W",
+     "It's almost four o'clock.",
+     "現在快四點了。"
+    ],
+    [
+     "M",
+     "You're right. I'll call the branch manager. And if I can't reach her, I can pull the figures from the accounting system myself. They won't be final, but they'll be close.",
+     "你說得對，我打給分公司經理。如果找不到她，我可以自己從會計系統抓數字。不會是最後的數字，但會很接近。"
+    ],
+    [
+     "W",
+     "All right. If we end up using those, please put a note on the slide saying the numbers may change. I don't want to mislead the board.",
+     "好。如果最後用的是那些數字，請在投影片上註明數字可能會變動。我不想誤導董事會。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What is the woman working on?",
+     "zh": "女子在做什麼？",
+     "opts": [
+      [
+       "A presentation",
+       "她在做明天給董事會看的簡報。"
+      ],
+      [
+       "A travel budget",
+       "沒有提到出差預算。"
+      ],
+      [
+       "A job description",
+       "沒有提到職缺。"
+      ],
+      [
+       "A branch opening",
+       "Denver branch 是要提供數字的分公司，沒有要開新分公司。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "I'm putting together the slides for tomorrow's presentation to the board,"
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "What does the woman imply when she says, \"It's almost four o'clock\"?",
+     "zh": "女子說「快四點了」，意思是什麼？",
+     "opts": [
+      [
+       "She has to leave the office soon.",
+       "她是在回應資料還沒到，不是要下班。"
+      ],
+      [
+       "A meeting is about to begin.",
+       "簡報是明天，沒有會議快開始。"
+      ],
+      [
+       "Some information is late.",
+       "對方答應中午前寄來，現在快四點了，表示資料遲到了。"
+      ],
+      [
+       "She thinks a clock is wrong.",
+       "沒有提到時鐘不準。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "I spoke with them on Monday, and they promised to send everything by noon today."
+      ],
+      [
+       2,
+       "It's almost four o'clock."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman ask the man to do if necessary?",
+     "zh": "必要的時候，女子請男子做什麼？",
+     "opts": [
+      [
+       "Remove the name of a branch",
+       "沒有要拿掉分公司的名稱。"
+      ],
+      [
+       "Correct an accounting error",
+       "提到會計系統，但沒有說有錯誤。"
+      ],
+      [
+       "Indicate that some figures are not final",
+       "女子請他在投影片上註明數字可能會變動。"
+      ],
+      [
+       "Make the text easier to read",
+       "沒有提到文字太小或看不清楚。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       4,
+       "If we end up using those, please put a note on the slide saying the numbers may change."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "看公寓",
+   "lines": [
+    [
+     "M",
+     "Hello, I'm interested in the two-bedroom apartment on Fenwick Street. Is it still available?",
+     "您好，我對 Fenwick 街的兩房公寓有興趣，還在出租嗎？"
+    ],
+    [
+     "W",
+     "It is. The current tenant moves out on the thirtieth, but we'll need about a week to repaint, so you could have the keys on the eighth.",
+     "還在。目前的房客三十號搬走，但我們需要大約一週重新粉刷，所以八號可以把鑰匙給您。"
+    ],
+    [
+     "M",
+     "Hmm, my lease ends on the thirty-first. I'd have nowhere to put my furniture for that week.",
+     "嗯，我的租約三十一號到期。那一週我的家具沒地方放。"
+    ],
+    [
+     "W",
+     "That happens a lot. There are storage units in the basement, and you could use one at no charge until you move in.",
+     "這種情況很常見。地下室有儲藏室，在您搬進來之前可以免費使用一間。"
+    ],
+    [
+     "M",
+     "That would really help. Could I see the place first?",
+     "那真是幫了大忙。我可以先看看房子嗎？"
+    ],
+    [
+     "W",
+     "Of course. Would tomorrow evening around six suit you?",
+     "當然。明天傍晚六點左右方便嗎？"
+    ],
+    [
+     "M",
+     "I'm at work until six thirty. How about seven?",
+     "我上班到六點半，七點可以嗎？"
+    ],
+    [
+     "W",
+     "That's fine. I'll meet you at the front entrance.",
+     "可以。我在大門口等您。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "Why will the apartment not be ready immediately?",
+     "zh": "公寓為什麼不能馬上入住？",
+     "opts": [
+      [
+       "It will be painted.",
+       "前房客搬走後，要花大約一週重新粉刷。"
+      ],
+      [
+       "Its lease is being rewritten.",
+       "到期的是男子現在的租約，沒有說要重寫。"
+      ],
+      [
+       "Its kitchen is being remodeled.",
+       "沒有提到廚房。"
+      ],
+      [
+       "Its tenant has asked for more time.",
+       "房客三十號搬走，沒有要求延後。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "we'll need about a week to repaint, so you could have the keys on the eighth."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman offer the man?",
+     "zh": "女子提供男子什麼？",
+     "opts": [
+      [
+       "Free use of a storage space",
+       "搬進來之前可以免費使用地下室的儲藏室。"
+      ],
+      [
+       "A lower monthly rent",
+       "免費的是儲藏室，沒有說租金會降低。"
+      ],
+      [
+       "Help from a moving company",
+       "沒有提到搬家公司。"
+      ],
+      [
+       "A key to the front entrance",
+       "大門口是見面的地點，沒有說要先給鑰匙。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       3,
+       "There are storage units in the basement, and you could use one at no charge until you move in."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What will the man most likely do tomorrow evening?",
+     "zh": "男子明天傍晚最可能做什麼？",
+     "opts": [
+      [
+       "Sign a lease",
+       "他說要先看房子，還沒有要簽約。"
+      ],
+      [
+       "View an apartment",
+       "兩人約好明天七點看房子。"
+      ],
+      [
+       "Move some furniture",
+       "家具要等租約到期才搬，不是明天。"
+      ],
+      [
+       "Meet his current landlord",
+       "他要見的是女子，沒有提到現在的房東。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       5,
+       "Would tomorrow evening around six suit you?"
+      ],
+      [
+       6,
+       "I'm at work until six thirty. How about seven?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "攪拌機故障",
+   "lines": [
+    [
+     "W",
+     "Good morning, Halden Kitchen Equipment. How can I help you?",
+     "早安，這裡是 Halden 廚房設備。有什麼可以為您服務？"
+    ],
+    [
+     "M",
+     "Hi, this is Tom at Rosewood Bakery. The mixer we bought from you in the spring has started making a loud grinding noise.",
+     "您好，我是 Rosewood 麵包店的 Tom。我們春天向你們買的攪拌機開始發出很大的摩擦聲。"
+    ],
+    [
+     "W",
+     "I'm sorry to hear that. Is it still running?",
+     "很抱歉聽到這個消息。它還能運轉嗎？"
+    ],
+    [
+     "M",
+     "It is, but I don't want to risk it. We have to make four hundred pastries for a wedding on Saturday.",
+     "可以，但我不想冒險。我們星期六要為一場婚禮做四百個糕點。"
+    ],
+    [
+     "W",
+     "I understand. Our repair technician is booked through Friday, I'm afraid. What I can do is lend you one of our showroom models until yours is fixed. And yours is still under warranty, so the repair won't cost you anything.",
+     "我了解。可惜我們的維修人員到星期五都排滿了。我可以先借您一台展示機，用到您的修好為止。您的機器還在保固期內，所以修理不用錢。"
+    ],
+    [
+     "M",
+     "That's a huge relief. Do I need to pick it up?",
+     "真是鬆了一口氣。我需要自己去拿嗎？"
+    ],
+    [
+     "W",
+     "No, our driver can drop it off this afternoon.",
+     "不用，我們的司機今天下午可以送過去。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the purpose of the man's call?",
+     "zh": "男子打電話的目的是什麼？",
+     "opts": [
+      [
+       "To report a problem with a machine",
+       "他說攪拌機發出很大的摩擦聲。"
+      ],
+      [
+       "To order additional equipment",
+       "他沒有要再買機器。"
+      ],
+      [
+       "To ask for a refund",
+       "沒有提到退款。"
+      ],
+      [
+       "To change a delivery address",
+       "女子提到會送機器過去，但沒有要改地址。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "The mixer we bought from you in the spring has started making a loud grinding noise."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why is the man worried?",
+     "zh": "男子為什麼擔心？",
+     "opts": [
+      [
+       "A wedding date has been moved forward.",
+       "婚禮在星期六，沒有說提前。"
+      ],
+      [
+       "He has a large order to complete.",
+       "星期六之前要做四百個糕點。"
+      ],
+      [
+       "His bakery is short of staff.",
+       "沒有提到人手不足。"
+      ],
+      [
+       "A warranty has expired.",
+       "女子說還在保固期內。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       3,
+       "We have to make four hundred pastries for a wedding on Saturday."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman offer to do?",
+     "zh": "女子提議做什麼？",
+     "opts": [
+      [
+       "Send a technician today",
+       "維修人員到星期五都排滿了。"
+      ],
+      [
+       "Extend a warranty",
+       "機器還在保固期內，但沒有說要延長。"
+      ],
+      [
+       "Give a tour of a showroom",
+       "showroom 是指展示機，沒有要帶他參觀。"
+      ],
+      [
+       "Provide a temporary replacement",
+       "她願意先借一台展示機，用到修好為止。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       4,
+       "What I can do is lend you one of our showroom models until yours is fixed."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "雜誌編輯的人選",
+   "lines": [
+    [
+     "W",
+     "I've just finished the last interview for the editor position. Of the three, I was most impressed with Leo Santini.",
+     "我剛結束編輯職位的最後一場面試。三個人之中，我對 Leo Santini 印象最好。"
+    ],
+    [
+     "M",
+     "Really? He has the least experience of the group.",
+     "真的嗎？他是裡面經驗最少的。"
+    ],
+    [
+     "W",
+     "True, but the other two had barely looked at our magazine. He came in with a list of ideas for the travel section.",
+     "是沒錯，但另外兩位幾乎沒看過我們的雜誌。他來的時候帶了一份旅遊單元的點子清單。"
+    ],
+    [
+     "M",
+     "That does say something. What salary did he ask for?",
+     "這確實能說明一些事。他希望的薪水是多少？"
+    ],
+    [
+     "W",
+     "A little above our range. I told him I'd have to check with you.",
+     "比我們的範圍高一點。我跟他說要先問你。"
+    ],
+    [
+     "M",
+     "Well, Nadia's moving to part-time in April, so that frees up some of the budget. Could you call his references before we make an offer?",
+     "嗯，Nadia 四月要改成兼職，所以會空出一些預算。在我們正式錄取之前，你可以先打給他的推薦人嗎？"
+    ],
+    [
+     "W",
+     "I've already left messages for two of them.",
+     "我已經留言給其中兩位了。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What are the speakers mainly discussing?",
+     "zh": "兩人主要在討論什麼？",
+     "opts": [
+      [
+       "Which candidate to hire",
+       "他們在比較面試者，討論要不要錄取 Leo Santini。"
+      ],
+      [
+       "How to improve a magazine",
+       "旅遊單元的點子是面試者準備的，不是討論的主題。"
+      ],
+      [
+       "When to schedule interviews",
+       "面試已經全部結束了。"
+      ],
+      [
+       "Whether to promote a colleague",
+       "Nadia 要改成兼職，沒有人要升遷。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "I've just finished the last interview for the editor position. Of the three, I was most impressed with Leo Santini."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman say about Leo Santini?",
+     "zh": "關於 Leo Santini，女子說了什麼？",
+     "opts": [
+      [
+       "He has worked for several magazines.",
+       "男子說他的經驗最少。"
+      ],
+      [
+       "He prepared well for the interview.",
+       "他帶了一份點子清單來，表示事先做了準備。"
+      ],
+      [
+       "He accepted the salary offered.",
+       "他要的薪水比範圍高，還沒有談定。"
+      ],
+      [
+       "He was recommended by a coworker.",
+       "提到要打給推薦人，但沒有說是同事推薦的。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       2,
+       "the other two had barely looked at our magazine. He came in with a list of ideas for the travel section."
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "Why does the man mention Nadia?",
+     "zh": "男子為什麼提到 Nadia？",
+     "opts": [
+      [
+       "To suggest another interviewer",
+       "沒有要再找人面試。"
+      ],
+      [
+       "To recommend her for the position",
+       "她是要減少工時，不是要應徵。"
+      ],
+      [
+       "To explain how a salary can be paid",
+       "Nadia 改成兼職會空出預算，可以用來付比較高的薪水。"
+      ],
+      [
+       "To point out a scheduling conflict",
+       "四月是她改兼職的時間，沒有行程衝突。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       5,
+       "Nadia's moving to part-time in April, so that frees up some of the budget."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "錯過轉機",
+   "lines": [
+    [
+     "M",
+     "Excuse me. My flight from Lisbon was delayed, and I've missed my connection to Oslo.",
+     "不好意思，我從里斯本來的班機誤點，錯過了轉往奧斯陸的班機。"
+    ],
+    [
+     "W",
+     "Let me look. There's a direct flight at nine tomorrow morning. I can also put you on one tonight at seven forty, but that one stops in Copenhagen.",
+     "我看一下。明天早上九點有一班直飛。我也可以幫您排今晚七點四十分的，但那班會停哥本哈根。"
+    ],
+    [
+     "M",
+     "I'm giving a speech at ten tomorrow.",
+     "我明天十點要演講。"
+    ],
+    [
+     "W",
+     "Tonight it is, then. You'll land just after midnight. Is that all right?",
+     "那就今晚了。您會在午夜剛過時抵達，可以嗎？"
+    ],
+    [
+     "M",
+     "It'll have to be. What about my suitcase?",
+     "也只能這樣了。我的行李箱呢？"
+    ],
+    [
+     "W",
+     "It'll be transferred automatically. And since you have over four hours to wait, here's a voucher you can use at any restaurant in this terminal.",
+     "會自動轉過去。另外，因為您要等四個多小時，這張餐券可以在這個航廈的任何一家餐廳使用。"
+    ],
+    [
+     "M",
+     "Thanks. I haven't eaten since breakfast.",
+     "謝謝，我早餐之後就沒吃東西了。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What problem does the man have?",
+     "zh": "男子遇到什麼問題？",
+     "opts": [
+      [
+       "His suitcase is missing.",
+       "他問行李怎麼辦，女子說會自動轉過去，沒有不見。"
+      ],
+      [
+       "He went to the wrong terminal.",
+       "沒有提到走錯航廈。"
+      ],
+      [
+       "His flight was overbooked.",
+       "問題是誤點，不是超賣。"
+      ],
+      [
+       "He missed a connecting flight.",
+       "前一班誤點，所以錯過往奧斯陸的轉機。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "My flight from Lisbon was delayed, and I've missed my connection to Oslo."
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "Why does the man say, \"I'm giving a speech at ten tomorrow\"?",
+     "zh": "男子為什麼說「我明天十點要演講」？",
+     "opts": [
+      [
+       "To request a seat upgrade",
+       "沒有提到升等。"
+      ],
+      [
+       "To explain why he is nervous",
+       "他在說明時間的限制，沒有說緊張。"
+      ],
+      [
+       "To invite the woman to an event",
+       "他沒有邀請女子。"
+      ],
+      [
+       "To reject a suggested flight",
+       "搭早上九點的班機會來不及十點演講，所以不能搭那一班。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "There's a direct flight at nine tomorrow morning."
+      ],
+      [
+       2,
+       "I'm giving a speech at ten tomorrow."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman give the man?",
+     "zh": "女子給了男子什麼？",
+     "opts": [
+      [
+       "A meal voucher",
+       "她給了一張可以在餐廳使用的券。"
+      ],
+      [
+       "A hotel reservation",
+       "他今晚就出發，沒有要住飯店。"
+      ],
+      [
+       "A map of the terminal",
+       "只說餐廳在這個航廈，沒有給地圖。"
+      ],
+      [
+       "A luggage tag",
+       "行李會自動轉運，沒有給行李牌。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       5,
+       "And since you have over four hours to wait, here's a voucher you can use at any restaurant in this terminal."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "儲藏室改成會議室",
+   "lines": [
+    [
+     "W",
+     "Thanks for coming by, Mr. Alvarez. As I said on the phone, we'd like to turn this storeroom into a meeting room.",
+     "謝謝您過來，Alvarez 先生。就像我在電話裡說的，我們想把這間儲藏室改成會議室。"
+    ],
+    [
+     "M",
+     "It's a good size. The trouble is, there's no window, so you'd need a proper ventilation system. That will be your biggest expense.",
+     "大小很適合。問題是沒有窗戶，所以需要裝合格的通風系統。那會是最大的一筆費用。"
+    ],
+    [
+     "W",
+     "I was afraid of that. Could it be finished before our busy season starts in September?",
+     "我就擔心這個。可以在九月旺季開始前完工嗎？"
+    ],
+    [
+     "M",
+     "The work itself only takes three weeks. But we'd need a permit from the city first, and lately that's been taking a month or more.",
+     "工程本身只要三週。但我們要先向市府申請許可，最近都要一個月以上。"
+    ],
+    [
+     "W",
+     "So we shouldn't wait.",
+     "那就不能再等了。"
+    ],
+    [
+     "M",
+     "Right. If you can give me the floor plans today, I'll submit the application first thing tomorrow.",
+     "對。如果今天可以給我平面圖，我明天一早就送出申請。"
+    ],
+    [
+     "W",
+     "They're in my office. Come with me.",
+     "在我的辦公室，跟我來。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What does the woman want to do?",
+     "zh": "女子想做什麼？",
+     "opts": [
+      [
+       "Rent a larger office",
+       "是改裝現有的空間，不是租新的。"
+      ],
+      [
+       "Reserve a meeting room",
+       "會議室還不存在，是要改建出來的。"
+      ],
+      [
+       "Convert a storage area",
+       "她想把儲藏室改成會議室。"
+      ],
+      [
+       "Sell some old furniture",
+       "沒有提到家具。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "As I said on the phone, we'd like to turn this storeroom into a meeting room."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "According to the man, what will cost the most?",
+     "zh": "男子說哪一項最花錢？",
+     "opts": [
+      [
+       "Installing a window",
+       "他說沒有窗戶，但沒有要加裝窗戶。"
+      ],
+      [
+       "Improving the air circulation",
+       "他說通風系統是最大的一筆費用。"
+      ],
+      [
+       "Obtaining a city permit",
+       "許可是花時間，不是最花錢的。"
+      ],
+      [
+       "Replacing the floor",
+       "floor plans 是平面圖，沒有要換地板。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "you'd need a proper ventilation system. That will be your biggest expense."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What will the speakers most likely do next?",
+     "zh": "兩人接下來最可能做什麼？",
+     "opts": [
+      [
+       "Visit a city office",
+       "申請是男子明天才要送。"
+      ],
+      [
+       "Get some floor plans",
+       "女子說平面圖在她的辦公室，請男子跟她去。"
+      ],
+      [
+       "Measure a room",
+       "男子已經說大小很適合，沒有要量。"
+      ],
+      [
+       "Sign a contract",
+       "沒有提到要簽約。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       5,
+       "If you can give me the floor plans today, I'll submit the application first thing tomorrow."
+      ],
+      [
+       6,
+       "They're in my office. Come with me."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "銀行 App 的測試意見",
+   "lines": [
+    [
+     "M",
+     "Have you read the comments people left after testing our banking app?",
+     "你看過大家測試我們的銀行 App 之後留的意見了嗎？"
+    ],
+    [
+     "W",
+     "I'm about halfway through. Most people like the layout, but a lot of them gave up when they were asked to upload a photo of their ID.",
+     "我看了大約一半。大部分的人喜歡版面，但很多人在要求上傳證件照片時就放棄了。"
+    ],
+    [
+     "M",
+     "That surprised me. We tried that step in the office, and it worked every time.",
+     "我很意外。我們在辦公室試過那個步驟，每次都成功。"
+    ],
+    [
+     "W",
+     "In the office, we all have new phones. I suspect the camera feature doesn't run well on older ones.",
+     "在辦公室，我們用的都是新手機。我懷疑相機功能在舊手機上跑不順。"
+    ],
+    [
+     "M",
+     "Good point. Before we change anything, let's find out which devices those users had. Could you ask the research team for that data?",
+     "有道理。在修改之前，我們先查出那些使用者用的是哪些裝置。你可以向研究團隊要那些資料嗎？"
+    ],
+    [
+     "W",
+     "Sure. I'm having lunch with them today, as it happens.",
+     "好啊，剛好我今天要和他們吃午餐。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What are the speakers mainly discussing?",
+     "zh": "兩人主要在討論什麼？",
+     "opts": [
+      [
+       "Plans for an office move",
+       "office 是他們測試的地點，沒有要搬家。"
+      ],
+      [
+       "The cost of new phones",
+       "提到新手機是在說明測試結果為什麼不同。"
+      ],
+      [
+       "A security problem at a bank",
+       "證件照片是 App 的一個步驟，沒有提到安全問題。"
+      ],
+      [
+       "Feedback on a product",
+       "他們在談使用者測試 App 後留下的意見。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Have you read the comments people left after testing our banking app?"
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What did many users have difficulty with?",
+     "zh": "很多使用者在哪裡遇到困難？",
+     "opts": [
+      [
+       "Remembering a password",
+       "沒有提到密碼。"
+      ],
+      [
+       "Understanding the layout",
+       "大部分的人喜歡版面。"
+      ],
+      [
+       "Finding a branch office",
+       "沒有提到找分行。"
+      ],
+      [
+       "Submitting an image",
+       "很多人在上傳證件照片時放棄。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "a lot of them gave up when they were asked to upload a photo of their ID."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the man ask the woman to do?",
+     "zh": "男子請女子做什麼？",
+     "opts": [
+      [
+       "Request some information",
+       "他請女子向研究團隊要裝置的資料。"
+      ],
+      [
+       "Order some new phones",
+       "他們要查使用者的裝置，沒有要買手機。"
+      ],
+      [
+       "Redesign a page",
+       "他說先不要修改，先查清楚。"
+      ],
+      [
+       "Arrange a team lunch",
+       "午餐是女子原本就有的行程，不是男子要求的。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       4,
+       "Could you ask the research team for that data?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "陰暗走道的植物",
+   "lines": [
+    [
+     "W",
+     "Welcome to Greenlea Garden Center. Can I help you find something?",
+     "歡迎光臨 Greenlea 園藝中心。需要幫您找什麼嗎？"
+    ],
+    [
+     "M",
+     "I manage the apartment complex across the street. We want to plant something along the front walkway, but it hardly gets any sun.",
+     "我是對街公寓社區的管理員。我們想在前面的走道旁種點東西，但那裡幾乎曬不到太陽。"
+    ],
+    [
+     "W",
+     "Ferns would do well there. They need very little care, too.",
+     "蕨類很適合，而且幾乎不用照顧。"
+    ],
+    [
+     "M",
+     "That's what I want to hear. We don't have a gardener on staff. How many would I need for about thirty meters?",
+     "這正是我想聽的，我們沒有請園丁。大約三十公尺需要幾株？"
+    ],
+    [
+     "W",
+     "Around sixty. I wouldn't put them in this week, though. There's frost in the forecast.",
+     "大約六十株。不過我不建議這週種，氣象預報說會有霜。"
+    ],
+    [
+     "M",
+     "Oh, I hadn't heard.",
+     "喔，我沒聽說。"
+    ],
+    [
+     "W",
+     "If you pay today, we can keep them in our greenhouse and deliver them once it warms up.",
+     "如果您今天付款，我們可以先放在溫室裡，等天氣回暖再送過去。"
+    ],
+    [
+     "M",
+     "Perfect. Let me get my company card.",
+     "太好了，我拿一下公司的卡。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "Who most likely is the man?",
+     "zh": "男子最可能是什麼人？",
+     "opts": [
+      [
+       "A professional gardener",
+       "他說他們沒有請園丁，而且要問店員的意見。"
+      ],
+      [
+       "A weather forecaster",
+       "天氣預報是女子提到的。"
+      ],
+      [
+       "A delivery driver",
+       "送貨是園藝中心提供的服務。"
+      ],
+      [
+       "A property manager",
+       "他說自己管理對街的公寓社區。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "I manage the apartment complex across the street."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why does the woman recommend waiting?",
+     "zh": "女子為什麼建議等一等？",
+     "opts": [
+      [
+       "Some plants are out of stock.",
+       "她說可以先幫他保留，沒有缺貨。"
+      ],
+      [
+       "Cold weather is expected.",
+       "預報說會有霜，這週種下去會受凍。"
+      ],
+      [
+       "A sale will begin soon.",
+       "沒有提到特價。"
+      ],
+      [
+       "A walkway is being repaired.",
+       "走道是要種植物的地方，沒有在整修。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       4,
+       "I wouldn't put them in this week, though. There's frost in the forecast."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman say the store can do?",
+     "zh": "女子說店裡可以做什麼？",
+     "opts": [
+      [
+       "Send someone to care for the plants",
+       "她說蕨類幾乎不用照顧，沒有要派人。"
+      ],
+      [
+       "Offer a discount on a large order",
+       "買六十株，但沒有提到折扣。"
+      ],
+      [
+       "Store a purchase temporarily",
+       "付款後可以先放在溫室，之後再送。"
+      ],
+      [
+       "Replace plants that do not survive",
+       "沒有提到更換。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       6,
+       "If you pay today, we can keep them in our greenhouse and deliver them once it warms up."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "印錯的海報",
+   "lines": [
+    [
+     "M",
+     "The posters for the trade show just arrived from the printer. Do you want to take a look?",
+     "商展的海報剛從印刷廠送來，你要看一下嗎？"
+    ],
+    [
+     "W",
+     "Yes, please. Oh, no. Our Web address is missing a letter.",
+     "好。喔，糟了，我們的網址少了一個字母。"
+    ],
+    [
+     "M",
+     "You're right. I can't believe none of us noticed.",
+     "真的。不敢相信我們都沒發現。"
+    ],
+    [
+     "W",
+     "Is there time to print them again?",
+     "還來得及重印嗎？"
+    ],
+    [
+     "M",
+     "There is, but rush service costs twice as much. Do you think people will really care about one letter?",
+     "來得及，但急件要兩倍的錢。你覺得真的有人會在意一個字母嗎？"
+    ],
+    [
+     "W",
+     "Nobody can visit a site that doesn't exist.",
+     "沒有人能打開不存在的網站。"
+    ],
+    [
+     "M",
+     "All right. I'll call the printer now and place the order.",
+     "好吧。我現在打給印刷廠下訂。"
+    ],
+    [
+     "W",
+     "And I'll look over the brochures. They were made from the same file.",
+     "那我來檢查手冊，它們是用同一個檔案做的。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What is wrong with the posters?",
+     "zh": "海報有什麼問題？",
+     "opts": [
+      [
+       "They were printed in the wrong color.",
+       "沒有提到顏色。"
+      ],
+      [
+       "They were delivered to the wrong place.",
+       "海報已經送到了，沒有送錯地方。"
+      ],
+      [
+       "They are larger than expected.",
+       "沒有提到大小。"
+      ],
+      [
+       "They contain a spelling error.",
+       "網址少了一個字母。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "Our Web address is missing a letter."
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "What does the woman mean when she says, \"Nobody can visit a site that doesn't exist\"?",
+     "zh": "女子說「沒有人能打開不存在的網站」，意思是什麼？",
+     "opts": [
+      [
+       "A trade show may be canceled.",
+       "沒有提到商展會取消。"
+      ],
+      [
+       "A Web site is taking too long to load.",
+       "網站沒有問題，錯的是海報上的網址。"
+      ],
+      [
+       "The posters have to be reprinted.",
+       "網址錯了，大家就連不到網站，所以值得花錢重印。"
+      ],
+      [
+       "A printing company has closed.",
+       "男子馬上要打給印刷廠，沒有倒閉。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       4,
+       "Do you think people will really care about one letter?"
+      ],
+      [
+       5,
+       "Nobody can visit a site that doesn't exist."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What will the woman do next?",
+     "zh": "女子接下來會做什麼？",
+     "opts": [
+      [
+       "Call a printing company",
+       "這是男子要做的事。"
+      ],
+      [
+       "Check some brochures",
+       "手冊是用同一個檔案做的，所以她要檢查。"
+      ],
+      [
+       "Pay an extra fee",
+       "急件比較貴，但下訂的是男子。"
+      ],
+      [
+       "Set up a trade show booth",
+       "商展還沒開始，沒有提到布置攤位。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       7,
+       "And I'll look over the brochures. They were made from the same file."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "包裝線一直停",
+   "lines": [
+    [
+     "W",
+     "Ken, the night crew says the packaging line stopped twice again yesterday.",
+     "Ken，夜班的人說包裝線昨天又停了兩次。"
+    ],
+    [
+     "M",
+     "Again? We replaced the sensor last week, so I thought that was behind us.",
+     "又停了？我們上週換了感應器，我以為已經解決了。"
+    ],
+    [
+     "W",
+     "Could it be the boxes? We switched to a thinner cardboard this month, and I think they're bending and jamming the rollers.",
+     "會不會是紙箱的問題？我們這個月改用比較薄的紙板，我覺得是紙箱彎掉，卡住滾輪。"
+    ],
+    [
+     "M",
+     "That would explain the timing. Do we have any of the old ones left?",
+     "這樣時間就說得通了。舊的還有剩嗎？"
+    ],
+    [
+     "W",
+     "A few hundred, in the warehouse.",
+     "倉庫裡還有幾百個。"
+    ],
+    [
+     "M",
+     "Let's use those tonight and see whether the line keeps moving. If it does, we'll have to talk to purchasing.",
+     "今晚用那些，看看包裝線會不會繼續停。如果不會停，我們就要和採購談了。"
+    ],
+    [
+     "W",
+     "I'll have them brought over before the shift starts.",
+     "我請人在輪班開始前搬過來。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What problem are the speakers discussing?",
+     "zh": "兩人在討論什麼問題？",
+     "opts": [
+      [
+       "A production line keeps stopping.",
+       "包裝線昨天又停了兩次。"
+      ],
+      [
+       "A night crew is understaffed.",
+       "夜班只是回報問題的人，沒有提到人手不足。"
+      ],
+      [
+       "A shipment of boxes is late.",
+       "紙箱倉庫裡就有，沒有晚到。"
+      ],
+      [
+       "A warehouse is running out of space.",
+       "倉庫只是放舊紙箱的地方。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "the night crew says the packaging line stopped twice again yesterday."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the woman think is the cause?",
+     "zh": "女子認為原因是什麼？",
+     "opts": [
+      [
+       "A lack of training",
+       "沒有提到訓練。"
+      ],
+      [
+       "A power failure",
+       "沒有提到停電。"
+      ],
+      [
+       "A change in materials",
+       "這個月改用比較薄的紙板，她覺得是紙箱彎掉卡住滾輪。"
+      ],
+      [
+       "A faulty sensor",
+       "感應器上週已經換新的了。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       2,
+       "We switched to a thinner cardboard this month, and I think they're bending and jamming the rollers."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What does the man want to do tonight?",
+     "zh": "男子今晚想做什麼？",
+     "opts": [
+      [
+       "Repair some rollers",
+       "滾輪是被紙箱卡住，沒有說要修。"
+      ],
+      [
+       "Meet with the purchasing department",
+       "要看結果才決定要不要和採購談。"
+      ],
+      [
+       "Clean out a warehouse",
+       "只是從倉庫搬舊紙箱過來。"
+      ],
+      [
+       "Conduct a test",
+       "他想改用舊紙箱，看看還會不會停。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       5,
+       "Let's use those tonight and see whether the line keeps moving."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "退回的報帳單",
+   "lines": [
+    [
+     "M",
+     "Hi, Elena. My expense report from the Toronto trip was sent back. Can you tell me why your team couldn't process it?",
+     "嗨，Elena。我去多倫多出差的報帳單被退回來了。可以告訴我你們部門為什麼沒辦法處理嗎？"
+    ],
+    [
+     "W",
+     "Let me pull it up. It's the car rental. Anything over two hundred dollars needs your supervisor's signature.",
+     "我查一下。是租車的部分，超過兩百美元的都要有主管簽名。"
+    ],
+    [
+     "M",
+     "Is that new?",
+     "這是新的規定嗎？"
+    ],
+    [
+     "W",
+     "It took effect on the first. There was a memo, but a lot of people overlooked it.",
+     "從一號開始。有發過通知，但很多人沒注意到。"
+    ],
+    [
+     "M",
+     "The thing is, my supervisor's on vacation until the twentieth, and I was hoping to be paid back this month.",
+     "問題是我的主管休假到二十號，我希望這個月就能拿到錢。"
+    ],
+    [
+     "W",
+     "You'd have to submit it by the fifteenth for that. But your department head can sign instead. I saw her upstairs a minute ago.",
+     "那你要在十五號前交出來。不過你們部門的主任可以代簽，我剛剛才在樓上看到她。"
+    ],
+    [
+     "M",
+     "Great. I'd better catch her before she leaves.",
+     "太好了，我最好在她離開前找到她。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "What department does the woman most likely work in?",
+     "zh": "女子最可能在哪個部門工作？",
+     "opts": [
+      [
+       "Legal",
+       "提到的是報帳規定，不是法律事務。"
+      ],
+      [
+       "Sales",
+       "沒有提到業務。"
+      ],
+      [
+       "Accounting",
+       "她的部門負責處理報帳單。"
+      ],
+      [
+       "Travel services",
+       "出差的是男子；她處理的是報帳，不是安排行程。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Can you tell me why your team couldn't process it?"
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why was the report returned?",
+     "zh": "報帳單為什麼被退回？",
+     "opts": [
+      [
+       "A receipt is unreadable.",
+       "沒有提到收據。"
+      ],
+      [
+       "An approval is missing.",
+       "租車超過兩百美元，需要主管簽名，他沒有。"
+      ],
+      [
+       "A deadline has passed.",
+       "十五號是還沒到的期限。"
+      ],
+      [
+       "A total was calculated incorrectly.",
+       "兩百美元是需要簽名的標準，沒有說算錯。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "Anything over two hundred dollars needs your supervisor's signature."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What will the man probably do next?",
+     "zh": "男子接下來可能做什麼？",
+     "opts": [
+      [
+       "Call his supervisor",
+       "主管在休假，女子建議找主任代簽。"
+      ],
+      [
+       "Write a memo",
+       "通知是之前就發過的。"
+      ],
+      [
+       "Speak with the department head",
+       "他要趕在主任離開前找她簽名。"
+      ],
+      [
+       "Return a rental car",
+       "租車是出差時的費用，沒有要還車。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       5,
+       "your department head can sign instead. I saw her upstairs a minute ago."
+      ],
+      [
+       6,
+       "Great. I'd better catch her before she leaves."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "p4": [
+  {
+   "title": "牙醫診所改約時間",
+   "kind": "telephone message",
+   "lines": [
+    [
+     "W",
+     "Hello, Mr. Brandt. This is Keiko Arai from Summit Dental. I'm calling about your cleaning on Wednesday at ten. Dr. Novak has been asked to speak at a conference that day, so we'll need to find you another time.",
+     "Brandt 先生您好，我是 Summit 牙醫診所的 Keiko Arai。我打來是要談您星期三十點的洗牙。Novak 醫師那天受邀在研討會上演講，所以我們要幫您另外找時間。"
+    ],
+    [
+     "W",
+     "She has openings on Thursday afternoon and all day Friday. If you'd rather keep Wednesday, her colleague, Dr. Lim, could see you at the original time.",
+     "她星期四下午和星期五整天都有空。如果您想維持星期三，她的同事 Lim 醫師可以在原本的時間為您看診。"
+    ],
+    [
+     "W",
+     "Either way, please call us back by five today, because we can't hold those times any longer than that. Our Web site is being updated, so online booking isn't working at the moment. Our number is five five five, zero one eight two. Thank you.",
+     "不管您選哪一個，請在今天五點前回電，因為我們最晚只能保留到那時候。我們的網站正在更新，所以目前沒辦法線上預約。我們的電話是 555-0182。謝謝。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "Why is the speaker calling?",
+     "zh": "說話者為什麼打電話？",
+     "opts": [
+      [
+       "To confirm a payment",
+       "沒有提到付款。"
+      ],
+      [
+       "To introduce a new dentist",
+       "提到 Lim 醫師是另一個選擇，不是要介紹新醫師。"
+      ],
+      [
+       "To reschedule an appointment",
+       "醫師那天要去演講，所以要幫聽者另外找時間。"
+      ],
+      [
+       "To announce new opening hours",
+       "openings 是指空的時段，不是營業時間。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "I'm calling about your cleaning on Wednesday at ten. Dr. Novak has been asked to speak at a conference that day, so we'll need to find you another time."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the speaker say about Dr. Lim?",
+     "zh": "關於 Lim 醫師，說話者說了什麼？",
+     "opts": [
+      [
+       "Dr. Lim will speak at a conference.",
+       "要演講的是 Novak 醫師。"
+      ],
+      [
+       "Dr. Lim recently joined the clinic.",
+       "只說是同事，沒有說是新來的。"
+      ],
+      [
+       "Dr. Lim works only on Fridays.",
+       "星期五有空的是 Novak 醫師。"
+      ],
+      [
+       "Dr. Lim is available on Wednesday.",
+       "想維持星期三的話，Lim 醫師可以看診。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "If you'd rather keep Wednesday, her colleague, Dr. Lim, could see you at the original time."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What is the listener asked to do today?",
+     "zh": "聽者今天要做什麼？",
+     "opts": [
+      [
+       "Fill out an online form",
+       "網站正在更新，沒辦法線上預約。"
+      ],
+      [
+       "Make a phone call",
+       "說話者請他五點前回電。"
+      ],
+      [
+       "Visit the clinic",
+       "沒有要他今天過去。"
+      ],
+      [
+       "Send an e-mail",
+       "要用電話聯絡，沒有提到電子郵件。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       2,
+       "Either way, please call us back by five today, because we can't hold those times any longer than that."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "火車改月台",
+   "kind": "announcement",
+   "lines": [
+    [
+     "M",
+     "Attention, passengers on the eleven fifteen express to Harborview. Because of a signal problem near Milton, your train is running about twenty-five minutes late. It will also leave from platform nine instead of platform four.",
+     "搭乘十一點十五分往 Harborview 特快車的旅客請注意。由於 Milton 附近的號誌故障，您的列車大約誤點二十五分鐘，而且會改從第九月台發車，不是第四月台。"
+    ],
+    [
+     "M",
+     "Platform nine is on the lower level. The escalator to that level is out of order, so please use the stairs, or the elevator next to the ticket office.",
+     "第九月台在下層。往下層的手扶梯故障，請走樓梯，或搭售票處旁邊的電梯。"
+    ],
+    [
+     "M",
+     "If you're changing at Harborview for the coast line, don't worry. The coast train will be held until you arrive. Your seat reservations are still valid. We apologize for the inconvenience, and thank you for your patience.",
+     "要在 Harborview 轉乘海岸線的旅客請放心，海岸線的列車會等到您抵達。您的訂位仍然有效。造成不便，敬請見諒，謝謝您的耐心。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What has caused the delay?",
+     "zh": "誤點的原因是什麼？",
+     "opts": [
+      [
+       "Bad weather",
+       "沒有提到天氣。"
+      ],
+      [
+       "A technical fault",
+       "號誌故障，屬於技術問題。"
+      ],
+      [
+       "A missing crew member",
+       "沒有提到人員。"
+      ],
+      [
+       "Construction on a platform",
+       "只是換月台，沒有施工。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Because of a signal problem near Milton, your train is running about twenty-five minutes late."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What are the listeners told about the escalator?",
+     "zh": "關於手扶梯，廣播說了什麼？",
+     "opts": [
+      [
+       "It is not working.",
+       "out of order 就是故障。"
+      ],
+      [
+       "It is next to the ticket office.",
+       "在售票處旁邊的是電梯。"
+      ],
+      [
+       "It leads to platform four.",
+       "故障的手扶梯是通往第九月台所在的下層。"
+      ],
+      [
+       "It has just been replaced.",
+       "沒有提到換新。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "The escalator to that level is out of order, so please use the stairs, or the elevator next to the ticket office."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the speaker say about the coast train?",
+     "zh": "關於海岸線列車，說話者說了什麼？",
+     "opts": [
+      [
+       "It has been canceled.",
+       "列車照常行駛，只是會等。"
+      ],
+      [
+       "It requires a new reservation.",
+       "訂位仍然有效。"
+      ],
+      [
+       "It will leave from platform nine.",
+       "第九月台是往 Harborview 的特快車。"
+      ],
+      [
+       "It will wait for connecting passengers.",
+       "will be held until you arrive 表示會等轉乘的旅客。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       2,
+       "The coast train will be held until you arrive."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "文件掃描服務",
+   "kind": "advertisement",
+   "lines": [
+    [
+     "W",
+     "Tired of moving heavy boxes of files every time your office relocates? At Paperlane, we scan your documents and store them securely online, so you can find any page in seconds.",
+     "每次辦公室搬遷都要搬一箱箱沉重的檔案，覺得很累嗎？Paperlane 會掃描您的文件，安全地存在網路上，幾秒鐘就能找到任何一頁。"
+    ],
+    [
+     "W",
+     "Other companies charge by the page. We charge one flat monthly fee, no matter how much you send us. We'll pick up your boxes, and when the scanning is done, we'll return the originals or shred them. It's your choice.",
+     "其他公司按頁計費，我們每月收固定的費用，不管您寄多少過來。我們會來收箱子，掃描完成後，把原本的文件還給您或用碎紙機銷毀，由您決定。"
+    ],
+    [
+     "W",
+     "And here's some good news for smaller firms. Sign up before the end of March, and we'll process your first ten boxes for free. Visit paperlane dot com to see what our customers are saying.",
+     "還有一個給小公司的好消息：在三月底前註冊，前十箱免費處理。請到 paperlane.com 看看客戶的評價。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What service is being advertised?",
+     "zh": "廣告的是什麼服務？",
+     "opts": [
+      [
+       "Office relocation",
+       "搬遷只是開頭舉的情境。"
+      ],
+      [
+       "Delivery of office supplies",
+       "他們收的是文件箱，不是送用品。"
+      ],
+      [
+       "Web site design",
+       "提到網站是請聽者去看評價。"
+      ],
+      [
+       "Digital storage of documents",
+       "他們掃描文件，存在網路上。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "At Paperlane, we scan your documents and store them securely online, so you can find any page in seconds."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the speaker say is different about Paperlane?",
+     "zh": "說話者說 Paperlane 有什麼不同？",
+     "opts": [
+      [
+       "It has been in business longer.",
+       "沒有提到成立多久。"
+      ],
+      [
+       "It keeps all of the original files.",
+       "原本的文件會歸還或銷毀，不會留著。"
+      ],
+      [
+       "Its price does not depend on volume.",
+       "不管寄多少，每月都收固定的費用。"
+      ],
+      [
+       "It charges for each page.",
+       "按頁收費的是其他公司。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "We charge one flat monthly fee, no matter how much you send us."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "How can listeners receive a free service?",
+     "zh": "聽者怎樣可以得到免費服務？",
+     "opts": [
+      [
+       "By recommending a friend",
+       "沒有提到推薦朋友。"
+      ],
+      [
+       "By writing a customer review",
+       "網站上有客戶評價，但沒有要聽者寫。"
+      ],
+      [
+       "By signing a long-term contract",
+       "沒有提到合約長度。"
+      ],
+      [
+       "By registering by a certain date",
+       "三月底前註冊，前十箱免費。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       2,
+       "Sign up before the end of March, and we'll process your first ten boxes for free."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "飯店新的訂房系統",
+   "kind": "excerpt from a meeting",
+   "lines": [
+    [
+     "M",
+     "Before we finish, a word about the new booking system. As of this week, all of our hotels are using it, and I know the switch hasn't been easy.",
+     "結束前，我講一下新的訂房系統。從這週起，我們所有的飯店都在使用，我知道換系統並不輕鬆。"
+    ],
+    [
+     "M",
+     "Several of you have told me that check-in is taking twice as long as it used to. I remember feeling the same way about the old system when I worked at the front desk. Give it a month.",
+     "你們有好幾位告訴我，辦理入住的時間變成以前的兩倍。我以前在櫃台工作時，對舊系統也有同樣的感覺。給它一個月吧。"
+    ],
+    [
+     "M",
+     "In the meantime, the software company is sending two trainers to help. They'll spend a day at each location, starting with the airport hotel on Tuesday. So, managers, please look at the schedule I've just sent out, and make sure that at least four of your staff are free on your training day.",
+     "這段期間，軟體公司會派兩位講師來幫忙。他們會在每個地點待一天，從星期二的機場飯店開始。各位經理，請看我剛寄出的時間表，並確定訓練當天至少有四位員工有空。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the speaker mainly discussing?",
+     "zh": "說話者主要在談什麼？",
+     "opts": [
+      [
+       "A change in software",
+       "所有飯店都改用新的訂房系統。"
+      ],
+      [
+       "The opening of a hotel",
+       "機場飯店只是第一個受訓的地點。"
+      ],
+      [
+       "An increase in room prices",
+       "沒有提到房價。"
+      ],
+      [
+       "A staffing shortage",
+       "只說受訓當天要有四位員工有空，沒有說人手不足。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "As of this week, all of our hotels are using it,"
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "What does the speaker imply when he says, \"Give it a month\"?",
+     "zh": "說話者說「給它一個月吧」，意思是什麼？",
+     "opts": [
+      [
+       "A deadline has been extended.",
+       "沒有提到期限。"
+      ],
+      [
+       "A training course lasts four weeks.",
+       "講師在每個地點只待一天。"
+      ],
+      [
+       "An old system will be brought back.",
+       "他只是拿舊系統的經驗來比較，沒有要換回去。"
+      ],
+      [
+       "A task will become easier.",
+       "他以前對舊系統也有同樣的感覺，表示用一陣子就會習慣。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "Several of you have told me that check-in is taking twice as long as it used to. I remember feeling the same way about the old system when I worked at the front desk. Give it a month."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What are the managers asked to do?",
+     "zh": "經理要做什麼？",
+     "opts": [
+      [
+       "Work at the front desk",
+       "在櫃台工作是說話者以前的經驗。"
+      ],
+      [
+       "Contact a software company",
+       "軟體公司已經安排派講師來了。"
+      ],
+      [
+       "Arrange for employees to attend training",
+       "要確定訓練當天至少有四位員工有空。"
+      ],
+      [
+       "Send in their work schedules",
+       "時間表是說話者寄出的，經理只要查看。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       2,
+       "So, managers, please look at the schedule I've just sent out, and make sure that at least four of your staff are free on your training day."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "舊鐵路橋的新用途",
+   "kind": "broadcast",
+   "lines": [
+    [
+     "W",
+     "This is Carla Benson with your local news. The city council voted last night to turn the old railway bridge into a walking and cycling path. Construction will begin in October and should take eight months.",
+     "這裡是 Carla Benson 為您播報本地新聞。市議會昨晚投票通過，要把舊鐵路橋改成步道和自行車道。工程十月開始，預計需要八個月。"
+    ],
+    [
+     "W",
+     "Residents have been asking for a safe way to cross the river without a car ever since the Mill Street footbridge closed three years ago. Most of the money will come from a state grant, so taxes aren't expected to rise.",
+     "自從 Mill 街的人行橋三年前關閉以來，居民一直希望有不用開車就能安全過河的方式。大部分的經費來自州政府補助，所以預計不會加稅。"
+    ],
+    [
+     "W",
+     "The path still needs a name, and that's where you come in. Until the end of the month, you can send in your suggestions on the city's Web site. Coming up next, the weekend weather.",
+     "這條路還沒有名字，這就需要您幫忙了。到月底為止，您可以在市府網站上提出建議。接下來是週末天氣。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What did the city council decide to do?",
+     "zh": "市議會決定做什麼？",
+     "opts": [
+      [
+       "Reopen a railway line",
+       "是改成步道，火車不會恢復行駛。"
+      ],
+      [
+       "Repair the Mill Street footbridge",
+       "Mill 街的人行橋三年前就關了，沒有說要修。"
+      ],
+      [
+       "Give an old bridge a new use",
+       "要把舊鐵路橋改成步道和自行車道。"
+      ],
+      [
+       "Close a road to cars",
+       "沒有要封閉道路。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "The city council voted last night to turn the old railway bridge into a walking and cycling path."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "According to the speaker, what have residents wanted?",
+     "zh": "說話者說居民想要什麼？",
+     "opts": [
+      [
+       "Lower taxes",
+       "只說預計不會加稅，沒有說居民要求減稅。"
+      ],
+      [
+       "A safer route across the river",
+       "居民希望不用開車也能安全過河。"
+      ],
+      [
+       "More frequent trains",
+       "沒有提到火車班次。"
+      ],
+      [
+       "Better weather reports",
+       "天氣是下一個單元。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "Residents have been asking for a safe way to cross the river without a car ever since the Mill Street footbridge closed three years ago."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What can listeners do on a Web site?",
+     "zh": "聽者可以在網站上做什麼？",
+     "opts": [
+      [
+       "Apply for a grant",
+       "補助是州政府給市府的。"
+      ],
+      [
+       "Register for a bicycle tour",
+       "沒有提到自行車活動。"
+      ],
+      [
+       "Vote for a council member",
+       "投票的是市議會，不是聽者。"
+      ],
+      [
+       "Propose a name",
+       "這條路還沒有名字，可以上網提出建議。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       2,
+       "Until the end of the month, you can send in your suggestions on the city's Web site."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "巧克力工廠導覽",
+   "kind": "tour information",
+   "lines": [
+    [
+     "M",
+     "Good afternoon, and welcome to Bellweather Chocolate. I'm Owen, and I'll be showing you how we turn cocoa beans into the bars you see in stores. The tour lasts about an hour.",
+     "午安，歡迎來到 Bellweather 巧克力。我是 Owen，我會帶各位看我們怎麼把可可豆變成店裡看到的巧克力。導覽大約一小時。"
+    ],
+    [
+     "M",
+     "We normally start in the roasting room, but a school group is in there right now, so we'll begin in the packaging area instead. Please keep your hair nets on the whole time, and don't touch the machines, even if they aren't moving. Photos are fine everywhere except the recipe lab.",
+     "我們通常從烘焙室開始，但現在有學校團體在裡面，所以改從包裝區開始。請全程戴著髮網，就算機器沒有在動也不要碰。除了配方實驗室，其他地方都可以拍照。"
+    ],
+    [
+     "M",
+     "At the end, each of you will get to mix your own chocolate bar, and we'll wrap it for you to take home. All right, this way, please.",
+     "最後，每個人都可以調配自己的巧克力，我們會包好讓您帶回家。好，請往這邊走。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "Who most likely is the speaker?",
+     "zh": "說話者最可能是什麼人？",
+     "opts": [
+      [
+       "A factory guide",
+       "他要帶大家參觀巧克力的製作過程。"
+      ],
+      [
+       "A cooking teacher",
+       "最後會讓大家做巧克力，但他是在帶導覽。"
+      ],
+      [
+       "A store manager",
+       "stores 是指賣巧克力的地方，他不在商店工作。"
+      ],
+      [
+       "A safety inspector",
+       "注意事項是給參觀者的，不是在檢查安全。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "I'll be showing you how we turn cocoa beans into the bars you see in stores."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why will the tour begin in a different area?",
+     "zh": "導覽為什麼從不同的地方開始？",
+     "opts": [
+      [
+       "A machine is being repaired.",
+       "只說不要碰機器，沒有說在維修。"
+      ],
+      [
+       "The tour is running late.",
+       "沒有提到延誤。"
+      ],
+      [
+       "Photography is not allowed there.",
+       "不能拍照的是配方實驗室。"
+      ],
+      [
+       "Another group is using a room.",
+       "烘焙室現在有學校團體。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "a school group is in there right now, so we'll begin in the packaging area instead."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What will the listeners do at the end of the tour?",
+     "zh": "導覽最後，聽者會做什麼？",
+     "opts": [
+      [
+       "Buy items at a discount",
+       "沒有提到折扣。"
+      ],
+      [
+       "Watch a video about recipes",
+       "recipe lab 只是不能拍照的地方。"
+      ],
+      [
+       "Make a product to keep",
+       "每個人可以調配自己的巧克力，帶回家。"
+      ],
+      [
+       "Meet the owner of a company",
+       "沒有提到老闆。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       2,
+       "At the end, each of you will get to mix your own chocolate bar, and we'll wrap it for you to take home."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "社區企業獎",
+   "kind": "speech",
+   "lines": [
+    [
+     "W",
+     "Good evening, everyone. It's my pleasure to present this year's Community Business Award. Fifteen years ago, Samir Haddad opened a bicycle repair shop in his parents' garage. Today he has six stores and more than eighty employees.",
+     "各位晚安。很榮幸頒發今年的社區企業獎。十五年前，Samir Haddad 在父母的車庫裡開了一家自行車維修店。今天他有六家店和八十多位員工。"
+    ],
+    [
+     "W",
+     "But that isn't why we chose him. Every winter, Samir and his team fix up hundreds of used bicycles and give them to children whose families can't afford one.",
+     "但這不是我們選他的原因。每年冬天，Samir 和他的團隊會修好幾百輛二手自行車，送給家裡買不起的孩子。"
+    ],
+    [
+     "W",
+     "Now, Samir told me he hates making speeches, so he's brought a short film about the project instead. Please turn your attention to the screen.",
+     "Samir 告訴我他很討厭演講，所以他帶了一支介紹這個計畫的短片。請各位看螢幕。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the purpose of the speech?",
+     "zh": "這段演說的目的是什麼？",
+     "opts": [
+      [
+       "To present an award",
+       "開頭就說要頒發社區企業獎。"
+      ],
+      [
+       "To celebrate a store opening",
+       "開店是十五年前的事。"
+      ],
+      [
+       "To announce a retirement",
+       "沒有提到退休。"
+      ],
+      [
+       "To raise money for a school",
+       "他們送自行車給孩子，沒有要募款。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "It's my pleasure to present this year's Community Business Award."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why was Mr. Haddad chosen?",
+     "zh": "為什麼選 Haddad 先生？",
+     "opts": [
+      [
+       "He gives repaired bicycles to children.",
+       "每年冬天修好二手自行車，送給買不起的孩子。"
+      ],
+      [
+       "He employs over eighty people.",
+       "這是事實，但說話者說這不是選他的原因。"
+      ],
+      [
+       "He designed a new kind of bicycle.",
+       "他是修車，沒有設計新車。"
+      ],
+      [
+       "He teaches young people to fix bicycles.",
+       "他送車給孩子，沒有說教他們修車。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "Every winter, Samir and his team fix up hundreds of used bicycles and give them to children whose families can't afford one."
+      ]
+     ]
+    },
+    {
+     "t": "下一步",
+     "q": "What will the listeners do next?",
+     "zh": "聽者接下來會做什麼？",
+     "opts": [
+      [
+       "Hear a speech by Mr. Haddad",
+       "他討厭演講，所以改放短片。"
+      ],
+      [
+       "Watch a video",
+       "請大家看螢幕，要播短片。"
+      ],
+      [
+       "Ask some questions",
+       "沒有提到問答。"
+      ],
+      [
+       "Go outside to see some bicycles",
+       "自行車只出現在介紹裡。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       2,
+       "he's brought a short film about the project instead. Please turn your attention to the screen."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "停水通知",
+   "kind": "recorded message",
+   "lines": [
+    [
+     "M",
+     "Thank you for calling Northfield Water. We're aware that customers in the Eastgate area have had no water since early this morning. A main pipe under Grove Avenue broke during the night, and our crews are working on it now. We expect service to return by eight this evening.",
+     "感謝您致電 Northfield 自來水公司。我們知道 Eastgate 地區的用戶從今天清晨開始停水。Grove 大道下的主水管在夜間破裂，工程人員正在搶修，預計今晚八點前恢復供水。"
+    ],
+    [
+     "M",
+     "When it does, the water may look slightly brown at first. This is harmless. Just let it run for a few minutes until it's clear. In the meantime, free bottled water is available at the Eastgate Community Center.",
+     "恢復供水時，一開始水可能有點黃褐色，這對人體無害，只要放水幾分鐘，等水變清就好。這段期間，可以到 Eastgate 社區中心領取免費瓶裝水。"
+    ],
+    [
+     "M",
+     "If you're calling about a bill or any other matter, please stay on the line, and someone will be with you shortly.",
+     "如果您是為了帳單或其他事情來電，請不要掛斷，很快就會有人為您服務。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the message mainly about?",
+     "zh": "這段錄音主要在說什麼？",
+     "opts": [
+      [
+       "A price increase",
+       "提到帳單是另一種來電原因，沒有漲價。"
+      ],
+      [
+       "A service interruption",
+       "Eastgate 地區從清晨開始停水。"
+      ],
+      [
+       "A road closure",
+       "水管在 Grove 大道下面，但沒有說要封路。"
+      ],
+      [
+       "A community event",
+       "社區中心是領瓶裝水的地方。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "We're aware that customers in the Eastgate area have had no water since early this morning."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does the speaker recommend doing when the water returns?",
+     "zh": "恢復供水時，說話者建議做什麼？",
+     "opts": [
+      [
+       "Boiling it before drinking",
+       "他說顏色沒有害處，沒有說要煮沸。"
+      ],
+      [
+       "Checking pipes for leaks",
+       "破裂的是主水管，由工程人員處理。"
+      ],
+      [
+       "Letting it run briefly",
+       "放水幾分鐘，等水變清。"
+      ],
+      [
+       "Calling to report its color",
+       "他已經說明水會有顏色，不用回報。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "When it does, the water may look slightly brown at first. This is harmless. Just let it run for a few minutes until it's clear."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why should some callers stay on the line?",
+     "zh": "有些來電者為什麼不要掛斷？",
+     "opts": [
+      [
+       "To discuss a different issue",
+       "詢問帳單或其他事情的人，會有人接聽。"
+      ],
+      [
+       "To request bottled water",
+       "瓶裝水要到社區中心領。"
+      ],
+      [
+       "To report a broken pipe",
+       "公司已經知道水管破裂。"
+      ],
+      [
+       "To hear the message again",
+       "沒有提到可以重聽。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       2,
+       "If you're calling about a bill or any other matter, please stay on the line, and someone will be with you shortly."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "夏季特賣開始前",
+   "kind": "talk",
+   "lines": [
+    [
+     "W",
+     "Thanks for coming in early, everyone. Our summer sale starts when the doors open at nine, and last year the line for the registers went all the way to the elevators.",
+     "謝謝大家提早來。我們的夏季特賣九點開門就開始，去年排隊結帳的人一路排到電梯。"
+    ],
+    [
+     "W",
+     "So this time, we've put two extra registers near the shoe department. If the main line gets long, please send people there. Sale items have a red sticker. If a customer brings you something without one, don't guess. Scan it, and the system will show the right price.",
+     "所以這次我們在鞋類區旁邊多放了兩台收銀機。如果主要的隊伍太長，請把客人帶過去。特價品有紅色貼紙。如果客人拿來的東西沒有貼紙，不要用猜的，掃描一下，系統會顯示正確的價格。"
+    ],
+    [
+     "W",
+     "Now, some of you have asked about taking your lunch breaks together. Look at how many people are outside already. OK, let's get to our places.",
+     "另外，有幾位問可不可以一起午休。看看外面已經有多少人了。好，大家就定位吧。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "Where do the listeners most likely work?",
+     "zh": "聽者最可能在哪裡工作？",
+     "opts": [
+      [
+       "At a department store",
+       "有特賣、收銀機和鞋類區，是百貨公司。"
+      ],
+      [
+       "At a hotel",
+       "提到電梯是在說隊伍有多長。"
+      ],
+      [
+       "At a movie theater",
+       "排隊的是結帳的客人，不是看電影的。"
+      ],
+      [
+       "At a printing shop",
+       "紅色貼紙是標示特價品，不是產品。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Our summer sale starts when the doors open at nine,"
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What is different about this year's event?",
+     "zh": "今年的活動有什麼不同？",
+     "opts": [
+      [
+       "It will start earlier in the day.",
+       "提早來的是員工，沒有說特賣提早開始。"
+      ],
+      [
+       "More shoes are on sale.",
+       "鞋類區是收銀機的位置，沒有說鞋子變多。"
+      ],
+      [
+       "There are more places to pay.",
+       "鞋類區旁邊多了兩台收銀機。"
+      ],
+      [
+       "Customers can buy only one item each.",
+       "沒有提到購買限制。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "So this time, we've put two extra registers near the shoe department."
+      ]
+     ]
+    },
+    {
+     "t": "說話者意圖",
+     "q": "What does the speaker imply when she says, \"Look at how many people are outside already\"?",
+     "zh": "說話者說「看看外面已經有多少人了」，意思是什麼？",
+     "opts": [
+      [
+       "The listeners may go home early today.",
+       "她請大家就定位，沒有說可以提早下班。"
+      ],
+      [
+       "More employees need to be hired.",
+       "她在回答午休的問題，沒有提到徵人。"
+      ],
+      [
+       "The listeners should go outside.",
+       "她請大家就定位，不是出去。"
+      ],
+      [
+       "The staff cannot all take a break at once.",
+       "有人問能不能一起午休，她指出客人很多，表示不行。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       2,
+       "Now, some of you have asked about taking your lunch breaks together. Look at how many people are outside already."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "會議太長",
+   "kind": "podcast",
+   "lines": [
+    [
+     "M",
+     "Welcome back to Working Smarter, the podcast for people who run small companies. Today's topic is meetings, and why so many of them are a waste of time.",
+     "歡迎回到《Working Smarter》，這是給小公司經營者聽的 Podcast。今天的主題是會議，以及為什麼很多會議都在浪費時間。"
+    ],
+    [
+     "M",
+     "My guest is Ingrid Solberg, who spent two years studying how teams work together. What she found surprised me. The most productive teams didn't hold fewer meetings than the others. They held shorter ones, and nobody was allowed to sit down.",
+     "我的來賓是 Ingrid Solberg，她花了兩年研究團隊怎麼合作。她的發現讓我很意外：最有生產力的團隊，開會的次數並沒有比別人少。他們的會議比較短，而且不准坐下。"
+    ],
+    [
+     "M",
+     "Ingrid has turned her research into a book, which comes out next week, and we'll talk about it in just a moment. But first, if you have a question for her, send it through our app now. She'll answer as many as she can at the end of the show.",
+     "Ingrid 把研究寫成了書，下週出版，我們等一下就會聊到。但首先，如果您有問題想問她，現在就用我們的 App 傳過來，她會在節目最後盡量回答。"
+    ]
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "Who is the podcast most likely intended for?",
+     "zh": "這個 Podcast 最可能是給誰聽的？",
+     "opts": [
+      [
+       "University researchers",
+       "做研究的是來賓，不是聽眾。"
+      ],
+      [
+       "Book publishers",
+       "來賓要出書，但節目不是給出版社聽的。"
+      ],
+      [
+       "Software developers",
+       "App 只是用來傳問題。"
+      ],
+      [
+       "Business owners",
+       "節目是給經營小公司的人聽的。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Welcome back to Working Smarter, the podcast for people who run small companies."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "According to the research, what did the most productive teams do?",
+     "zh": "根據研究，最有生產力的團隊怎麼做？",
+     "opts": [
+      [
+       "They kept their meetings short.",
+       "他們的會議比較短。"
+      ],
+      [
+       "They met less often.",
+       "開會的次數沒有比別人少。"
+      ],
+      [
+       "They held meetings outdoors.",
+       "只說不准坐下，沒有說在戶外。"
+      ],
+      [
+       "They shared notes before each meeting.",
+       "沒有提到事先分享筆記。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "The most productive teams didn't hold fewer meetings than the others. They held shorter ones, and nobody was allowed to sit down."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "How can listeners take part in the show?",
+     "zh": "聽眾可以怎樣參與節目？",
+     "opts": [
+      [
+       "By calling the studio",
+       "是用 App 傳，不是打電話。"
+      ],
+      [
+       "By submitting questions",
+       "用 App 把問題傳過去，來賓會回答。"
+      ],
+      [
+       "By reviewing a book",
+       "書下週才出版，沒有要聽眾評論。"
+      ],
+      [
+       "By visiting a recording studio",
+       "沒有提到到現場。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       2,
+       "if you have a question for her, send it through our app now. She'll answer as many as she can at the end of the show."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

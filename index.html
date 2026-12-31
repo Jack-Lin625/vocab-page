@@ -86,6 +86,8 @@ nav a[aria-current=page]{background:#fff;color:#2544cf;font-weight:700}
 .rd[data-tab=q] .rd-doc,.rd[data-tab=doc] .rd-q{display:none}.rd mark:focus{outline:3px solid var(--brand);outline-offset:2px}.rd-no{margin:0 .35em;color:var(--soft);font:400 .8rem "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;white-space:nowrap}
 @media(min-width:1024px){.rd-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}.rd[data-tab] .rd-doc,.rd[data-tab] .rd-q{display:block}.rd-doc{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
 .rd-tabs{position:static}.rd-tabs button{flex:0 1 8rem}.rd-tabs [data-v=q],.rd:not([data-many]) .rd-tabs{display:none}.rd-tabs button[data-doc]{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:700}}
+/* 聽力：播放按鈕和男聲、女聲固定在最上面，捲到下面的題目也看得到 */
+.ear{position:sticky;top:0;z-index:10;margin-top:.5rem;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;background:var(--bg);border-bottom:1px solid var(--line)}.ear svg{flex:none}
 /* 單字庫：不用 Tailwind，捲動時才不會一直重新產生樣式 */
 .lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.lv button:nth-child(n+7){grid-column:span 3}
 .abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.lv button,.abc button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;touch-action:manipulation}.abc button:first-child{font-size:.875rem}
@@ -346,7 +348,7 @@ const SUF = {ability:"…的能力（名詞）",able:"可以…的（形容詞�
 <script>
 {
 /* 版本號和每個檔案內容的指紋，由 tools/build_sw.mjs 產生，不要手動改。改過網站的檔案後要執行一次 */
-const SITE = {"n":61,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","toeic/031.json":"51a54b1ad5ccc9b9","toeic/032.json":"c07ce4c7bf0fb309","toeic/033.json":"1a2021559ca92198","toeic/034.json":"534c8a40818eff32","toeic/035.json":"4c17c01464556fd8","toeic/036.json":"2c0171baec880e3b","toeic/037.json":"10a2cbdf758ec5a7","toeic/038.json":"bd79246db6fa8219","toeic/039.json":"693ba62efe4f87db","toeic/040.json":"af57138f1966429d","toeic/041.json":"b1b0ff858643f00f","toeic/042.json":"b587790339f3d498","toeic/043.json":"bfe306fdb3fedbd1","toeic/044.json":"262c69ffab47c416","toeic/045.json":"a76d66cda9d36328","toeic/046.json":"7f130e7886606b01","toeic/047.json":"a1d1f00cb0664126","toeic/048.json":"89ffdf94bb4ae049","toeic/049.json":"bf2561e6e9052733","toeic/050.json":"8d5f33754c804179","toeic/051.json":"b66c252d5b08f02c","toeic/052.json":"5e3c4c8708e764cc","toeic/053.json":"41683cba70c9c052","toeic/054.json":"58e445539b7b8d5f","toeic/055.json":"62f91511c93efba5","toeic/056.json":"c5d2c3e915ed2258","toeic/057.json":"cfda00af85190d90","toeic/058.json":"14bff0bfcbcb46c7","toeic/059.json":"633995d118a612e5","toeic/060.json":"4c88a08e7955bbdc","toeic/061.json":"24c791fc42638141","toeic/062.json":"7c4aa8e35cea4b61","toeic/063.json":"8736370a8599f211","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"12019f453ea5cd43","mock/001.json":"211294f0ca90b052","mock/002.json":"7074c0123d62aca2","mock/003.json":"6358af09cea72325","mock/004.json":"157111dd480a53bc","mock/005.json":"06d3785a567f1a8f","mock/006.json":"76099dfaa19992fc","read/001.json":"a9329957b9dc3756","dict/near.json":"336957d11c874141","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
+const SITE = {"n":64,"v":{"rounds/001.json":"aa417e66361b807a","rounds/002.json":"ac05998d3862d8b7","rounds/003.json":"166b26ab3d17c06f","rounds/004.json":"41243697607e5618","rounds/005.json":"a1b3191674bc2385","rounds/006.json":"2ee9670a7cae28dd","rounds/007.json":"e8094dabb24e8a60","rounds/008.json":"19a6573471398a5c","rounds/009.json":"0614bab34a3521fe","rounds/010.json":"5beb62988c27c38e","rounds/011.json":"84c926b118ece071","rounds/012.json":"d3d5aa96a9e5ef8d","rounds/013.json":"6e629fe1839540f6","rounds/014.json":"7e21b63e7b8101b8","rounds/015.json":"02748bcb723596ed","rounds/016.json":"aa5e52f7c02a54d9","rounds/017.json":"56f14d2cd61a48a2","rounds/018.json":"a18a09478b8d479d","rounds/019.json":"5b44a5147c2c5f2f","rounds/020.json":"b49fd2a29f45468f","rounds/021.json":"e2b826b79e3f723d","rounds/022.json":"0135d50b0cc893a9","rounds/023.json":"a641aa19231cfab6","rounds/024.json":"9024d4e3df819295","rounds/025.json":"2a2eb979da05ddb4","rounds/026.json":"7e3f2eb521d61892","rounds/027.json":"0ce76f4e1604eb49","rounds/028.json":"cedf447eb8b38bae","rounds/029.json":"0e8da86fcff76314","rounds/030.json":"e1991f715dec49a8","rounds/031.json":"bd5db71c60a82e08","rounds/032.json":"e0c7366544e3d6ca","rounds/033.json":"7d547e69a9772662","rounds/034.json":"37ef5438ee7ead9e","rounds/035.json":"419f680f7e87c093","rounds/036.json":"b99d94b8c7a5c44a","rounds/037.json":"eaac655fd259a21a","rounds/038.json":"bc2e18c015ecbfca","rounds/039.json":"d2a458628146e3a5","rounds/040.json":"6a555846fe0e61e5","rounds/041.json":"2800766d028ae715","rounds/042.json":"f15311b4a32a0a75","rounds/043.json":"f82727963b1c3b62","rounds/044.json":"978415db77f39936","rounds/045.json":"5b1c4cd9111d0a1f","rounds/046.json":"33ba44a93094cedf","rounds/047.json":"7a2cbfc2b13775fd","rounds/048.json":"b11073a6e4597d32","rounds/049.json":"2d4e30c5b85fd3f3","rounds/050.json":"b1a3fe1d7433ca41","rounds/051.json":"8278c79ccf287d33","rounds/052.json":"9a8c717833f86932","rounds/053.json":"2d0c19fd0ca0fc4a","rounds/054.json":"3bfbc81496026441","rounds/055.json":"956d223a4b8be4cb","rounds/056.json":"e31c554462eab493","rounds/057.json":"0d00eef91c00165c","rounds/058.json":"e015c5adfeb74233","rounds/059.json":"f975bd1ba570bef3","rounds/060.json":"495540f9d69d33ff","rounds/061.json":"f6590710f9127d91","rounds/062.json":"c12e2580f8052772","rounds/063.json":"10ff19f9a08a6ed7","rounds/064.json":"93a473805308719a","rounds/065.json":"80986a8bb5502f9f","rounds/066.json":"92b9597cf1503b52","rounds/067.json":"3da98aab33162076","rounds/068.json":"16a97f5a61f187ca","rounds/069.json":"9725848532be099d","rounds/070.json":"73a902d3b99275a2","rounds/071.json":"9a8733f4a668b02a","rounds/072.json":"b0f859ff154d8b9b","rounds/073.json":"1efad965664928f0","rounds/074.json":"97d661477c159f9b","rounds/075.json":"ed2a0d1a345871e1","rounds/076.json":"1531c733ad590a51","rounds/077.json":"d5192fafe0c1cf7f","rounds/078.json":"42bf2e5b67cf9077","rounds/079.json":"4d4386e73453df62","rounds/080.json":"1fddf780c3a70bf5","rounds/081.json":"84c4b18ed685b912","rounds/082.json":"6acf9fbb834cd53d","rounds/083.json":"f5f61b79fe26f03d","rounds/084.json":"86388154fc1bbc83","rounds/085.json":"33678d28c3607d11","rounds/086.json":"a6f39bef9a4ec64b","rounds/087.json":"06ef91ef78f00688","rounds/088.json":"7295672740d5c809","rounds/089.json":"94d85fdb98d659ef","rounds/090.json":"8fc4b57d111418f0","rounds/091.json":"5df2f83d0db7395b","toeic/001.json":"1066b0e1d8787dff","toeic/002.json":"0a3c7c6871fb0073","toeic/003.json":"412b666a06ea24bd","toeic/004.json":"8f09dd032eb43a45","toeic/005.json":"76d91c2daa30a5b2","toeic/006.json":"e6ca5ce43a737cfa","toeic/007.json":"0913858cc7cfc493","toeic/008.json":"6b36fe5d48e55a90","toeic/009.json":"f27560ac7891d09b","toeic/010.json":"a909b582f2d7a6c9","toeic/011.json":"1b426dab5a83f5e5","toeic/012.json":"67e82ae730beb0c9","toeic/013.json":"1415f19633bec4ca","toeic/014.json":"ea6310a368f93752","toeic/015.json":"c7bb90a12d0a70b8","toeic/016.json":"6d7856681426d444","toeic/017.json":"cedf2de59561b2af","toeic/018.json":"6277ca7008ef54df","toeic/019.json":"8815ef85d399ade4","toeic/020.json":"d830f4b682dec530","toeic/021.json":"9f968d6582a6458d","toeic/022.json":"6cad32d9b374d237","toeic/023.json":"70003ee19ae0d792","toeic/024.json":"a56118913d3086b6","toeic/025.json":"96c9e5f32df43489","toeic/026.json":"b1f772c4bc07fcde","toeic/027.json":"e6de404c67bce88e","toeic/028.json":"367fbbfb6fdfffe5","toeic/029.json":"d18dcd187afef301","toeic/030.json":"f291ef31900240ae","toeic/031.json":"51a54b1ad5ccc9b9","toeic/032.json":"c07ce4c7bf0fb309","toeic/033.json":"1a2021559ca92198","toeic/034.json":"534c8a40818eff32","toeic/035.json":"4c17c01464556fd8","toeic/036.json":"2c0171baec880e3b","toeic/037.json":"10a2cbdf758ec5a7","toeic/038.json":"bd79246db6fa8219","toeic/039.json":"693ba62efe4f87db","toeic/040.json":"af57138f1966429d","toeic/041.json":"b1b0ff858643f00f","toeic/042.json":"b587790339f3d498","toeic/043.json":"bfe306fdb3fedbd1","toeic/044.json":"262c69ffab47c416","toeic/045.json":"a76d66cda9d36328","toeic/046.json":"7f130e7886606b01","toeic/047.json":"a1d1f00cb0664126","toeic/048.json":"89ffdf94bb4ae049","toeic/049.json":"bf2561e6e9052733","toeic/050.json":"8d5f33754c804179","toeic/051.json":"b66c252d5b08f02c","toeic/052.json":"5e3c4c8708e764cc","toeic/053.json":"41683cba70c9c052","toeic/054.json":"58e445539b7b8d5f","toeic/055.json":"62f91511c93efba5","toeic/056.json":"c5d2c3e915ed2258","toeic/057.json":"cfda00af85190d90","toeic/058.json":"14bff0bfcbcb46c7","toeic/059.json":"633995d118a612e5","toeic/060.json":"4c88a08e7955bbdc","toeic/061.json":"24c791fc42638141","toeic/062.json":"7c4aa8e35cea4b61","toeic/063.json":"8736370a8599f211","stories/001.json":"0a066a8302d7bb48","stories/002.json":"2acb01b63cc15f2d","stories/003.json":"2a42402977fee189","stories/004.json":"4354ef5c1a7fbb5e","stories/005.json":"18faaecae8a793d3","stories/006.json":"56981aab6f1d09e6","stories/007.json":"37b420f8baaf2b02","stories/008.json":"54237b4fe9db87cd","stories/009.json":"27e683267bcc8bdf","stories/010.json":"695ad9fa242c0a04","stories/011.json":"ff4429661dde4529","stories/012.json":"8f00740110b1f29b","stories/013.json":"cc1fad9c5e4243fb","stories/014.json":"5b23960d03106ccf","stories/015.json":"323e3cae43e52ee6","stories/016.json":"3b87ebd77000623a","stories/017.json":"79eb981911428486","stories/018.json":"8bc56d368f020fa5","stories/019.json":"5a41d16c341b281b","stories/020.json":"e25c31dc8db99afd","stories/021.json":"fd6a5efdcfc75868","stories/022.json":"f761f49f0f0dbb50","stories/023.json":"580b94516c53917b","stories/024.json":"d1917f37e5d264ef","lists/ceec.json":"754709e3f1be3b5e","lists/ngsl.json":"3c7d4bb177c9f257","lists/tsl.json":"fe40806bf1744c7d","lists/words.json":"12019f453ea5cd43","mock/001.json":"211294f0ca90b052","mock/002.json":"7074c0123d62aca2","mock/003.json":"6358af09cea72325","mock/004.json":"157111dd480a53bc","mock/005.json":"06d3785a567f1a8f","mock/006.json":"76099dfaa19992fc","read/001.json":"a9329957b9dc3756","listen/001.json":"5fe73b0ab820fe44","dict/near.json":"336957d11c874141","dict/a.json":"9f9ad5c01f8ceac3","dict/b.json":"d157e3111f9f67ea","dict/c.json":"75e6c74b5eb81713","dict/d.json":"469cba3e2f1a8472","dict/e.json":"e1a923b4a63b7764","dict/f.json":"d205c1e57c25558f","dict/g.json":"94537a5870523e4d","dict/h.json":"56d18b3203ff2d56","dict/i.json":"e7e903d068752bed","dict/j.json":"ca6a0e5320b658a3","dict/k.json":"bc78fce9c71b3fa0","dict/l.json":"ebe61689327c1fed","dict/m.json":"6d65ac0e94688dd8","dict/n.json":"9b08e25e7fbe4937","dict/o.json":"4849b323ba00f297","dict/p.json":"7fc27cb15fd1d747","dict/q.json":"3a023ad288a9393f","dict/r.json":"62d9bea29900f810","dict/s.json":"b403ff02114df44a","dict/t.json":"c8a9985f7f3821ef","dict/u.json":"081c76f66bd29002","dict/v.json":"23405e0eb2c2f031","dict/w.json":"e84ab6e2afdcccc1","dict/x.json":"d0edf4304e7ea7c4","dict/y.json":"80bd0b1e91472692","dict/z.json":"cc45d826ce11854b"},"d":{"a":2548239,"b":2052853,"c":3690771,"d":2281700,"e":1607212,"f":1613880,"g":1176568,"h":1415371,"i":1747393,"j":310567,"k":296170,"l":1213328,"m":1967487,"n":773143,"o":1032216,"p":3152870,"q":182742,"r":2068881,"s":4326764,"t":1983014,"u":957386,"v":597078,"w":949157,"x":30178,"y":107785,"z":78933}};
 /* ============ 2. 工具與儲存 ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -720,7 +722,7 @@ function renderBook() {
 
 /* ============ 7. 練習：克漏字、拼字、聽音選字、快答、打怪 ============
  網址沿用 #quiz。結果只影響常錯字清單（克漏字另外算答對率），不改每日一輪和間隔複習的進度 */
-const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"], ["mock", "模擬題"], ["read", "閱讀"]];
+const MODES = [["cloze", "克漏字"], ["spell", "拼字"], ["listen", "聽音選字"], ["blitz", "快答"], ["battle", "打怪"], ["story", "填空劇情"], ["mock", "模擬題"], ["read", "閱讀"], ["ear", "聽力"]];
 const modeBar = () => `<div class="mb-6">${seg("mode", P.mode, MODES, "練習方式").replace('"seg"', '"seg flex-wrap"')}</div>`; // 手機放不下一排，所以可以換行
 const usable = e => e.ex.filter(x => x[1] && (x[0].match(/\[(.+?)\]/) || [])[1]?.toLowerCase() === e.w); // 只考原形，避免詞形洩漏答案
 let lastQ = [];
@@ -745,6 +747,7 @@ function renderQuiz() {
   if (P.mode === "story") return renderStory();
   if (P.mode === "mock") return renderMock();
   if (P.mode === "read") return renderRead();
+  if (P.mode === "ear") return renderEar();
   if (P.mode !== "cloze") return renderSet();
   const wait = !S.quiz && S.quizSrc === "miss" && !missBad && Object.keys(M).some(pending);
   if (wait) loadMiss(); else if (!S.quiz) newQuiz();
@@ -775,7 +778,7 @@ function pick(o) {
 /* ---- 拼字和聽音選字 ----
  set：{mode, src, state:"load|ask|end|bad|none", list:[{e, opts?}], i:第幾題, pick:作答內容或 null, ok, right, skip, wrong:[{e, pick}]} */
 const SET_SIZE = 10;
-const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null, mock: null, read: null};
+const P = {mode: "cloze", src: "learned", set: null, blitz: null, fight: null, story: null, mock: null, read: null, ear: null};
 const SETS = {
   learned: ["背過的單字", () => [D, X].flatMap(doneWords), "你還沒有背過的單字。先到「今日」背完一輪，這裡就會有題目。", "today", "去背今天的單字"],
   miss: ["常錯字", () => Object.keys(M), "常錯字清單是空的。每日一輪、複習和練習答錯的字會自動加進來。", "today", "去背今天的單字"],
@@ -1211,7 +1214,7 @@ async function storyKeep(w) {
  一段文字拆成一句一句播放，前一句唸完才送下一句：太長的內容，有些瀏覽器會唸到一半就停。
  key 是要唸哪裡："p3" 第 4 段、"t3" 那一段的錯誤分支、"e" 結局。步驟是文字，或 null（空格，停頓一下）。
  TALK：on 正在播放；id 每一步都換，用來忽略已經取消的那一句傳回來的事件；bad 播放失敗的說明 */
-const TALK = {on: false, key: "", s: null, id: 0, list: [], i: 0, timer: 0, u: null, bad: "", told: "", near: false}; // near：網路語音失敗過，只用裝置內建的
+const TALK = {on: false, key: "", s: null, id: 0, list: [], i: 0, timer: 0, u: null, bad: "", told: "", near: false, ear: null}; // ear：聽力正在用（見 8c4），填空劇情時是 null；near：網路語音失敗過，只用裝置內建的
 const BLANK = "\u0001", GAP_MS = 1200;
 /* 語音會唸錯的寫法，改給它唸法固定的拼法；只影響朗讀，不影響畫面 */
 /* 替代拼法用 Windows 美式語音（Zira、David）輸出的音素確認過 */
@@ -1263,20 +1266,23 @@ function talkFail(why) { talkStop(); TALK.bad = why; drawTalk(); }
 /* 從頭播放；連按就是重新開始。auto：換段時自動播放 */
 function talk(key, auto) {
   talkStop(); const s = P.story; if (s?.view !== "play") return; const list = talkList(s, key); if (!list.length) return;
-  Object.assign(TALK, {key, s, list, i: 0, bad: ""}); const why = talkWhy(); if (why) { if (auto !== true) toast(why); return talkFail(why); }
+  Object.assign(TALK, {key, s, list, i: 0, bad: "", ear: null}); const why = talkWhy(); if (why) { if (auto !== true) toast(why); return talkFail(why); }
   const v = talkVoice(), want = S.voice.accent; if (v && TALK.told !== want && !v.lang.replace("_", "-").toLowerCase().startsWith(want === "uk" ? "en-gb" : "en-us")) { TALK.told = want; toast(`這台裝置沒有安裝${want === "uk" ? "英式" : "美式"}語音，會用其他英文語音朗讀`); }
   synth.cancel(); TALK.on = true; talkStep();
 }
 function talkStep() {
-  if (TALK.i >= TALK.list.length || P.story !== TALK.s || view() !== "quiz") return talkStop();
-  const my = ++TALK.id, t = TALK.list[TALK.i], v = talkVoice(), slow = S.voice.rate === "slow", mine = f => e => { if (TALK.on && TALK.id === my) f(e); }, next = mine(() => { TALK.i++; talkStep(); });
-  const wait = (f, ms) => { clearTimeout(TALK.timer); TALK.timer = setTimeout(f, ms); }; drawTalk();
-  if (t === null) return wait(next, slow ? GAP_MS * 1.5 : GAP_MS);
+  const ear = TALK.ear, end = TALK.i >= TALK.list.length, mode = ear ? P.ear === ear : P.story === TALK.s; if (ear && end) ear.run = false;
+  if (end || !mode || view() !== "quiz") { talkStop(); if (ear && end && mode && view() === "quiz") earEnded(); return; }
+  const x = TALK.list[TALK.i], my = ++TALK.id, t = ear ? x.t ?? null : x, voice = () => ear ? earVoice(x.who) : {v: talkVoice()}, {v, pitch} = t === null ? {} : voice(), slow = ear ? earRate(ear) < 1 : S.voice.rate === "slow", mine = f => e => { if (TALK.on && TALK.id === my) f(e); }, next = mine(() => { TALK.i++; talkStep(); });
+  const wait = (f, ms) => { clearTimeout(TALK.timer); TALK.timer = setTimeout(f, ms); }; if (ear && x.heard) earHeard(); drawTalk();
+  if (t === null) return wait(next, ear ? x.ms : slow ? GAP_MS * 1.5 : GAP_MS);
   const lost = mine(() => {
-    if (v?.localService === false) { TALK.near = true; TALK.told = S.voice.accent; const w = talkVoice(); if (w.localService !== false) { toast("網路語音沒有回應，改用裝置內建的英文語音"); synth.cancel(); return talkStep(); } } // 從這一句接著唸
+    if (v?.localService === false) { TALK.near = true; TALK.told = S.voice.accent; const w = voice().v; if (w.localService !== false) { toast("網路語音沒有回應，改用裝置內建的英文語音"); synth.cancel(); return talkStep(); } } // 從這一句接著唸
     toast("朗讀沒有唸完"); talkFail("播放失敗，沒有唸完。可以再按一次「播放」，或確認裝置的語音設定。"); });
-  const u = TALK.u = new SpeechSynthesisUtterance(t); u.lang = v?.lang.replace("_", "-") ?? (S.voice.accent === "uk" ? "en-GB" : "en-US"); if (v) u.voice = v; u.rate = slow ? 0.6 : 1; // 留著 u：有些瀏覽器會把播放中的物件回收，就收不到唸完的通知
-  u.onstart = mine(() => wait(lost, 6000 + t.length * (slow ? 300 : 180))); u.onend = next; u.onerror = mine(e => /cancel|interrupt/.test(e.error) ? talkStop() : lost());
+  const u = TALK.u = new SpeechSynthesisUtterance(t); u.lang = v?.lang.replace("_", "-") ?? (S.voice.accent === "uk" ? "en-GB" : "en-US"); if (v) u.voice = v; u.rate = ear ? earRate(ear) : slow ? 0.6 : 1; if (ear) u.pitch = pitch; // 留著 u：有些瀏覽器會把播放中的物件回收，就收不到唸完的通知
+  const from = Date.now(); let began = false; u.onstart = mine(() => { began = true; wait(lost, 6000 + t.length * (slow ? 300 : 180)); if (ear) earStarted(); });
+  u.onend = !ear ? next : mine(() => { if (!began) { if (Date.now() - from < t.length * 10) return lost(); earStarted(); } next(); }); // 聽力：沒有開始就立刻結束是沒有聲音，不能當作聽過；時間夠長則是瀏覽器沒有通知開始
+  u.onerror = mine(e => /cancel|interrupt/.test(e.error) ? talkStop() : lost());
   wait(lost, v?.localService === false ? 5000 : 8000); // 有些瀏覽器失敗時沒有任何通知，等太久就當作失敗
   try { synth.speak(u); } catch { lost(); }
 }
@@ -1284,7 +1290,7 @@ function talkNote(k) {
   const s = P.story, me = TALK.key === k && TALK.s === s, off = textHidden(s, k); if (me && TALK.on) return TALK.list[TALK.i] === null ? "空格" : "朗讀中";
   const why = me && TALK.bad || off && talkWhy(); return why ? why + (off ? "請按「看文字」接著玩，不算答錯。" : "") : "";
 }
-function drawTalk() { if (P.story?.view === "play") for (const x of document.querySelectorAll("[data-talk]")) x.textContent = talkNote(x.dataset.talk); }
+function drawTalk() { if (TALK.ear) return drawEar(); if (P.story?.view === "play") for (const x of document.querySelectorAll("[data-talk]")) x.textContent = talkNote(x.dataset.talk); }
 const talkBar = k => `<div class="mt-3 flex flex-wrap items-center gap-2"><button type="button" class="btn" data-act="talk" data-v="${k}">${I.say}播放</button><button type="button" class="btn" data-act="talkStop">停止</button>${textHidden(P.story, k) ? `<button type="button" class="btn" data-act="storyText" data-v="${k}">看文字</button>` : ""}<p class="basis-full min-h-6 text-soft" data-talk="${k}">${esc(talkNote(k))}</p></div>`;
 /* 聽力：還沒看過文字的段落、分支和結局先不顯示英文。空格看過文字要記下來，結局會列出 */
 const textHidden = (s, k) => levelOf(s.run) === "listen" && (k[0] === "p" ? s.run.picks[+k.slice(1)] === undefined && !s.run.seen?.includes(+k.slice(1)) : !s.open.has("x" + k));
@@ -2182,7 +2188,7 @@ const BANK_ACT = {
 function bankType(v) { BK.q = v; pickBank(); $("#bankPick").hidden = !!v.trim(); drawBankSum(); drawBankList(); }
 
 /* ============ 8c. 備份與還原 ============
- 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?, mock?, read?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
+ 備份檔：{app:"vocab-page", version:1, at:匯出時間, data:{book, daily, review, voice, score, miss?, game?, toeic?, story?, exam?, days?, marks?, mock?, read?, listen?}}（沒有 miss、game、toeic、story 的是舊備份；沒有設定考試就沒有 exam），內容和 localStorage 的 vocab.* 相同。
  查過的單字（cache）可以重新查到，不放進備份；收藏的字已經各自帶著詞條。
  匯入順序：檢查整個檔案 → 在副本上合併 → 顯示摘要 → 使用者確認 → 一次寫入，寫到一半失敗就全部復原 */
 const B = {file: null, name: "", msg: "", bad: false}; // file：通過檢查、等待確認的備份
@@ -2211,9 +2217,10 @@ const CHECK = {
   days: ["背單字的日期", x => may(x, arrOf(isDay))],
   marks: ["單字庫標記", x => may(x, o => eachOf(o, d => [0, 1].includes(d.k) && Number.isFinite(d.at)))],
   mock: ["模擬題", x => may(x, okMock)],
-  read: ["閱讀題", x => may(x, okRead)]
+  read: ["閱讀題", x => may(x, okRead)],
+  listen: ["聽力題", x => may(x, okEar)]
 };
-const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {}), ...(anyMock(loadMock()) ? {mock: loadMock()} : {}), ...(anyMock(loadRead()) ? {read: loadRead()} : {})});
+const stored = () => ({book: load("book", {}), daily: loadDaily(), review: load("review", {}), voice: load("voice", S.voice), score: load("score", {right: 0, total: 0}), miss: load("miss", {}), game: loadGame(), toeic: loadToeic(), story: loadStory(), ...(loadExam() ? {exam: loadExam()} : {}), ...(loadDays().length ? {days: loadDays()} : {}), ...(Object.keys(load("marks", {})).length ? {marks: load("marks", {})} : {}), ...(anyMock(loadMock()) ? {mock: loadMock()} : {}), ...(anyMock(loadRead()) ? {read: loadRead()} : {}), ...(anyMock(loadEar()) ? {listen: loadEar()} : {})});
 const backupData = () => ({app: "vocab-page", version: 1, at: new Date().toISOString(), data: stored()});
 /* 檢查備份檔；有問題就丟出給使用者看的說明 */
 function parseBackup(text) {
@@ -2262,8 +2269,8 @@ function mergeBackup(now, inc) {
   const exam = !m.exam && !!inc.exam; if (exam) m.exam = {name: inc.exam.name, date: inc.exam.date}; // 這裡已經有設定就保留
   let marks = 0; for (const [w, d] of Object.entries(inc.marks ?? {})) { m.marks ??= {}; if (!Object.hasOwn(m.marks, w) || d.at > m.marks[w].at) { m.marks[w] = {k: d.k, at: d.at}; marks++; } } // 保留最近標記的
   if (inc.days?.length) m.days = [...new Set([...m.days ?? [], ...inc.days])].sort();
-  const mock = mergeMock(m, inc.mock), read = mergeMock(m, inc.read, "read");
-  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks, mock, read}};
+  const mock = mergeMock(m, inc.mock), read = mergeMock(m, inc.read, "read"), listen = mergeMock(m, inc.listen, "listen");
+  return {data: m, info: {words, kept: Object.keys(inc.book).length - words.length, rounds, cur, review, voice, score, miss, game, toeic, story, exam, marks, mock, read, listen}};
 }
 /* 多益的輪次是依評分選的，兩台裝置的第 1 輪可能是不同的字，所以不能只比輪次：備份的輪次裡，這裡還沒背過的字才補上，並接著這裡的編號 */
 function mergeToeic(m, inc) {
@@ -2304,7 +2311,7 @@ function writeAll(data) {
 }
 function reloadState() {
   talkStop();
-  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); mockLeave(); MX = loadMock(); readLeave(); RX = loadRead(); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
+  S.book = load("book", {}); S.voice = load("voice", S.voice); S.score = load("score", S.score); D = loadDaily(); V = load("review", {}); M = load("miss", {}); G = loadGame(); X = loadToeic(); Y = loadStory(); E = loadExam(); W = loadDays(); L = load("marks", {}); mockLeave(); MX = loadMock(); readLeave(); RX = loadRead(); earLeave(); LX = loadEar(); if (BK.rows) pickBank(); EX.edit = false; Q.list = null; blitzQuit(); P.fight = P.story = null; missBad = false; S.missCard = ""; RV.on = false; RV.skip.clear(); fiveStop();
   S.order = S.quiz = P.set = null; S.card = 0; S.flipped = false; T.on = false; T.q = T.show = null; count(); fillList();
 }
 async function readBackup(file) {
@@ -2344,10 +2351,11 @@ function renderBackup() {
     ["單字庫標記", !d.marks ? "檔案裡沒有這項，保留這裡的" : `檔案裡標記了 ${Object.keys(d.marks).length} 個字，會新增或更新 ${i.marks} 個`],
     ["模擬題", !d.mock ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.mock.q} 題的對錯、${i.mock.done} 回的成績${i.mock.cur ? `，並接上 ${i.mock.cur} 份做到一半的` : ""}`],
     ["Part 7 閱讀", !d.read ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.read.q} 題的對錯、${i.read.done} 份成績${i.read.cur ? `，並接上 ${i.read.cur} 份做到一半的` : ""}`],
+    ["多益聽力", !d.listen ? "檔案裡沒有這項，保留這裡的" : `會新增或更新 ${i.listen.q} 題的對錯、${i.listen.done} 份成績${i.listen.cur ? `，並接上 ${i.listen.cur} 份做到一半的` : ""}`],
     ["發音設定", i.voice ? `改成${VOICE(d.voice)}` : "相同，不變"],
     ["克漏字答對率", i.score ? `改用檔案的紀錄：答對 ${d.score.right} 題，共 ${d.score.total} 題` : "保留這裡的紀錄"]];
   $("#v-backup").innerHTML = `<div class="max-w-2xl"><h2 class="text-3xl font-bold">備份與還原</h2>
-    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、模擬題、Part 7 閱讀、考試日期和設定。</p>
+    <p class="mt-3">資料只存在這個瀏覽器，清除瀏覽資料就會消失。備份檔包含收藏、學習進度、複習紀錄、常錯字、多益的評分和進度、遊戲紀錄、填空劇情、單字庫的標記、模擬題、Part 7 閱讀、多益聽力、考試日期和設定。</p>
     ${B.msg ? `<p class="mt-5 px-4 py-3 rounded-lg ${B.bad ? "bg-badbg text-bad" : "bg-okbg text-ok"}" role="status">${esc(B.msg)}</p>` : ""}
     ${f ? `<section class="mt-7 p-5 rounded-xl border-2 border-brand" role="status"><h3 class="h3">確認要匯入的內容</h3><p class="text-soft break-words">${esc(B.name)}</p>
       <dl class="mt-3 divide-y divide-line">${rows.map(([t, v]) => `<div class="py-2 sm:flex gap-4"><dt class="font-bold sm:w-32 shrink-0">${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -2662,6 +2670,182 @@ const READ_ACT = {readPick, readStep, readOpen, readTab, readFind, readReload: (
   readLast: key => { const d = RX.done[key]; if (!d) return; P.read = {key, qs: readOf(key), picks: d.picks, old: true, i: 0}; readGo("result"); }, readLook: i => { P.read.i = +i; readGo("look", "q"); }, readBack: () => readGo("result"),
   readAgain: () => readStart("x"), readRedo: () => { const m = P.read; readStart("x", m.qs.filter(k => !readOk(k, m.picks))); }};
 
+/* ============ 8c4. 聽力 Part 2～4 ============
+ 題庫在 listen/001.json 起共 EARS 回，格式寫在 README。題號是「回.題」；選項的順序固定存在檔案裡，發布後不要改順序
+ vocab.listen：和 vocab.mock 的格式相同，分開存。哪一份：f1 是第 1 回的模擬，p1.2 是第 1 回的 Part 2 練習，x 是重做錯題
+   cur 另外有 heard（這一段已經播完，記第一題的題號）和 seen（練習時已經看過答案的題號）；rate 是練習的速度，沒有就是正常
+ 朗讀和填空劇情共用 TALK。TALK.ear 是正在用聽力的 P.ear：run 正在播放、cut 播到一半被打斷、can 可以作答的那一段（真的有聲音才開放）
+ 每一步是 {t: 要唸的字, who: M 或 W, say: 正在唸什麼} 或 {ms: 停頓多久}；heard 是這一段播完了，之後是模擬模式的作答時間 */
+const EARS = 1, EAR_RATES = [1, 0.8, 0.65], EAR_TYPES = ["Wh 問句", "Yes/No 問句", "選擇問句", "附加與否定問句", "請求與建議", "直述句", "主旨", "細節", "推論", "說話者意圖", "下一步"], EAR_WHO = {M: "男聲", W: "女聲"}, EAR_WAIT = {2: 5000, 3: 8000, 4: 8000};
+const earKeys = (o, f) => isObj(o) && Object.entries(o).every(([k, x]) => /^(f[1-9]\d*|p[1-9]\d*\.[234]|x)$/.test(k) && isObj(x) && f(x));
+const okEarSit = c => okSit({...c, left: undefined}) && may(c.heard, isMid) && may(c.seen, arrOf(isMid));
+const okEar = x => isObj(x) && earKeys(x.cur, okEarSit) && earKeys(x.done, okSat) && isObj(x.q) && Object.entries(x.q).every(([k, d]) => isMid(k) && isObj(d) && okLast(d)) && may(x.rate, r => EAR_RATES.includes(r));
+const loadEar = () => { const x = load("listen", null); return okEar(x) ? x : {cur: {}, done: {}, q: {}}; };
+let LX = loadEar(), EQ = null, earBad = false, earJob = null, earLock = null;
+const saveEar = () => save("listen", LX);
+const loadEars = () => earJob ??= (async () => {
+  try {
+    const l = await Promise.all(Array.from({length: EARS}, async (_, i) => { const r = await getJson(`listen/${String(i + 1).padStart(3, "0")}.json`); if (!r.data) throw Error("listen " + r.status); return r.data; }));
+    EQ = new Map(l.flatMap(d => [...d.p2.map(q => ({q, part: 2})), ...[3, 4].flatMap(part => d["p" + part].flatMap(s => s.qs.map(q => ({q, part, s}))))].map((x, i) => [`${d.listen}.${i + 1}`, {...x, id: `${d.listen}.${i + 1}`}]))); earBad = false;
+  } catch { earBad = true; } finally { earJob = null; }
+  if (view() === "quiz" && P.mode === "ear") render();
+})();
+const earWrong = () => [...EQ.keys()].filter(k => LX.q[k]?.k === 0);
+const earOf = key => { if (key === "x") return earWrong(); const [n, part] = key.slice(1).split("."); return [...EQ.values()].filter(x => x.id.startsWith(n + ".") && (!part || x.part === +part)).map(x => x.id); };
+const earName = key => key === "x" ? "重做錯題" : key[0] === "p" ? `Part ${key.split(".")[1]} 練習` : `第 ${key.slice(1)} 回模擬`;
+/* 同一段對話或獨白的題目放在同一頁 */
+const earPages = qs => { const out = []; for (const id of qs.filter(k => EQ.has(k))) { const s = EQ.get(id).s, l = out.at(-1); if (s && l && EQ.get(l[0]).s === s) l.push(id); else out.push([id]); } return out; };
+const earNow = () => P.mode === "ear" && P.ear?.key ? LX.cur[P.ear.key] : null, earOk = (id, picks) => picks[id] === EQ.get(id).q.a, earSim = key => key?.[0] === "f";
+const earPage = (m, c = earNow()) => m.view === "look" ? earPages(m.qs)[m.i] : m.view === "play" && c ? earPages(c.qs)[c.i] : null;
+const earShown = (id, c = earNow()) => P.ear.view === "look" || !!c?.seen?.includes(id), earCan = id => P.ear.can === id || earNow()?.heard === id;
+
+/* ---- 聲音 ---- 瀏覽器不會說語音是男是女，只能看名稱。機器人和搞笑的聲音，有別的就不用 */
+const EAR_W = /female|\b(samantha|zira|jenny|aria|ava|allison|susan|karen|moira|tessa|victoria|kate|serena|martha|hazel|sonia|libby|nicky|joelle|noelle|zoe|catherine|fiona|veena|michelle|emma|ana|heera|natasha|clara|heather|linda|stephanie|isha|neerja|maisie)\b|^google us english/i;
+const EAR_M = /\b(male|david|mark|guy|alex|daniel|tom|aaron|arthur|oliver|gordon|rishi|george|ryan|thomas|christopher|eric|roger|steffan|andrew|brian|james|evan|nathan|lee|william|liam|richard|ravi|sean|prabhat)\b/i;
+const EAR_ODD = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const earSex = v => EAR_W.test(v.name ?? "") ? "W" : EAR_M.test(v.name ?? "") ? "M" : "";
+/* 回傳 {v: 語音, pitch: 音調}。先找兩種不同的聲音；找不到就用音調分開 */
+function earVoice(who) {
+  const en = synth.getVoices().filter(v => /^en/i.test(v.lang)), near = en.filter(v => v.localService !== false), on = (TALK.near || window.navigator?.onLine === false) && near.length ? near : en, fine = on.filter(v => !EAR_ODD.test(v.name ?? ""));
+  const rank = v => (v.lang.replace("_", "-").toLowerCase().startsWith(S.voice.accent === "uk" ? "en-gb" : "en-us") ? 2 : 0) + (v.localService !== false ? 1 : 0), all = (fine.length ? fine : on).sort((a, b) => rank(b) - rank(a));
+  const w = all.find(v => earSex(v) === "W"), m = all.find(v => earSex(v) === "M"), mine = who === "W" ? w : m; if (mine) return {v: mine, pitch: 1};
+  const base = w ?? m ?? all[0], other = all.find(v => v !== base && !earSex(v)), first = !w && !m && who === "W";
+  return {v: first ? base : other ?? base, pitch: who === "W" ? 1.3 : 0.7};
+}
+const earRate = m => earSim(m.key) && m.view !== "look" ? 1 : LX.rate ?? 1;
+/* 這一段要播放的內容 */
+function earList(m, ids) {
+  const {q, s, part} = EQ.get(ids[0]), sim = earSim(m.key) && m.view === "play", slow = earRate(m) < 1, cut = (t, who, say) => talkCut(t, {an: true, slow}).map(t => ({t, who, say})), other = {M: "W", W: "M"}, no = ids.map(mockNo);
+  if (part === 2) return [...(sim ? [{t: `Number ${no[0]}`, who: other[q.who], say: `第 ${no[0]} 題`}, {ms: 500}] : []), ...cut(q.q, q.who, "題目"), ...q.opts.flatMap((o, i) => [{ms: i ? 600 : 900}, {t: "ABC"[i], who: other[q.who], say: `選項 ${"ABC"[i]}`}, ...cut(o[0], other[q.who], `選項 ${"ABC"[i]}`)]), {ms: 0, heard: true}, ...(sim ? [{ms: EAR_WAIT[2], say: "作答時間"}] : [])];
+  return [...(sim ? [...cut(`Questions ${no[0]} through ${no.at(-1)} refer to the following ${s.kind ?? "conversation"}.`, other[s.lines[0][0]], `第 ${no[0]} 到 ${no.at(-1)} 題`), {ms: 700}] : []), ...s.lines.flatMap(([who, t], i) => [...(i ? [{ms: 300}] : []), ...cut(t, who, part === 3 ? "對話" : "獨白")]), {ms: 0, heard: true},
+    ...(sim ? ids.flatMap((id, i) => [{ms: i ? 0 : 900}, ...cut(`Number ${no[i]}. ${EQ.get(id).q.q}`, other[s.lines[0][0]], `唸第 ${no[i]} 題的題目`), {ms: EAR_WAIT[part], say: "作答時間"}]) : [])];
+}
+/* 從頭播放這一段。沒有英文語音就說明原因 */
+function earPlay() {
+  const m = P.ear, ids = m && earPage(m); if (!ids || !EQ) return; talkStop(); const why = talkWhy(); Object.assign(m, {run: false, cut: false});
+  Object.assign(TALK, {ear: m, key: "", s: null, i: 0, bad: "", list: earList(m, ids)}); if (why) return talkFail(why);
+  synth.cancel(); TALK.on = m.run = true; earAwake(); talkStep();
+}
+/* 播放時不讓手機自動關螢幕，不然播到一半會停。不支援就算了 */
+function earAwake() {
+  if (earLock && !earLock.released) return;
+  window.navigator?.wakeLock?.request("screen").then(l => { if (!TALK.on || !TALK.ear) return l.release(); earLock = l; }).catch(() => {});
+}
+const earHush = () => { if (P.ear) P.ear.run = false; talkStop(); if (P.ear) P.ear.cut = false; }; // 自己停的，不算被打斷
+/* talkStep 每一步都會呼叫。真的開始有聲音，才開放作答 */
+function earStarted() { const m = P.ear, id = earPage(m)?.[0]; if (!id || m.can === id) return; m.can = id; if (m.view === "play") earDraw(); }
+function earHeard() { const c = earNow(), id = earPage(P.ear)?.[0]; if (c && P.ear.view === "play" && id && c.heard !== id) { c.heard = id; saveEar(); } }
+function earEnded() { if (P.ear.view === "play" && earSim(P.ear.key)) earNext(true); }
+
+/* ---- 作答 ---- */
+const earGo = (v, id = "earTop") => { earHush(); if (TALK.ear) TALK.bad = ""; Object.assign(P.ear, {view: v, ask: "", can: ""}); render(); window.scrollTo(0, 0); $("#" + id)?.focus({preventScroll: true}); };
+function earStart(key, qs = earOf(key)) { if (talkWhy()) return render(); if (!qs.length) return; LX.cur[key] = {at: Date.now(), qs, picks: {}, i: 0}; saveEar(); P.ear = {key}; earGo("play"); }
+function earOpen(key) { if (talkWhy()) return render(); const c = LX.cur[key], n = c && earPages(c.qs).length; if (!n) return earStart(key); c.i = Math.min(c.i, n - 1); P.ear = {key}; earGo("play"); }
+/* 重畫以後，焦點留在原來的按鈕 */
+function earDraw() { const a = document.activeElement?.dataset; render(); if (a?.act) document.querySelector(`[data-act="${a.act}"]${a.v === undefined ? "" : `[data-v="${a.v}"]`}`)?.focus({preventScroll: true}); }
+function earPick(v) {
+  const m = P.ear, c = earNow(), [id, n] = v.split(":"), ids = m && earPage(m); if (!c || m.view !== "play" || !ids?.includes(id) || !EQ.get(id).q.opts[n] || !earCan(ids[0]) || earShown(id)) return;
+  c.picks[id] = +n; c.at = Date.now(); if (EQ.get(id).part === 2 && !earSim(m.key)) return earShow(); saveEar(); render(); document.querySelector(`[data-act=earPick][data-v="${v}"]`)?.focus({preventScroll: true});
+}
+/* 練習：這一段全部作答了才對答案 */
+function earShow() {
+  const m = P.ear, c = earNow(), ids = m && earPage(m); if (!c || earSim(m.key) || ids.some(k => c.picks[k] === undefined || earShown(k))) return;
+  earHush(); TALK.bad = ""; (c.seen ??= []).push(...ids); c.at = Date.now(); for (const k of ids) LX.q[k] = {k: +earOk(k, c.picks), at: c.at};
+  saveEar(); render(); $("#earNext")?.focus({preventScroll: true}); $("#earWhy")?.scrollIntoView({block: "nearest"});
+}
+/* 下一段。模擬時播完會自動呼叫；練習要先看過答案 */
+function earNext(auto) {
+  const m = P.ear, c = earNow(); if (m?.view !== "play" || !c) return; const ids = earPage(m), sim = earSim(m.key), pages = earPages(c.qs); if (sim ? c.heard !== ids[0] : !earShown(ids[0])) return;
+  if (c.i + 1 >= pages.length) return sim ? earGo("check") : earFinish(); c.i++; delete c.heard; saveEar(); earGo("play"); if (!earShown(earPage(m)[0])) earPlay(); if (auto !== true) $("#earGo")?.focus({preventScroll: true});
+}
+function earBack() { const c = earNow(); if (!c || !c.i || earSim(P.ear.key)) return; c.i--; delete c.heard; saveEar(); earGo("play"); }
+/* 做完：模擬沒作答的算錯；練習只算對過答案的，全部做完才記成績 */
+function earFinish() {
+  const {key} = P.ear, c = LX.cur[key]; if (!c) return; earHush(); const sim = earSim(key), at = Date.now(), all = c.qs.filter(k => EQ.has(k)), qs = all.filter(k => sim || c.seen?.includes(k)); delete LX.cur[key];
+  if (sim) for (const k of qs) LX.q[k] = {k: +earOk(k, c.picks), at};
+  if (key !== "x" && qs.length === all.length) { const d = LX.done[key]; LX.done[key] = {n: (d?.n ?? 0) + 1, best: Math.max(d?.best ?? 0, qs.filter(k => earOk(k, c.picks)).length), at, picks: c.picks}; }
+  saveEar(); if (!qs.length) { P.ear = null; return render(); }
+  P.ear = {key, qs, picks: c.picks, i: 0}; earGo("result");
+}
+
+/* ---- 畫面 ---- */
+/* 播放的按鈕和狀態。每唸一句只重畫這一塊 */
+function earPanel(m) {
+  const c = earNow(), ids = earPage(m); if (!ids) return ""; const id = ids[0], on = TALK.on && TALK.ear === m, x = on && TALK.list[TALK.i], sim = earSim(m.key) && m.view === "play", heard = m.view === "play" && c.heard === id, unit = EQ.get(id).part === 2 ? "題" : "段", bad = TALK.ear === m && TALK.bad;
+  const say = !on ? "" : x?.who ? `<b class="text-xl">${EAR_WHO[x.who]}</b>　${x.say}` : heard && x?.say ? `<b class="text-xl">${x.say}</b>` : `<span class="text-soft">播放中</span>`;
+  const why = !on && (bad ? `${bad.replace(/可以再按一次「播放」，或/, "請")}${m.view !== "play" ? "" : heard ? "這一段已經播完，可以照常作答。" : `不算答錯，按「重播這一${unit}」就能從頭聽。`}` : m.cut ? heard ? "已經暫停。這一段已經播完，作答後可以接著做。" : `播放中斷了。不算答錯，按「重播這一${unit}」就能從頭聽。` : "");
+  const go = sim ? heard ? "" : m.can === id || why ? `重播這一${unit}` : c.i || Object.keys(c.picks).length ? "接著播放" : "開始" : m.can === id || heard || why ? `重播這一${unit}` : "開始播放";
+  return `<div class="flex flex-wrap items-center gap-2">${on ? sim ? "" : `<button type="button" class="btn" data-act="earStop" id="earGo">停止</button>` : go ? `<button type="button" class="${m.view === "look" || earShown(id) ? "btn" : "btn-main"}" data-act="earPlay" id="earGo">${I.say}${go}</button>` : ""}${sim && heard ? `<button type="button" class="${on ? "btn" : "btn-main"}" data-act="earNext" id="earNext">${c.i + 1 < earPages(c.qs).length ? `不等了，下一${EQ.get(id).part === 2 ? "題" : "段"}` : "檢查作答"}</button>` : ""}<p class="min-h-8 min-w-0 break-words">${say}</p></div>${why ? `<p class="mt-2 text-bad" role="alert">${esc(why)}</p>` : ""}`;
+}
+function drawEar() {
+  const m = P.ear; if (m && !TALK.on && m.run) { m.run = false; m.cut = true; } if (!TALK.on && earLock) { earLock.release?.()?.catch?.(() => {}); earLock = null; }
+  const box = $("#earPanel"); if (!m || !box || view() !== "quiz" || P.mode !== "ear" || !["play", "look"].includes(m.view)) return; const at = box.contains?.(document.activeElement); box.innerHTML = earPanel(m); if (at) $("#earGo")?.focus({preventScroll: true});
+}
+const earBar = m => `<div class="ear"><div id="earPanel">${earPanel(m)}</div>${earSim(m.key) && m.view === "play" ? "" : `<div class="mt-2">${seg("earSpeed", LX.rate ?? 1, [[1, "正常"], [0.8, "慢"], [0.65, "更慢"]], "播放速度")}</div>`}</div>`;
+const earMark = (i, a, pick) => i === a ? ' <span class="text-ok">正確答案</span>' : i === pick ? ' <span class="text-bad">你的答案</span>' : "";
+const earHead = (q, pick) => `<p class="font-bold ${pick === q.a ? "text-ok" : "text-bad"}">${pick === q.a ? "答對了" : `${pick === undefined ? "沒有作答" : "答錯了"}，正確答案是 (${"ABCD"[q.a]})`}</p>`;
+/* 選項按鈕。Part 2 只顯示 A、B、C */
+const earOpts = (id, pick, shown, can) => { const {q, part} = EQ.get(id); return `<div class="grid ${part === 2 ? "grid-cols-3" : ""} gap-3 mt-3">${q.opts.map((o, i) => { const on = i === pick, off = shown || !can, c = !shown ? on ? "border-brand bg-panel" : can ? "border-line hover:border-brand" : "border-line text-soft" : i === q.a ? "border-ok bg-okbg text-ok" : on ? "border-bad bg-badbg text-bad" : "border-line text-soft";
+  return `<button class="min-h-13 px-4 py-2 rounded-xl border-2 font-en break-words min-w-0 ${off ? "" : "cursor-pointer"} ${part === 2 ? "text-center text-2xl font-bold" : "text-left text-lg"} ${c}" data-act="earPick" data-v="${id}:${i}" aria-pressed="${on}" ${off ? "disabled" : ""}>${part === 2 ? "ABC"[i] : `<span class="text-soft text-base mr-2">(${"ABCD"[i]})</span>${esc(o[0])}`}</button>`; }).join("")}</div>`; };
+/* 逐字稿：標出每一題的答案在哪一句 */
+const earText = (s, ids) => `<section class="mt-6"><h3 class="font-bold">逐字稿和翻譯</h3><div class="mt-2 p-4 sm:p-6 rounded-xl border border-line space-y-4">${s.lines.map(([who, t, zh], i) => `<div><p class="text-soft text-sm">${EAR_WHO[who]}</p><div class="font-en text-lg leading-relaxed break-words rd" lang="en">${readText({text: t}, ids.flatMap(id => EQ.get(id).q.at.flatMap(([n, x], j) => n === i ? [[x, id, j]] : [])))}</div><p class="mt-1">${esc(zh)}</p></div>`).join("")}</div></section>`;
+function earBody(ids, picks, shown, can) {
+  const x = EQ.get(ids[0]), {q, s} = x, pick = picks[x.id];
+  if (x.part === 2) return `<h3 class="font-bold mt-6">第 ${mockNo(x.id)} 題　選出最適合的回應</h3>${earOpts(x.id, pick, shown, can)}${shown ? `<div class="mt-4 p-4 rounded-xl border border-line" id="earWhy">${earHead(q, pick)}<p class="mt-1"><b>題型：${q.t}</b></p>
+    <p class="mt-3 font-en text-lg break-words" lang="en">${esc(q.q)}</p><p>${esc(q.zh)}</p><ul class="mt-3 space-y-3">${q.opts.map((o, i) => `<li class="break-words"><b class="font-en">(${"ABC"[i]}) ${esc(o[0])}</b>${earMark(i, q.a, pick)}<br>${esc(o[1])}<br><span class="text-soft">${esc(o[2])}</span></li>`).join("")}</ul></div>` : ""}`;
+  return `${shown ? earText(s, ids) : ""}<div ${shown ? 'id="earWhy"' : ""}>${ids.map(id => { const {q} = EQ.get(id), pick = picks[id]; return `<section class="mt-7"><h3 class="font-bold">第 ${mockNo(id)} 題</h3><p class="mt-1 font-en text-lg break-words" lang="en">${esc(q.q)}</p>${earOpts(id, pick, shown, can)}${shown ? `<div class="mt-4 p-4 rounded-xl border border-line">${earHead(q, pick)}<p class="mt-1"><b>題型：${q.t}</b>　${esc(q.zh)}</p>
+    <p class="mt-3 font-bold">答案在這${q.at.length > 1 ? "幾" : "一"}句</p><ul class="mt-1 space-y-2">${q.at.map(([n, t]) => `<li class="pl-3 border-l-4 border-brand break-words"><span class="text-soft text-sm">${EAR_WHO[s.lines[n][0]]}</span> <span class="font-en" lang="en">${esc(t)}</span></li>`).join("")}</ul>
+    <ul class="mt-3 space-y-3">${q.opts.map((o, i) => `<li class="break-words"><b class="font-en">(${"ABCD"[i]}) ${esc(o[0])}</b>${earMark(i, q.a, pick)}<br><span class="text-soft">${esc(o[1])}</span></li>`).join("")}</ul></div>` : ""}</section>`; }).join("")}</div>`;
+}
+function earPlayView(m, c) {
+  const pages = earPages(c.qs), sim = earSim(m.key), ids = pages[c.i], flat = pages.flat(), from = flat.indexOf(ids[0]) + 1, shown = earShown(ids[0]), last = c.i === pages.length - 1, left = ids.filter(k => c.picks[k] === undefined).length, unit = EQ.get(ids[0]).part === 2 ? "題" : "段";
+  return `<div class="max-w-3xl mx-auto"><div id="earTop" tabindex="-1" style="outline:none">${bar(`${earName(m.key)}　Part ${EQ.get(ids[0]).part}`.replace(/(Part \d) 練習　\1/, "$1 練習"), ids.length > 1 ? `${from}～${from + ids.length - 1}` : from, flat.length, "earHome", "離開")}</div>${earBar(m)}
+    ${earCan(ids[0]) || shown ? "" : `<p class="mt-4 text-soft">開始播放後才能作答。</p>`}${earBody(ids, c.picks, shown, earCan(ids[0]))}
+    ${sim ? "" : `<div class="flex flex-wrap gap-2 mt-7">${c.i ? `<button class="btn" data-act="earBack">上一${unit}</button>` : ""}${shown ? `<button class="btn-main" data-act="earNext" id="earNext">${last ? "看結果" : "下一" + unit}</button>` : ids.length > 1 || unit === "段" ? `<button class="btn-main" data-act="earShow" ${left ? "disabled" : ""}>對答案</button>` : ""}${last && shown || !c.seen?.length ? "" : `<button class="btn" data-act="earEnd">結束，看結果</button>`}</div>${!shown && unit === "段" && left ? `<p class="mt-3">還有 ${left} 題沒有作答，全部作答後才能對答案。</p>` : ""}`}
+    <p class="mt-5 text-soft text-sm">${sim ? "每段只播一次，會自動接下一段。" : ""}離開後作答會留著，回來可以接著做${sim ? "，沒播完的那一段會從頭播放" : ""}。</p></div>`;
+}
+function earCheck(m, c) {
+  const flat = earPages(c.qs).flat(), miss = flat.filter(k => c.picks[k] === undefined);
+  return `<div class="max-w-3xl mx-auto"><h2 class="text-3xl font-bold" id="earTop" tabindex="-1" style="outline:none">${earName(m.key)}　全部播完了</h2><p class="mt-2">${miss.length ? `有 ${miss.length} 題沒有作答，交卷後算答錯：第 ${miss.map(mockNo).join("、")} 題。` : "全部都作答了。"}</p><div class="flex flex-wrap gap-2 mt-7"><button class="btn-main" data-act="earEnd">交卷，看結果</button><button class="btn" data-act="earHome">先離開</button></div></div>`;
+}
+function earResult(m) {
+  const ok = k => earOk(k, m.picks), right = l => l.filter(ok).length, bad = m.qs.filter(k => !ok(k)), none = m.qs.filter(k => m.picks[k] === undefined).length, rows = [...[2, 3, 4].map(p => [`Part ${p}`, m.qs.filter(k => EQ.get(k).part === p)]), ...EAR_TYPES.map(t => [t, m.qs.filter(k => EQ.get(k).q.t === t)])].filter(r => r[1].length);
+  return `<div class="max-w-3xl mx-auto"><h2 class="text-3xl font-bold" id="earTop" tabindex="-1" style="outline:none">答對 ${right(m.qs)} 題，共 ${m.qs.length} 題</h2><p class="mt-1 text-soft">${earName(m.key)}${m.old ? "　上次的結果" : ""}${none ? `　${none} 題沒有作答` : ""}</p>
+    <h3 class="h3 mt-7">各部分和題型的答對率</h3><table class="w-full max-w-md tabular-nums"><thead><tr class="text-left text-soft"><th class="py-1 font-normal">項目</th><th class="font-normal text-right">答對</th><th class="font-normal text-right">答對率</th></tr></thead>
+      <tbody>${rows.map(([t, l]) => `<tr class="border-t border-line"><th class="py-2 text-left">${t}</th><td class="text-right">${right(l)} / ${l.length}</td><td class="text-right">${Math.round(right(l) / l.length * 100)}%</td></tr>`).join("")}</tbody></table>
+    <div class="flex flex-wrap gap-2 mt-6">${bad.length ? `<button class="btn-main" data-act="earRedo">只重做錯的 ${bad.length} 題</button>` : ""}<button class="${bad.length ? "btn" : "btn-main"}" data-act="earHome">回聽力</button></div>
+    <h3 class="h3 mt-8">解說和逐字稿</h3><ul class="divide-y divide-line border-y border-line">${earPages(m.qs).map((ids, i) => { const {s, q} = EQ.get(ids[0]), x = ids.length - right(ids), no = ids.map(mockNo);
+      return `<li><button class="w-full min-h-13 py-2 flex justify-between gap-3 text-left cursor-pointer" data-act="earLook" data-v="${i}"><span>第 ${no.length > 1 ? `${no[0]}～${no.at(-1)}` : no[0]} 題　<span class="text-soft">${s ? esc(s.title) : q.t}</span></span><span class="shrink-0 ${x ? "text-bad" : "text-ok"}">${!x ? "答對" : ids.length > 1 ? `錯 ${x} 題` : "答錯"}　看</span></button></li>`; }).join("")}</ul></div>`;
+}
+function earLookView(m) {
+  const pages = earPages(m.qs), ids = pages[m.i], {s, part} = EQ.get(ids[0]), unit = part === 2 ? "題" : "段";
+  return `<div class="max-w-3xl mx-auto"><button class="btn mb-4" data-act="earResult">回結果</button><h2 class="text-2xl font-bold" id="earTop" tabindex="-1" style="outline:none">Part ${part}${s ? `　${esc(s.title)}` : ""}</h2>${earBar(m)}${earBody(ids, m.picks, true, false)}
+    <div class="flex flex-wrap gap-2 mt-7"><button class="btn" data-act="earLook" data-v="${m.i - 1}" ${m.i ? "" : "disabled"}>上一${unit}</button><button class="btn-main" data-act="earLook" data-v="${m.i + 1}" ${m.i < pages.length - 1 ? "" : "disabled"}>下一${unit}</button></div></div>`;
+}
+function earHomeView(m) {
+  const why = talkWhy(), off = why ? "disabled" : "", wrong = earWrong().length, going = key => { const c = LX.cur[key]; return c && c.qs.some(k => EQ.has(k)) ? c : null; }, did = c => Object.keys(c.picks).length, x = going("x");
+  const full = n => { const key = "f" + n, c = going(key), d = LX.done[key]; return `<section class="p-5 rounded-xl border-2 border-line"><h4 class="text-xl font-bold">第 ${n} 回</h4><p class="mt-1 text-soft">${earOf(key).length} 題，大約 40 分鐘。${d ? `做過 ${d.n} 次，最多答對 ${d.best} 題。` : "還沒做過。"}</p>${c ? `<p class="mt-1">做到一半：已答 ${did(c)} 題</p>` : ""}
+    <div class="flex flex-wrap gap-2 mt-4">${c ? `<button class="btn-main" data-act="earOpen" data-v="${key}" ${off}>接著做</button>${m.ask === key ? `<button class="btn" data-act="earDrop" data-v="${key}">確定放棄做到一半的</button>` : `<button class="btn" data-act="earAsk" data-v="${key}">重新開始</button>`}` : `<button class="btn-main" data-act="earOpen" data-v="${key}" ${off}>模擬整回</button>`}${d ? `<button class="btn" data-act="earLast" data-v="${key}">上次的結果</button>` : ""}</div></section>`; };
+  const part = (n, p, t) => { const key = `p${n}.${p}`, c = going(key), d = LX.done[key], l = earOf(key).length; return `<button class="btn flex-col !gap-0 py-2" data-act="earOpen" data-v="${key}" ${off}><b>Part ${p}　${t}</b><span class="text-soft text-sm">${c ? `接著做 ${did(c)} / ${l}` : d ? `最多答對 ${d.best} / ${l}` : `${l} 題`}</span></button>`; };
+  return `<div class="max-w-3xl"><h2 class="text-3xl font-bold" id="earTop" tabindex="-1" style="outline:none">多益聽力</h2><p class="mt-3">依多益 Part 2 到 Part 4 的題型自己出的題目，用這台裝置的英文語音播放。這裡只看答對幾題，不換算多益分數。</p>${why ? note(`${esc(why)}有英文語音才能作答。`, true) : ""}
+    ${wrong || x ? `<h3 class="h3 mt-8">錯題</h3><p class="mb-3">${wrong ? `最近一次答錯的有 ${wrong} 題，重做答對就會移出。` : "錯題都答對了。"}</p><div class="flex flex-wrap gap-2">${x ? `<button class="btn-main" data-act="earOpen" data-v="x" ${off}>接著重做（已答 ${did(x)} / ${x.qs.length}）</button>` : ""}${wrong ? `<button class="${x ? "btn" : "btn-main"}" data-act="earAgain" ${off}>重做全部錯題</button>` : ""}</div>` : ""}
+    <h3 class="h3 mt-8">練習</h3><p class="mb-3">可以重播和調慢速度。Part 2 每題作答後看解說，Part 3、4 做完一段 3 題再對答案。</p><div class="grid sm:grid-cols-3 gap-2">${Array.from({length: EARS}, (_, i) => part(i + 1, 2, "應答問題") + part(i + 1, 3, "簡短對話") + part(i + 1, 4, "簡短獨白")).join("")}</div>
+    <h3 class="h3 mt-8">模擬</h3><p class="mb-3">照順序做完整回，每段只播一次，自動接下一段，交卷後才對答案。</p><div class="grid sm:grid-cols-2 gap-4">${Array.from({length: EARS}, (_, i) => full(i + 1)).join("")}</div></div>`;
+}
+function renderEar() {
+  const box = $("#v-quiz"), m = P.ear ??= {view: "home"}, c = earNow();
+  if (!EQ) { box.innerHTML = modeBar() + (earBad ? note(`聽力題沒有載入成功，請確認網路。<button class="underline min-h-11 cursor-pointer" data-act="earReload">再試一次</button>`, true) : none("正在載入聽力題。")); if (!earBad) loadEars(); return; }
+  if (["play", "check"].includes(m.view) && (!c || !earPages(c.qs)[c.i])) { earHush(); m.view = "home"; m.key = ""; }
+  box.innerHTML = m.view === "play" ? earPlayView(m, c) : m.view === "check" ? earCheck(m, c) : m.view === "result" ? earResult(m) : m.view === "look" ? earLookView(m) : modeBar() + earHomeView(m);
+}
+const earLeave = () => { if (TALK.ear) { earHush(); TALK.ear = null; TALK.bad = ""; } P.ear = null; };
+const EAR_ACT = {earPick, earPlay, earNext: () => earNext(), earBack, earShow, earOpen, earStop: () => { earHush(); drawEar(); }, earEnd: () => earFinish(), earReload: () => { earBad = false; render(); },
+  earSpeed: v => { if (!EAR_RATES.includes(+v)) return; LX.rate = +v; saveEar(); const on = TALK.on && TALK.ear; earHush(); render(); if (on) earPlay(); document.querySelector(`[data-act=earSpeed][data-v="${v}"]`)?.focus({preventScroll: true}); }, // 播到一半改速度，就從這一段重播
+  earHome: () => { earLeave(); render(); window.scrollTo(0, 0); $("#earTop")?.focus({preventScroll: true}); },
+  earAsk: key => { P.ear.ask = key; render(); document.querySelector("[data-act=earDrop]")?.focus({preventScroll: true}); }, earDrop: key => { delete LX.cur[key]; saveEar(); P.ear.ask = ""; render(); document.querySelector(`[data-act=earOpen][data-v="${key}"]`)?.focus({preventScroll: true}); },
+  earLast: key => { const d = LX.done[key]; if (!d) return; P.ear = {key, qs: earOf(key), picks: d.picks, old: true, i: 0}; earGo("result"); }, earLook: i => { if (!earPages(P.ear.qs)[i]) return; P.ear.i = +i; earGo("look"); }, earResult: () => earGo("result"),
+  earAgain: () => earStart("x"), earRedo: () => { const m = P.ear; earStart("x", m.qs.filter(k => !earOk(k, m.picks))); }};
+
 /* ============ 8d. 離線使用與更新 ============
  檔案由 sw.js 存在瀏覽器的 Cache，和學習資料（localStorage）分開。不支援或註冊失敗時，網站照常從網路載入。
  O：state 是 "no 不支援 | off 停用 | wait 準備中 | ready 可以離線使用"；bad：上次沒有下載完；newer：有新版本；going：使用者按了更新 */
@@ -2865,8 +3049,8 @@ const ACT = {
     blitzQuit(); P.fight = null; P.mode = v; P.set = null; if (v === "cloze") { S.quizSrc = "miss"; S.quiz = null; missBad = false; } else P.src = "miss";
     if (v !== "cloze") window.addEventListener("hashchange", () => { if (view() === "quiz") startSet(v, "miss"); }, {once: true});
     location.hash = "quiz"; },
-  ...MOCK_ACT, ...READ_ACT,
-  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; mockLeave(); readLeave(); P.mode = v; render(); },
+  ...MOCK_ACT, ...READ_ACT, ...EAR_ACT,
+  mode: v => { talkStop(); synth?.cancel(); blitzQuit(); P.fight = null; mockLeave(); readLeave(); earLeave(); P.mode = v; render(); },
   setSrc: v => { P.src = v; P.set = null; blitzQuit(); render(); },
   blitzStart: startBlitz, blitzPick, blitzQuit: () => { blitzQuit(); render(); window.scrollTo(0, 0); },
   setStart: () => { if (P.mode === "listen" && !canSay()) return render(); return startSet(P.mode, P.src); },
@@ -2938,6 +3122,7 @@ document.addEventListener("keydown", ev => {
   if (v === "quiz" && fightQ()?.opts && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = fightQ().opts[ev.key - 1]; if (o) answerFight(o); }
   if (v === "quiz" && P.mode === "story" && P.story?.view === "play" && !ev.repeat && /^[1-4]$/.test(ev.key)) { const o = storyOpts()[ev.key - 1]; if (o) storyPick(o); }
   if (v === "quiz" && P.mock?.view === "play" && !P.mock.card && sitNow() && !ev.repeat && /^[1-4]$/.test(ev.key)) { const c = sitNow(), l = mockPages(c.qs)[c.i]; if (l.length === 1) mockPick(`${l[0]}:${ev.key - 1}`); }
+  if (v === "quiz" && P.mode === "ear" && P.ear?.view === "play" && earNow() && !ev.repeat && /^[1-3]$/.test(ev.key)) { const [id] = earPage(P.ear); if (EQ.get(id).part === 2) earPick(`${id}:${ev.key - 1}`); }
   if (v === "quiz" && P.mode === "cloze" && S.quiz && /^[1-4]$/.test(ev.key)) { const o = S.quiz.opts[ev.key - 1]; if (o) pick(o); }
   if (v === "today" && (T.on || RV.on || F.on)) {
     if (T.q?.opts && /^[1-4]$/.test(ev.key)) dayPick(T.q.opts[ev.key - 1]);
@@ -2958,7 +3143,7 @@ document.addEventListener("submit", ev => {
   ev.preventDefault(); const v = $("#spellIn").value; if (v.trim()) ACT.setPick(v); else toast("請先打出單字，或按「不會，看答案」");
 });
 window.addEventListener("pagehide", () => { talkStop(); if (mockT) { mockTick(); saveMock(); } if (readT) { readTick(); saveRead(); } }); // 重新整理後，有些瀏覽器會把剩下的唸完
-synth?.addEventListener?.("voiceschanged", () => { if (view() === "quiz" && P.mode === "story") drawTalk(); if (view() === "quiz" && P.mode === "listen") render(); }); // 語音清單比網頁晚載入
+synth?.addEventListener?.("voiceschanged", () => { if (view() === "quiz" && P.mode === "story") drawTalk(); if (view() === "quiz" && (P.mode === "listen" || P.mode === "ear" && P.ear?.view === "home")) render(); }); // 語音清單比網頁晚載入
 $("#searchForm").addEventListener("submit", ev => { ev.preventDefault(); lookup($("#q").value); });
 $("#libChips").innerHTML = WORDS.map(e => `<button type="button" class="shrink-0 min-h-11 text-white/90 hover:text-white hover:underline underline-offset-4 cursor-pointer" data-word="${e.w}">${e.w}</button>`).join("");
 window.addEventListener("hashchange", route);
@@ -2975,6 +3160,7 @@ window.addEventListener("storage", ev => {
   else if (ev.key === "vocab.marks") L = load("marks", {});
   else if (ev.key === "vocab.mock") { MX = loadMock(); if (view() === "quiz" && P.mode === "mock") render(); return; }
   else if (ev.key === "vocab.read") { RX = loadRead(); if (view() === "quiz" && P.mode === "read") render(); return; }
+  else if (ev.key === "vocab.listen") { earHush(); LX = loadEar(); if (view() === "quiz" && P.mode === "ear") render(); return; }
   else if (ev.key === "vocab.toeic") { const old = JSON.stringify([X.cur, X.done]); X = loadToeic(); if (JSON.stringify([X.cur, X.done]) !== old) { T.on = RV.on = false; T.show = null; if (!F.on) T.q = null; } }
   else return;
   if (["today", "toeic", "words", "wordbook"].includes(view())) render();

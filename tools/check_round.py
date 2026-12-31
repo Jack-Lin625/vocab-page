@@ -104,7 +104,8 @@ print('\n'.join(bad) or f'{len(files)} 個檔案都通過')
 site = json.loads(re.search(r'^const SITE = (.*?);\r?$', (root.parent / 'sw.js').read_text(encoding='utf-8'), re.M)[1])['files']
 if any(site.get(f'{f.parent.name}/{f.name}') != hashlib.sha256(f.read_bytes().replace(b'\r', b'')).hexdigest()[:16] for f in every):
     print('單字檔改過：發布前要執行 node tools/build_sw.mjs，使用者才會拿到新版')
-import check_mock, check_read
+import check_mock, check_read, check_listen
 if len(sys.argv) < 2 and not check_mock.main(): bad.append('mock')
 if len(sys.argv) < 2 and not check_read.main(): bad.append('read')
+if len(sys.argv) < 2 and not check_listen.main(): bad.append('listen')
 sys.exit(bool(bad))
