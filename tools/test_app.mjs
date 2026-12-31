@@ -1363,6 +1363,24 @@ const tests = {
     // 另一個分頁做完時跟著更新
     const t = await planning({...p.store}); await t.app.ACT.planOpen("day"); t.store["vocab.plan"] = JSON.stringify({cur: {}, last: {}}); t.on.storage.forEach(f => f({key: "vocab.plan"})); assert.equal(t.app.PL.cur.day, undefined); t.ctx.location.hash = "#today"; t.on.hashchange.forEach(f => f()); await until(() => /開始練習/.test(t.today()));
   },
+  "匯入：今日練習的文法、閱讀、聽力做到一半就匯入，匯入的紀錄都在，做到一半的今日練習不變、能接著做完；空間不足時也不遺失": async () => {
+    const plain = x => JSON.parse(JSON.stringify(x)), all = planBank(), KEY = {mock: "mock", read: "read", ear: "listen"}, one = {mock: "x", read: "s1.1", ear: "p1.2"}, base = open({}).app.backupData();
+    for (const src of ["mock", "read", "ear"]) for (const full of [false, true]) {
+      // 做到這一類，只答一題就停住，題目還開著
+      const name = PLAN_ZH[src] + (full ? "，空間不足" : ""), p = await planning(), {ACT, P} = p.app; await ACT.planNew(); ACT.planGo("day"); for (let i = 0; i < 100 && P.mode !== src; i++) stepPlan(p, all, () => true); assert.equal(P.mode, src, name);
+      const step = () => p.get("plan").cur.day.steps.find(x => !x.end), id = step().qs[0]; if (src === "ear") { ACT.earPlay(); p.uttered.at(-1).onstart({}); } ACT[src + "Pick"](`${id}:${all.get(src + id).a}`); assert.deepEqual(step().picks, {[id]: all.get(src + id).a}, name + "：答了一題");
+      // 備份裡三類都有這份沒出到的題目、一回的成績和一份做到一半的，另外也有自己的今日練習
+      const run = plain(p.get("plan").cur.day), mine = {}, inc = {}, j = plain(base), used = new Set(run.steps.flatMap(x => x.qs.map(q => x.src + q)));
+      for (const k in KEY) { mine[k] = plain(p.get(KEY[k])?.q ?? {}); const l = [...all.values()].filter(x => x.src === k && !used.has(k + x.id)).slice(-6).map(x => x.id); inc[k] = {cur: {[one[k]]: {at: 1, qs: l.slice(0, 2), picks: {[l[0]]: 1}, i: 0}}, done: {f1: {n: 4, best: 9, at: 7, picks: {"1.2": 1}}}, q: Object.fromEntries(l.map((q, i) => [q, {k: i % 2, at: 7 + i}]))}; j.data[KEY[k]] = inc[k]; }
+      const last = {...run, at: 3, done: 4, steps: run.steps.map(x => ({...x, end: true}))}; j.data.plan = {min: 30, cur: {day: {...run, at: 9}}, last: {day: last}};
+      const has = when => { for (const k in KEY) { const d = p.get(KEY[k]); for (const q in mine[k]) assert.deepEqual(d.q[q], mine[k][q], `${name}，${when}：這裡原本的 ${k} ${q}`); for (const q in inc[k].q) assert.deepEqual(d?.q[q], full ? undefined : inc[k].q[q], `${name}，${when}：匯入的 ${k} ${q}`); assert.deepEqual([d?.done.f1, d?.cur[one[k]]], full ? [undefined, undefined] : [inc[k].done.f1, inc[k].cur[one[k]]], `${name}，${when}：匯入的 ${k} 成績和做到一半的`); } const x = p.get("plan"); assert.deepEqual(x.cur.day, run, `${name}，${when}：做到一半的今日練習不變`); assert.deepEqual(x.last.day, full ? undefined : last, `${name}，${when}：匯入的今日練習結果`); };
+      p.ctx.location.hash = "#backup"; p.on.hashchange.forEach(f => f()); await p.app.readBackup(file(JSON.stringify(j))); assert.equal(p.app.B.bad, false, p.app.B.msg);
+      const ls = p.ctx.localStorage, set = ls.setItem; if (full) ls.setItem = (k, v) => { if (k === "vocab.plan" && v.includes('"done":4')) throw Error("QuotaExceeded"); set(k, v); };
+      ACT.backupApply(); ls.setItem = set; assert.equal(p.app.B.bad, full, name); has("匯入後"); p.on.pagehide.forEach(f => f()); has("離開網頁後");
+      // 同一頁和重新整理後，都回到同一題，剛才的作答還在，做完以後匯入的紀錄也還在
+      const again = open({...p.store}, "2026-01-10", earOpt); for (const q of [p, again]) { await q.app.ACT.planOpen("day"); assert.equal(q.app.P.mode, src, name); assert.deepEqual(q.get("plan").cur.day, run, name + "：接著做同一份"); doPlan(q, all, () => false); assert.match(q.quiz(), /下次建議/); if (!full) for (const k in KEY) for (const x in inc[k].q) assert.deepEqual(q.get(KEY[k]).q[x], inc[k].q[x], `${name}，做完後：匯入的 ${k} ${x}`); }
+    }
+  },
   "升級：版本 64（1161fab）評分、標記、複習、背到一半，模擬題、閱讀、聽力都做到一半的，升級後全部不變、接著做，備份互通": async () => {
     const names = "ACT, B, TALK, backupData, readBackup, get MQ() { return MQ; }, get RQ() { return RQ; }, get EQ() { return EQ; }", scripts = compile(liveOf("1161fab"), names), base = {...sample(), ...rated((w, i) => i % 5 + 1), "vocab.marks": JSON.stringify({ability: {k: 1, at: 5}, able: {k: 0, at: 6}}), "vocab.exam": '{"name":"多益","date":"2026-03-01"}'}, all = planBank();
     const o = open(base, "2026-01-10", {...earOpt, scripts, hash: "#quiz"}); await settle(); const {ACT} = o.app; ACT.mode("mock"); await until(() => o.app.MQ); ACT.mockOpen("f1"); ACT.mockPick("1.1:0"); ACT.mockEnd(); ACT.mockHome(); ACT.mockTimed("f3"); for (let i = 1; i <= 4; i++) { ACT.mockPick(`3.${i}:${i % 4}`); ACT.mockStep("1"); } ACT.mode("read"); await until(() => o.app.RQ); ACT.readOpen("s1.1"); ACT.readStep("1"); ACT.readHome(); ACT.readTimed("f1"); ACT.readPick("1.1:2"); ACT.readHome(); ACT.mode("ear"); await until(() => o.app.EQ); ACT.earOpen("p1.2"); ACT.earPlay(); o.uttered.at(-1).onstart({}); ACT.earPick("1.1:0"); ACT.earNext(); ACT.earHome(); const before = {...o.store}, text = JSON.stringify(o.app.backupData());
@@ -1384,6 +1402,7 @@ const earOpt = {timers: true, voices: [{lang: "en-US", name: "Microsoft Zira", l
 const earing = async (store = {}, day = "2026-01-10", opt = {}) => { const p = open(store, day, {hash: "#quiz", ...earOpt, ...opt}); p.app.ACT.mode("ear"); await until(() => p.app.EQ && /不換算多益分數/.test(p.quiz())); return p; };
 const earTo = (p, stop = () => false) => { for (let i = 0; i < 300 && p.app.TALK.on && !stop(); i++) { if (p.app.TALK.list[p.app.TALK.i].t) { const u = p.uttered.at(-1); u.onstart({}); u.onend({}); } else fireTimer(p); } };
 /* 今日練習：題庫直接從檔案讀，不靠網頁的程式。鍵是 mock1.31 這種寫法；set 相同的不能拆開 */
+const PLAN_ZH = {mock: "文法", read: "閱讀", ear: "聽力"};
 let planAll; const planBank = () => planAll ??= new Map([...mockSets().flatMap(d => [...d.p5.map(q => ({q, part: 5})), ...d.p6.flatMap((s, i) => s.qs.map(q => ({q, part: 6, set: `m${d.mock}.${i}`})))].map((x, i) => ({...x, src: "mock", store: "mock", id: `${d.mock}.${i + 1}`}))),
   ...readSets().flatMap(d => d.sets.flatMap((s, i) => s.qs.map(q => ({q, part: 7, set: `r${d.read}.${i}`}))).map((x, i) => ({...x, src: "read", store: "read", id: `${d.read}.${i + 1}`}))), ...earSets().flatMap(d => [...d.p2.map(q => ({q, part: 2})), ...[3, 4].flatMap(n => d["p" + n].flatMap((s, i) => s.qs.map(q => ({q, part: n, set: `e${d.listen}.${n}.${i}`}))))].map((x, i) => ({...x, src: "ear", store: "listen", id: `${d.listen}.${i + 1}`})))].map(({q, ...x}) => [x.src + x.id, {...x, t: q.t, a: q.a, n: q.opts.length}]));
 /* 固定的紀錄：{mock: [[題型, 做過幾題, 錯幾題]]}，照題號順序，前面的是錯的 */
