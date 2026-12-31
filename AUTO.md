@@ -1,4 +1,4 @@
-狀態：正在合併 `weak-plan` 和 `import-open-practice` 並上線
+狀態：`weak-plan` 和 `import-open-practice` 已合併到 main 並上線（版本 71），等使用者用 iPhone 測試
 
 # 1/1：合併 weak-plan 和 import-open-practice 並上線
 
@@ -7,10 +7,10 @@
 - 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
 - 所有分支和 worktree 都先留著，不加新功能。
 - [x] 1. `weak-plan`：修正 `planTier()` 的分號（`newest` 和 `n` 原本會變成全域變數）
-- [x] 2. 合併到 main（--no-ff，不 squash），先 `weak-plan`，再 `import-open-practice`
-- [ ] 3. 新增測試：今日練習做到一半時匯入備份
-- [ ] 4. 全部測試通過，推送 main
-- [ ] 5. 線上檢查，結果寫在 `FEATURES.md`
+- [x] 2. 合併到 main（--no-ff，不 squash）：先 `weak-plan`（ead096f），再 `import-open-practice`（d7e66eb）
+- [x] 3. 新增測試：今日練習做到一半時匯入備份（01185ce），沒有發現問題，程式不用改
+- [x] 4. `test_app.mjs` 164 項、`test_offline.mjs` 單獨執行 40 項都通過；已推送，線上是版本 71，內容和 commit 相同
+- [x] 5. 線上檢查都通過，結果寫在 `FEATURES.md`
 
 ---
 
