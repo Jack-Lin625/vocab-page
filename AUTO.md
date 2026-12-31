@@ -7,7 +7,7 @@
 - 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
 - 所有分支和 worktree 都先留著，不加新功能。
 - [x] 1. `weak-plan`：修正 `planTier()` 的分號（`newest` 和 `n` 原本會變成全域變數）
-- [ ] 2. 合併到 main（--no-ff，不 squash），先 `weak-plan`，再 `import-open-practice`
+- [x] 2. 合併到 main（--no-ff，不 squash），先 `weak-plan`，再 `import-open-practice`
 - [ ] 3. 新增測試：今日練習做到一半時匯入備份
 - [ ] 4. 全部測試通過，推送 main
 - [ ] 5. 線上檢查，結果寫在 `FEATURES.md`
@@ -30,8 +30,19 @@
 
 ---
 
-（上一次）
-狀態：`toeic-listening` 已合併到 main 並上線（版本 64），等使用者用 iPhone 測試
+（上一次）`import-open-practice` 完成（版本 65），還沒合併、沒推送，等使用者決定
+
+# 12/31：練習還開著時匯入備份，匯入的紀錄被蓋掉
+
+- 問題：模擬題或閱讀的題目還開著，直接到備份頁匯入，剛匯入的對錯、成績和做到一半的會被記憶體裡的舊紀錄蓋掉。聽力測過沒有這個問題。
+- [x] 1. 新測試：三種練習開著時匯入，加上空間不足的情況。修正前模擬題和閱讀失敗，聽力通過
+- [x] 2. 修正 `applyBackup()`：合併前先存好並離開還開著的練習。`reloadState()` 沒有改，它再呼叫一次時已經沒有開著的練習，不會寫入
+- [x] 3. 全部測試通過：`test_app.mjs` 153 項，`test_offline.mjs` 單獨執行 38 項
+- 和 `weak-plan`（版本 69，還沒合併）一起合併時：在暫存資料夾試過，只有 `index.html` 的版本那一行（`const SITE`）、`sw.js` 和這個檔案有衝突。前兩個用版本號較大的那份，再執行 `node tools/build_sw.mjs`；試合併後略過較慢的模擬測試，其他 163 項都通過。
+
+---
+
+（上一次）`toeic-listening` 已合併到 main 並上線（版本 64），等使用者用 iPhone 測試
 
 # 12/31：合併 toeic-listening 並上線
 

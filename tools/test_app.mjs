@@ -1133,6 +1133,22 @@ const tests = {
     let off = true; const p = open({}, "2026-01-10", {hash: "#quiz", offline: f => off && f.startsWith("mock/")}); p.app.ACT.mode("mock"); await until(() => /模擬題沒有載入成功/.test(p.quiz())); off = false; p.app.ACT.mockReload(); await until(() => /練單一題型/.test(p.quiz()));
     p.app.ACT.mockOpen("f1"); p.store["vocab.mock"] = JSON.stringify({cur: {}, done: {f1: {n: 1, best: 40, at: 5, picks: {}}}, q: {}}); p.on.storage.forEach(f => f({key: "vocab.mock"})); assert.match(p.quiz(), /做過 1 次，最多答對 40 題/);
   },
+  "匯入：模擬題、閱讀、聽力還開著就匯入，匯入的紀錄都在，做到一半的作答和剩下的時間不變；空間不足時也不遺失": async () => {
+    const plain = x => JSON.parse(JSON.stringify(x)), inc = {cur: {x: {at: 1, qs: ["1.7", "1.8"], picks: {"1.7": 2}, i: 1}}, done: {f1: {n: 4, best: 30, at: 7, picks: {"1.2": 1}}}, q: {"3.5": {k: 0, at: 7}, "1.9": {k: 1, at: 7}}}, lost = [];
+    const kinds = {
+      mock: [mock, p => { p.app.ACT.mockTimed("f2"); p.app.ACT.mockPick("2.1:3"); for (let i = 0; i < 3; i++) { p.wait(1000); p.app.mockTick(); } return p.app.MX.cur.f2; }, "f2", p => { p.app.ACT.mode("mock"); p.app.ACT.mockOpen("f2"); }],
+      read: [reading, p => { p.app.ACT.readTimed("f1"); p.app.ACT.readPick("1.1:2"); for (let i = 0; i < 3; i++) { p.wait(1000); p.app.readTick(); } return p.app.RX.cur.f1; }, "f1", p => { p.app.ACT.mode("read"); p.app.ACT.readOpen("f1"); }],
+      listen: [earing, p => { p.app.ACT.earOpen("p1.3"); p.app.ACT.earPlay(); p.uttered.at(-1).onstart({}); p.app.ACT.earPick(p.app.LX.cur["p1.3"].qs[0] + ":1"); return p.app.LX.cur["p1.3"]; }, "p1.3", p => { p.app.ACT.mode("ear"); p.app.ACT.earOpen("p1.3"); }]};
+    for (const [k, [start, answer, key, again]] of Object.entries(kinds)) for (const full of [false, true]) {
+      const p = await start(), c = plain(answer(p)), j = plain(p.app.backupData()), name = k + (full ? "，空間不足" : ""); j.data[k] = inc; assert.equal(Object.keys(c.picks).length, 1); if (k !== "listen") assert.equal(c.left % 60000, 57000, "剩下的時間");
+      p.ctx.location.hash = "#backup"; p.on.hashchange.forEach(f => f()); await p.app.readBackup(file(JSON.stringify(j))); assert.equal(p.app.B.bad, false, p.app.B.msg);
+      const ls = p.ctx.localStorage, set = ls.setItem; if (full) ls.setItem = (x, v) => { if (x === "vocab." + k && v.includes('"3.5"')) throw Error("QuotaExceeded"); set(x, v); };
+      p.app.ACT.backupApply(); ls.setItem = set; assert.equal(p.app.B.bad, full, name); assert.deepEqual(p.get(k).cur[key], c, name + "：做到一半的不變");
+      const has = () => { const d = p.get(k); return d.q["3.5"]?.k === 0 && d.q["1.9"]?.k === 1 && d.done.f1?.best === 30 && d.cur.x?.picks["1.7"] === 2; }; if (has() === full) lost.push(name);
+      p.ctx.location.hash = "#quiz"; p.on.hashchange.forEach(f => f()); again(p); p.on.pagehide.forEach(f => f()); assert.deepEqual(p.get(k).cur[key].picks, c.picks, name + "：接著做"); if (has() === full) lost.push(name + "，接著做以後");
+    }
+    assert.deepEqual(lost, [], "匯入的紀錄被舊紀錄蓋掉");
+  },
   "升級：模擬題之前（b8850a3）評完、標過會和不會、背到一半，升級後全部不變，備份互通": async () => {
     const all = toeicAll().map(e => e.w), base = {...rated((w, i) => i % 5 + 1), "vocab.marks": JSON.stringify({ability: {k: 1, at: 5}, able: {k: 0, at: 6}}), "vocab.exam": '{"name":"多益","date":"2026-03-01"}', "vocab.score": '{"right":3,"total":5}'};
     const p = open(base, "2026-01-10", {scripts: compile(liveOf("b8850a3"), "S, ACT, T, B, backupData, get X() { return X; }, get D() { return D; }")}); await settle(); p.app.ACT.course("toeic"); await settle(); p.app.ACT.dayStart(); for (let i = 0; i < 3; i++) p.app.ACT.dayStep(1); p.app.ACT.toggle(p.app.X.cur.list[0]); const text = JSON.stringify(p.app.backupData());
