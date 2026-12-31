@@ -1,4 +1,14 @@
-狀態：做完了，等使用者決定要不要合併。分支 `toeic-listening`（從 main 的 1a8c93a 開，線上是版本 61）。不合併、不推送、不動 main
+狀態：正在合併 `toeic-listening` 並上線
+
+# 12/31：合併 toeic-listening 並上線
+
+**退回點：`1a8c93a`，版本 61**（合併前核對過，main、遠端和線上都是這一版）。
+
+- 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
+- `toeic-listening` 和 `mock-more` 分支先留著。
+- [ ] 1. 合併，全部測試通過
+- [ ] 2. 推送，等線上更新
+- [ ] 3. 線上檢查
 
 # 12/31：多益聽力練習（Part 2～4）
 
