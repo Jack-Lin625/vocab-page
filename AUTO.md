@@ -1,4 +1,20 @@
-狀態：`weak-plan` 做完了，還沒合併，也沒有推送，等使用者決定
+狀態：正在合併 `weak-plan` 和 `import-open-practice` 並上線
+
+# 1/1：合併 weak-plan 和 import-open-practice 並上線
+
+**退回點：`1161fab`，版本 64**（合併前核對過，main 和遠端都是這個 commit）。
+
+- 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
+- 所有分支和 worktree 都先留著，不加新功能。
+- [x] 1. `weak-plan`：修正 `planTier()` 的分號（`newest` 和 `n` 原本會變成全域變數）
+- [ ] 2. 合併到 main（--no-ff，不 squash），先 `weak-plan`，再 `import-open-practice`
+- [ ] 3. 新增測試：今日練習做到一半時匯入備份
+- [ ] 4. 全部測試通過，推送 main
+- [ ] 5. 線上檢查，結果寫在 `FEATURES.md`
+
+---
+
+（上一次）`weak-plan` 做完了，還沒合併，也沒有推送，等使用者決定
 
 # 12/31：弱點分析和今天練什麼
 
