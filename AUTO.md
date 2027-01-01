@@ -1,4 +1,42 @@
-狀態：`weak-plan` 和 `import-open-practice` 已合併到 main 並上線（版本 71），等使用者用 iPhone 測試
+狀態：使用者同意合併 `listen-more` 並上線（版本 73），進行中
+
+# 1/1：合併 listen-more 並上線
+
+**退回點：`7eb3fd7`，版本 71**（合併前核對過，main、遠端和線上都是這一版）。
+
+- 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
+- 分支都先留著，不加新功能，不改題目。
+- [ ] 1. 用 `--no-ff` 合併到 main
+- [ ] 2. 在 main 重跑 `build_sw.mjs check`、`check_round.py`、`test_app.mjs`，再單獨跑 `test_offline.mjs`
+- [ ] 3. 推送 main，線上換成版本 73
+- [ ] 4. 線上檢查：全新設定檔、從版本 71 升級、匯入版本 71 的備份
+- [ ] 5. 更新 FEATURES.md 和 AUTO.md 並推送
+
+---
+
+（上一次）`listen-more` 做完了（版本 73），還沒合併，也沒有推送，等使用者決定
+
+# 1/1：多益聽力第 2、3 回
+
+從 main 的 7eb3fd7（版本 71）開，版本 71 也是升級測試的舊版。每完成一項就更新這裡並 commit，中斷後從第一個沒打勾的項目接著做。做完就停，等使用者決定要不要合併。
+
+- [x] 1. 檢查程式：發音、選項長度、各題型題數、三回之間重複的名字和句子（`check_listen.py`，`--types` 列出題數）
+- [x] 2. 第 2 回 `listen/002.json`
+  - [x] 初稿 94 題，檢查程式通過
+  - [x] 盲測（聽內容兩人、不聽內容猜題）、改寫、重測
+- [x] 3. 第 3 回 `listen/003.json`（稍難：間接回答多、正確選項換句話說）
+  - [x] 初稿
+  - [x] 盲測、改寫、重測
+- [x] 4. 程式：`EARS` 改成 3、練習的按鈕分回數、離線清單、版本號
+- [x] 5. 測試：從版本 71 升級、做到一半接著做、新舊備份、離線
+- [x] 6. 全部舊測試（`test_offline.mjs` 單獨執行）、320～1280 px、Console：`test_app.mjs` 165 項、`test_offline.mjs` 41 項都通過
+- [x] 7. README.md、FEATURES.md、回報
+
+題型分配（第 2、3 回相同）：Part 2 是 Wh 5，其他五種各 4；Part 3、4 是主旨 13、細節 24、推論 12、說話者意圖 10、下一步 10。
+
+---
+
+（上一次）`weak-plan` 和 `import-open-practice` 已合併到 main 並上線（版本 71），等使用者用 iPhone 測試
 
 # 1/1：合併 weak-plan 和 import-open-practice 並上線
 
