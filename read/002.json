@@ -1,0 +1,1948 @@
+{
+ "read": 2,
+ "sets": [
+  {
+   "kind": "single",
+   "title": "外牆洗窗通知",
+   "docs": [
+    {
+     "type": "notice",
+     "text": "Tamsin Court Apartments\nNotice to All Residents\n\nThe outside of our windows will be cleaned on Tuesday, October 14, and Wednesday, October 15. Workers will do the east side of the building on the first day and the west side on the second. They will start at 8 A.M. each day.\n\nBefore the work begins, please close your windows tightly and take in any plants or furniture from your balcony. Because the workers will be passing close to your windows on ropes, you may also wish to close your curtains.\n\nIf heavy rain falls on either day, the work planned for that day will be put off until Thursday, October 16. A sign will be posted in the lobby by 7 A.M. if there is a change.\n\nBuilding Management",
+     "zh": "Tamsin Court 公寓，給全體住戶的通知。10 月 14 日星期二和 10 月 15 日星期三要清洗窗戶外側。工人第一天做大樓東側，第二天做西側，兩天都是早上 8 點開始。開工前請關緊窗戶，並把陽台上的植物和家具收進屋內。工人會吊著繩索從窗邊經過，您也可以拉上窗簾。如果其中一天下大雨，那一天的工作會延到 10 月 16 日星期四。如有變動，早上 7 點前會在大廳張貼告示。大樓管理處。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What are residents asked to do?",
+     "zh": "住戶被要求做什麼？",
+     "opts": [
+      [
+       "Use a different entrance",
+       "沒有提到出入口。"
+      ],
+      [
+       "Sign a form in the lobby",
+       "大廳只會張貼告示，沒有表格。"
+      ],
+      [
+       "Remove their curtains",
+       "只建議可以拉上窗簾，沒有要拆下來。"
+      ],
+      [
+       "Clear their balconies",
+       "要把陽台上的植物和家具收進屋內。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Before the work begins, please close your windows tightly and take in any plants or furniture from your balcony."
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "What will most likely happen if it rains heavily only on October 15?",
+     "zh": "如果只有 10 月 15 日下大雨，最可能會怎樣？",
+     "opts": [
+      [
+       "Neither side will be cleaned this month.",
+       "延到 10 月 16 日，還是同一個月。"
+      ],
+      [
+       "The east side will be cleaned on October 16.",
+       "東側在 14 日就做完了。"
+      ],
+      [
+       "Both sides will be cleaned on October 16.",
+       "只有下雨那天的工作會延後。"
+      ],
+      [
+       "The west side will be cleaned on October 16.",
+       "15 日是第二天，做的是西側，所以西側延到 16 日。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Workers will do the east side of the building on the first day and the west side on the second."
+      ],
+      [
+       0,
+       "If heavy rain falls on either day, the work planned for that day will be put off until Thursday, October 16."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "忘在計程車上的布條",
+   "docs": [
+    {
+     "type": "text-message chain",
+     "text": "Simon Pryce (8:12 A.M.)\nI'm at our booth in the exhibition hall. Everything is here except the big banner. Is it in the car?\n\nFarah Nasser (8:14 A.M.)\nI don't see it. Didn't you bring it with you in the taxi?\n\nSimon Pryce (8:15 A.M.)\nYou're right. I must have left it on the back seat.\n\nFarah Nasser (8:16 A.M.)\nDo you have the receipt from your ride? The taxi company's number should be on it.\n\nSimon Pryce (8:18 A.M.)\nLet me check my wallet. Found it! I'll call them now. Visitors won't be let in until ten, so we still have some time.\n\nFarah Nasser (8:19 A.M.)\nGood. I'm still in the parking lot, but I'll come in and set up the tablets while you do that.",
+     "zh": "Simon Pryce（8:12）：我在展覽館的攤位。東西都到了，只差那條大布條。在車上嗎？Farah Nasser（8:14）：我沒看到。你不是搭計程車時帶著嗎？Simon（8:15）：你說得對，我一定是忘在後座了。Farah（8:16）：你有那趟車的收據嗎？上面應該有計程車行的電話。Simon（8:18）：我看看皮夾。找到了！我現在就打。十點才開放訪客入場，我們還有一點時間。Farah（8:19）：好。我還在停車場，你打電話時我進去把平板電腦架好。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "At 8:18 A.M., what does Mr. Pryce most likely mean when he writes, \"Found it\"?",
+     "zh": "8:18 時，Pryce 先生寫「Found it」最可能是什麼意思？",
+     "opts": [
+      [
+       "He has discovered a better booth.",
+       "他早就在攤位上了，沒有要換。"
+      ],
+      [
+       "He has located a receipt.",
+       "上一則問他有沒有收據，他看皮夾後說找到了。"
+      ],
+      [
+       "He has seen Ms. Nasser's car.",
+       "他在看自己的皮夾，不是在找車。"
+      ],
+      [
+       "He has located the banner.",
+       "布條還在計程車上，他正要打電話找。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Do you have the receipt from your ride?"
+      ],
+      [
+       0,
+       "Let me check my wallet."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What will Ms. Nasser probably do next?",
+     "zh": "Nasser 女士接下來可能會做什麼？",
+     "opts": [
+      [
+       "Drive to pick up a banner",
+       "布條要先靠 Pryce 先生打電話找。"
+      ],
+      [
+       "Bring in some brochures",
+       "她說要架平板電腦，沒有提到手冊。"
+      ],
+      [
+       "Prepare some devices",
+       "她說要進去架好平板電腦。"
+      ],
+      [
+       "Look for a phone number",
+       "要找電話號碼的是 Pryce 先生。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Good. I'm still in the parking lot, but I'll come in and set up the tablets while you do that."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "退回的禮物雜誌",
+   "docs": [
+    {
+     "type": "e-mail",
+     "text": "To: Beatriz Duarte\nFrom: Orchard & Oven Magazine\nDate: November 20\nSubject: Your gift subscription\n\nDear Ms. Duarte,\n\nThank you for ordering a one-year subscription to Orchard & Oven as a gift for Edith Winslow. We mailed the December issue to the address you gave us, but it came back to our office yesterday. The post office had marked it \"No such apartment number.\"\n\nCould you please check the address with Ms. Winslow and send us the correct one by December 5? We will then mail the December issue again, together with the January one. Ms. Winslow's year will be counted from January, so she will not lose anything because of the delay.\n\nThere is no need to place a new order or to pay again.\n\nCustomer Service",
+     "zh": "收件人：Beatriz Duarte。寄件人：Orchard & Oven 雜誌。日期：11 月 20 日。主旨：您送禮的訂閱。Duarte 女士您好：謝謝您為 Edith Winslow 訂一年的 Orchard & Oven 當禮物。我們把十二月號寄到您給的地址，但昨天退回我們的辦公室，郵局註明「沒有這個公寓號碼」。能不能請您向 Winslow 女士確認地址，並在 12 月 5 日前告訴我們正確的地址？我們會再寄一次十二月號，和一月號一起寄。Winslow 女士的一年會從一月算起，所以不會因為延誤而有損失。不用重新訂購，也不用再付款。客服部。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "Why was the e-mail sent?",
+     "zh": "為什麼寄這封電子郵件？",
+     "opts": [
+      [
+       "To ask for corrected information",
+       "雜誌退回，所以請她確認並提供正確地址。"
+      ],
+      [
+       "To explain how to renew an order",
+       "這是新訂的雜誌，沒有談續訂。"
+      ],
+      [
+       "To confirm the arrival of a gift",
+       "雜誌沒有送到，被退回了。"
+      ],
+      [
+       "To announce a delay in publication",
+       "延誤的是寄送，不是出版。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Could you please check the address with Ms. Winslow and send us the correct one by December 5?"
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What is indicated about the December issue?",
+     "zh": "關於十二月號，文中提到什麼？",
+     "opts": [
+      [
+       "It will be published late.",
+       "延誤的是寄送，不是出版。"
+      ],
+      [
+       "It will be sent a second time.",
+       "拿到正確地址後會再寄一次。"
+      ],
+      [
+       "It was mailed to Ms. Duarte.",
+       "是寄給 Winslow 女士的。"
+      ],
+      [
+       "It was damaged in the mail.",
+       "是地址有誤而退回，沒有說損壞。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "We will then mail the December issue again, together with the January one."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "租用地板打磨機",
+   "docs": [
+    {
+     "type": "rental agreement",
+     "text": "Ironwood Tool Rental\nRental Agreement\n\nCustomer: Callum Whelan\nPickup: Friday, June 5, 4:30 P.M.\nReturn: Monday, June 8, by 10:00 A.M.\n\nFloor sander, weekend rate: $58.00\nSandpaper, 5 sheets: $15.00\nDust mask: $4.00\nTotal: $77.00\nDeposit: $100.00 (held on credit card)\n\nThe weekend rate is for tools picked up after 3:00 P.M. on Friday and returned by 10:00 A.M. on Monday. After that time, $35.00 will be charged for each additional day.\n\nSandpaper that has not been used may be returned for a refund. The deposit will be released when the sander is brought back clean and in working order.",
+     "zh": "Ironwood 工具出租，租用合約。顧客：Callum Whelan。取件：6 月 5 日星期五下午 4:30。歸還：6 月 8 日星期一上午 10:00 前。地板打磨機（週末價）58 美元；砂紙 5 張 15 美元；防塵口罩 4 美元；總計 77 美元；押金 100 美元（由信用卡預先圈存）。週末價適用於星期五下午 3 點後取件、星期一上午 10 點前歸還的工具。超過時間每多一天收 35 美元。沒用過的砂紙可以退貨退款。打磨機歸還時乾淨而且能正常使用，就會退還押金。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "推論",
+     "q": "What is suggested about Mr. Whelan?",
+     "zh": "關於 Whelan 先生，可以推測什麼？",
+     "opts": [
+      [
+       "He may get some money back for supplies.",
+       "沒用過的砂紙可以退款。"
+      ],
+      [
+       "He may keep the sander for an extra day for free.",
+       "超過時間每多一天收 35 美元。"
+      ],
+      [
+       "He may return the dust mask for a refund.",
+       "能退款的只有沒用過的砂紙。"
+      ],
+      [
+       "He may use the weekend rate on any day.",
+       "週末價只適用於星期五下午到星期一上午。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Sandpaper, 5 sheets: $15.00"
+      ],
+      [
+       0,
+       "Sandpaper that has not been used may be returned for a refund."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What must Mr. Whelan do to get his deposit back?",
+     "zh": "Whelan 先生要怎麼做才能拿回押金？",
+     "opts": [
+      [
+       "Keep the sander for at least two days",
+       "沒有規定最少要租幾天。"
+      ],
+      [
+       "Return the sandpaper he did not use",
+       "退砂紙是為了拿回砂紙的錢，和押金無關。"
+      ],
+      [
+       "Show a copy of the rental agreement",
+       "沒有提到要出示合約。"
+      ],
+      [
+       "Clean the sander before returning it",
+       "打磨機歸還時要乾淨，而且能正常使用。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "The deposit will be released when the sander is brought back clean and in working order."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "百貨公司屋頂的蜂蜜",
+   "docs": [
+    {
+     "type": "article",
+     "text": "Honey from the Top Floor\n\nWESTMERE (May 22)—Shoppers at Falk's Department Store can now buy honey that was made just above their heads. The store has kept eight beehives on its roof since last spring, and the first jars went on sale this week. —[1]—.\n\nThe idea came from Hanne Falk, who manages the store's food hall. While looking for local honey to sell, she learned that very few farms in the area produce any. —[2]—. Parks and balconies in the city, on the other hand, offer bees a variety of flowers from March to October.\n\nA professional beekeeper visits the roof twice a month. —[3]—. So far, the bees have stayed away from the customers at the rooftop café, and nobody has complained.\n\nThe store hopes to sell about 400 jars this year. —[4]—. The profits will pay for flower beds at three nearby schools.",
+     "zh": "頂樓來的蜂蜜（5 月 22 日，WESTMERE）：Falk's 百貨的顧客現在可以買到就在自己頭頂上生產的蜂蜜。這家店從去年春天起在屋頂養了八箱蜜蜂，第一批罐裝蜂蜜這星期開賣。這個點子來自管理食品館的 Hanne Falk。她想找在地蜂蜜來賣，卻發現附近很少農場生產。相反地，市區的公園和陽台從三月到十月都有各種花供蜜蜂採蜜。一位專業養蜂人每個月上屋頂兩次。到目前為止，蜜蜂都沒有靠近屋頂咖啡館的客人，也沒有人抱怨。店家希望今年賣出約 400 罐。利潤會用來在附近三所學校種花圃。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the article mainly about?",
+     "zh": "這篇文章主要在說什麼？",
+     "opts": [
+      [
+       "A food that is made at a rooftop café",
+       "咖啡館只是順帶提到，蜂蜜是蜂箱來的。"
+      ],
+      [
+       "A farm that supplies a store",
+       "附近很少農場生產蜂蜜，所以才自己養蜂。"
+      ],
+      [
+       "A food that a store produces itself",
+       "整篇介紹百貨公司在自己屋頂生產的蜂蜜。"
+      ],
+      [
+       "A beekeeper who opened a store",
+       "養蜂人只是每月來兩次，沒有開店。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Shoppers at Falk's Department Store can now buy honey that was made just above their heads."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "According to the article, what will be done with the profits?",
+     "zh": "根據文章，利潤會用來做什麼？",
+     "opts": [
+      [
+       "The store's food hall will be enlarged.",
+       "沒有提到擴大食品館。"
+      ],
+      [
+       "Flowers will be planted at schools.",
+       "利潤會用來在三所學校種花圃。"
+      ],
+      [
+       "Classes on beekeeping will be offered.",
+       "有提到養蜂人和學校，但沒有說要開課。"
+      ],
+      [
+       "More beehives will be put on the roof.",
+       "只說現在有八箱，沒有說要增加。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "The profits will pay for flower beds at three nearby schools."
+      ]
+     ]
+    },
+    {
+     "t": "句子插入",
+     "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Most farms here grow only wheat, which is of little use to bees.\"",
+     "zh": "這句話最適合放在 [1]、[2]、[3]、[4] 哪個位置？「這裡的農場大多只種小麥，對蜜蜂沒什麼用處。」",
+     "opts": [
+      [
+       "[1]",
+       "前面說的是罐裝蜂蜜開賣，還沒有提到農場。"
+      ],
+      [
+       "[2]",
+       "接著前一句的農場，說明為什麼很少生產蜂蜜；後一句再用 on the other hand 對比市區的花。"
+      ],
+      [
+       "[3]",
+       "前一句說的是養蜂人來屋頂，接不上農場種小麥。"
+      ],
+      [
+       "[4]",
+       "前一句說的是要賣幾罐蜂蜜，和農場種什麼無關。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "While looking for local honey to sell, she learned that very few farms in the area produce any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "水族館徵週末解說員",
+   "docs": [
+    {
+     "type": "job advertisement",
+     "text": "Weekend Presenter\nPelican Bay Aquarium\n\nWe are looking for a confident speaker to give talks about our sea animals. The presenter gives four 20-minute talks every Saturday and Sunday from May through September. Between talks, he or she answers questions and keeps the seating area tidy.\n\nYou do not need a background in science, since we will teach you what you need to know about the animals. You must, however, be used to speaking in front of groups. Teachers and actors have done especially well in this role. The ability to speak a second language is helpful but not required.\n\nPlease note that feeding the animals is the work of our full-time staff, so presenters do not enter the water.\n\nTo apply, send a three-minute video of yourself explaining any subject you like to talks@pelicanbay.example by April 10. Please do not send a résumé at this stage.",
+     "zh": "週末解說員，Pelican Bay 水族館。我們在找有自信的講者，介紹館內的海洋動物。解說員從五月到九月，每週六、日各講四場，每場 20 分鐘。場次之間要回答問題，並保持座位區整潔。您不需要科學背景，因為動物的知識我們會教；但必須習慣在一群人面前說話。老師和演員在這個職位上表現特別好。會第二種語言有幫助，但不是必要。請注意，餵食動物由全職人員負責，所以解說員不下水。應徵請在 4 月 10 日前，把一段三分鐘、解說任何主題的影片寄到 talks@pelicanbay.example。這個階段請不要寄履歷。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What is true about the position?",
+     "zh": "關於這個職位，哪一項正確？",
+     "opts": [
+      [
+       "It may become a full-time job.",
+       "只說全職人員負責餵食，沒有說可以轉全職。"
+      ],
+      [
+       "It involves work on three days a week.",
+       "只有星期六和星期日兩天。"
+      ],
+      [
+       "It includes feeding some of the animals.",
+       "餵食由全職人員負責。"
+      ],
+      [
+       "It is available for only part of the year.",
+       "只有五月到九月。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "The presenter gives four 20-minute talks every Saturday and Sunday from May through September."
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "What is suggested about past presenters?",
+     "zh": "關於以前的解說員，可以推測什麼？",
+     "opts": [
+      [
+       "Some of them had studied science.",
+       "只說不需要科學背景，沒有提到以前的人讀過什麼。"
+      ],
+      [
+       "Some of them had worked as actors.",
+       "文中說老師和演員在這個職位上表現特別好，表示以前有這樣的人做過。"
+      ],
+      [
+       "Most of them returned every year.",
+       "沒有提到他們每年回來。"
+      ],
+      [
+       "Most of them spoke two languages.",
+       "會第二種語言有幫助但不必要，沒有說大多數人都會。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Teachers and actors have done especially well in this role."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What are applicants instructed to send?",
+     "zh": "應徵者被要求寄什麼？",
+     "opts": [
+      [
+       "A plan for a 20-minute talk",
+       "20 分鐘是工作時每場的長度，應徵要寄的是影片。"
+      ],
+      [
+       "A letter from a past employer",
+       "沒有提到推薦信。"
+      ],
+      [
+       "A résumé that lists languages",
+       "文中說這個階段不要寄履歷。"
+      ],
+      [
+       "A recording of a short talk",
+       "要寄一段三分鐘、自己解說主題的影片。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "To apply, send a three-minute video of yourself explaining any subject you like to talks@pelicanbay.example by April 10."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "員工可以買舊筆電",
+   "docs": [
+    {
+     "type": "memo",
+     "text": "To: All staff\nFrom: Dominic Tran, Computer Services\nDate: September 2\nSubject: Used laptops\n\nOver the next three weeks, every laptop in the office will be replaced with a newer model. Rather than send the old ones to a recycling company, we would like to offer them to you first.\n\nEach laptop costs $60. They are four years old, but they run well. We will erase all files before the sale. Once you take a laptop home, however, we will not be able to help you if anything goes wrong with it.\n\nIf you are interested, add your name to the list outside my office by September 12. Should there be more names than laptops, we will draw names to decide who gets one. Please do not ask for the one you have been using, because we will not be keeping track of which is which.",
+     "zh": "收件人：全體員工。寄件人：電腦服務部 Dominic Tran。日期：9 月 2 日。主旨：二手筆電。接下來三週，辦公室每一台筆電都會換成較新的機種。與其把舊的送給回收公司，我們想先讓大家選購。每台 60 美元，已經用了四年，但運作良好。出售前我們會清除所有檔案。不過帶回家之後，如果出問題，我們無法協助。有興趣的人請在 9 月 12 日前，把名字寫在我辦公室外的名單上。如果登記的人比筆電多，我們會抽籤決定誰能買。請不要指定要自己用過的那台，因為我們不會記錄哪一台是誰的。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the main purpose of the memo?",
+     "zh": "這份備忘錄的主要目的是什麼？",
+     "opts": [
+      [
+       "To announce a lower price for laptops",
+       "每台 60 美元，沒有說降價。"
+      ],
+      [
+       "To tell buyers where to pick up laptops",
+       "還沒開始賣，只是先登記。"
+      ],
+      [
+       "To describe the sale of laptops to the public",
+       "是先賣給員工，不是對外販售。"
+      ],
+      [
+       "To offer used equipment to employees",
+       "舊筆電先讓員工選購。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Rather than send the old ones to a recycling company, we would like to offer them to you first."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "The word \"draw\" in paragraph 3 is closest in meaning to",
+     "zh": "第 3 段的 draw 意思最接近",
+     "opts": [
+      [
+       "pick",
+       "draw names 是抽籤，也就是從名單裡抽選。"
+      ],
+      [
+       "attract",
+       "draw 可以指吸引，但這裡是決定誰能買。"
+      ],
+      [
+       "approach",
+       "draw near 才有靠近的意思。"
+      ],
+      [
+       "sketch",
+       "draw 可以指畫圖，但這裡不是畫名字。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Should there be more names than laptops, we will draw names to decide who gets one."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does Mr. Tran say about the old laptops?",
+     "zh": "Tran 先生說舊筆電怎麼樣？",
+     "opts": [
+      [
+       "They will be sold at several different prices.",
+       "每台都是 60 美元。"
+      ],
+      [
+       "They will be sold to those who sign up first.",
+       "登記的人太多時會抽籤，不看先後。"
+      ],
+      [
+       "They will be sold without any technical support.",
+       "帶回家後出問題，他們無法協助。"
+      ],
+      [
+       "They will be sold with their original files.",
+       "出售前會清除所有檔案。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Once you take a laptop home, however, we will not be able to help you if anything goes wrong with it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "遊樂場設計案的進度",
+   "docs": [
+    {
+     "type": "online chat discussion",
+     "text": "Ruth Merrick (10:02 A.M.)\nGood morning. Our design for the Elmhurst playground is due at City Hall on Monday. How are we doing?\n\nStefan Novak (10:03 A.M.)\nThe drawings are finished. I sent them to the printer, and they'll be ready after lunch.\n\nYuki Kimura (10:05 A.M.)\nThe model needs another day. The climbing tower came apart last night, so I'm putting it together again.\n\nRuth Merrick (10:06 A.M.)\nI'd like to have it by Friday at noon so that I can practice my presentation with it.\n\nYuki Kimura (10:07 A.M.)\nYou will. It would help if somebody could cut out the little trees, though.\n\nKofi Boateng (10:08 A.M.)\nMy afternoon is open.\n\nYuki Kimura (10:09 A.M.)\nWonderful. Come by at two.\n\nRuth Merrick (10:11 A.M.)\nKofi, is the budget ready?\n\nKofi Boateng (10:12 A.M.)\nAlmost. I'm waiting for a price for the rubber surface. The supplier promised to call me yesterday but never did.\n\nRuth Merrick (10:14 A.M.)\nWe can't hand anything in without that number. Please try them again before you start on the trees.\n\nKofi Boateng (10:15 A.M.)\nWill do.",
+     "zh": "Ruth Merrick（10:02）：早安。Elmhurst 遊樂場的設計星期一要交到市政廳，進度如何？Stefan Novak（10:03）：圖畫好了，已經送印，午餐後會好。Yuki Kimura（10:05）：模型還要一天。攀爬塔昨晚散掉了，我正在重新組裝。Ruth（10:06）：我希望星期五中午前拿到，才能用它練習簡報。Yuki（10:07）：沒問題。不過如果有人能幫忙剪小樹就好了。Kofi Boateng（10:08）：我下午有空。Yuki（10:09）：太好了，兩點過來。Ruth（10:11）：Kofi，預算好了嗎？Kofi（10:12）：快了。我在等橡膠地面的報價。廠商答應昨天打給我，結果沒打。Ruth（10:14）：沒有那個數字，我們什麼都不能交。開始做樹之前，請再聯絡他們一次。Kofi（10:15）：好。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What are the writers mainly discussing?",
+     "zh": "他們主要在討論什麼？",
+     "opts": [
+      [
+       "The rules of a design contest",
+       "設計要交給市政廳，沒有提到比賽。"
+      ],
+      [
+       "The progress of a design project",
+       "大家回報圖、模型和預算的進度。"
+      ],
+      [
+       "The cost of repairing a playground",
+       "預算只是其中一項，而且是新設計，不是修理。"
+      ],
+      [
+       "The changes that a client requested",
+       "沒有人提到市府要求修改。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Our design for the Elmhurst playground is due at City Hall on Monday."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "Why is the model not ready yet?",
+     "zh": "模型為什麼還沒好？",
+     "opts": [
+      [
+       "Some parts for it have not arrived.",
+       "還沒來的是橡膠地面的報價，不是模型的零件。"
+      ],
+      [
+       "The client asked for a change.",
+       "沒有提到市府要求修改。"
+      ],
+      [
+       "The drawings for it were late.",
+       "圖已經畫好送印了。"
+      ],
+      [
+       "Part of it has to be rebuilt.",
+       "攀爬塔散掉了，正在重新組裝。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "The climbing tower came apart last night, so I'm putting it together again."
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "At 10:08 A.M., what does Mr. Boateng most likely mean when he writes, \"My afternoon is open\"?",
+     "zh": "10:08 時，Boateng 先生寫「My afternoon is open」最可能是什麼意思？",
+     "opts": [
+      [
+       "He has already finished the budget.",
+       "後面他說預算快好了，還在等報價。"
+      ],
+      [
+       "He is free to watch a presentation.",
+       "簡報練習在星期五，這裡回答的是剪樹。"
+      ],
+      [
+       "He can pick up the printed drawings.",
+       "圖是 Novak 先生送印的，沒有人請他去拿。"
+      ],
+      [
+       "He is willing to cut out the trees.",
+       "Kimura 女士說需要人剪小樹，他回答下午有空，就是願意幫忙。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "It would help if somebody could cut out the little trees, though."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does Ms. Merrick ask Mr. Boateng to do first?",
+     "zh": "Merrick 女士要 Boateng 先生先做什麼？",
+     "opts": [
+      [
+       "Move a meeting to two o'clock",
+       "兩點是去幫忙做模型的時間。"
+      ],
+      [
+       "Contact a supplier again",
+       "要他開始做樹之前，再聯絡廠商一次。"
+      ],
+      [
+       "Order some rubber for the model",
+       "橡膠是遊樂場的地面，現在只要問價格。"
+      ],
+      [
+       "Turn in a budget without a price",
+       "她說沒有那個數字就不能交。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Please try them again before you start on the trees."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "修雨傘的老師",
+   "docs": [
+    {
+     "type": "article",
+     "text": "Ready for Rain\n\nFor twenty years, Alma Castellano taught chemistry. Now she spends her days surrounded by broken umbrellas. —[1]—. Her shop, Second Rain, repairs about 300 of them a month.\n\nCastellano began by fixing umbrellas for the other teachers at her school. \"Most of them needed only a new piece of wire that cost less than a dollar,\" she says. \"I couldn't believe that people were throwing them away.\" —[2]—. When she left teaching in 2019, she rented a space barely big enough for a worktable.\n\nFor the first few months, she had almost no customers. Many people assumed that a repair would cost more than a new umbrella. So Castellano put a sign in the window: \"If I can't fix it for $8, I'll fix it for free.\" —[3]—. Before long, there was a line outside the door whenever it rained.\n\nUmbrellas that cannot be saved do not go to waste. —[4]—. Castellano also keeps a basket of repaired umbrellas that their owners never picked up. Anyone who gets caught in a storm may borrow one, and, she says, nearly all of them come back.",
+     "zh": "準備好迎接雨天。Alma Castellano 教了二十年化學，現在她整天被壞掉的雨傘包圍。她的店 Second Rain 每個月修大約 300 把。一開始，她是幫學校其他老師修傘。她說：「大部分只需要換一段不到一美元的鐵絲。我不敢相信大家就這樣丟掉。」她在 2019 年離開教職後，租了一間勉強放得下一張工作桌的店面。頭幾個月幾乎沒有客人，很多人以為修理會比買新傘貴。於是她在櫥窗貼了一張告示：「如果 8 美元修不好，我就免費修。」不久之後，一下雨門外就有人排隊。救不回來的傘不會浪費。她還放了一籃修好但主人沒有來拿的傘，遇到暴雨的人都可以借。她說，幾乎每一把都有還回來。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "What is the article mainly about?",
+     "zh": "這篇文章主要在說什麼？",
+     "opts": [
+      [
+       "How a teacher started a second career",
+       "整篇說一位化學老師後來開了修傘店。"
+      ],
+      [
+       "How a teacher helps students open shops",
+       "她以前教化學，沒有幫學生開店。"
+      ],
+      [
+       "How a school repaired its old umbrellas",
+       "她是幫同事修傘，不是學校的傘。"
+      ],
+      [
+       "How a shop owner trains new workers",
+       "沒有提到她請了人。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "For twenty years, Alma Castellano taught chemistry."
+      ],
+      [
+       0,
+       "Now she spends her days surrounded by broken umbrellas."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What brought more customers to the shop?",
+     "zh": "什麼讓店裡的客人變多？",
+     "opts": [
+      [
+       "A move to a busier street",
+       "沒有提到搬家。"
+      ],
+      [
+       "A story in a newspaper",
+       "沒有提到報紙報導。"
+      ],
+      [
+       "A sign in the window",
+       "貼了 8 美元的告示後，不久就有人排隊。"
+      ],
+      [
+       "A gift for each customer",
+       "免費的是修不好時的修理，沒有送禮物。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "So Castellano put a sign in the window: \"If I can't fix it for $8, I'll fix it for free.\""
+      ],
+      [
+       0,
+       "Before long, there was a line outside the door whenever it rained."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "The word \"assumed\" in paragraph 3 is closest in meaning to",
+     "zh": "第 3 段的 assumed 意思最接近",
+     "opts": [
+      [
+       "believed",
+       "大家沒有問過就認為修理比較貴。"
+      ],
+      [
+       "complained",
+       "文中沒有說他們抱怨，只是以為會比較貴。"
+      ],
+      [
+       "undertook",
+       "assume 可以指承擔責任，但這裡後面接的是想法。"
+      ],
+      [
+       "pretended",
+       "assume 可以指假裝，但這裡的人是真的這樣想。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Many people assumed that a repair would cost more than a new umbrella."
+      ]
+     ]
+    },
+    {
+     "t": "句子插入",
+     "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"She saves the handles and cloth from these for future jobs.\"",
+     "zh": "這句話最適合放在 [1]、[2]、[3]、[4] 哪個位置？「她會把這些傘的握把和布料留下來，以後修理時用。」",
+     "opts": [
+      [
+       "[1]",
+       "前面說的是她被壞傘包圍，後一句接著說店裡修幾把，中間放這句會打斷。"
+      ],
+      [
+       "[2]",
+       "前一句說的是別人丟掉的傘，那時她還沒有在收集零件。"
+      ],
+      [
+       "[3]",
+       "前一句說的是告示，these 沒有對象。"
+      ],
+      [
+       "[4]",
+       "these 指前一句救不回來的傘，說明為什麼不會浪費。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Umbrellas that cannot be saved do not go to waste."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "single",
+   "title": "向居民借老照片",
+   "docs": [
+    {
+     "type": "letter",
+     "text": "Wexcombe Historical Society\nFebruary 6\n\nDear Mr. Achebe,\n\nIt was a pleasure to meet you at last month's lecture on the history of our canal. I was especially interested to hear that your grandfather photographed the people who built boats there. —[1]—.\n\nFrom June 1 to August 31, we will hold an exhibition about the town's boatyards. We have plenty of tools, maps, and letters to show, but very few pictures of the workers themselves. —[2]—. Would you be willing to lend us some of your grandfather's photographs?\n\nWe would make copies and display only those, so the originals would be away from your home for just a few days. —[3]—. Your grandfather's name would appear beside each picture, and you would receive two tickets to the opening reception on May 30.\n\nIf you are interested, please call me at 555-0142. —[4]—. I would be glad to come to your home and look through the photographs with you, so that only the ones we need have to be moved.\n\nSincerely,\n\nClaire Fournier\nExhibitions Manager",
+     "zh": "Wexcombe 歷史學會，2 月 6 日。Achebe 先生您好：很高興上個月在運河歷史的演講上認識您。聽到您的祖父拍過在那裡造船的人，我特別感興趣。6 月 1 日到 8 月 31 日，我們會舉辦關於鎮上造船廠的展覽。我們有很多工具、地圖和信件可以展出，但工人的照片很少。您願意借我們一些您祖父的照片嗎？我們會翻拍，只展出翻拍的照片，所以原件離開您家只有幾天。每張照片旁會寫上您祖父的名字，您也會收到兩張 5 月 30 日開幕酒會的票。如果您有興趣，請打 555-0142 給我。我很樂意到府上和您一起看照片，這樣只需要搬動我們要用的。展覽經理 Claire Fournier 敬上。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "主旨",
+     "q": "Why did Ms. Fournier write the letter?",
+     "zh": "Fournier 女士為什麼寫這封信？",
+     "opts": [
+      [
+       "To offer to repair some pictures",
+       "只說原件會離開幾天，沒有要修。"
+      ],
+      [
+       "To thank Mr. Achebe for some pictures",
+       "照片還沒有借。"
+      ],
+      [
+       "To ask to borrow some pictures",
+       "她問能不能借祖父的照片。"
+      ],
+      [
+       "To explain a delay with some pictures",
+       "沒有提到延誤。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Would you be willing to lend us some of your grandfather's photographs?"
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "What is suggested about Mr. Achebe?",
+     "zh": "關於 Achebe 先生，可以推測什麼？",
+     "opts": [
+      [
+       "He attended an event in January.",
+       "信是 2 月 6 日寫的，上個月的演講就是一月。"
+      ],
+      [
+       "He gave a lecture on local history.",
+       "他們在演講上認識，沒有說是他講的。"
+      ],
+      [
+       "He has lent items to the society before.",
+       "沒有提到以前借過東西。"
+      ],
+      [
+       "He has a job at one of the boatyards.",
+       "造船的是他祖父拍的人，不是他。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "It was a pleasure to meet you at last month's lecture on the history of our canal."
+      ]
+     ]
+    },
+    {
+     "t": "細節",
+     "q": "What does Ms. Fournier offer to do?",
+     "zh": "Fournier 女士提議做什麼？",
+     "opts": [
+      [
+       "Call Mr. Achebe to answer questions",
+       "是請他打電話給她。"
+      ],
+      [
+       "Visit Mr. Achebe at his home",
+       "她很樂意到他家一起看照片。"
+      ],
+      [
+       "Pay Mr. Achebe for each picture",
+       "只有送酒會的票，沒有說要付錢。"
+      ],
+      [
+       "Repair any pictures that are damaged",
+       "只說老照片搬動時容易受損，沒有說要修。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "I would be glad to come to your home and look through the photographs with you, so that only the ones we need have to be moved."
+      ]
+     ]
+    },
+    {
+     "t": "句子插入",
+     "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"They would then be returned to you by hand.\"",
+     "zh": "這句話最適合放在 [1]、[2]、[3]、[4] 哪個位置？「之後會由專人親手還給您。」",
+     "opts": [
+      [
+       "[1]",
+       "They 如果指造船的人就不通，這時也還沒提到要借照片。"
+      ],
+      [
+       "[2]",
+       "前一句的複數名詞是工具、地圖和工人，都不是要還給他的東西。"
+      ],
+      [
+       "[3]",
+       "They 指前一句離開幾天的原件，then 表示幾天之後歸還。"
+      ],
+      [
+       "[4]",
+       "前一句請他打電話，They 沒有對象。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "We would make copies and display only those, so the originals would be away from your home for just a few days."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "double",
+   "title": "批發蠟燭",
+   "docs": [
+    {
+     "type": "price list",
+     "text": "Wickfield Candles\nPrices for Shops, Effective January 1\n\nSmall candle (burns for 20 hours): $4.00\nMedium candle (burns for 45 hours): $7.00\nLarge candle (burns for 80 hours): $11.00\nGift box (three small candles): $13.50\n\nMinimum order: $150\nOrders over $300: 10 percent off\nOrders over $600: 15 percent off\n\nFor an additional $0.50 per candle, we will print your shop's name on the labels. Please allow two weeks for printing. All other orders are shipped within three business days. Shipping is free.\n\nLemon and lavender candles are available all year. Cedar and orange candles are made only from September through February.",
+     "zh": "Wickfield 蠟燭，店家價目表，1 月 1 日起生效。小蠟燭（可燒 20 小時）4 美元；中蠟燭（45 小時）7 美元；大蠟燭（80 小時）11 美元；禮盒（三個小蠟燭）13.5 美元。最低訂購金額 150 美元；超過 300 美元打九折；超過 600 美元打八五折。每個蠟燭加 0.5 美元，可以在標籤印上您的店名，印刷需要兩週。其他訂單三個工作天內出貨。免運費。檸檬和薰衣草蠟燭全年供應；雪松和柳橙蠟燭只在九月到二月製作。"
+    },
+    {
+     "type": "e-mail",
+     "text": "To: Wickfield Candles\nFrom: Ines Hartmann, Juniper Gifts\nDate: March 9\nSubject: First order\n\nHello,\n\nA customer recently gave me one of your lemon candles. I was surprised by how long it lasted, and I would like to carry your candles in my shop.\n\nFor my first order, I would like 25 lemon candles and 25 cedar candles, all of them medium. Please print the name of my shop on the labels. A music festival will bring a lot of visitors to our town on April 18, so I hope to have everything on my shelves by then.\n\nBefore I pay, could you tell me whether you replace candles that arrive broken? The company I used to buy from refused to do so, and it cost me a lot of money.\n\nInes Hartmann",
+     "zh": "收件人：Wickfield 蠟燭。寄件人：Juniper Gifts 的 Ines Hartmann。日期：3 月 9 日。主旨：第一次訂購。您好：最近有位客人送我一個你們的檸檬蠟燭，我很驚訝它能燒那麼久，想在我的店裡賣你們的蠟燭。第一次我想訂 25 個檸檬和 25 個雪松蠟燭，都要中型。請在標籤印上我的店名。4 月 18 日的音樂節會帶很多遊客來我們鎮上，所以希望在那之前全部上架。付款之前，能不能告訴我，送到時破掉的蠟燭可以換嗎？我以前進貨的公司不肯換，讓我損失很多錢。Ines Hartmann。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What does the price list indicate about the gift box?",
+     "zh": "價目表提到禮盒的什麼事？",
+     "opts": [
+      [
+       "It contains the smallest type of candle.",
+       "禮盒裝三個小蠟燭。"
+      ],
+      [
+       "It is the only item that is shipped for free.",
+       "所有訂單都免運費。"
+      ],
+      [
+       "It cannot be ordered between March and August.",
+       "有季節限制的是雪松和柳橙的香味。"
+      ],
+      [
+       "It costs less than a single large candle.",
+       "禮盒 13.5 美元，大蠟燭 11 美元，禮盒比較貴。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Gift box (three small candles): $13.50"
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "In the e-mail, the word \"carry\" in paragraph 1 is closest in meaning to",
+     "zh": "電子郵件第 1 段的 carry 意思最接近",
+     "opts": [
+      [
+       "deliver",
+       "負責寄送的是蠟燭公司，不是她。"
+      ],
+      [
+       "lift",
+       "carry 可以指搬，但這裡說的是店裡賣什麼。"
+      ],
+      [
+       "support",
+       "carry 可以指支撐，和商品無關。"
+      ],
+      [
+       "sell",
+       "店家 carry 某種商品，就是有賣這種商品。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "I was surprised by how long it lasted, and I would like to carry your candles in my shop."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What problem will there most likely be with Ms. Hartmann's order?",
+     "zh": "Hartmann 女士的訂單最可能有什麼問題？",
+     "opts": [
+      [
+       "One of the scents is out of season.",
+       "雪松只在九月到二月做，她三月才訂。"
+      ],
+      [
+       "The medium size is no longer made.",
+       "價目表上有中型。"
+      ],
+      [
+       "The labels cannot be ready in time.",
+       "印刷要兩週，3 月 9 日訂，4 月 18 日前來得及。"
+      ],
+      [
+       "The number of candles is too small.",
+       "50 個中型是 350 美元，超過最低的 150 美元。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Cedar and orange candles are made only from September through February."
+      ],
+      [
+       1,
+       "For my first order, I would like 25 lemon candles and 25 cedar candles, all of them medium."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What is suggested about the total price of the order as it was written?",
+     "zh": "照她寫的內容，這筆訂單的總價可以推測什麼？",
+     "opts": [
+      [
+       "It will be reduced by 10 percent.",
+       "50 個中型 350 美元，加上標籤 25 美元，超過 300 但不到 600 美元，打九折。"
+      ],
+      [
+       "It will include a fee for shipping.",
+       "免運費。"
+      ],
+      [
+       "It will be the same without labels.",
+       "印店名每個要加 0.5 美元。"
+      ],
+      [
+       "It will be reduced by 15 percent.",
+       "要超過 600 美元才打八五折。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Medium candle (burns for 45 hours): $7.00"
+      ],
+      [
+       0,
+       "Orders over $300: 10 percent off"
+      ],
+      [
+       1,
+       "For my first order, I would like 25 lemon candles and 25 cedar candles, all of them medium."
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "What is suggested about Ms. Hartmann?",
+     "zh": "關於 Hartmann 女士，可以推測什麼？",
+     "opts": [
+      [
+       "She has ordered from Wickfield before.",
+       "主旨和內文都說這是第一次訂購。"
+      ],
+      [
+       "She has lost money on damaged goods.",
+       "以前進貨的公司不肯換破掉的東西，讓她賠了很多錢。"
+      ],
+      [
+       "She has sold candles at a music festival.",
+       "音樂節只會帶來遊客，她要在自己的店裡賣。"
+      ],
+      [
+       "She has opened a second gift shop.",
+       "只提到一間店。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "The company I used to buy from refused to do so, and it cost me a lot of money."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "double",
+   "title": "月曆攝影比賽",
+   "docs": [
+    {
+     "type": "announcement",
+     "text": "Put Your Picture on the Wall!\n\nThe town of Marrowby invites residents to enter its tenth annual calendar contest. Twelve photographs will be chosen for next year's calendar, one for each month.\n\nPhotographs must have been taken in Marrowby within the past two years. Each person may enter up to three. If someone's face can be seen clearly in a picture, please include a permission form signed by that person. The form is available on the town's Web site.\n\nSend your entries to calendar@marrowby.example by August 15. The winners will be announced on September 10.\n\nPhotographers will receive $50 for each picture that appears in the calendar. The judges will also select one of the twelve for the cover, and that photographer will receive an additional $100.",
+     "zh": "讓你的照片掛上牆！Marrowby 鎮邀請居民參加第十屆年度月曆比賽。會選出十二張照片放進明年的月曆，一個月一張。照片必須是過去兩年內在 Marrowby 拍的。每人最多三張。如果照片裡清楚看得到某人的臉，請附上那個人簽名的同意書，表格在鎮公所網站。作品請在 8 月 15 日前寄到 calendar@marrowby.example，9 月 10 日公布得獎者。每張登上月曆的照片，攝影者可得 50 美元。評審還會從十二張裡選一張當封面，那位攝影者可再得 100 美元。"
+    },
+    {
+     "type": "e-mail",
+     "text": "To: Hideo Sakamoto\nFrom: Tessa Lowell, Marrowby Town Office\nDate: September 3\nSubject: Calendar contest\n\nDear Mr. Sakamoto,\n\nThe judges were quite taken with your photographs, and I have good news to share. \"Morning at the Duck Pond\" will be the picture for April, and it will also appear on the cover.\n\nThey would like to use \"The Flower Seller\" for July. Unfortunately, one of your documents seems to be missing. The woman in the picture is looking straight at the camera. If you can send us what we need by September 8, we will include it. Otherwise, we will have to use someone else's photograph for that month.\n\nI must ask you to keep this news to yourself for another week, until the results are made public. Congratulations!\n\nTessa Lowell",
+     "zh": "收件人：Hideo Sakamoto。寄件人：Marrowby 鎮公所 Tessa Lowell。日期：9 月 3 日。主旨：月曆比賽。Sakamoto 先生您好：評審非常喜歡您的照片，我有好消息要告訴您。〈鴨子池塘的早晨〉會是四月的照片，也會放在封面。他們想把〈賣花的人〉放在七月，可惜您似乎少附了一份文件。照片裡的女士正對著鏡頭。如果您能在 9 月 8 日前把需要的東西寄來，我們就會收錄；不然那個月就要改用別人的照片。請您再保密一週，等結果公布。恭喜您！Tessa Lowell。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What is indicated about the contest?",
+     "zh": "關於比賽，文中提到什麼？",
+     "opts": [
+      [
+       "It has been held before.",
+       "這是第十屆年度比賽。"
+      ],
+      [
+       "It requires photographs of people.",
+       "只說拍到看得清楚的臉要附同意書，沒有規定要拍人。"
+      ],
+      [
+       "It allows one entry per person.",
+       "每人最多可以交三張。"
+      ],
+      [
+       "It is judged by local residents.",
+       "居民是參加的人，沒有說評審是誰。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "The town of Marrowby invites residents to enter its tenth annual calendar contest."
+      ]
+     ]
+    },
+    {
+     "t": "主旨",
+     "q": "What is one purpose of the e-mail?",
+     "zh": "這封電子郵件的目的之一是什麼？",
+     "opts": [
+      [
+       "To request an item that was not included",
+       "照片少附一份文件，請他補寄。"
+      ],
+      [
+       "To ask for a picture of a different size",
+       "照片沒有問題，缺的是文件。"
+      ],
+      [
+       "To return an item that was sent by mistake",
+       "沒有寄錯東西，是少了一份文件。"
+      ],
+      [
+       "To explain why a picture was not chosen",
+       "兩張照片評審都想用。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "If you can send us what we need by September 8, we will include it."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "In the e-mail, the phrase \"taken with\" in paragraph 1 is closest in meaning to",
+     "zh": "電子郵件第 1 段的 taken with 意思最接近",
+     "opts": [
+      [
+       "compared to",
+       "沒有把他的照片和別的東西比較。"
+      ],
+      [
+       "impressed by",
+       "be taken with 是很喜歡、受到吸引，所以後面說有好消息。"
+      ],
+      [
+       "removed from",
+       "taken from 才有拿走的意思。"
+      ],
+      [
+       "confused by",
+       "如果看不懂照片，就不會選來當封面。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "The judges were quite taken with your photographs, and I have good news to share."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What does Mr. Sakamoto most likely need to send?",
+     "zh": "Sakamoto 先生最可能需要寄什麼？",
+     "opts": [
+      [
+       "A document showing his home address",
+       "比賽限居民參加，但沒有要附地址證明。"
+      ],
+      [
+       "A note giving the date of a picture",
+       "只規定要兩年內拍的，沒有要附日期。"
+      ],
+      [
+       "A form signed by the flower seller",
+       "看得到臉要附本人簽名的同意書，照片裡的女士正對鏡頭。"
+      ],
+      [
+       "A new picture of the flower seller",
+       "照片沒有問題，缺的是文件。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "If someone's face can be seen clearly in a picture, please include a permission form signed by that person."
+      ],
+      [
+       1,
+       "The woman in the picture is looking straight at the camera."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "How much will Mr. Sakamoto receive for \"Morning at the Duck Pond\"?",
+     "zh": "〈鴨子池塘的早晨〉會讓 Sakamoto 先生得到多少錢？",
+     "opts": [
+      [
+       "$50",
+       "這只是登上月曆的金額，還沒加封面的。"
+      ],
+      [
+       "$100",
+       "這只是封面另外給的金額。"
+      ],
+      [
+       "$150",
+       "登上四月 50 美元，再加封面 100 美元。"
+      ],
+      [
+       "$200",
+       "兩張照片加封面才會是 200 美元，題目只問這一張。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Photographers will receive $50 for each picture that appears in the calendar."
+      ],
+      [
+       0,
+       "The judges will also select one of the twelve for the cover, and that photographer will receive an additional $100."
+      ],
+      [
+       1,
+       "\"Morning at the Duck Pond\" will be the picture for April, and it will also appear on the cover."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "triple",
+   "title": "讀書會的一日遊",
+   "docs": [
+    {
+     "type": "brochure",
+     "text": "Larkspur Coach Tours\nAutumn Day Trips\n\nCastle and Cliffs\nSaturday, October 3, $55\nWalking: 5 kilometers, some of it steep\n\nApple Country\nSunday, October 11, $42\nWalking: less than 1 kilometer, all of it flat\n\nOld Tin Mine\nSaturday, October 17, $50\nWalking: 2 kilometers, with many stairs\n\nPainted Villages\nSunday, October 25, $46\nWalking: 3 kilometers, all of it flat\n\nOur coaches leave from Bexford Town Hall at 8:30 A.M. and return at about 6 P.M. Lunch is included on Sundays only. Groups of six or more pay $5 less per person. Trips with fewer than 15 passengers may be canceled.",
+     "zh": "Larkspur 遊覽車旅遊，秋季一日遊。城堡與懸崖：10 月 3 日星期六，55 美元，步行 5 公里，部分路段陡。蘋果之鄉：10 月 11 日星期日，42 美元，步行不到 1 公里，全程平坦。舊錫礦：10 月 17 日星期六，50 美元，步行 2 公里，樓梯很多。彩繪村莊：10 月 25 日星期日，46 美元，步行 3 公里，全程平坦。遊覽車早上 8:30 從 Bexford 鎮公所出發，約晚上 6 點回來。只有星期日的行程含午餐。六人以上的團體每人少 5 美元。不到 15 位乘客的行程可能取消。"
+    },
+    {
+     "type": "e-mail",
+     "text": "To: Larkspur Coach Tours\nFrom: Joel Reyes\nDate: September 14\nSubject: Trip for our reading club\n\nHello,\n\nI am planning a day out for the nine members of my reading club. Several of us have bad knees, so stairs and hills are out of the question. Still, we enjoy being on our feet, and we would like to walk at least two kilometers. We would also prefer a trip that includes lunch.\n\nOne member uses a wheelchair for longer distances. It folds up, but it is rather heavy. Is there space for it on the coach?\n\nJoel Reyes",
+     "zh": "收件人：Larkspur 遊覽車旅遊。寄件人：Joel Reyes。日期：9 月 14 日。主旨：讀書會的旅行。您好：我正在為讀書會的九位成員安排一日遊。有幾位膝蓋不好，所以樓梯和山坡都不行。不過我們喜歡走路，希望至少走兩公里。我們也比較想要含午餐的行程。有一位成員走比較遠時要用輪椅，可以摺疊，但滿重的。遊覽車上放得下嗎？Joel Reyes。"
+    },
+    {
+     "type": "online review",
+     "text": "Larkspur Coach Tours\nReviewer: Joel Reyes\nPosted: October 28\n\nOur reading club had a wonderful day. The driver, Bruno, put our friend's wheelchair on board himself and told us stories along the way. Lunch was generous, though there was not much choice for vegetarians. The best part was the second stop, where every house by the river is covered with pictures of birds.\n\nMy one complaint is that we did not get back to Bexford until 7:15 because of road repairs. Two of us missed the last bus home and had to share a taxi. I would still travel with Larkspur again, and I have already asked about the spring trips.",
+     "zh": "Larkspur 遊覽車旅遊。評論者：Joel Reyes。張貼日期：10 月 28 日。我們讀書會度過了很棒的一天。司機 Bruno 親自把朋友的輪椅搬上車，一路上還講故事給我們聽。午餐很豐盛，不過素食的選擇不多。最精彩的是第二站，河邊每棟房子都畫滿了鳥。唯一的抱怨是因為道路施工，我們 7:15 才回到 Bexford。有兩個人錯過末班公車，只好一起搭計程車。我還是會再參加 Larkspur 的行程，也已經問過春季的行程了。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "細節",
+     "q": "What does the brochure indicate about the trips?",
+     "zh": "手冊提到這些行程的什麼事？",
+     "opts": [
+      [
+       "They need a minimum number of passengers.",
+       "不到 15 位乘客的行程可能取消。"
+      ],
+      [
+       "They begin at several different places.",
+       "都從 Bexford 鎮公所出發。"
+      ],
+      [
+       "They include lunch on Saturdays.",
+       "只有星期日含午餐。"
+      ],
+      [
+       "They cost less when booked early.",
+       "六人以上才有折扣，和早訂無關。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       0,
+       "Trips with fewer than 15 passengers may be canceled."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "In the e-mail, the phrase \"out of the question\" in paragraph 1 is closest in meaning to",
+     "zh": "電子郵件第 1 段的 out of the question 意思最接近",
+     "opts": [
+      [
+       "not possible",
+       "膝蓋不好，所以樓梯和山坡都不行。"
+      ],
+      [
+       "not finished",
+       "和完成與否無關。"
+      ],
+      [
+       "not expected",
+       "意思是不行，不是沒想到。"
+      ],
+      [
+       "not important",
+       "正因為很重要才特別說明。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       1,
+       "Several of us have bad knees, so stairs and hills are out of the question."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "Which trip did the reading club most likely take?",
+     "zh": "讀書會最可能參加哪個行程？",
+     "opts": [
+      [
+       "Castle and Cliffs",
+       "部分路段陡，而且星期六不含午餐。"
+      ],
+      [
+       "Apple Country",
+       "步行不到 1 公里，他們想至少走兩公里。"
+      ],
+      [
+       "Old Tin Mine",
+       "樓梯很多，而且不含午餐。"
+      ],
+      [
+       "Painted Villages",
+       "全程平坦 3 公里、星期日含午餐，評論也說房子畫滿了鳥。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Walking: 3 kilometers, all of it flat"
+      ],
+      [
+       1,
+       "Still, we enjoy being on our feet, and we would like to walk at least two kilometers."
+      ],
+      [
+       2,
+       "The best part was the second stop, where every house by the river is covered with pictures of birds."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What discount did the club most likely receive?",
+     "zh": "讀書會最可能得到什麼折扣？",
+     "opts": [
+      [
+       "A free drink for each member",
+       "沒有提到免費飲料。"
+      ],
+      [
+       "$5 off for each member",
+       "九個人符合六人以上，每人少 5 美元。"
+      ],
+      [
+       "$10 off for each member",
+       "每人少的是 5 美元。"
+      ],
+      [
+       "One free seat for the group",
+       "沒有提到免費的座位。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Groups of six or more pay $5 less per person."
+      ],
+      [
+       1,
+       "I am planning a day out for the nine members of my reading club."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What is suggested about the trip that Mr. Reyes reviewed?",
+     "zh": "關於 Reyes 先生評論的行程，可以推測什麼？",
+     "opts": [
+      [
+       "It ended at a different place than planned.",
+       "評論說回到 Bexford，和出發的地方相同。"
+      ],
+      [
+       "It left Bexford later than planned.",
+       "只有回程延誤，沒有說出發晚了。"
+      ],
+      [
+       "It ended over an hour later than planned.",
+       "預定約 6 點回來，實際 7:15 才到。"
+      ],
+      [
+       "It included fewer stops than planned.",
+       "道路施工讓回程變晚，沒有說少去一站。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Our coaches leave from Bexford Town Hall at 8:30 A.M. and return at about 6 P.M."
+      ],
+      [
+       2,
+       "My one complaint is that we did not get back to Bexford until 7:15 because of road repairs."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "triple",
+   "title": "市場開夜市",
+   "docs": [
+    {
+     "type": "article",
+     "text": "Market Hall to Stay Open Late\n\nDENHOLM (April 2)—For more than a century, Denholm's covered market has closed at 4 P.M. —[1]—. Starting on May 8, however, it will open its doors again every Friday evening from 6 to 10, with 35 stalls selling hot food, crafts, and secondhand records.\n\nThe plan is the work of Vera Lindqvist, who became the market's director in January. \"People with regular jobs hardly ever see the inside of this beautiful building,\" she said. —[2]—.\n\nSome of the daytime sellers had doubts at first. —[3]—. To win their support, Lindqvist promised that only they could apply for evening stalls until April 10. After that, anyone may apply.\n\nMusicians will play beside the fountain, and entry will be free. —[4]—. The evening market will continue through September 25, when the town will decide whether to keep it.",
+     "zh": "市場大樓延長營業（4 月 2 日，DENHOLM）：一百多年來，Denholm 的室內市場都在下午 4 點關門。不過從 5 月 8 日起，每週五晚上 6 點到 10 點會再度開門，有 35 個攤位賣熱食、手工藝品和二手唱片。這個計畫是一月上任的市場主任 Vera Lindqvist 提出的。她說：「一般上班族幾乎沒有機會看到這棟漂亮建築的內部。」有些白天的攤商起初有疑慮。為了爭取他們的支持，Lindqvist 承諾 4 月 10 日以前只有他們可以申請晚上的攤位，之後任何人都能申請。樂手會在噴泉旁演奏，免費入場。夜市會持續到 9 月 25 日，屆時鎮公所再決定要不要繼續辦。"
+    },
+    {
+     "type": "form",
+     "text": "Denholm Market Hall\nApplication for an Evening Stall\n\nName: Otto Halloran\nProducts: Smoked fish\nDate: April 6\nType of stall: Corner ($60 per evening)\nElectricity: Yes ($8 per evening)\n\nComments: Please put me as far from the music as you can. I like to chat with my customers, and I don't want to have to shout.",
+     "zh": "Denholm 市場大樓，晚間攤位申請表。姓名：Otto Halloran。商品：煙燻魚。日期：4 月 6 日。攤位類型：轉角（每晚 60 美元）。用電：要（每晚 8 美元）。備註：請讓我離音樂越遠越好。我喜歡和客人聊天，不想用喊的。"
+    },
+    {
+     "type": "e-mail",
+     "text": "To: Otto Halloran\nFrom: Vera Lindqvist\nDate: April 14\nSubject: Your evening stall\n\nDear Mr. Halloran,\n\nI am pleased to offer you stall 31, which is beside the north door. I think you will find it quiet enough.\n\nAll of the corner stalls had been taken by the time I received your form, so this is a standard one. The rent is $45 per evening instead of the amount shown on your form. The charge for electricity remains the same.\n\nSince smoked fish has a strong smell, I am placing the clothing sellers at the other end of the hall. I would also ask you to bring a bin with a tight lid for your waste.\n\nThere will be a short meeting for all evening sellers on April 29. I hope to see you there.\n\nVera Lindqvist",
+     "zh": "收件人：Otto Halloran。寄件人：Vera Lindqvist。日期：4 月 14 日。主旨：您的晚間攤位。Halloran 先生您好：很高興提供您 31 號攤位，在北門旁邊，我想您會覺得夠安靜。收到您的表格時，轉角攤位已經都有人了，所以這是一般攤位。租金是每晚 45 美元，不是表格上的金額。電費不變。煙燻魚味道很重，所以我把賣衣服的攤商安排在大廳另一頭。也請您帶一個蓋子能蓋緊的垃圾桶裝廢棄物。4 月 29 日有一場給所有晚間攤商的簡短會議，希望能見到您。Vera Lindqvist。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "句子插入",
+     "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"They were afraid that it would take away their regular customers.\"",
+     "zh": "這句話最適合放在 [1]、[2]、[3]、[4] 哪個位置？「他們怕這會搶走他們的老客人。」",
+     "opts": [
+      [
+       "[1]",
+       "前一句只說市場的關門時間，還沒有提到會害怕的人。"
+      ],
+      [
+       "[2]",
+       "前一句是主任說上班族看不到市場，They 接在這裡會變成上班族。"
+      ],
+      [
+       "[3]",
+       "They 指前一句有疑慮的白天攤商，這句說明他們擔心什麼。"
+      ],
+      [
+       "[4]",
+       "前一句說的是樂手和免費入場，They 會變成樂手。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       0,
+       "Some of the daytime sellers had doubts at first."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "What is suggested about Mr. Halloran?",
+     "zh": "關於 Halloran 先生，可以推測什麼？",
+     "opts": [
+      [
+       "He was the last person to apply for a stall.",
+       "只說轉角攤位先被選走，沒有說他是最後一個。"
+      ],
+      [
+       "He has performed at the market as a musician.",
+       "他想離音樂遠一點，沒有說自己是樂手。"
+      ],
+      [
+       "He asked for a larger stall than he needed.",
+       "他要的是轉角攤位，沒有提到大小。"
+      ],
+      [
+       "He already works at the market in the daytime.",
+       "4 月 10 日以前只有白天的攤商能申請，他 4 月 6 日就申請了。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "To win their support, Lindqvist promised that only they could apply for evening stalls until April 10."
+      ],
+      [
+       1,
+       "Date: April 6"
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "Where is stall 31 most likely located?",
+     "zh": "31 號攤位最可能在哪裡？",
+     "opts": [
+      [
+       "Among the clothing sellers",
+       "賣衣服的安排在大廳另一頭。"
+      ],
+      [
+       "At a corner of the hall",
+       "轉角攤位都沒了，這是一般攤位。"
+      ],
+      [
+       "Next to the musicians",
+       "他要求離音樂越遠越好。"
+      ],
+      [
+       "Far from the fountain",
+       "他想離音樂遠一點，樂手在噴泉旁，Lindqvist 說這個位置夠安靜。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       0,
+       "Musicians will play beside the fountain, and entry will be free."
+      ],
+      [
+       1,
+       "Please put me as far from the music as you can."
+      ],
+      [
+       2,
+       "I think you will find it quiet enough."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "How much will Mr. Halloran pay per evening?",
+     "zh": "Halloran 先生每晚要付多少？",
+     "opts": [
+      [
+       "$45",
+       "這只是租金，還沒加電費。"
+      ],
+      [
+       "$53",
+       "一般攤位 45 美元，加上不變的電費 8 美元。"
+      ],
+      [
+       "$60",
+       "這是轉角攤位的租金，他沒有租到。"
+      ],
+      [
+       "$68",
+       "這是轉角攤位加電費。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       1,
+       "Electricity: Yes ($8 per evening)"
+      ],
+      [
+       2,
+       "The rent is $45 per evening instead of the amount shown on your form."
+      ],
+      [
+       2,
+       "The charge for electricity remains the same."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "In the e-mail, the word \"standard\" in paragraph 2 is closest in meaning to",
+     "zh": "電子郵件第 2 段的 standard 意思最接近",
+     "opts": [
+      [
+       "excellent",
+       "standard 是一般，不是特別好。"
+      ],
+      [
+       "official",
+       "沒有在說是不是正式的。"
+      ],
+      [
+       "ordinary",
+       "轉角攤位沒了，所以給他的是一般的攤位。"
+      ],
+      [
+       "upright",
+       "standard 沒有直立的意思，這裡說的是攤位種類。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       2,
+       "All of the corner stalls had been taken by the time I received your form, so this is a standard one."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "triple",
+   "title": "公司的健康檢查",
+   "docs": [
+    {
+     "type": "memo",
+     "text": "To: All employees, Ravensworth Ceramics\nFrom: Noor Siddiqui, Employee Services\nDate: March 2\nSubject: Health checks\n\nOn Tuesday, March 17, and Wednesday, March 18, nurses from a local clinic will offer free health checks in the training room. —[1]—. Each check takes 25 minutes and includes tests of your blood pressure, eyesight, hearing, and breathing.\n\nYou are not required to take part. Your supervisor will not be told who came, and the results will be given only to you. —[2]—.\n\nEach department has been assigned a time, which you will find on the schedule. —[3]—. If that time does not suit you, you may switch with a coworker in another department, but please tell me by March 11.\n\nDo not drink coffee for two hours before your check, because it can raise your blood pressure. —[4]—. In addition, avoid loud machines for an hour beforehand, or your hearing test may not be accurate.",
+     "zh": "收件人：Ravensworth 陶瓷全體員工。寄件人：員工服務部 Noor Siddiqui。日期：3 月 2 日。主旨：健康檢查。3 月 17 日星期二和 3 月 18 日星期三，附近診所的護理師會在訓練室提供免費健康檢查。每次 25 分鐘，包括血壓、視力、聽力和呼吸。不強迫參加。不會告訴主管誰有來，結果也只會給您本人。每個部門都排好了時間，請看時間表。如果時間不方便，可以和其他部門的同事交換，但請在 3 月 11 日前告訴我。檢查前兩小時不要喝咖啡，因為會讓血壓升高。另外，檢查前一小時請避開吵雜的機器，不然聽力檢查可能不準。"
+    },
+    {
+     "type": "schedule",
+     "text": "Health Check Schedule\n\nTuesday, March 17\n9:00 A.M. / Painting\n10:30 A.M. / Sales\n1:30 P.M. / Design\n\nWednesday, March 18\n9:00 A.M. / Packing\n10:30 A.M. / Accounting\n1:30 P.M. / Shipping\n\nPlease arrive five minutes early and bring your employee card.",
+     "zh": "健康檢查時間表。3 月 17 日星期二：上午 9:00 彩繪部；上午 10:30 業務部；下午 1:30 設計部。3 月 18 日星期三：上午 9:00 包裝部；上午 10:30 會計部；下午 1:30 出貨部。請提早五分鐘到，並帶員工證。"
+    },
+    {
+     "type": "e-mail",
+     "text": "To: Noor Siddiqui\nFrom: Lars Amundsen\nDate: March 9\nSubject: Health check\n\nDear Ms. Siddiqui,\n\nOn March 17, I am free until 10 A.M. and again after lunch, but I have to meet a visitor at the airport at 10:30, so I cannot come with the rest of my department. Marta Ferro in Accounting has kindly agreed to trade with me.\n\nMy supervisor joked that I am too young to need a health check, but I don't want to skip it. Road signs have looked a little unclear to me lately, and I drive a great deal for work.\n\nOne last question: I like to have a cup of coffee with breakfast. If I finish it by 8 A.M., will that be all right?\n\nLars Amundsen",
+     "zh": "收件人：Noor Siddiqui。寄件人：Lars Amundsen。日期：3 月 9 日。主旨：健康檢查。Siddiqui 女士您好：3 月 17 日我上午 10 點前和午餐後有空，但 10:30 要去機場接一位訪客，所以沒辦法和部門同事一起檢查。會計部的 Marta Ferro 好心答應和我交換。主管開玩笑說我太年輕，不需要健康檢查，但我不想錯過。最近我看路標有點不清楚，而我工作上常常要開車。最後一個問題：我早餐習慣喝一杯咖啡。如果早上 8 點前喝完，可以嗎？Lars Amundsen。"
+    }
+   ],
+   "qs": [
+    {
+     "t": "句子插入",
+     "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"They will be mailed to your home in a plain envelope.\"",
+     "zh": "這句話最適合放在 [1]、[2]、[3]、[4] 哪個位置？「會用沒有標示的信封寄到您家。」",
+     "opts": [
+      [
+       "[1]",
+       "前一句的複數名詞是護理師和健康檢查，都不能寄到家裡。"
+      ],
+      [
+       "[2]",
+       "They 指前一句只給本人的結果，這句說明怎麼給。"
+      ],
+      [
+       "[3]",
+       "前一句說的是部門的時間和時間表，時間表已經附上，不用寄到家裡。"
+      ],
+      [
+       "[4]",
+       "前一句說的是咖啡和血壓，沒有可以郵寄的東西。"
+      ]
+     ],
+     "a": 1,
+     "at": [
+      [
+       0,
+       "Your supervisor will not be told who came, and the results will be given only to you."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "In what department does Mr. Amundsen most likely work?",
+     "zh": "Amundsen 先生最可能在哪個部門工作？",
+     "opts": [
+      [
+       "Accounting",
+       "會計部是和他交換的 Ferro 女士。"
+      ],
+      [
+       "Painting",
+       "彩繪部是 17 日上午 9:00。"
+      ],
+      [
+       "Sales",
+       "他 10 點前和午餐後都有空，卻不能和部門一起來，所以他的部門是 10:30 的業務部。"
+      ],
+      [
+       "Design",
+       "設計部是 17 日下午 1:30。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       1,
+       "10:30 A.M. / Sales"
+      ],
+      [
+       2,
+       "On March 17, I am free until 10 A.M. and again after lunch, but I have to meet a visitor at the airport at 10:30, so I cannot come with the rest of my department."
+      ]
+     ]
+    },
+    {
+     "t": "跨篇對照",
+     "q": "When will Mr. Amundsen most likely have his health check?",
+     "zh": "Amundsen 先生最可能什麼時候做健康檢查？",
+     "opts": [
+      [
+       "On March 17 at 9:00 A.M.",
+       "那是彩繪部的時間。"
+      ],
+      [
+       "On March 17 at 10:30 A.M.",
+       "那是他原本的時間，他要去機場。"
+      ],
+      [
+       "On March 18 at 9:00 A.M.",
+       "那是包裝部的時間。"
+      ],
+      [
+       "On March 18 at 10:30 A.M.",
+       "他和會計部的同事交換，會計部是 18 日 10:30。"
+      ]
+     ],
+     "a": 3,
+     "at": [
+      [
+       1,
+       "10:30 A.M. / Accounting"
+      ],
+      [
+       2,
+       "Marta Ferro in Accounting has kindly agreed to trade with me."
+      ]
+     ]
+    },
+    {
+     "t": "字義",
+     "q": "In the e-mail, the word \"skip\" in paragraph 2 is closest in meaning to",
+     "zh": "電子郵件第 2 段的 skip 意思最接近",
+     "opts": [
+      [
+       "jump",
+       "skip 可以指蹦跳，但這裡說的是健康檢查。"
+      ],
+      [
+       "rush",
+       "他沒有說要趕快做完。"
+      ],
+      [
+       "miss",
+       "不想 skip 健康檢查，就是不想錯過。"
+      ],
+      [
+       "repeat",
+       "意思相反，他是想做，不是重複做。"
+      ]
+     ],
+     "a": 2,
+     "at": [
+      [
+       2,
+       "My supervisor joked that I am too young to need a health check, but I don't want to skip it."
+      ]
+     ]
+    },
+    {
+     "t": "推論",
+     "q": "Which test is probably of most interest to Mr. Amundsen?",
+     "zh": "Amundsen 先生可能最在意哪一項檢查？",
+     "opts": [
+      [
+       "The eyesight test",
+       "他說最近看路標不清楚。"
+      ],
+      [
+       "The breathing test",
+       "他沒有提到呼吸的問題。"
+      ],
+      [
+       "The blood pressure test",
+       "他只問喝咖啡可不可以，擔心的是看不清楚。"
+      ],
+      [
+       "The hearing test",
+       "他沒有提到聽力。"
+      ]
+     ],
+     "a": 0,
+     "at": [
+      [
+       2,
+       "Road signs have looked a little unclear to me lately, and I drive a great deal for work."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
