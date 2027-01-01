@@ -1,4 +1,4 @@
-狀態：正在把 `read-more` 合併到 main 並上線（版本 74）
+狀態：`read-more` 已合併到 main 並上線（版本 74），線上檢查都通過
 
 # 1/1：合併 read-more 並上線
 
@@ -6,11 +6,11 @@
 
 - 線上如果會遺失進度或打不開，用 `git revert` 退回，不 force push，版本號往上加。
 - 分支都先留著，不加新功能，不改題目。
-- [x] 1. 用 `--no-ff` 合併到 main
-- [ ] 2. 在 main 重跑 `build_sw.mjs check`、`check_round.py`、`test_app.mjs`，再單獨跑 `test_offline.mjs`
-- [ ] 3. 推送 main，等線上換成版本 74
-- [ ] 4. 線上檢查：全新設定檔、從版本 73 升級、匯入版本 73 的備份、擋掉外部網站
-- [ ] 5. 更新 FEATURES.md 和 AUTO.md 並推送
+- [x] 1. 用 `--no-ff` 合併到 main（7ceca9c）
+- [x] 2. 在 main 重跑 `build_sw.mjs check`、`check_round.py`、`test_app.mjs`，再單獨跑 `test_offline.mjs`：166 項和 42 項都通過
+- [x] 3. 推送 main，線上換成版本 74，內容和 commit 相同
+- [x] 4. 線上檢查：全新設定檔、從版本 73 升級、匯入版本 73 的備份、擋掉外部網站，都通過，結果寫在 `FEATURES.md`
+- [x] 5. 更新 FEATURES.md 和 AUTO.md 並推送
 
 ---
 
